@@ -1,0 +1,243 @@
+\section{Which excitations must a reliable history contain?}\label{sec:forced}
+
+The threshold for the mean and the threshold for the upper
+edge need not be attained by the same preparation. We compute
+their joint boundary and show that every optimal history must
+have a specific distribution in the lowest harmonic.
+Throughout this section there is one exact history, $m\to\infty$,
+$q$ is fixed, $h\sqrt w$ is bounded and the worst-gain mean
+error must vanish.
+
+\subsection{A necessary conditional law}
+
+Use \eqref{eq:coherentweight} at the first mark and put
+\[
+       X_+=X-X_1,\qquad U=\sum_{j\le M}X_j/j,\qquad
+       \vartheta=Z/2,\qquad \phi=\vartheta\bmod 2\pi .
+\]
+Use principal representatives for the absolute value of $\phi$.
+Here $S$ denotes the coherent occupation \eqref{eq:coherentweight}
+and $H$ is uniform angular measure.
+
+\begin{lemma}[Conditional angular support]\label{lem:forced}
+For bounded scaled mean charge one can take joint weak limits
+of the low-mode variables just defined, $X,Y,Z,Z_1,S$ and
+a variable $E$ with the spectral law of $\mathcal E_w$.
+In every such limit constructed below,
+\begin{align}
+ E&\ge S\ge X+Y+X_+,\qquad
+      Z^2\le XY,\qquad |Z-Z_1|^2\le X_+Y ,\label{eq:forcedineq}\\
+ &\operatorname{law}(\phi\mid X,X_+,U)\in\mathcal H_q
+                               \quad\text{almost surely}.\label{eq:forcedlaw}
+\end{align}
+In particular these conditional laws have full support and
+densities at most $q$ with respect to $H$.
+\end{lemma}
+\begin{proof}
+Keep the spectral label of the total occupation above $M$,
+with its harmonic weights, when forming the low coherent law.
+This is a mathematical joint distribution, with no demand on
+the reader. Given the high label, the marginal of $S$ has
+the gamma mixture used in Theorem~\ref{th:hard}. Couple it
+to the low occupation numbers using that mixture. Equivalently
+sample those numbers conditional on $S$ and the high label,
+leaving the other coherent variables unchanged. Add the high
+part to the resulting low scaled occupation to get $E$.
+By the mean and variance estimates there, in $L^1$,
+\[
+ E=S+\frac2\Lambda\sum_{j>M}j n_j+o(1).
+\]
+Only the mean bound is required since we can average the
+conditional variances before taking a square root. This gives
+tightness and the claimed inequalities. All joint statements
+here concern this coupling. They do not require a simultaneous
+measurement of conjugate variables.
+
+Fix $k\ge q$. Some pair of marks $k$ apart has both errors
+tending to zero, since the fraction of omitted pairs tends
+to zero. Use a gain-invariant decision and take this pair
+as a binary experiment. The correct answer sets are disjoint.
+The upper vacuum comparison and the middle-mode estimates in
+Section~\ref{sec:motion} apply also at this start of the pair.
+The upper vacuum observation can be discarded for deciding
+whether vanishing error is possible. Indeed the integral of
+the smaller of its two densities stays bounded below by
+Lemma~\ref{lem:band} and compactness of the local parameters.
+Integrating both conditional errors against this smaller
+density therefore supplies a common auxiliary randomization
+with vanishing binary error. The middle modes keep their
+initial correlations up to vanishing norm errors.
+
+On the low modes use the gain of \eqref{eq:orbit} with the
+coefficient $z$ replaced at harmonic $j$ by
+$z_0+z_1 1_{\{j>1\}}+z_2/j$, for any three fixed reals.
+The proof is unchanged for these uniformly bounded coefficients.
+The multiplier now involves $z_0X+z_1 X_++z_2U$.
+This gain can be applied to one of the alternatives without
+changing either error. Consequently their inner product must
+tend to zero by Cauchy--Schwarz on the two decision effects.
+The low-mode variables at the pair's start and at the first
+mark give the same limits by the rotation estimate following
+\eqref{eq:exactmeasure}. We obtain
+\[
+     \mathbb E\exp[-i(k\phi+z_0X+z_1X_++z_2U)]=0 .
+\]
+Uniqueness of Fourier transforms gives vanishing conditional
+moments for every $k\ge q$ simultaneously.
+
+To see that this yields \eqref{eq:forcedlaw}, use any
+conditional law $\mu$ with those moments. The columns
+$e^{-ij\phi}$ in $L^2(\mu)$ have an exact $q$-mark measurement
+on any finite block, by the orthogonal increments in
+Section~\ref{sec:ticks}. The block estimate in
+Section~\ref{sec:law} gives $A_q=1$ for the squared norm
+density of their normalized Fourier sum. Its moments are
+those of $\mu$ multiplied by $(1-|k|/n)_+$ on a block of
+length $n$. Thus the densities converge weakly as measures
+to $\mu$, and the set $\mathcal H_q$ is closed.
+Equation~\eqref{eq:polylaw} and Cauchy--Schwarz give the
+density bound.
+\end{proof}
+
+\subsection{A characterization of the excitation distribution}
+
+\begin{theorem}[Possible spectra on one history]\label{th:spectraldistribution}
+Let $\xi$ be a probability law of finite mean on $[0,\infty)$.
+There are reliable histories with spectral laws of
+$\mathcal E_w$ converging weakly to $\xi$ and with convergent
+means equal in the limit to its mean if and only if there
+exist random variables $A,\phi,E$ such that
+\begin{equation}\label{eq:stochastic}
+ \begin{gathered}
+ 0<A\le 2\pi,\qquad E\sim\xi,\qquad
+ \operatorname{law}(\phi\mid A)\in\mathcal H_q,\qquad
+ E\ge A+4\phi^2/A \quad\text{almost surely}.
+ \end{gathered}
+\end{equation}
+Necessity only needs bounded means. The construction works at
+every mark and gain. For a bounded target law with upper
+edge $C$, it can impose the ceiling $C+o(1)$.
+\end{theorem}
+\begin{proof}
+For necessity use Lemma~\ref{lem:forced}.
+At $X=0$ one would have $\phi=0$, so this event is null.
+Take $A=\min(X,2\pi)$ and use $Z^2\le XY$.
+Capping the radius can only decrease the required price,
+and mixtures of polynomial laws are polynomial laws.
+
+Conversely, round radii upwards to a finite positive mesh.
+Increase $E$ by one mesh increment for feasibility. Conditional
+on each rounded radius the angle still has a polynomial law.
+With mesh fixed, the base price is bounded, so one may truncate
+the increased $E$ from above at a sufficiently high level,
+with arbitrarily small change in mean. Approximate the
+resulting distribution at each radius by finite quadrature
+on the compact set $p(A,\phi)\le E$ with the indicated cap.
+Preserve the first $m-1$ angular moments and the mean of $E$,
+and integrals against finitely many continuous tests of $E$.
+Taking, for instance, successively finer piecewise linear
+tests on the truncated interval suffices for weak convergence.
+
+The input in a sector is the same at every mark. Its output
+columns $e^{-ij\phi}$ conditional on the radius have the
+same Gram matrix as before quadrature, hence permit perfect
+$q$-mark decisions. Round $\phi$ at the fixed local accuracy
+of Theorem~\ref{th:matrix}, increasing $E$ by vanishing slack
+as needed. There are $O(m)$ sectors for each fixed accuracy
+and finite set of tests. Apply the construction of
+Theorem~\ref{th:hard}, now filling each sector to its own
+target $E$. The first estimate and projection widths can
+be made as small as desired. Each sector is invariant under
+$\mathcal E_w$, so its spectral law contributes with precisely
+its original probability and there are no cross terms.
+First take the field limit at fixed truncation and accuracy,
+then take a diagonal sequence. In the unbounded case choose
+the spectral errors after each truncation to ensure convergence
+of means. This proves sufficiency.
+\end{proof}
+
+For instance the most probability that any such limiting
+spectrum can put on $[0,c]$ is
+\[
+     \lambda_{\max} T_q(1_{\{|\phi|\le c/4\}}).
+\]
+The upper bound follows from \eqref{eq:stochastic} and
+$4|\phi|\le p(A,\phi)$. At $0<c\le4\pi$ choose $A=c/2$
+and a maximizing polynomial, with $E=p(A,\phi)$. At zero
+there can be no atom, and above $4\pi$ the full mass is possible.
+For $q=1$, every quantile of order $\beta\in(0,1]$ is thus
+at least $4\pi\beta$, sharply for each $\beta$ separately.
+This is also the best success under a ceiling $c$ in
+\eqref{eq:hardprolate}. In \eqref{eq:hardprolate} the event is a correct reading.
+Here it is a low excitation outcome on a preparation that
+gives reliable readings.
+
+\subsection{The tradeoff between mean and ceiling}
+
+Put $D=D_1=\sqrt{\lambda_{\min}T_q(\phi^2)}$ in the notation
+of Theorem~\ref{th:cubic}. For $C\ge4\pi$ let
+\[
+      x_C=\frac{C-\sqrt{C^2-16\pi^2}}2,\qquad
+      A_C=\max(2D,x_C).
+\]
+At $C=\infty$ put $x_C=0$ and impose only a bounded mean.
+
+\begin{theorem}[Joint boundary and rigidity]\label{th:joint}
+Under a spectral ceiling $C$ the smallest limiting mean
+permitting reliable reading is
+\begin{equation}\label{eq:jointmean}
+               M_q(C)= A_C+\frac{4D^2}{A_C} .
+\end{equation}
+If the means tend to this minimum, then in the coherent law
+\[
+                  X_1\to A_C,\qquad X_+\to0
+                          \quad\text{in probability}.
+\]
+In every subsequential limit of Lemma~\ref{lem:forced},
+\begin{equation}\label{eq:jointlaw}
+ E=A_C+4\phi^2/A_C,\qquad Z_1=Z=2\phi,\qquad
+ \phi\sim\zeta\in\mathcal H_q,\quad \int\phi^2\,d\zeta=D^2.
+\end{equation}
+At $C=4\pi$ the two momentum concentrations and $Z_1=Z=2\phi$
+hold for \emph{every} reliable sequence under this ceiling,
+even without minimizing the mean. Here the angle law need
+only belong to $\mathcal H_q$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:forced} without capping $X$. If $C$ is
+finite, condition on $X,X_+,U$. Full angular support implies
+$X+4\pi^2/X+X_+\le C$ almost surely, so $X\ge x_C$.
+For either ceiling,
+\[
+   \liminf \langle\mathcal E_w\rangle
+      \ \ge\ \mathbb E E\ \ge\
+          \mathbb E\left[X+4D^2/X+X_+\right]
+      \ \ge\ M_q(C),
+\]
+taking a subsequence for the lower limit. The scalar objective
+has unique minimum on $X\ge x_C$, $X>0$, at $A_C$.
+Use \eqref{eq:stochastic} with $A=A_C$, a minimizing polynomial
+law and no extra price to attain the bound.
+Equality forces $X=A_C$, $X_+=0$, no loss at wrapping, no
+excess in the mean of $\phi^2$ and equality in the price
+inequality almost surely. This gives \eqref{eq:jointlaw}
+since the cut has zero probability. Every subsequence has
+the same limiting $X_1,X_+$, proving the concentrations.
+At $C=4\pi$, $X+4\pi^2/X+X_+\le4\pi$ forces the same
+concentrations directly. Then $|Z/2|\le\pi$ so again there
+is no wrapping except on a null set.
+\end{proof}
+
+For a single accepted tick, the smallest possible ceiling
+$4\pi$ requires mean at least $8\pi/3$. Conversely a minimum
+mean $4\pi/\sqrt3$ forces the entire limiting law
+\[
+         E=\frac{2\pi}{\sqrt3}(1+3U_0^2),
+               \qquad U_0\text{ uniform on }[0,1].
+\]
+Its upper edge is $8\pi/\sqrt3$, strictly larger than $4\pi$.
+For general $q$ the smallest ceiling compatible with the
+minimum mean is $2D+2\pi^2/D$, which grows as $q$ increases
+to infinity. These statements are about the conserved
+occupation of the field. They do not convert it to a local
+stress or a bound on the change of geometry.

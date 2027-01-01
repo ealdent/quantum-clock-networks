@@ -1,0 +1,303 @@
+\section{Restricting the spectrum of the preparation}\label{sec:hard}
+
+The mean charge permits components at excitation higher than the
+quoted budget. Even a bound on that expectation at every area
+permits them. We now exclude them. Write
+\[
+    \mathcal R=\sum_{j\ge1} j N_j,\qquad
+    \mathcal E_w=2\mathcal R/\Lambda,\qquad
+    b=\min(\pi,e/4),\quad e\ge0 .
+\]
+A spectral ceiling $e$ means that every conditional preparation
+is supported on $\mathcal E_w\le e+o(1)$, uniformly.
+The observable is defined after transport. It has no implicit
+dependence on the unknown gains. We will also consider the
+apparently much stronger requirement
+\begin{equation}\label{eq:thin}
+  \psi_i=1_{\{|\mathcal E_w-e|\le\epsilon_w\}}\psi_i
+                         \quad\text{for every }i,\qquad
+                  \epsilon_w\downarrow0 .
+\end{equation}
+The rate of decrease is part of the design. In particular,
+\eqref{eq:thin} allows a growing number of occupied levels.
+
+\subsection{A single interval of phases}
+
+\begin{theorem}[Spectral ceiling and shrinking relative width]\label{th:hard}
+Under the hypotheses of Theorem~\ref{th:matrix}, prescribe the
+entire $\Gamma$ at each $w$. At a spectral ceiling $e$ use just
+one label in \eqref{eq:splitmatrix}, with
+\begin{equation}\label{eq:hardmatrix}
+     \sum_s R_s=\Gamma,\qquad
+     F=\sum_s D_{\theta_s}^* R_s D_{\theta_s},\qquad
+               |\theta_s|\le b+o(1).
+\end{equation}
+There is no other price in this matrix problem. Keep the independent
+normal observation \eqref{eq:fullnormal}.
+The two comparisons of success in Theorem~\ref{th:matrix}
+hold uniformly at all marks, also for $q$-mark answers.
+The physical construction can satisfy \eqref{eq:thin} at the
+same $e$. Conversely, for an invariant reader even the weaker
+restriction
+\[
+   \max_i\|1_{\{\mathcal E_w> e+\epsilon\}}\psi_i\|\to0
+                         \quad\text{for every fixed }\epsilon>0
+\]
+suffices for the upper bound on success.
+\end{theorem}
+
+The last restriction allows an unbounded expectation in a tail
+of vanishing probability. It also follows from bounded means with
+upper limit $e$ and variances tending uniformly to zero, in
+the scaled units. These conditions have operational content
+even when the corresponding unscaled variances grow.
+
+\begin{proof}
+\textit{From a spectral cutoff to the angle interval.}
+First project at $e+\epsilon$ if necessary, and replace the
+removed vector isometrically by a vacuum with an extra,
+orthogonal, inaccessible label space. More explicitly, send
+the whole removed subspace to the tensor product of the vacuum
+and a copy of that subspace. This preserves $\Gamma$ exactly
+and changes the success uniformly by $o(1)$. Take
+$\epsilon\to0$ sufficiently slowly. For the resulting states
+use the coherent isometry of \eqref{eq:variables} at the first
+mark.
+
+Write $X_j,Y_j,Z_j$ for the contributions of doublet $j\le M$
+to $X,Y,Z$ and put
+\begin{equation}\label{eq:coherentweight}
+           S=\sum_{j\le M} j(X_j+Y_j).
+\end{equation}
+Under each diagonal law, $S\le e+o(1)$ except on a set of
+probability $o(1)$, uniformly in the label. Indeed integrating
+out the independent complex arguments of the coherent coordinates
+kills every off-diagonal number term. Conditional on the low
+occupation vector, whose two entries at $j$ sum to $n_j$, the
+squared complex moduli are independent gamma variables of unit
+rate with shapes the occupations plus one. This follows by
+squaring the coefficients before Lemma~\ref{lem:phase}.
+Thus the conditional mean and variance of $S$ are
+\[
+   \frac{2}{\Lambda}\sum_{j\le M}j(n_j+2),\qquad
+   \frac4{\Lambda^2}\sum_{j\le M}j^2(n_j+2).
+\]
+The first is at most $e+o(1)$ and the second is
+$O_e(M/\Lambda+M^3/\Lambda^2)=o(1)$. Chebyshev's inequality
+proves the claim. In particular $4|Z/2|\le X+Y\le S$.
+
+Apply the reverse construction \eqref{eq:exactmeasure}, also
+including the first estimate. Its angle moves by at most the
+rounding width and the first estimate's arbitrarily small
+support radius. Change any angles still exceeding $b+o(1)$
+in absolute value to zero. In the direct sum the changed
+vectors have norm $o(1)$ at every mark, by the tail estimate,
+so even large mark indices cause no problem. Merge all labels
+coherently in a single direct sum. Projecting onto the old
+labels recovers the original decision. This proves the required
+direction and preserves the exact matrix sum.
+
+\textit{Concentration of an individual packet.}
+For the normalized vectors $P_l$ in \eqref{eq:longpacket},
+with remaining harmonics in vacuum, we claim
+\begin{equation}\label{eq:packetspectrum}
+ \left\langle\left|\mathcal E_w-p(A,\theta_l)\right|\right\rangle_{P_l}
+                       = o(1)
+\end{equation}
+uniformly for angular indices $O(1/h)$ at fixed positive radius
+and bounded displacements. The absolute value is inside the
+expectation. The same proof works at any fixed pair of harmonics,
+multiplying the predicted price by the first harmonic number.
+
+Here are the details. Denote the scaled coordinates on the two
+doublets by $T_i$, listing all $P/\sqrt\Lambda,Q/\sqrt\Lambda$
+with their harmonic weights absorbed as square roots. Thus
+$\sum T_i^2$ is the part of $\mathcal E_w$ on these doublets
+plus $O(1/\Lambda)$. Let $a_i$ be multiplication by
+the corresponding component of $\sqrt A\,\widehat p$ or
+$(2\theta_l/\sqrt A)\widehat p$ on the first doublet, and
+zero on the second, with the same weights. The estimates
+following \eqref{eq:longpacket} give
+$\|(T_i-a_i)P_l\|=o(1)$. Moreover
+$\|[T_i,a_i]P_l\|=O(1/\Lambda)$ by differentiation on the
+support $|p|\asymp\sqrt\Lambda$. The multipliers can be cut
+off smoothly near zero momentum outside this support.
+
+Take $\xi=\operatorname{sgn}(\mathcal E_w-p(A,\theta_l))P_l$.
+It has norm at most one and bounded quadratic form since
+the spectral sign commutes with the cost. Thus
+$\sum_i\|T_i\xi\|^2=O(1)$. In
+$\sum_i\langle T_i\xi,T_i P_l\rangle$ replace $T_iP_l$
+by $a_iP_l$, move the other $T_i$ to the right, commute
+it through $a_i$, and repeat the replacement. The result is
+$\langle\xi,\sum_i a_i^2 P_l\rangle+o(1)$.
+Since $\sum_i a_i^2=p(A,\theta_l)$ on the support,
+this proves \eqref{eq:packetspectrum}. It only uses the
+first derivative estimates on the packets.
+
+\textit{A construction with a ceiling.}
+Use the same radius $A=2b$ for all angles at $b>0$.
+Then $p(A,\theta)\le4b\le e$ for $|\theta|\le b$.
+An $o(1)$ excess in angle costs $o(1)$. At $b=0$ first
+use a fixed arbitrarily small positive radius. As in the
+proof of Theorem~\ref{th:matrix}, round angles at fixed local
+accuracy so only $O(1/h)$ distinct angular sectors are needed.
+In each sector project its packet onto a spectral interval of
+small fixed width around its own predicted price and renormalize.
+By \eqref{eq:packetspectrum} this moves it by $o(1)$ in norm.
+The number operators preserve each angular sector, so the new
+packets are still orthonormal. The construction preserves
+$\Gamma$ exactly and the whole change of any unit column
+is bounded by the largest packet error. The same operation
+on the first estimate of Lemma~\ref{lem:rough} restricts its
+price to $[0,12\epsilon+o(1)]$, by taking the projection widths
+to zero slowly. This proves attainability with a ceiling.
+
+\textit{Filling the band without losing coherence.}
+The packets just constructed can have different prices.
+For each rounded sector of doublets one and two let
+$d=(e-p(A,\theta))_+$. On doublet five use the first
+radial factor in \eqref{eq:longpacket} at a common radius
+$\eta>0$, angular index zero and displacement
+\[
+             x=\tfrac12\sqrt{\eta(d/5-\eta)_+}.
+\]
+Its predicted price is $\max(d,5\eta)$, its translation
+charge is zero, and $|x|=O_e(\sqrt\eta)$.
+Project and normalize this factor as just proved.
+The tensor product in every sector now has price within a
+small interval of $e$, including the first estimate.
+The original sectors still make the map an isometry.
+
+It is essential to read this extra doublet coherently with
+the others. In the comparison before projection measure
+$-D_5/\Lambda$ as well. Lemma~\ref{lem:radialprop} applies
+to this one radial factor at fixed $\eta$ and harmonic five.
+Its leading measured envelope is independent of $x$ at each
+true mark. Remove its known phase at the reference mark in
+the selected window by a unitary controlled by the original
+angular sector. As in \eqref{eq:wkbread} the remaining relative
+factor at mark $j$ is $e^{-i(j-b')x}+o(1)$ on the retained
+outcomes. This changes the entire column in norm by at most
+$O_e(r\sqrt\eta)+o(1)$ on a window of radius $r$.
+The projection errors change any success by $o(1)$ without
+conditioning on the outcomes. Take $\eta$ small after fixing
+the window radius, then all limits diagonally. This proves
+\eqref{eq:thin} and the theorem.
+\end{proof}
+
+\subsection{The exact requirement on correlations}
+
+Let $W_\infty(\nu,\mu)$ be the least essential supremum of
+the circle distance between two angles in a coupling, using
+radians. The feasible couplings for a given bound are compact.
+
+\begin{theorem}[Bounded angular displacement]\label{th:hardlaw}
+Use $m\to\infty$ and the prescribed limiting complex overlaps
+of Theorem~\ref{th:law}, represented by $\nu$. Under the spectral
+ceiling, when $h\sqrt w\to0$ the optimal success is
+\begin{equation}\label{eq:boundedlaw}
+      \max\{A_q(\mu): W_\infty(\nu,\mu)\le b\}.
+\end{equation}
+For bounded $h\sqrt w$ the least spectral ceiling for vanishing
+error is
+\begin{equation}\label{eq:boundedprice}
+                 4\min_{\zeta\in\mathcal H_q} W_\infty(\nu,\zeta).
+\end{equation}
+The attainments hold uniformly over marks and gains with
+\eqref{eq:thin}. They can impose each entire prescribed Toeplitz
+matrix whose fixed diagonals have the given limits.
+\end{theorem}
+\begin{proof}
+Apply \eqref{eq:blockcouple} to \eqref{eq:hardmatrix}.
+Each coupling has displacement at most $b+o(1)$.
+Average the couplings over blocks. Concavity of $A_q$ bounds
+the mean success by its value for the averaged output law,
+after the normal comparison in Section~\ref{sec:law}.
+The input marginal tends to $\nu$ in the iterated limit.
+Pass to a weak limit, using closedness of the distance
+constraint and upper semicontinuity of $A_q$. Reliability
+forces the limiting output law into $\mathcal H_q$.
+
+Conversely for a coupling $(\alpha,\phi)$ use its input
+columns $e^{-ij\alpha}$, displacement $\theta=\phi-\alpha$
+and output columns $e^{-ij\phi}$. The decision in
+Section~\ref{sec:law} works at every mark. Finite quadrature
+of the input and output Gram matrices on the closed displacement
+set gives \eqref{eq:hardmatrix}.
+
+For a prescribed Toeplitz sequence the representing laws
+$\nu_w$ converge weakly to $\nu$. Couple $\alpha$ to
+$\alpha'\sim\nu_w$ at distance $o(1)$ in probability, for
+example by using the mean-square coupling. Choose shrinking
+tolerances so the probability $\xi_w$ of exceeding tolerance
+goes to zero. On that exceptional set change the output to
+$\alpha'$ as well. The displacement constraint now holds
+\emph{everywhere} with vanishing slack. On the common probability
+space the output columns move in norm by at most $2\sqrt{\xi_w}$,
+uniformly in $j$. Compress the old decision to the new span,
+then take finite quadrature as before. This argument avoids
+assuming convergence in $W_\infty$.
+\end{proof}
+
+For $q=1$ the answer \eqref{eq:boundedprice} is exactly
+\begin{equation}\label{eq:discrepancy}
+      4\pi\,\sup_{I\ {\rm arc}}|\nu(I)-H(I)| .
+\end{equation}
+This uses Graham's circle identity \cite[Eq.~(19)]{Graham}.
+In units of one turn the supremum is the oscillation of a
+cumulative distribution function minus the identity, using
+one-sided limits. Moving by at most $d$ turns can increase
+the uniform mass of any arc by at most $2d$.
+Conversely couple a uniform quantile to the generalized
+inverse of the distribution function. Their signed difference
+lies between the negatives of the supremum and infimum of
+the discrepancy function. Shift the uniform variable by
+the midpoint of those two bounds and reduce modulo one.
+The largest displacement is at most half the oscillation.
+This also explains the factor $4\pi$ for the units used here.
+
+\subsection{One history}
+
+On one history the input angle is zero. At fixed $m$ for
+exact identification with vanishing error the least ceiling is
+\begin{equation}\label{eq:hardfinite}
+                     4\pi(1-1/m).
+\end{equation}
+Indeed every $R_s$ in \eqref{eq:hardmatrix} is proportional
+to the all-ones matrix by positivity. The phases therefore
+have a probability law supported in $[-b,b]$ in the limit,
+with its first $m-1$ moments zero by the pairwise criterion
+of Theorem~\ref{th:criteria}. Conversely such a law gives
+orthogonal columns. On polynomials of degrees $0,\ldots,m-2$
+the norm matrix is the identity and multiplication by $\cos\phi$
+has matrix with off-diagonals $1/2$ next to the diagonal and
+zero elsewhere. Its smallest eigenvalue is $-\cos(\pi/m)$ by
+the sine vectors, and must be at least $\cos b$. Equality
+is attained by $m$ equally spaced points centered on zero.
+
+For a growing list and any fixed $q$, the only possibilities
+in \eqref{eq:boundedlaw} are laws supported on $[-b,b]$.
+Every member of $\mathcal H_q$ has full support, since a
+nonzero polynomial cannot vanish on an interval. Consequently
+\begin{equation}\label{eq:hardlong}
+          e_{\rm reliable}=4\pi\qquad\text{for every fixed }q.
+\end{equation}
+The mean requirement in \eqref{eq:energyticks} tends to zero
+as $q$ grows. No fixed tolerance reduces \eqref{eq:hardlong}.
+
+In fact, for $h\sqrt w\to0$ the best success is
+\begin{equation}\label{eq:hardprolate}
+         \lambda_{\max} T_q(1_{[-b,b]}).
+\end{equation}
+Here $T_q$ has its same integral definition for a bounded
+symbol. Given $\zeta$ in \eqref{eq:acceptlaw}, the squared
+affinity of a supported law with $\zeta$ is at most its mass
+$\zeta([-b,b])$ by Cauchy--Schwarz. The normalized restriction
+attains this for positive mass. At $b=0$ all affinities vanish.
+Now apply the Rayleigh principle. This is the classical discrete
+prolate matrix \cite{SlepianV,KRD}, with diagonal $b/\pi$ and
+off-diagonals $\sin(kb)/(\pi k)$ at separation $k\ne0$.
+For $q=1$ success is $\min(e/(4\pi),1)$. At the reliable
+\emph{mean} price $4\pi/\sqrt3$, a ceiling of the same size
+therefore permits just $1/\sqrt3$ success.
