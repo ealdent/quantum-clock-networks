@@ -1002,10 +1002,11 @@ EXPECTED = {
     "cosmos/Fromstart.lean": 5,
     "cosmos/Mostof.lean": 8,
     "cosmos/Moststates.lean": 8,
-    "cosmos/Mostgood.lean": 12,
-    "cosmos/Mostgravity.lean": 8,
+    "cosmos/Mostgood.lean": 15,
+    "cosmos/Mostgravity.lean": 12,
     "cosmos/Crossings.lean": 50,
     "cosmos/Onceeach.lean": 1,
+    "cosmos/Mostexample.lean": 13,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1902,6 +1903,7 @@ IMPORTS = {
     "cosmos/Mostgravity.lean": ("cosmos/Mostgood.lean", "cosmos/Gravitytime.lean", "cosmos/Allrules.lean"),
     "cosmos/Crossings.lean": ("cosmos/Mostof.lean", "cosmos/Strongweak.lean"),
     "cosmos/Onceeach.lean": ("cosmos/Crossings.lean", "cosmos/Moststates.lean"),
+    "cosmos/Mostexample.lean": ("cosmos/Mostgravity.lean", "cosmos/Ownages.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1917,7 +1919,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
           "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py", "light/rounds.py", "light/anyrest.py", "light/manylevels.py", "light/twohands.py",
-          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py", "cosmos/everysize.py", "cosmos/onestory.py", "cosmos/gravity.py", "cosmos/packets.py")
+          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py", "cosmos/everysize.py", "cosmos/onestory.py", "cosmos/gravity.py", "cosmos/packets.py", "cosmos/mostof.py", "cosmos/growing.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

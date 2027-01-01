@@ -13,8 +13,9 @@ A start is a place and a momentum of the heavy variables. The weight of a start 
 3. `starts_soon`: from any closed and bounded set of starts all histories last for some common time `T > 0`.
 4. `most_follow`: with this the hypothesis on the histories is gone. Choose the allowed error, the allowed share, and a bound `P` for the momenta of the state. There is a time `T > 0`, and for all large `K` every state with such momenta that obeys the equations follows Schrödinger's equation from all starts up to this share. No history is given, and no form of the state is assumed.
 5. `most_always`: the same for any time `T`, as large as one likes. Then there is a third kind of starts: those whose history leaves a given bounded region before the time `T`. All other starts are good up to the chosen share.
+6. `most_every`: every state that obeys the equations, without any other condition. Instead of a bound for the momenta of the state, one chooses how large the momenta of the starts may be that are looked at. Of these starts, those that are neither good nor leave have together at most the chosen share.
 
-**What this does not show.** A bound `P` for the momenta of the state is a hypothesis. It does not follow from the equations, because the metric on the heavy variables can have both signs. The share is one of the integral of `‖Ψ‖²` over a bounded set `B` around `k₀`, which depends on the variables and is not a probability. If the state is much smaller on `Q` than on `B`, the second part says nothing. The time `T` in `most_follow` can be short: it gets shorter if larger momenta are let in. It does not depend on `K` or on the state. In `most_always` nothing is said about how much of the state leaves, and the number from which `K` has to be counted depends on `T`. The number from which `K` has to be counted is not computed. Starts near each other overlap, and one history is counted once for each place of the grid that it passes. It is not shown that there are states other than zero that obey the equations of many places that act on each other. -/
+**What this does not show.** In `places_good`, `most_follow` and `most_always` a bound `P` for the momenta of the state is a hypothesis. It does not follow from the equations, because the metric on the heavy variables can have both signs. The share is one of the integral of `‖Ψ‖²` over a bounded set `B` around `k₀`, which depends on the variables and is not a probability. If the state is much smaller on `Q` than on `B`, the second part says nothing. The time `T` in `most_follow` can be short: it gets shorter if larger momenta are let in. It does not depend on `K` or on the state. In `most_every` nothing is said about how much of the state has larger momenta. In `most_always` and `most_every` nothing is said about how much of the state leaves, and the number from which `K` has to be counted depends on `T`. The number from which `K` has to be counted is not computed. Starts near each other overlap, and one history is counted once for each place of the grid that it passes. It is not shown that there are states other than zero that obey the equations of many places that act on each other. -/
 namespace Mostgood
 open scoped InnerProductSpace
 open MeasureTheory Set Topology Function Movingwave Historywave Anylaw Anyhistory Anyevolution Anypart Manystarts Manytones Mostof Strongweak Anylapse Anygoes Wholestory Familypackets Moststates
@@ -267,14 +268,14 @@ theorem small_parts {E D P ε η δ : ℝ} (E0 : 0 ≤ E) (ε0 : 0 < ε) (η0 : 
     nlinarith
   linarith
 
-/-- **Nearly all of a state follows Schrödinger's equation, and no history is given.** There is one equation without time for each place `x`, with coefficients that are smooth on an open set `U`, and any lapse `N x` that is smooth there. Take any closed and bounded part `k₀` of `U`. There are a radius `R`, a closed and bounded set `B` in `U` and a number `c₀ > 0` with this property. Choose how large the momenta of the state may be (`P`), which error is allowed (`η`), which share may fail (`ε`), and how far Hamilton's functions may be from zero (`δ`). Then there is a time `T > 0` such that for all `K` from some number on, and for every state that obeys all the equations and whose momenta near `k₀` are at most `P` in the mean, the following is true for the starts of any grid with places in `k₀`. A start is good if Hamilton's functions are at most `δ` there, a history goes on from it for the time `T`, and the content follows Schrödinger's equation along this history with the relative error `η`.
+/-- **Nearly all of a state follows Schrödinger's equation, and no history is given.** There is one equation without time for each place `x`, with coefficients that are smooth on an open set `U`, and any lapse `N x` that is smooth there. Take any closed and bounded part `k₀` of `U`. There are a radius `R`, a closed and bounded set `B` in `U` and a number `c₀ > 0` with this property. Choose how large the momenta of the state may be (`P`), which share may fail (`ε`), and how far Hamilton's functions may be from zero (`δ`). Then there are a time `T > 0` and a packet for each start. Now choose which error is allowed (`η`), as small as one likes. For all `K` from some number on, and for every state that obeys all the equations and whose momenta near `k₀` are at most `P` in the mean, the following is true for the starts of any grid with places in `k₀`. A start is good if Hamilton's functions are at most `δ` there, a history goes on from it for the time `T`, and the content follows Schrödinger's equation along this history with the relative error `η`.
 
 First, all starts that are not good have together at most the weight `ε` times the state on `B`. Second, for every closed and bounded set `Q` a little inside `k₀`, the good starts have together at least the weight `c₀` times the state on `Q`, less `ε` times the state on `B`. -/
 theorem most_follow [CompleteSpace W] {U : Set (ι → ℝ)} (Uo : IsOpen U) {n : ℕ} (many : 3 * Fintype.card ι ≤ 2 * n) {C : X → Law ι W} (o : ∀ x, SmoothOn U (C x) n) (self : ∀ x, ∀ q ∈ U, ∀ u v, ⟪(C x).energy q u, v⟫_ℂ = ⟪u, (C x).energy q v⟫_ℂ) {N : X → (ι → ℝ) → ℝ} (sN : ∀ x, ContDiffOn ℝ (n + 3 : ℕ) (N x) U)
     {k₀ : Set (ι → ℝ)} (hk₀ : IsCompact k₀) (within : k₀ ⊆ U) {M₀ : ι → ι → ℂ} (even₀ : ∀ i j, M₀ i j = M₀ j i) (wide : ∀ x : ι → ℝ, x ≠ 0 → 0 < ∑ i, ∑ j, x i * (M₀ i j).im * x j) :
-    ∃ R B c₀, 0 < R ∧ IsCompact B ∧ B ⊆ U ∧ 0 < c₀ ∧ ∀ P δ η ε : ℝ, 0 < δ → 0 < η → 0 < ε → ∃ ρ T, 0 < T ∧
+    ∃ R B c₀, 0 < R ∧ IsCompact B ∧ B ⊆ U ∧ Metric.cthickening R k₀ ⊆ B ∧ 0 < c₀ ∧ ∀ P δ ε : ℝ, 0 < δ → 0 < ε → ∃ ρ T, 0 < T ∧
       ∃ q p M c A, (∀ z ∈ Near C k₀ ρ δ, Motion (total fun x => times (C x) (N x)) T (q z) (p z) ∧ Goes (total fun x => times (C x) (N x)) T (q z) (p z) (M z) (c z) (A z) ∧ tube T R (q z) ⊆ B) ∧ Begins (Near C k₀ ρ δ) M₀ q p M c A ∧
-        ∃ K₀, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ (Ψ : (ι → ℝ) → W) (Ψ₁ : ι → (ι → ℝ) → W), ContinuousOn Ψ U → (∀ i, ContinuousOn (Ψ₁ i) U) → (∀ i, SlopeOn U (along i) Ψ (Ψ₁ i)) → (∀ x, Obeys (C x) K B Ψ) →
+        ∀ η : ℝ, 0 < η → ∃ K₀, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ (Ψ : (ι → ℝ) → W) (Ψ₁ : ι → (ι → ℝ) → W), ContinuousOn Ψ U → (∀ i, ContinuousOn (Ψ₁ i) U) → (∀ i, SlopeOn U (along i) Ψ (Ψ₁ i)) → (∀ x, Obeys (C x) K B Ψ) →
           ∑ i, ∫ q in Metric.cthickening R k₀, ‖(K : ℂ)⁻¹ • Ψ₁ i q‖ ^ 2 ≤ P ^ 2 * ∫ q in Metric.cthickening R k₀, ‖Ψ q‖ ^ 2 → ∀ a₀ b₀ : ι → ℝ,
             (∀ S : Finset ((ι → ℤ) × (ι → ℤ)), (∀ x ∈ S, spot K a₀ x.1 ∈ k₀ ∧ ¬(start K R a₀ b₀ x ∈ Near C k₀ ρ δ ∧ Schrodinger (fun s => ∑ y, N y (q (start K R a₀ b₀ x) s) • (C y).energy (q (start K R a₀ b₀ x) s)) T η (answer K R q p M c A Ψ (start K R a₀ b₀ x)))) →
                 ∑ x ∈ S, heft K R M₀ Ψ (start K R a₀ b₀ x) ≤ ε * ∫ q in B, ‖Ψ q‖ ^ 2) ∧
@@ -286,13 +287,13 @@ theorem most_follow [CompleteSpace W] {U : Set (ι → ℝ)} (Uo : IsOpen U) {n 
   have sub : k₀ ⊆ Metric.cthickening κ k₀ := Metric.self_subset_cthickening k₀
   obtain ⟨R, R0, hR⟩ := ck.exists_cthickening_subset_open Uo hκ
   obtain ⟨c₀, E, K₀, c0, E0, K01, good⟩ := places_good Uo many o self sN hk₀ ck sub R0 hR even₀ wide
-  refine ⟨R, Metric.cthickening R (Metric.cthickening κ k₀), c₀, R0, ck.cthickening, hR, c0, fun P δ η ε δ0 η0 ε0 => ?_⟩
+  refine ⟨R, Metric.cthickening R (Metric.cthickening κ k₀), c₀, R0, ck.cthickening, hR, Metric.cthickening_subset_of_subset R sub, c0, fun P δ ε δ0 ε0 => ?_⟩
   obtain ⟨ρ, ρ0, hρ⟩ : ∃ ρ : ℝ, 0 < ρ ∧ 3 * E * (P ^ 2 + 1) / ε ≤ ρ ^ 2 := ⟨√(3 * E * (P ^ 2 + 1) / ε + 1), by positivity, by rw [Real.sq_sqrt (by positivity)]; linarith⟩
   obtain ⟨C', N', o', -, -, -, at', -⟩ := stand_ins_in Uo o self sN ck hκ
   have cZ : IsCompact (Near C k₀ ρ δ) := near_compact o' hk₀ (fun q hq x p => (at' q (sub hq) x).2.2 p) ρ0.le δ
   obtain ⟨T, T0, histories⟩ := starts_soon Uo o self sN hk₀ κ0 hκ cZ fun z hz => hz.1
   obtain ⟨q, p, M, c, A, all, be, D, -, h⟩ := good ρ δ T _ ρ0 δ0 T0.le cZ subset_rfl histories
-  refine ⟨ρ, T, T0, q, p, M, c, A, fun z hz => ⟨(all z hz).1, (all z hz).2.1, tube_near R0 (all z hz).2.2⟩, be, max K₀ (max (3 * E * (1 + ρ ^ 2) ^ 2 / (δ ^ 2 * ε)) (3 * D / (η ^ 2 * ε))), K01.trans (le_max_left _ _), fun K hK Ψ Ψ₁ cΨ cΨ₁ slope ob hP a₀ b₀ => ?_⟩
+  refine ⟨ρ, T, T0, q, p, M, c, A, fun z hz => ⟨(all z hz).1, (all z hz).2.1, tube_near R0 (all z hz).2.2⟩, be, fun η η0 => ⟨max K₀ (max (3 * E * (1 + ρ ^ 2) ^ 2 / (δ ^ 2 * ε)) (3 * D / (η ^ 2 * ε))), K01.trans (le_max_left _ _), fun K hK Ψ Ψ₁ cΨ cΨ₁ slope ob hP a₀ b₀ => ?_⟩⟩
   have k1 := (le_max_left _ _).trans hK
   have k2 := ((le_max_left _ _).trans (le_max_right _ _)).trans hK
   have k3 := ((le_max_right _ _).trans (le_max_right _ _)).trans hK
@@ -351,9 +352,9 @@ theorem lasts_compact {L : Law ι W} {n : ℕ} (o : L.Smooth n) {T : ℝ} (T0 : 
 /-- **For any length of time.** As `most_follow`, but the time `T` can be chosen, as large as one likes. So can a closed and bounded set `k` around `k₀`, in which the histories are followed, and a bound `b` for their momenta. A start leaves if its history does not last for the time `T` in `k` with a momentum of at most `b`. First, all starts that are neither good nor leave have together at most the weight `ε` times the state on `B`. Second, the good starts and those that leave have together at least the weight `c₀` times the state on `Q`, less `ε` times the state on `B`. -/
 theorem most_always [CompleteSpace W] {U : Set (ι → ℝ)} (Uo : IsOpen U) {n : ℕ} (many : 3 * Fintype.card ι ≤ 2 * n) {C : X → Law ι W} (o : ∀ x, SmoothOn U (C x) n) (self : ∀ x, ∀ q ∈ U, ∀ u v, ⟪(C x).energy q u, v⟫_ℂ = ⟪u, (C x).energy q v⟫_ℂ) {N : X → (ι → ℝ) → ℝ} (sN : ∀ x, ContDiffOn ℝ (n + 3 : ℕ) (N x) U)
     {k₀ k : Set (ι → ℝ)} (hk₀ : IsCompact k₀) (hk : IsCompact k) (sub : k₀ ⊆ k) (within : k ⊆ U) {M₀ : ι → ι → ℂ} (even₀ : ∀ i j, M₀ i j = M₀ j i) (wide : ∀ x : ι → ℝ, x ≠ 0 → 0 < ∑ i, ∑ j, x i * (M₀ i j).im * x j) :
-    ∃ R B c₀, 0 < R ∧ IsCompact B ∧ B ⊆ U ∧ 0 < c₀ ∧ ∀ P δ η ε : ℝ, 0 < δ → 0 < η → 0 < ε → ∃ ρ, ∀ T b, 0 ≤ T →
+    ∃ R B c₀, 0 < R ∧ IsCompact B ∧ B ⊆ U ∧ Metric.cthickening R k₀ ⊆ B ∧ 0 < c₀ ∧ ∀ P δ ε : ℝ, 0 < δ → 0 < ε → ∃ ρ, ∀ T b, 0 ≤ T →
       ∃ q p M c A, (∀ z ∈ Near C k₀ ρ δ ∩ Lasts (total fun x => times (C x) (N x)) T k b, Motion (total fun x => times (C x) (N x)) T (q z) (p z) ∧ Goes (total fun x => times (C x) (N x)) T (q z) (p z) (M z) (c z) (A z) ∧ tube T R (q z) ⊆ B) ∧ Begins (Near C k₀ ρ δ ∩ Lasts (total fun x => times (C x) (N x)) T k b) M₀ q p M c A ∧
-        ∃ K₀, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ (Ψ : (ι → ℝ) → W) (Ψ₁ : ι → (ι → ℝ) → W), ContinuousOn Ψ U → (∀ i, ContinuousOn (Ψ₁ i) U) → (∀ i, SlopeOn U (along i) Ψ (Ψ₁ i)) → (∀ x, Obeys (C x) K B Ψ) →
+        ∀ η : ℝ, 0 < η → ∃ K₀, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ (Ψ : (ι → ℝ) → W) (Ψ₁ : ι → (ι → ℝ) → W), ContinuousOn Ψ U → (∀ i, ContinuousOn (Ψ₁ i) U) → (∀ i, SlopeOn U (along i) Ψ (Ψ₁ i)) → (∀ x, Obeys (C x) K B Ψ) →
           ∑ i, ∫ q in Metric.cthickening R k₀, ‖(K : ℂ)⁻¹ • Ψ₁ i q‖ ^ 2 ≤ P ^ 2 * ∫ q in Metric.cthickening R k₀, ‖Ψ q‖ ^ 2 → ∀ a₀ b₀ : ι → ℝ,
             (∀ S : Finset ((ι → ℤ) × (ι → ℤ)), (∀ x ∈ S, spot K a₀ x.1 ∈ k₀ ∧ (start K R a₀ b₀ x ∈ Near C k₀ ρ δ → start K R a₀ b₀ x ∈ Lasts (total fun x => times (C x) (N x)) T k b) ∧
                 ¬(start K R a₀ b₀ x ∈ Near C k₀ ρ δ ∩ Lasts (total fun x => times (C x) (N x)) T k b ∧ Schrodinger (fun s => ∑ y, N y (q (start K R a₀ b₀ x) s) • (C y).energy (q (start K R a₀ b₀ x) s)) T η (answer K R q p M c A Ψ (start K R a₀ b₀ x)))) →
@@ -364,7 +365,7 @@ theorem most_always [CompleteSpace W] {U : Set (ι → ℝ)} (Uo : IsOpen U) {n 
                 c₀ * ∫ q in Q, ‖Ψ q‖ ^ 2 ≤ ∑ x ∈ G, heft K R M₀ Ψ (start K R a₀ b₀ x) + ∑ x ∈ V, heft K R M₀ Ψ (start K R a₀ b₀ x) + ε * ∫ q in B, ‖Ψ q‖ ^ 2 := by
   obtain ⟨R, R0, hR⟩ := hk.exists_cthickening_subset_open Uo within
   obtain ⟨c₀, E, K₀, c0, E0, K01, good⟩ := places_good Uo many o self sN hk₀ hk sub R0 hR even₀ wide
-  refine ⟨R, Metric.cthickening R k, c₀, R0, hk.cthickening, hR, c0, fun P δ η ε δ0 η0 ε0 => ?_⟩
+  refine ⟨R, Metric.cthickening R k, c₀, R0, hk.cthickening, hR, Metric.cthickening_subset_of_subset R sub, c0, fun P δ ε δ0 ε0 => ?_⟩
   obtain ⟨ρ, ρ0, hρ⟩ : ∃ ρ : ℝ, 0 < ρ ∧ 3 * E * (P ^ 2 + 1) / ε ≤ ρ ^ 2 := ⟨√(3 * E * (P ^ 2 + 1) / ε + 1), by positivity, by rw [Real.sq_sqrt (by positivity)]; linarith⟩
   refine ⟨ρ, fun T b T0 => ?_⟩
   obtain ⟨C', N', o', -, sN', alike, at', -⟩ := stand_ins_in Uo o self sN hk within
@@ -382,7 +383,7 @@ theorem most_always [CompleteSpace W] {U : Set (ι → ℝ)} (Uo : IsOpen U) {n 
   obtain ⟨q, p, M, c, A, all, be, D, -, h⟩ := good ρ δ T _ ρ0 δ0 T0 cZ inter_subset_left fun z hz => by
     obtain ⟨q, p, y, a, c, stays⟩ := hz.2
     exact ⟨q, p, y, a, c, fun s hs => (stays s hs).1⟩
-  refine ⟨q, p, M, c, A, fun z hz => ⟨(all z hz).1, (all z hz).2.1, tube_near R0 (all z hz).2.2⟩, be, max K₀ (max (3 * E * (1 + ρ ^ 2) ^ 2 / (δ ^ 2 * ε)) (3 * D / (η ^ 2 * ε))), K01.trans (le_max_left _ _), fun K hK Ψ Ψ₁ cΨ cΨ₁ slope ob hP a₀ b₀ => ?_⟩
+  refine ⟨q, p, M, c, A, fun z hz => ⟨(all z hz).1, (all z hz).2.1, tube_near R0 (all z hz).2.2⟩, be, fun η η0 => ⟨max K₀ (max (3 * E * (1 + ρ ^ 2) ^ 2 / (δ ^ 2 * ε)) (3 * D / (η ^ 2 * ε))), K01.trans (le_max_left _ _), fun K hK Ψ Ψ₁ cΨ cΨ₁ slope ob hP a₀ b₀ => ?_⟩⟩
   have k1 := (le_max_left _ _).trans hK
   have k2 := ((le_max_left _ _).trans (le_max_right _ _)).trans hK
   have k3 := ((le_max_right _ _).trans (le_max_right _ _)).trans hK
@@ -394,6 +395,100 @@ theorem most_always [CompleteSpace W] {U : Set (ι → ℝ)} (Uo : IsOpen U) {n 
   refine ⟨fun S hS => (h₁ S fun x hx => ⟨(hS x hx).1, fun i => ⟨i, (hS x hx).2.1 i⟩, (hS x hx).2.2⟩).trans le, fun Q cQ inside => ?_⟩
   obtain ⟨G, V, hG, hV, sum⟩ := h₂ Q cQ inside
   exact ⟨G, V, hG, fun x hx => ⟨(hV x hx).1, fun l => (hV x hx).2 ⟨(hV x hx).1, l⟩⟩, sum.trans (add_le_add le_rfl le)⟩
+
+/-- **What the starts that break a rule say**, for momenta of at most `ρ`. The slopes of the state are not bounded here. -/
+theorem broken [CompleteSpace W] {L : X → Law ι W} {n : ℕ} (o : ∀ x, (L x).Smooth n) {M₀ : ι → ι → ℂ} (pos : ∀ x : ι → ℝ, x ≠ 0 → 0 < ∑ i, ∑ j, x i * (M₀ i j).im * x j) (even : ∀ i j, M₀ i j = M₀ j i) {k : Set (ι → ℝ)} (kc : IsCompact k) {R : ℝ} (R0 : 0 < R) :
+    ∃ C, 0 ≤ C ∧ ∀ K, 1 ≤ K → ∀ Ψ : (ι → ℝ) → W, Continuous Ψ → (∀ x, Obeys (L x) K (Metric.cthickening R k) Ψ) →
+      ∀ (a₀ k₀ : ι → ℝ) (ρ δ : ℝ), 0 < δ → ∀ S : Finset ((ι → ℤ) × (ι → ℤ)), (∀ z ∈ S, spot K a₀ z.1 ∈ k ∧ ∑ i, push K R k₀ z.2 i ^ 2 ≤ ρ ^ 2 ∧ ¬∀ x, |ham (L x) (push K R k₀ z.2) (spot K a₀ z.1)| ≤ δ) →
+        ∑ z ∈ S, ‖begun K R M₀ Ψ (spot K a₀ z.1) (push K R k₀ z.2) []‖ ^ 2 ≤ C * (1 + ρ ^ 2) ^ 2 / (δ ^ 2 * K) * ∫ q in Metric.cthickening R k, ‖Ψ q‖ ^ 2 := by
+  classical
+  choose D D0 off using fun x => Wholeweight.off_share (W := W) (o x) pos even kc R0
+  refine ⟨∑ x, D x, Finset.sum_nonneg fun x _ => D0 x, fun K K1 Ψ cΨ so a₀ k₀ ρ δ δ0 S hS => ?_⟩
+  have h₂ := fun x => off x K K1 Ψ cΨ (so x) a₀ k₀ (S.filter fun z => δ < |ham (L x) (push K R k₀ z.2) (spot K a₀ z.1)|) (fun z hz => (hS z (Finset.mem_filter.mp hz).1).1) ρ δ δ0 fun z hz => ⟨(hS z (Finset.mem_filter.mp hz).1).2.1, (Finset.mem_filter.mp hz).2⟩
+  have cover : S ⊆ Finset.univ.biUnion fun x => S.filter fun z => δ < |ham (L x) (push K R k₀ z.2) (spot K a₀ z.1)| := fun z hz => by
+    have := (hS z hz).2.2
+    push_neg at this
+    obtain ⟨x, hx⟩ := this
+    exact Finset.mem_biUnion.mpr ⟨x, Finset.mem_univ x, Finset.mem_filter.mpr ⟨hz, hx⟩⟩
+  refine (Finset.sum_le_sum_of_subset_of_nonneg cover fun z _ _ => by positivity).trans ((Wholeweight.few_sum (fun z => by positivity) _ _).trans ((Finset.sum_le_sum fun x _ => h₂ x).trans_eq ?_))
+  rw [← Finset.sum_mul, ← Finset.sum_div, ← Finset.sum_mul]
+
+/-- Both parts of the error are each at most half of `ε`, if `K` is large. -/
+theorem two_parts {E D ε η δ ρ : ℝ} (ε0 : 0 < ε) (η0 : 0 < η) (δ0 : 0 < δ) {K : ℝ} (K1 : 1 ≤ K) (h₁ : 2 * E * (1 + ρ ^ 2) ^ 2 / (δ ^ 2 * ε) ≤ K) (h₂ : 2 * D / (η ^ 2 * ε) ≤ K) :
+    E * (1 + ρ ^ 2) ^ 2 / (δ ^ 2 * K) + D / (η * √K) ^ 2 ≤ ε := by
+  have K0 : 0 < K := by linarith
+  have b : E * (1 + ρ ^ 2) ^ 2 / (δ ^ 2 * K) ≤ ε / 2 := by
+    rw [div_le_iff₀ (by positivity)]
+    rw [div_le_iff₀ (by positivity)] at h₁
+    nlinarith
+  have c : D / (η * √K) ^ 2 ≤ ε / 2 := by
+    rw [mul_pow, Real.sq_sqrt K0.le, div_le_iff₀ (by positivity)]
+    rw [div_le_iff₀ (by positivity)] at h₂
+    nlinarith
+  linarith
+
+/-- **Every state, without any condition.** As `most_always`, but nothing at all is asked of the state besides the equations. Choose how large the momenta of the starts may be that are looked at (`ρ`), the time `T`, the error `η`, the share `ε` and the amount `δ`. For all `K` from some number on, and for every continuous state that obeys all the equations near `k`: of the starts of any grid with places in `k₀` and momenta of at most `ρ`, those that are neither good nor leave have together at most the weight `ε` times the state on `B`. -/
+theorem most_every [CompleteSpace W] {U : Set (ι → ℝ)} (Uo : IsOpen U) {n : ℕ} (many : 3 * Fintype.card ι ≤ 2 * n) {C : X → Law ι W} (o : ∀ x, SmoothOn U (C x) n) (self : ∀ x, ∀ q ∈ U, ∀ u v, ⟪(C x).energy q u, v⟫_ℂ = ⟪u, (C x).energy q v⟫_ℂ) {N : X → (ι → ℝ) → ℝ} (sN : ∀ x, ContDiffOn ℝ (n + 3 : ℕ) (N x) U)
+    {k₀ k : Set (ι → ℝ)} (hk₀ : IsCompact k₀) (hk : IsCompact k) (sub : k₀ ⊆ k) (within : k ⊆ U) {M₀ : ι → ι → ℂ} (even₀ : ∀ i j, M₀ i j = M₀ j i) (wide : ∀ x : ι → ℝ, x ≠ 0 → 0 < ∑ i, ∑ j, x i * (M₀ i j).im * x j) :
+    ∃ R B, 0 < R ∧ IsCompact B ∧ B ⊆ U ∧ ∀ ρ δ ε T b : ℝ, 0 ≤ ρ → 0 < δ → 0 < ε → 0 ≤ T →
+      ∃ q p M c A, (∀ z ∈ Near C k₀ ρ δ ∩ Lasts (total fun x => times (C x) (N x)) T k b, Motion (total fun x => times (C x) (N x)) T (q z) (p z) ∧ Goes (total fun x => times (C x) (N x)) T (q z) (p z) (M z) (c z) (A z) ∧ tube T R (q z) ⊆ B) ∧ Begins (Near C k₀ ρ δ ∩ Lasts (total fun x => times (C x) (N x)) T k b) M₀ q p M c A ∧
+        ∀ η : ℝ, 0 < η → ∃ K₀, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ Ψ : (ι → ℝ) → W, ContinuousOn Ψ U → (∀ x, Obeys (C x) K B Ψ) → ∀ (a₀ b₀ : ι → ℝ) (S : Finset ((ι → ℤ) × (ι → ℤ))),
+          (∀ x ∈ S, spot K a₀ x.1 ∈ k₀ ∧ ∑ i, push K R b₀ x.2 i ^ 2 ≤ ρ ^ 2 ∧ (start K R a₀ b₀ x ∈ Near C k₀ ρ δ → start K R a₀ b₀ x ∈ Lasts (total fun x => times (C x) (N x)) T k b) ∧
+              ¬(start K R a₀ b₀ x ∈ Near C k₀ ρ δ ∩ Lasts (total fun x => times (C x) (N x)) T k b ∧ Schrodinger (fun s => ∑ y, N y (q (start K R a₀ b₀ x) s) • (C y).energy (q (start K R a₀ b₀ x) s)) T η (answer K R q p M c A Ψ (start K R a₀ b₀ x)))) →
+            ∑ x ∈ S, heft K R M₀ Ψ (start K R a₀ b₀ x) ≤ ε * ∫ q in B, ‖Ψ q‖ ^ 2 := by
+  classical
+  obtain ⟨R, R0, hR⟩ := hk.exists_cthickening_subset_open Uo within
+  have cB : IsCompact (Metric.cthickening R k) := hk.cthickening
+  have k₀B : Metric.cthickening R k₀ ⊆ Metric.cthickening R k := Metric.cthickening_subset_of_subset R sub
+  have k₀' : k₀ ⊆ Metric.cthickening R k := (Metric.self_subset_cthickening k₀).trans k₀B
+  have kB : k ⊆ Metric.cthickening R k := Metric.self_subset_cthickening k
+  obtain ⟨C', N', o', -, sN', alike, at', state⟩ := stand_ins_in Uo o self sN cB hR
+  obtain ⟨E, E0, rest⟩ := broken (W := W) o' wide even₀ hk₀ R0
+  refine ⟨R, Metric.cthickening R k, R0, cB, hR, fun ρ δ ε T b ρ0 δ0 ε0 T0 => ?_⟩
+  have e : Lasts (total fun x => times (C x) (N x)) T k b = Lasts (total fun x => times (C' x) (N' x)) T k b := by
+    ext z
+    constructor
+    · rintro ⟨q, p, y, a, c, stays⟩
+      exact ⟨q, p, motion_same (fun s hs => alike _ (kB (stays s hs).1)) y, a, c, stays⟩
+    · rintro ⟨q, p, y, a, c, stays⟩
+      exact ⟨q, p, motion_same (fun s hs => (alike _ (kB (stays s hs).1)).mono fun u h => ⟨h.1.symm, h.2.1.symm, h.2.2.1.symm, h.2.2.2.1.symm, h.2.2.2.2.symm⟩) y, a, c, stays⟩
+  have cZ : IsCompact (Near C k₀ ρ δ ∩ Lasts (total fun x => times (C x) (N x)) T k b) := by
+    rw [e]
+    exact lasts_compact (total_smooth fun x => times_smooth (o' x) (sN' x)) T0 hk b (near_compact o' hk₀ (fun q hq x p => (at' q (k₀' hq) x).2.2 p) ρ0 δ)
+  obtain ⟨q, p, M, c, A, all, be, D, D0, few⟩ := places_few Uo many o self sN T0 cZ hk (fun z hz => by
+    obtain ⟨q, p, y, a, c, stays⟩ := hz.2
+    exact ⟨q, p, y, a, c, fun s hs => (stays s hs).1⟩) R0 hR even₀ wide
+  refine ⟨q, p, M, c, A, fun z hz => ⟨(all z hz).1, (all z hz).2.1, tube_near R0 (all z hz).2.2⟩, be, fun η η0 => ⟨max 1 (max (2 * E * (1 + ρ ^ 2) ^ 2 / (δ ^ 2 * ε)) (2 * D / (η ^ 2 * ε))), le_max_left _ _, fun K hK Ψ cΨ ob a₀ b₀ S hS => ?_⟩⟩
+  have K1 : 1 ≤ K := (le_max_left _ _).trans hK
+  have k2 := ((le_max_left _ _).trans (le_max_right _ _)).trans hK
+  have k3 := ((le_max_right _ _).trans (le_max_right _ _)).trans hK
+  have rK : 0 < √K := Real.sqrt_pos.mpr (by linarith)
+  obtain ⟨Ψ', cΨ', same, ob'⟩ := state Ψ cΨ
+  have I : ∫ q in Metric.cthickening R k₀, ‖Ψ' q‖ ^ 2 ≤ ∫ q in Metric.cthickening R k, ‖Ψ q‖ ^ 2 := by
+    rw [setIntegral_congr_fun (g := fun q => ‖Ψ q‖ ^ 2) hk₀.cthickening.measurableSet fun u hu => congrArg (fun v => ‖v‖ ^ 2) (same u (k₀B hu))]
+    exact setIntegral_mono_set (((cΨ.mono hR).norm.pow 2).integrableOn_compact cB) (Filter.Eventually.of_forall fun q => by positivity) k₀B.eventuallyLE
+  have h₁ := rest K K1 Ψ' cΨ' (fun x => obeys_less k₀B (ob' _ subset_rfl K x (ob x))) a₀ b₀ ρ δ δ0 (S.filter fun x => start K R a₀ b₀ x ∉ Near C k₀ ρ δ) fun x hx => by
+    obtain ⟨hx, no⟩ := Finset.mem_filter.mp hx
+    obtain ⟨a, m, -⟩ := hS x hx
+    exact ⟨a, m, fun h => no ⟨a, m, fun y => ((at' _ (k₀' a) y).2.2 (push K R b₀ x.2)) ▸ h y⟩⟩
+  have h₂ := few K K1 Ψ cΨ ob (η * √K) (by positivity) a₀ b₀ (S.filter fun x => ¬start K R a₀ b₀ x ∉ Near C k₀ ρ δ) fun x hx => by
+    obtain ⟨hx, i⟩ := Finset.mem_filter.mp hx
+    obtain ⟨-, -, j, no⟩ := hS x hx
+    have i := not_not.mp i
+    rw [mul_div_cancel_right₀ _ rK.ne']
+    exact ⟨⟨i, j i⟩, fun f => no ⟨⟨i, j i⟩, f⟩⟩
+  have s₁ : ∑ x ∈ S.filter (fun x => start K R a₀ b₀ x ∉ Near C k₀ ρ δ), heft K R M₀ Ψ (start K R a₀ b₀ x) ≤ E * (1 + ρ ^ 2) ^ 2 / (δ ^ 2 * K) * ∫ q in Metric.cthickening R k, ‖Ψ q‖ ^ 2 := by
+    refine (Finset.sum_congr rfl fun x hx => ?_).trans_le (h₁.trans (mul_le_mul_of_nonneg_left I (by positivity)))
+    exact (heft_same R0 K M₀ (fun u hu => same u (k₀B hu)) (z := start K R a₀ b₀ x) (hS x (Finset.mem_filter.mp hx).1).1).symm
+  have s₂ : ∑ x ∈ S.filter (fun x => ¬start K R a₀ b₀ x ∉ Near C k₀ ρ δ), heft K R M₀ Ψ (start K R a₀ b₀ x) ≤ D / (η * √K) ^ 2 * ∫ q in Metric.cthickening R k, ‖Ψ q‖ ^ 2 := by
+    refine (Finset.sum_congr rfl fun x hx => ?_).trans_le h₂
+    obtain ⟨hx, i⟩ := Finset.mem_filter.mp hx
+    have i := not_not.mp i
+    exact (heft_is be K R Ψ ⟨i, (hS x hx).2.2.1 i⟩).symm
+  rw [← Finset.sum_filter_add_sum_filter_not S (fun x => start K R a₀ b₀ x ∉ Near C k₀ ρ δ)]
+  refine (add_le_add s₁ s₂).trans ?_
+  rw [← add_mul]
+  exact mul_le_mul_of_nonneg_right (two_parts ε0 η0 δ0 K1 k2 k3) (integral_nonneg fun _ => by positivity)
 
 #print axioms heft_same
 #print axioms heft_is
@@ -407,4 +502,7 @@ theorem most_always [CompleteSpace W] {U : Set (ι → ℝ)} (Uo : IsOpen U) {n 
 #print axioms most_follow
 #print axioms lasts_compact
 #print axioms most_always
+#print axioms broken
+#print axioms two_parts
+#print axioms most_every
 end Mostgood
