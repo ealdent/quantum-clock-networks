@@ -110,9 +110,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Global vacuum evolution](GowdyCrossCauchy.md) constructs both waves and the remaining metric function at every positive area from a single canonical slice. Two nonzero translation charges can cancel in a genuinely curved solution.
 
+[The mean clock can reverse](GowdyCrossClock.md) even at arbitrary fixed values of two conserved gravitational charges. A curved vacuum family repeats an interval of readings with opposite velocities. The exact reduced Hamiltonian identifies the interaction that spoils the free clock.
+
 ## Where to resume
 
-Test whether the gravitational clock survives the nonlinear coupling and check the change of clock on physical states. The physical inner product for all local constraints, positive geometry and independence of slicing remain open.
+Test the spatial volume as a geometric replacement. Change clocks on physical states and quantify the effect of the nonlinear interaction. The full local quantum constraints and independence of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -122,4 +124,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 911 registered Lean modules and 5,391 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 929 registered Lean modules and 5,557 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
