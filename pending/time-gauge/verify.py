@@ -9149,6 +9149,18 @@ EXPECTED = {
     "gravity/GowdyCrossNoetherTurn.lean": 4,
     "gravity/GowdyCrossNoetherSine.lean": 23,
     "gravity/GowdyCrossNoether.lean": 8,
+    "gravity/GowdyArealSwitchAxis.lean": 5,
+    "gravity/GowdyArealSwitchFrame.lean": 3,
+    "gravity/GowdyArealSwitchMotion.lean": 8,
+    "gravity/GowdyArealSwitchView.lean": 4,
+    "gravity/GowdyArealSwitchRange.lean": 7,
+    "gravity/GowdyArealSwitchLaw.lean": 5,
+    "gravity/GowdyArealSwitchAnchor.lean": 2,
+    "gravity/GowdyArealSwitchState.lean": 7,
+    "gravity/GowdyArealSwitchInvariant.lean": 4,
+    "gravity/GowdyArealSwitchAffine.lean": 1,
+    "gravity/GowdyArealSwitchError.lean": 2,
+    "gravity/GowdyArealSwitch.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -18164,6 +18176,18 @@ IMPORTS = {
     "gravity/GowdyCrossNoetherTurn.lean": ("gravity/GowdyCrossNoetherMean.lean",),
     "gravity/GowdyCrossNoetherSine.lean": ("gravity/GowdyCrossNoetherTurn.lean", "gravity/GowdyCrossDual.lean", "gravity/GowdyCrossMap.lean", "gravity/GowdyCrossRank.lean"),
     "gravity/GowdyCrossNoether.lean": ("gravity/GowdyCrossNoetherSine.lean",),
+    "gravity/GowdyArealSwitchAxis.lean": ("gravity/GowdyArealHilbertWaves.lean",),
+    "gravity/GowdyArealSwitchFrame.lean": ("gravity/GowdyArealSwitchAxis.lean", "gravity/GowdyArealSum.lean", "gravity/GowdyArealFree.lean"),
+    "gravity/GowdyArealSwitchMotion.lean": ("gravity/GowdyArealSwitchFrame.lean",),
+    "gravity/GowdyArealSwitchView.lean": ("gravity/GowdyArealSwitchMotion.lean",),
+    "gravity/GowdyArealSwitchRange.lean": ("gravity/GowdyArealSwitchView.lean", "gravity/GowdyArealCovariantLaw.lean"),
+    "gravity/GowdyArealSwitchLaw.lean": ("gravity/GowdyArealSwitchRange.lean",),
+    "gravity/GowdyArealSwitchAnchor.lean": ("gravity/GowdyArealSwitchLaw.lean",),
+    "gravity/GowdyArealSwitchState.lean": ("gravity/GowdyArealSwitchAnchor.lean", "gravity/GowdyArealHilbertHistory.lean"),
+    "gravity/GowdyArealSwitchInvariant.lean": ("gravity/GowdyArealSwitchRange.lean",),
+    "gravity/GowdyArealSwitchAffine.lean": ("gravity/GowdyArealSwitchState.lean", "gravity/GowdyArealSwitchInvariant.lean", "gravity/GowdyArealPrice.lean"),
+    "gravity/GowdyArealSwitchError.lean": ("gravity/GowdyArealSwitchAffine.lean",),
+    "gravity/GowdyArealSwitch.lean": ("gravity/GowdyArealSwitchError.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
