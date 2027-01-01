@@ -17,6 +17,7 @@ The distinction between changing and freezing the metric is measurable in the [c
 
 * [Normals](SplitNormal.md) have no Hilbert-vector column at **any** nonzero finite polynomial input when the lapse is nonzero. The [spatial classification](SplitSpatial.md) gives precisely the constant translations as the shifts that act on these inputs. The domain depends on the inner product and on the prescribed form.
 * [A third gravitational constraint](SplitRepeat.md) fails for the same grids. Translate twice with the constant unit shift along the first axis and take the uniform normal. The continuum Poisson result is identically zero. At least one fixed polynomial matrix element of the nested commutator grows at least as fast as a positive multiple of the fifth power of grid width on a subsequence. The measured defect vanishes precisely when the translation stencil is odd.
+* [Three normals alone](SplitThreeTest.md) also fail. For the lapses \(\cos(x_0),1,\cos(x_0)\), a fixed combination of matrix elements is exactly \(-3N^3(\sin h/h)^2\) after dividing by \(22!\), with \(h=2\pi/N\). Replacing the inner pair by the independently discretized metric-dependent shift gives zero in that test. The full error survives finite compression. Even divergent scalar resets cannot repair this. [Related work](SplitIteratedSources.md) explains why pair limits alone leave this question open.
 * [The number probe](SplitEnergy.md) detects a different failure for every nonzero lapse. The first bracket is exact and the next vacuum matrix element diverges. This test uses an extra observable.
 
 ## What changes when the input moves with the cutoff
@@ -46,7 +47,7 @@ There is a [minimal Hilbert space for the limiting overlaps](SplitGNS.md), inclu
 
 ## Where to resume
 
-Test the metric-dependent third normal bracket and the corrected translation stencil. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
+Test the corrected translation stencil separately. Determine which changes of spatial coordinates can act unitarily on the Gaussian limit and whether a controlled classical limit recovers longer products. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -56,4 +57,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 228 registered Lean modules and 1,121 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 262 registered Lean modules and 1,310 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
