@@ -105,6 +105,57 @@ different centers and total squared norm one, the same bound
 holds with the total derivative norm. Translate each component
 to center zero and take the direct sum.
 
+\subsection{A bound directly on the sampled values}\label{sec:discretewell}
+
+Take a sequence $w_i$, $i\in\mathbb Z$, of Hilbert vectors with
+$\sum_i\|w_i\|^2=1$ and put $D^2=\sum_i\|w_{i+1}-w_i\|^2$.
+For each answer coordinate allow an interval of $q$ consecutive
+indices. Write $P$ for the total squared norm in the allowed
+positions. Translate each coordinate so the interval is $1,\ldots,q$.
+Neither norm changes. With $d=b/q$, one has
+\begin{equation}\label{eq:tickband}
+ P\le X_b+Y_bD^2,\qquad
+ X_b=\frac{\sin^2 b}{\cos^2 d},\qquad
+ Y_b=\frac{1-X_b}{4\sin^2 d},\qquad
+               0<b<b_*=\frac{\pi q}{2(q+1)} .
+\end{equation}
+For its proof use the discrete finite well \cite{BK}. Take the
+positive test sequence
+\begin{equation}\label{eq:tickshape}
+  f_i=\cos\big(2d(i-(q+1)/2)\big)\quad(1\le i\le q),
+   \qquad \rho=\frac{\cos(b+d)}{\cos(b-d)} ,
+\end{equation}
+continuing it geometrically outwards from both ends with ratio
+$\rho\in(0,1)$. On each edge use
+$2\operatorname{Re}\langle w_i,w_{i+1}\rangle\le
+(f_{i+1}/f_i)\|w_i\|^2+(f_i/f_{i+1})\|w_{i+1}\|^2$.
+The coefficients are bounded for each $b$. Subtraction from the
+diagonal terms gives
+\[
+ D^2\ge 4\sin^2 d\,P-(\rho+\rho^{-1}-2)(1-P),\qquad
+ \rho+\rho^{-1}-2=
+        \frac{4\sin^2 b\sin^2 d}{\cos^2 b-\sin^2 d}.
+\]
+Indeed the next exterior value on either side continues the
+cosine for one more position. This proves \eqref{eq:tickband}
+and gives equality for the normalized $f$.
+
+For $0<b<\pi/2$ we consequently have
+\[
+ P\cos^2(\pi/(2q))\le \sin^2 b+
+                 \frac{\cos^2 b}{b^2}(qD/2)^2 .
+\]
+For $b<b_*$ use $d^2(\cos^2 b-\sin^2 d)\le\sin^2 d\cos^2 b$
+from $d\cos d\le\sin d$. For $b\ge b_*$ use $P\le1$
+and $\cos d\le\sin b$. The infimum on the right is $G(qD/2)$
+by the contacts in \eqref{eq:supportwell}, including the endpoint
+limits. In particular
+\begin{equation}\label{eq:mesh}
+          P\cos^2(\pi/(2q))\le G(qD/2).
+\end{equation}
+This last comparison is useful as $q$ grows. We retain the sharp
+form \eqref{eq:tickband} for a fixed number of ticks.
+
 \subsection{Sampling a bounded block}
 
 Here is a common converse for both the continuous tasks.
@@ -217,27 +268,15 @@ of the conditional price by the square of its mean.
 \subsection{The two lower bounds}
 
 For the tolerance problem realize the conditional test by an
-isometry with coordinates indexed by answers. Write its output
-vectors as $w_i$ at the sampled indices, still at fixed $X$.
-Use the step function equal to $w_i/\sqrt n$ on
-$[i/p,(i+1)/p)$, zero outside these cells. Its norm in $L^2$
-is one. Join the values at left endpoints linearly, using zero
-for the two outside indices. The interpolant has norm at most
-one by convexity, derivative norm $D_X$ by isometry, and
-distance $D_X/(\sqrt3 p)$ from the step function by integration
-on each cell.
-
-For each answer the correct cells are contained in an interval
-of radius $\tau+1/p$ about a suitable center. Apply
-\eqref{eq:concentrate} to the interpolant, with separate centers
-for the answer coordinates. An interpolant of norm $a\le1$ gives
-$a^2G((\tau+1/p)D_X/a)\le G((\tau+1/p)D_X)$ by concavity,
-including the zero case by continuity. Passing back to the step
-function costs at most twice their distance. Average over $X$
-and apply Jensen and \eqref{eq:derivbudget}. We obtain the bound
+isometry with coordinates indexed by answers. In \eqref{eq:mesh}
+use its outputs divided by $\sqrt l$ at the sampled indices and
+zero elsewhere. Thus $D=D_X/p$. Pad each accepted interval to
+$q=\lfloor 2\tau p\rfloor+1$ indices. Taking $p$ large enough
+that $q\ge2$, average over $X$ and apply concavity and
+\eqref{eq:derivbudget}. This gives the upper bound
 \begin{equation}\label{eq:interp}
-    G((\tau+1/p)d_*)+\frac{2d_*}{\sqrt3 p},
-     \qquad d_*=\lim(b+c/4)+\sqrt{2p/n}
+      \frac{G(qd_*/(2p))}{\cos^2(\pi/(2q))},\qquad
+               d_*=\lim(b+c/4)+\sqrt{2p/n}
 \end{equation}
 on the limiting block success. This applies to arbitrary success
 when $h\sqrt w\to0$, and to sequences with success tending to

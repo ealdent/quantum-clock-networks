@@ -1,0 +1,183 @@
+\section{How many ticks must a reading resolve?}\label{sec:ticks}
+
+Suppose now that a single answer may cover $q$ consecutive
+integers, where $q\ge1$ is fixed. We charge an error if the true
+mark lies outside the reported interval. For $q=2k+1$ this is
+the usual tolerance of $k$ ticks on either side of an integer
+estimate. Intersect intervals with the actual list at its ends.
+We use the mark price \eqref{eq:lags}. This task interpolates
+between identifying a single mark and locating a reading in a
+time interval.
+
+\subsection{An exact test for any prescribed clock}
+
+\begin{theorem}[Correlations beyond the tolerance]\label{th:tick}
+Under the assumptions of Theorem~\ref{th:criteria}, replace
+identification by reporting a $q$-mark interval. The entire
+criterion, including the zero-price and maximum versions, holds
+with the set of tested delays changed from $k\ge1$ to $k\ge q$.
+\end{theorem}
+
+For instance at zero leading price we may repeat each member
+of an orthonormal list $q$ times in succession. With $q=2$,
+the ordered states $a,a,b,b,c,c,\ldots$ are compatible with a
+reliable answer. The states $a,b,a,b,c,d,c,d,\ldots$ are not.
+In the second list half the marks have an identical state
+two steps later. The answer can cover at most one of those two.
+
+\begin{proof}
+The reduction in Theorem~\ref{th:matrix} applies without change
+to the success of a reported interval. In the local comparisons
+there are finitely many intersections with the retained set.
+One sums the weighted diagonal contributions of the correct
+indices for each effect. The prior Lipschitz and separating
+hyperplane arguments use only the bound $0\le P_j\le1$.
+An answer outside a local list may be replaced by one representing
+its intersection, or any answer for the empty intersection.
+In \eqref{eq:lowerread} it suffices that no answer can succeed
+at both $i$ and $j$. The necessary condition follows for
+$|i-j|\ge q$.
+
+For sufficiency let $F$ be any positive Gram matrix of a tag,
+with vectors $v_i$. If $F_{ij}=0$ for $|i-j|\ge q$, project
+onto successive orthogonal increments of
+$\operatorname{span}\{v_0,\ldots,v_y\}$ and report
+$[y,y+q-1]$. This is exact. Indeed a later increment is
+orthogonal to $v_i$ for $y>i$, and the entire span at $y$
+is orthogonal to $v_i$ for $y+q\le i$. This is a special case
+of sparse positive matrix decomposition \cite{AHMR}. See also
+\cite[Theorem~1 and Lemma~1]{KMNP} for the connection with
+measurements.
+
+Here we need a bound even when some forbidden entries are
+small and the allowed ones make the columns almost dependent.
+For each $i+q\le j$ with $F_{ij}\ne0$ add a fresh orthogonal
+coordinate to the representation. In that coordinate put
+$\sqrt{|F_{ij}|}$ at $i$, $-F_{ij}/\sqrt{|F_{ij}|}$ at $j$
+and zero elsewhere. The augmented columns now have the exact
+zeros. Use their increment projections on the original columns
+padded by zeros, including the remaining orthogonal complement as
+an extra outcome. The projection onto all incorrect answers at
+$i$ kills the augmented column. Its squared norm on the original
+column is therefore at most
+\begin{equation}\label{eq:patch}
+                 \sum_{j:\,|i-j|\ge q}|F_{ij}| .
+\end{equation}
+The same measurement gives these bounds for every $i$.
+The auxiliary coordinates implement a measurement and are
+independent of the unknown mark.
+
+Apply \eqref{eq:patch} at each tag after the Fejér modification
+of Theorem~\ref{th:criteria}, ignoring the normal observation.
+The mean error is at most $2\sum_{k=q}^{n-1} D_k(f)$ and the
+maximum at most $2\sum_{k=q}^{n-1} U_k(f)$. Sending $n$ to
+infinity sufficiently slowly proves the claim.
+\end{proof}
+
+\subsection{The full accuracy when the scaled price tends to zero}
+
+Define the nondecreasing function
+\begin{equation}\label{eq:tickcurve}
+  L_q(D)=\inf_{0<b<b_*}\{X_b+Y_bD^2\}\quad(D\ge0),\qquad
+  D_*=2\sin\frac{\pi}{2(q+1)}
+\end{equation}
+using \eqref{eq:tickband}. It equals zero at zero, is strictly
+concave up to $D_*$ and equals one thereafter. For example
+$L_1(D)=D\sqrt{1-D^2/4}$ up to $\sqrt2$, the single-site
+inequality of \cite[Theorem~2.1]{ILZ} on its increasing branch.
+
+\begin{theorem}[Speed at negligible leading price]\label{th:tickspeed}
+Take $m\to\infty$ and the path of Section~\ref{sec:depart},
+with $\limsup B_w\le B$. At $e_w=o(1)$ the sharp speed threshold
+for vanishing mean error at the worst gains is
+\begin{equation}\label{eq:tickangle}
+                         B\ge\frac{\pi}{q+1}.
+\end{equation}
+For $h\sqrt w\to0$ the optimal limiting mean success is
+\[
+                 L_q\big(2\sin(\min(B,\pi/2)/2)\big).
+\]
+Both attainments give the stated success uniformly in the mark
+and gains and allow the scaled price to tend uniformly to zero
+on the whole path.
+\end{theorem}
+
+\paragraph{Shape of the bound.}
+For the normalized sequence \eqref{eq:tickshape} denote the
+difference norm by $D_b$. It is continuous in $b$ by geometric
+decay locally uniform in the open interval. As $b\downarrow0$
+the mass in the well tends to zero by summing the tails, hence
+$D_b\to0$ by the equality in the difference estimate. At $b_*$
+the tails disappear. The normalized sine on $1,\ldots,q$,
+proportional to $\sin(i\pi/(q+1))$, extended by zeros, has
+$D=D_*$ since the interior difference operator has eigenvalue
+$D_*^2$. Thus all intermediate norms are attained. The bound
+is sharp at each of them. As $b\uparrow b_*$ we have $X_b\to1$,
+$Y_b\to0$, which also proves the claim on the plateau.
+
+For clarity we check concavity in $D$ itself. Use
+$u=\sin^2 d$, $T(u)=\sin^2(qd)$, $X=T/(1-u)$,
+$Y=(1-X)/(4u)$, and primes for $u$ derivatives. Then
+$T'=q\sin(2qd)/\sin(2d)\ge q$ since $2d\le2qd<\pi-2d$.
+It is nonincreasing by monotonicity of $x\cot x$ on $(0,\pi)$.
+Thus
+\[
+ X'=(T'+X)/(1-u)>0,\quad X''\le2X'/(1-u),\quad
+ -Y'=\frac{1-X+uX'}{4u^2}>0 .
+\]
+Comparing the bounds at two contacts shows that $D_b$ is
+nondecreasing, since $Y$ decreases. Equality at two different
+$b$ would require the same optimizer to give equality on every
+edge for both tests, impossible as the ratio $\rho$ decreases
+strictly. At contact $D_b^2=-X'/Y'$ by differentiation of the
+objective in \eqref{eq:tickcurve}. The slope $2YD_b$ of the
+envelope follows by bounding a difference quotient by its two
+contact tests. Its square divided by four is
+\[
+        \frac{X'}{(1/Y)'}=
+              \frac{X'(1-X)^2}{4(1-X+uX')}.
+\]
+This decreases strictly. Its derivative has the sign of
+$X''(1-X)^2-2(X')^2(1-X+uX')$, which is negative by the
+bound on $X''$ and $X'>(1-X)/(1-u)$. The slope goes to zero
+at the upper endpoint.
+
+\begin{proof}[Proof of Theorem~\ref{th:tickspeed}]
+In fact for $\limsup e_w\le e$ the same argument bounds success
+from above by
+\begin{equation}\label{eq:tickbasic}
+             L_q\big(e/4+2\sin(\min(B,\pi/2)/2)\big).
+\end{equation}
+Use fixed blocks of $n$ consecutive marks and rephase to make
+all neighboring transported overlaps nonnegative. Apply the block
+argument of Section~\ref{sec:continuous} at $p=1$, using the
+actual marks without random offsets. With $b^2$ now the mean
+squared chord in \eqref{eq:samplecharges}, the average of $b^2$
+over full blocks is bounded above in the limit by
+$2-2\cos(\min(B,\pi/2))$, by the angle estimate of
+Theorem~\ref{th:departure}. Omitting boundary chords can only
+help this upper bound. Use the exact inequality
+\eqref{eq:tickcurve} for each conditional test. By concavity,
+\eqref{eq:derivbudget} and Cauchy--Schwarz, the upper bound at
+fixed $n$ is \eqref{eq:tickbasic} with $\sqrt{2/n}$ added
+inside the argument. The same uniformity and truncation argument
+as for \eqref{eq:interp} applies, first at bounded block price.
+Let $n$ increase. As there, the bound holds for arbitrary limiting
+success if $h\sqrt w\to0$ and for success tending to one whenever
+$h\sqrt w$ is bounded.
+
+For the reverse bound take $0<B\le\pi/(q+1)$ and use the
+normalized optimizing sequence at $D=2\sin(B/2)$. The vectors
+with components $f_{j-y+1}$ in the orthonormal basis indexed
+by $y\in\mathbb Z$ have adjacent overlap $1-D^2/2=\cos B$.
+An outcome $y$ gives $[y,y+q-1]$ with the claimed probability
+of success at every mark $j$. Only finitely many different
+answers on the list are required. Use the Gram matrix of these
+vectors in Theorem~\ref{th:matrix} with one zero-price tag and
+no displacement. Connect the physical columns by the geodesics
+of Theorem~\ref{th:departure}. The coefficients on these arcs
+are bounded by one, so the square root of the price, a seminorm,
+is still uniformly $o(1)$. At $B=0$ a constant history suffices
+for the zero lower bound on success. For larger $B$ than the
+threshold use the endpoint construction.
+\end{proof}
