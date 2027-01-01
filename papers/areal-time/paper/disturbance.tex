@@ -16,9 +16,13 @@ unknown excitations and a limit on the number of coherent interactions.
 
 \subsection{A meter with finite memory}
 
-Use independent preparations, arbitrary reciprocal gains, and either the
-raw momentum ($\nu=1$) or the unknown shift with $\mu_->0$ or $\kappa=1$
-($\nu=3$). Put
+Use $m$ field systems at the same area. We allow an arbitrary joint
+state of the systems, including entanglement between them, with
+$\sum_{\ell,j}j^p e_{\ell j}\le mE$. The systems are prepared before
+the reader draws its random schedule. Use arbitrary reciprocal gains
+and either the raw momentum ($\nu=1$) or an unknown common shift
+($\nu=3$) with $\mu_->0$ or $\kappa=1$.
+Put
 \[
  D=\tfrac12\sum_{h=c,s}(X'_hY'_h+Y'_hX'_h),\qquad
  U_{\exp s}=\exp(i s D).
@@ -52,7 +56,7 @@ random schedules. There are no later operations on discarded fields.
 
 For a fresh doublet independent of the meter, put
 $\beta=\mu v/j$, $\widetilde Y=Y-\beta X$,
-$\widetilde Q=Q-2\beta R+\beta^2 P$. The two squared quadratures
+$\widetilde Q=Q-2\beta V_{12}+\beta^2 P$. The two squared quadratures
 $X^2,\widetilde Y^2$ acquire reciprocal multipliers $\exp(\mp 2s)$
 and the symmetrized cross term is unchanged. Thus the increase is
 \begin{equation}\label{eq:heating}
@@ -62,14 +66,15 @@ and the symmetrized cross term is unchanged. Thus the increase is
 Use $P\widetilde Q\ge1$ and $r_j\ge1$. The bracket is also at most
 $C(2+e_j)$ by \eqref{eq:excess} and uniform bounds on the reference
 parameters and their inverse precisions.
-We need independence in \eqref{eq:heating} only on the product inputs
-in the converse. In the attaining protocol the controls are fixed
-multiples of independent pointer momenta, one per block.
-Their joint spectral probabilities with any unused doublet are
-unchanged by the earlier controlled dilations after discarding
-the used doublets. Indeed each spectral sector acts unitarily on
-the used subsystems alone. This gives the identity for the upper
-bound even for entangled harmonics.
+Equation~\eqref{eq:heating} applies to every conditional step on the
+product alternatives below. For the upper bound we select the whole
+schedule first. All controls on one meter are multiples of its
+initial momentum and all readings are deferred. At each fixed joint
+value of the pointer momenta the earlier dilations act unitarily on
+used doublets alone. Tracing those doublets out leaves the joint law
+of the momenta and each unused doublet unchanged. Hence the same
+identity holds after averaging over the signs even on a correlated
+input.
 
 \begin{theorem}[Energy added by the meter]\label{thm:heating}
 Let $p\ge0$, $0\le E\le E_0<\infty$ and take sufficiently large $N$.
@@ -81,7 +86,9 @@ Write $c_j=j^{-\nu}$, $d_j=E j^{-p}$, $h_j=1+j/\mathcal B$. Define
 \end{equation}
 The minimax root mean squared error for $v$ is of order
 $\min\{H-l,J^{-1/2}\}$. Constants may also depend on $E_0$ but
-are uniform in $m,N,B,R,\mathcal B$.
+are uniform in $m,N,B,R,\mathcal B$. The same order holds for
+independent identical preparations and for arbitrary joint inputs
+under the aggregate occupation constraint.
 
 In particular, at $p\ge 2\nu-1$ as $N,m\to\infty$, consistency
 is equivalent to $\min(R,m)\mathcal B\to\infty$. With fresh
@@ -226,68 +233,122 @@ or vector response averaged with weights $w_jc_j/J$.
 Each unnormalized coordinate is a linear combination of reference
 generator means with coefficients bounded by $C w_j$ per block.
 
-We need the following moment estimate for commuting generators $D_i$
-on distinct doublets, indexed also by preparation. For real coefficients
-$\alpha_i$ and any allowed joint input,
+The problem is that a finite mean number does not bound the second
+moment of $D_i$. In the circular basis take probabilities proportional
+to $n^{-3}$ on $|n,n\rangle$, $n\ge1$. The mean number is finite,
+whereas the squared norm of the generator on these vectors grows
+quadratically. Truncating the \emph{error} in the next estimate will
+suffice because we fit on a bounded parameter set.
+
+\paragraph{A bound for correlated fields.}
+Index distinct doublets, including their copy labels, by $i$. Let
+$N_i$ be the doublet number relative to the chosen reference.
+For real $\alpha_i$ put
+\[
+ Z=\sum_i\alpha_i(D_i+\chi_i),\quad
+ a_i=C_0|\alpha_i|,\quad K=\sum_i a_iN_i,\quad
+ u_i=\sqrt{\min(1,e_i)} .
+\]
+In this paragraph $e_i=2\langle N_i\rangle$. Take
+$C_0\ge\sup_i(|\chi_i|+2\sqrt{1+\chi_i^2})$, uniformly finite on our
+parameter set. For $J>0$ and the joint spectral law,
 \begin{equation}\label{eq:weakmoment}
- \mathbb E\left|\sum_i\alpha_i(D_i-\langle D_i\rangle_{\rm ref})\right|
- \le C\left[\sqrt{\sum_i\alpha_i^2}+
-             \sum_i|\alpha_i|(\sqrt{e_i}+e_i)\right].
+ \mathbb E\min(J^2,Z^2)\ \le\
+ 8\sum_i a_i^2+16\Big(\sum_i a_i u_i\Big)^2+7J\sum_i a_i e_i .
 \end{equation}
-Here the expectation denotes the joint spectral law. A second moment
-of $D_i$ in the unknown state need not exist.
-For a proof first use the product reference, where the variances
-are uniformly bounded. Replace one marginal at a time by its reference
-in product with the remaining state. The change in expectation of the
-absolute value at step $i$ is bounded by
-$C|\alpha_i|(\sqrt{e_i}+e_i)$, as follows.
+The proof uses neither a product law nor a bound on the largest $e_i$.
 
-In the reference oscillator basis $D_i$ is quadratic with uniformly
-bounded coefficients. If $N_i$ is the doublet number, then
-$\|D_i\phi\|\le C\|(N_i+1)\phi\|$ by the ladder coefficients,
-first on finite particle vectors and then by closure. Consequently
-$|D_i|\le C(N_i+1)$ in form order. To see the last implication,
-take square roots of the positive form inequality for $D_i^2$.
-The inverse of a positive operator plus $t>0$ reverses form order
-by the variational formula for its quadratic form, and
-$\sqrt{x}=\pi^{-1}\int_0^\infty x(x+t)^{-1}t^{-1/2}\,dt$.
-Subtract from the absolute value function its value at $D_i=0$.
-The resulting operator $T$ satisfies $|T|\le|\alpha_i||D_i|$ and
-$\|T P_i\|\le C|\alpha_i|$ for the local reference projection $P_i$.
-The $P_i,P_i$ block agrees with reference replacement on that block.
-The two cross terms cost at most $2C|\alpha_i|\|Q_i\psi\|$ with
-$Q_i=I-P_i$, and the $Q_i,Q_i$ block costs at most
-$C|\alpha_i|\langle Q_i(N_i+1)Q_i\rangle$ plus the reference
-replacement on this weight. The latter total is $O(|\alpha_i| e_i)$
-since $\langle N_i\rangle=e_i/2$. This proves \eqref{eq:weakmoment}.
+To prove it, omit zero coefficients and use the reference annihilation
+operators $a_c,a_s$ in each doublet. In circular coordinates
+$a_\pm=(a_c\mp i a_s)/\sqrt2$ the generator satisfies, with $i$ as a
+subscript for the doublet and $\mathrm i$ for the imaginary unit,
+\[
+ D_i+\chi_i=-\chi_i N_i+
+    (\mathrm i-\chi_i)a_+^\dagger a_-^\dagger
+   +(-\mathrm i-\chi_i)a_+a_- .
+\]
+Indeed the dilation of the reference quadratures is the difference of
+pair creation and annihilation times $\mathrm i$. The momentum shift
+subtracts $\chi_i$ times the sum of the two squared reference positions,
+which equals $N_i+1+a_+^\dagger a_-^\dagger+a_+a_-$.
 
-Use disjoint groups of copies for three repetitions per coordinate.
-Divide the copies and allowance among the repetitions and coordinates.
-Group the design on high odd pairs as in Section~\ref{sec:two}.
+Split $Z=L+T$. The terms linking the local vacuum to $|1,1\rangle$
+and back form $L$. Dividing each by $a_i$ gives a centered contraction.
+Let $\psi_0=\mathbf 1_{\{K\le J\}}\psi$ in a purification. The local
+excited projection commutes with this cutoff and has norm at most $u_i$
+on $\psi_0$. Thus \eqref{eq:fluct} bounds $\|L\psi_0\|^2$ by
+$2\sum a_i^2+4(\sum a_i u_i)^2$.
+
+In the number basis the absolute row and column sums of $T$ at an
+index $n$ are at most its weighted number $K_n$. Indeed on a
+nonvacuum doublet of total number $d$, the two ladder factors sum to
+at most $d+1\le2d$ by arithmetic--geometric mean, and its vacuum row
+and column vanish. Moreover $T_{nb}\ne0$ implies $K_n\le3K_b$,
+since the affected doublet already has at least one quantum and
+gains at most two. With $b$ restricted to $K_b\le J$, Cauchy--Schwarz
+in each row gives
+\[
+ \|T\psi_0\|^2
+ \le \sum_n\Big(\sum_b|T_{nb}|\Big)
+              \sum_b |T_{nb}|\|\psi_b\|^2
+ \le 3J\sum_b K_b\|\psi_b\|^2
+ \le 3J\langle K\rangle .
+\]
+Here $\psi_b$ can include unobserved systems. There are only finitely
+many active modes and finitely many retained number indices, so
+$\psi_0$ is in the generator domain. The omitted weight is at most
+$\langle K\rangle/J$. Apply $\min(J,|Z|)$ separately to $\psi_0$ and
+its complement. Its norms on the two parts are bounded by
+$\|Z\psi_0\|$ and $J\|\psi-\psi_0\|$, respectively. Squaring their
+sum and using $2\langle K\rangle=\sum a_i e_i$ gives
+\eqref{eq:weakmoment}. The cutoff is used only in the proof.
+
+\paragraph{Allocating the interactions.}
+Use one group of copies per coordinate, of size $m'$ at least $m/3$
+for $m\ge2$. The occupation allowance of either group is at most
+$m'(3E)$. Divide the heating budget equally among coordinates and
+group the design on high odd pairs as in Section~\ref{sec:two}.
 Both $h_j$ and $j/h_j$ change by bounded factors when the frequency
 and allowance change by bounded factors. Dividing the grouped counts
-by a fixed constant enforces all constraints, retaining a constant
-fraction of $J$. Below use $J,n,q,h,\mathcal B$ for this restricted
-experiment. For bounded $m$ the constant estimate suffices
-since $J\le m\sum j^{-2\nu}$. In one group of size $m'$ select
-blocks by the independent slots of Section~\ref{sec:stats}.
-Each selection contributes $q_j$ times the linear combination for
-that block, with bounded multipliers. Combine repeated selections
-in one coefficient per doublet $\alpha_i$. If $a_{ij}$ is the number
-of times block $j$ is selected in copy $i$, then
-$\sum_i\mathbb E a_{ij}=n_j$ and
-$\sum_i\mathbb E a_{ij}^2\le n_j+n_j^2/m'\le2n_j$.
+by a fixed constant enforces all constraints. Replacing $E$ by $3E$
+costs at most a further factor three in the design. This retains
+a constant fraction of $J$. Below use $J,n,q,h,d,E,\mathcal B$ for
+this restricted experiment. At $m=1$ a constant estimate suffices
+since $J\le\sum j^{-2\nu}$.
+
+Select pairs by the independent slots of Section~\ref{sec:stats},
+and cyclically shift the copy labels of this schedule by a uniformly
+random offset. The slot law is unchanged. A selection contributes
+$q_j$ times the linear combination for the pair, with bounded
+multipliers. Combine repeated selections in one coefficient $\alpha_i$
+per doublet. If $a_{\ell j}$ counts selections of pair $j$ in copy
+$\ell$, then $\sum_\ell\mathbb E a_{\ell j}=n_j$ and
+$\sum_\ell\mathbb E a_{\ell j}^2\le n_j+n_j^2/m'\le2n_j$.
 Consequently
-\[
+\begin{equation}\label{eq:massbound}
  \mathbb E\sum_i(1+j_i/\mathcal B)\alpha_i^2\le C J ,
+\end{equation}
+where $j_i$ denotes the actual frequency of a doublet.
+The random sum of reference means has variance at most $C J$ by
+independence of slots and \eqref{eq:heatdual}.
+
+To average \eqref{eq:weakmoment}, write $e_{\ell j}^*$ for the sum
+of the two excesses in a selected pair and $\bar e_j$ for its average
+over copies. Then $\sum j^p\bar e_j\le E$. The linear term satisfies
+\[
+ \mathbb E\sum a_i e_i\le C\sum w_j\bar e_j
+ \le C\max_j d_j w_j\le C,
 \]
-where $j_i$ here is the frequency of an individual doublet.
-The random sum of reference means has standard deviation at most
-$C\sqrt J$ by independence of the slots. In \eqref{eq:weakmoment}
-the expected second term is at most $C\sqrt J$ by
-$e_i\le E_0$, weighted Cauchy--Schwarz and
-$\sum d_j w_j^2\le J$. Within a pair both frequencies are at least
-the block index.
+where the sum vanishes at $E=0$. The sum $\sum a_i u_i$ is
+bounded by the sum over slots of $C q_j\sqrt{\min(1,e_{\ell j}^*)}$.
+The latter has variance at most $C\sum n_jq_j^2\le CJ$. Its mean
+squared is bounded by
+\[
+ C\left(\sum w_j\sqrt{\bar e_j}\right)^2
+ \le C\sum d_jw_j^2\le CJ .
+\]
+Thus the averaged clipped second moment in \eqref{eq:weakmoment}
+is $O(J)$ even if all the excitation occurs in one copy.
 
 To enforce the coherence limit, order the nonzero coefficients by
 decreasing $b_i=\sqrt{j_i}|\alpha_i|$ and split them into groups $G$
@@ -299,8 +360,7 @@ full group. Hence
  S_*\le\sqrt{\sum b_i^2}+R^{-1/2}\sum b_i,\qquad
  \mathbb E S_*^2\le C\mathcal B J .
 \]
-Indeed the first squared term has the required bound by the preceding
-display. The sum of the $b_i$ is bounded by a sum of independent
+Indeed the first squared term has the required bound by \eqref{eq:massbound}. The sum of the $b_i$ is bounded by a sum of independent
 slot contributions $C\sqrt j q_j$. Their summed second moments are
 $O(\sum j n_jq_j^2)=O(\mathcal B J)$, and
 \[
@@ -318,9 +378,13 @@ where
 \[
  \lambda_G^{-2}=C_*\sum_{i\in G}(1+j_i/\mathcal B_G)\alpha_i^2 .
 \]
-Then $|\lambda_G\alpha_i|\le1$. By \eqref{eq:heating} and
-$\sinh^2 s\le C s^2$ for $|s|\le1$ a sufficiently large $C_*$
-enforces each allowance. Defer readout until all interactions are complete.
+Then $|\lambda_G\alpha_i|\le1$. For a fixed schedule before the cyclic
+shift, every address samples the average load of its harmonic.
+This is at most $C(2+E)$ by the group budget and $p\ge0$.
+By \eqref{eq:heating} and $\sinh^2 s\le C s^2$ for $|s|\le1$,
+a sufficiently large $C_*$ enforces each expected allowance.
+Tie breaking in the sort uses the copy names before the shift.
+Defer readout until all interactions are complete.
 Read each conjugate position, divide by
 $-\lambda_G$ and add. Conditioning on the commuting spectral values
 translates the pointers. The result is the spectral sum
@@ -330,13 +394,17 @@ combined conditional variance
  O\left(\sum_G\lambda_G^{-2}\right)
  =O\left(\sum_i\alpha_i^2+S_*^2/\mathcal B\right).
 \]
-Averaging gives $O(J)$. After division by $J$, each coordinate
-therefore has mean absolute error at most $C/\sqrt J$.
-The squared error of the median of three is bounded by the sum
-of the three pairwise products of absolute errors, since at least
-two errors are as large in magnitude. Independence across repetitions
-gives a mean squared error of order at most $1/J$.
-Fit the averaged reference response as in Theorem~\ref{thm:two}.
+Averaging gives $O(J)$. Thus each unnormalized score error $X$ is
+$Z$ plus an error of second moment $O(J)$ from the schedule and
+pointer. The inequality
+$\min(J,|x+y|)^2\le2\min(J,|x|)^2+2y^2$
+gives $\mathbb E\min(J^2,X^2)=O(J)$.
+Fit the response on its compact image as in Theorem~\ref{thm:two},
+after dividing each coordinate by its design value. The inverse
+bound controls the fitting error by a constant times the largest
+normalized error. The diameter of the parameter set also bounds it.
+Together these imply a mean squared error of order at most $1/J$,
+with no independence needed between coordinates.
 
 Finally, $n_j/h_j$ satisfies \eqref{eq:effective}, so
 $J\le R\mathcal B$ and $J\le m\mathcal B\sum j^{-2\nu-1}$.
@@ -347,9 +415,9 @@ as above, then enlarge the band. For $E>0$ use
 $\sum j^{p-2\nu}=\infty$. At $E=0$ one high block suffices.
 \end{proof}
 
-The saving comes from coupling each pointer to a weighted sum.
-The displacements add before the pointer is read while the field
-energy increments are quadratic in the individual couplings.
-This conclusion is specific to the allowed interactions, discarding
-the measured field and availability of independent preparations.
-It is not a universal lower bound for measuring a gravitational field.
+The displacements in a coherent block add before readout while the
+field energy increments are quadratic in the couplings. The bound
+allows correlations across the field systems. It still requires a
+common area, an aggregate excitation budget and fresh controls at
+block boundaries. It concerns this particular interaction and the
+discarding of used doublets.
