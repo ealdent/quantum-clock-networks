@@ -1,0 +1,261 @@
+\section{How many excitation levels are necessary?}\label{sec:levels}
+
+A band of shrinking \emph{relative} width in
+Theorem~\ref{th:hard} may contain many distinct eigenvalues.
+Can a state with a small number of occupied levels work just
+as well? We find an obstruction even if their spacings and
+degeneracies are unrestricted.
+
+Use a single exact history and the growing list with fixed
+$q$ and bounded $h\sqrt w$. A level here is an eigenspace of
+$\mathcal R=\sum_{j\ge1}jN_j$, with no restriction within the
+eigenspace. For integer $K\ge1$, let $\mathcal B_K$ be the
+trace-norm closed convex hull of physical pure states
+supported on at most $K$ levels each. The occupied levels
+may vary across components. This is the version of coherence
+number \cite{Chin} with respect to eigenspaces. The density
+matrix in this definition is that of the whole field after
+tracing out any inaccessible system.
+
+The restriction differs from counting modes of asymmetry
+\cite{MSmodes}, which are indexed by differences of levels.
+It also differs from quantifying shared asymmetry of a
+clock and system \cite{Carmo}. The relevant rotation here
+acts on the field alone. We do not assume its generator
+is the Hamiltonian of area evolution.
+
+\begin{theorem}[Diverging level requirement]\label{th:levels}
+Suppose the scaled mean is bounded and worst-gain mean
+error tends to zero. For every fixed $K$ the field
+preparations $\rho_w$ satisfy
+\begin{equation}\label{eq:leveldist}
+   \liminf_w\inf_{\omega\in\mathcal B_K}
+           \tfrac12\|\rho_w-\omega\|_1>0 .
+\end{equation}
+At the optimal joint boundary \eqref{eq:jointmean}, or
+under the least possible ceiling $4\pi$ regardless of
+the mean, this distance tends to one. In either of these
+cases, for spectral projections $\Pi_F$ of $\mathcal R$,
+\begin{equation}\label{eq:levelmass}
+       \sup_{|F|\le K}\operatorname{tr}(\Pi_F\rho_w)
+                   \longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+\subsection{Following the momentum radius through rotations}
+
+Use the rotation $V(s)=e^{-is\mathcal R}$ at preparation,
+now in the original angle units. On every physical vector
+$V(\pi)$ is the identity. Indeed at each harmonic the
+number and angular momentum have the same parity, by the
+circular oscillator basis, and the weighted angular momenta
+sum to zero. This is also the action of translation by
+$\pi$ on the doublets.
+
+On applying $V(s)$ the coherent law transforms just by rotation
+of each initial $Q_c+iP_c$ through angle $-js$ at harmonic
+$j$. This follows term by term in the coherent expansion.
+Use the same samples for every $s$, including the high
+spectral label of Lemma~\ref{lem:forced}, which is unchanged.
+Put
+\[
+ X_j(s)=\frac{|P_{cj}\cos(js)-Q_{cj}\sin(js)|^2}{\Lambda},
+ \quad U_w(s)=\sum_{j\le M}X_j(s)/j .
+\]
+Use $Y_j(s),Z_j(s)$ in the same rotated axes. With
+$S=\sum_{j\le M}j(X_j+Y_j)$, a sample satisfies
+\begin{equation}\label{eq:radiusprofile}
+ \begin{gathered}
+     0\le U_w(s)\le S,\qquad U_w'(s)=-2Z(s),
+     \qquad U_w''(s)=2\sum_{j\le M}j(Y_j(s)-X_j(s)),\\
+       (U_w''(s)/2)^2+U_w'(s)^2\le S^2 .
+ \end{gathered}
+\end{equation}
+The last inequality is the triangle inequality on pairs
+$(j(Y_j-X_j),-2Z_j)$, since $Z_j^2\le X_jY_j$.
+The profiles are $\pi$-periodic. At bounded mean their
+laws are tight in $C^1$ on a period by the bounds on $S$
+and Arzelà--Ascoli. We take a joint limit with $E$ as in
+Lemma~\ref{lem:forced}; write $U$ for the limiting profile.
+It has $0\le U\le E$ and $|U'|\le E$, almost surely.
+Conditional on $E\le C$ its support in $C^1$ is compact.
+
+In a law with a bound $C>0$ on $E$, every profile in
+the support satisfies
+\begin{equation}\label{eq:arcspeed}
+        \left|\arcsin\frac{U'(s)}{C}
+                  -\arcsin\frac{U'(t)}{C}\right|\le2|s-t| .
+\end{equation}
+Indeed for the approximating samples divide by $S+\eta$
+inside the arcsine and differentiate using \eqref{eq:radiusprofile}.
+Pass to the joint limit, then use $S\le E\le C$ and the
+same argument with the larger denominator, letting
+$\eta\downarrow0$. The resulting condition is closed.
+This reasoning also holds under almost every conditional
+law given $E$, with $C=E>0$.
+
+If the rotated preparations at angles $s_w\to s$ permit
+reliable reading, we have
+\begin{equation}\label{eq:goodangle}
+     \operatorname{law}\big(-U'(s)/4\bmod 2\pi
+                   \mid U(s)\big)\in\mathcal H_q .
+\end{equation}
+This is Lemma~\ref{lem:forced} at the rotated input,
+with continuous evaluation of the profile and its derivative.
+Call this property a good angle of the limiting profile law.
+It concerns the unconditional law unless stated otherwise.
+
+\begin{lemma}[Slopes at a maximum]\label{lem:maximum}
+Let the profile law have compact support. At every good
+angle $s$ take the profiles maximizing $U(s)$ over the
+support. Their largest and smallest slopes, $b_s$ and
+$a_s$, satisfy
+\begin{equation}\label{eq:profilewidth}
+                       b_s-a_s\ge8\pi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every arc of positive length in the angular variable
+has positive probability under every member of $\mathcal H_q$.
+Restrict $U(s)$ to within $\epsilon$ of its maximum.
+This event has positive probability, so almost-sure
+conditional full support supplies points of the support
+in that event with $-U'(s)/4$ in any specified open arc
+modulo $2\pi$. Shrink the arc to an arbitrary angle and
+$\epsilon$ to zero. Compactness gives a maximizing profile
+with that slope modulo $8\pi$. An interval covering the
+whole circle modulo $8\pi$ has length at least $8\pi$.
+\end{proof}
+
+\subsection{Why a bounded number of levels fails}
+
+First consider pure states on at most $K$ levels and with
+a common scaled ceiling $C$. Use a limiting profile law
+as above and let $M_0$ be the largest $U(0)$ on its support.
+We claim
+\begin{equation}\label{eq:constantmax}
+                 U(s)\le M_0\quad\text{for every $s$ on
+                         the entire support}.
+\end{equation}
+For $\epsilon>0$ take $f(x)=\min(1,(x-M_0-\epsilon)_+)$.
+The expectation $g(s)=\mathbb E f(U(s))$ is zero on a
+neighborhood of zero because $|U'|\le C$.
+Before the limit,
+\[
+       g_w(s)=\mathbb E f(U_w(s))
+       =\langle V(s)\psi_w,B_w V(s)\psi_w\rangle
+\]
+for the fixed effect $B_w$ integrating $f(U_w(0))$
+against the low coherent measurement. Hence $g_w$ is
+a sum of at most $K^2$ characters by expanding the spectral
+projections. Their frequencies can vary without bound.
+
+For any fixed $s$, choose an integer $n>K^2$ large enough
+that $js/n$ lies in the zero neighborhood for $0\le j<K^2$.
+The sequence $g_w(js/n)$ satisfies a monic recurrence of
+order $K^2$ with uniformly bounded coefficients. Its
+polynomial is the product of factors $X-e^{i\omega s/n}$
+over the frequencies, padding with roots one if necessary.
+The coefficients are bounded by the binomial coefficients.
+The first $K^2$ samples tend to zero, so by induction
+the $n$th sample tends to zero. Thus $g(s)=0$ for every
+$s$. Continuity on the support and arbitrary $\epsilon$
+give \eqref{eq:constantmax}. Every maximizing profile at
+zero now has derivative zero there. This contradicts
+Lemma~\ref{lem:maximum} since zero is a good angle.
+
+The same argument works for pure states on at most $K$
+levels with a bounded mean only. Along a subsequence each
+occupied scaled eigenvalue has a finite limit or tends to
+infinity. The latter levels have vanishing total probability,
+so discard them and normalize. The vector change is $o(1)$
+and a fixed ceiling now applies.
+
+Finally suppose the distance in \eqref{eq:leveldist}
+tended to zero on a subsequence. Approximate by finite
+convex combinations in the definition with trace distance
+$\epsilon_w\to0$. To control their means, project onto
+$\mathcal E_w\le R_w$ and renormalize, with $R_w\to\infty$
+so slowly that $R_w\epsilon_w\to0$. The removed mass is
+$o(1)$ by the assumed mean bound and trace distance.
+The projected means are bounded by comparison with the
+truncated observable of norm $R_w$. The new mixtures
+remain $o(1)$ away, as seen by projecting a purification,
+and the level bound is preserved on each component.
+Use a gain-invariant test for the original sequence, with
+vanishing error also on these mixtures by trace distance.
+Some pure component has bounded mean and vanishing error,
+by Markov's inequality applied to costs and errors. This
+contradicts the pure-state result. No ceiling on the
+approximating mixtures was assumed.
+
+\subsection{At an optimal boundary}
+
+There is a direct quantitative test on the first doublet.
+In the notation of Section~\ref{sec:stability} consider
+the effect $B$ of the coherent event
+\[
+          |X_1-a|<u,\qquad |Z_1|>v,\qquad u,v>0 .
+\]
+This is used to bound trace distance, with no requirement
+that the reader know the gain to implement this test.
+In every joint limit the probability of the complement is
+at most
+\begin{equation}\label{eq:event}
+       \eta=\frac{\sqrt{M\Delta}+\Delta}{u}
+               +\frac{\sqrt{M\Delta}}{v}+\frac{qv}{\pi}.
+\end{equation}
+Use \eqref{eq:stabfirst} and observe that $|Z_1|\le v$
+with $|Z-Z_1|\le v$ implies $|\phi|\le v$.
+The angular density is at most $q$ with respect to $H$.
+By closedness of the complement, \eqref{eq:event}
+also bounds the upper limit of its probabilities.
+
+In any single eigenspace the law is invariant under $V(s)$.
+For a fixed sample, $X_1(s)$ is a constant plus a sinusoid
+of frequency two with $X_1'=-2Z_1$. On a period every value
+with nonzero slope is covered at most twice. Change variables
+on the monotone arcs. The fraction of the period in the event
+is at most $2u/(\pi v)$, including constant samples for
+which the event is empty. Average using invariance.
+For a unit vector in any $K$ eigenspaces, Cauchy--Schwarz
+on the sum of their images under $\sqrt B$ therefore gives
+\[
+        \|\Pi_F B\Pi_F\|\le 2Ku/(\pi v),
+        \qquad\sup_{\omega\in\mathcal B_K}
+                \operatorname{tr}(B\omega)\le 2Ku/(\pi v).
+\]
+The spectral mass itself satisfies
+\[
+ \sqrt{\operatorname{tr}(\Pi_F\rho_w)}
+   \le\sqrt{\operatorname{tr}((I-B)\rho_w)}
+             +\sqrt{2Ku/(\pi v)}.
+\]
+Indeed split a purification by $I-B+B$ before projecting,
+and use $(I-B)^2\le I-B$ and
+$\|\Pi_F\sqrt B\|^2=\|\Pi_F B\Pi_F\|$.
+At either optimum take $\Delta=0$, first send $u$ to zero
+and then $v$ to zero. This proves \eqref{eq:levelmass}
+and the distance-one assertion by the difference of event
+probabilities, completing Theorem~\ref{th:levels}.
+
+\paragraph{An observable consequence of the mean optimum.}
+At the joint minimum, $Y_1=4\phi^2/a$ in the limit by
+\eqref{eq:jointlaw}, \eqref{eq:forcedineq} and
+$Z_1^2\le X_1Y_1$. Thus
+\[
+              X_1(s)=\left(\sqrt a\cos s
+                        -\frac{2\phi}{\sqrt a}\sin s\right)^2 .
+\]
+For $s\not\equiv0\bmod\pi$ this equals $a$ on a set
+of angles $\phi$ of measure zero. A calibrated coherent
+observation of the first doublet can consequently distinguish
+\emph{any fixed finite list} of these rotations modulo
+$\pi$ with vanishing maximum error. Undo each candidate
+rotation on the two observed coordinates and select the
+value of $X_1$ closest to $a$. At the true candidate the
+difference tends to zero in probability and at each wrong
+candidate the limiting difference has no atom at zero.
+This property of the preparations is separate from
+implementing a gain-independent time reading with an
+unknown rotation.

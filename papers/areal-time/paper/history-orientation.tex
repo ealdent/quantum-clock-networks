@@ -1,0 +1,218 @@
+\section{Uncertainty in the unscaled rotation}\label{sec:orient}
+
+The angle of Section~\ref{sec:noise} was $2\beta/\Lambda$.
+Consider instead a physical preparation rotated by
+$V(s)=e^{-is\mathcal R}$ for an unknown $s$ taken modulo
+$\pi$, with \emph{no} shrinking factor assumed. Use the
+same decision for all rotations. As before, average over
+the rotation and reading before taking the worst gains.
+The task is one exact history, a growing grid and fixed
+$q$. The rotation law is independent of the reading.
+
+\begin{theorem}[How many unscaled angles can work?]\label{th:orient}
+Let the rotation laws converge weakly on $\mathbb R/\pi\mathbb Z$.
+Under a spectral ceiling $C<\infty$, reliability requires $C\ge4\pi$
+and the limiting support must be finite. Its cardinality $n$
+satisfies
+\begin{equation}\label{eq:anglecount}
+             n\arcsin(4\pi/C)\le\pi .
+\end{equation}
+At $C=4\pi$ in fact $n=1$. For a \emph{fixed} law some
+finite ceiling permits reliability exactly when its support
+is finite. For $n$ equally spaced angles modulo $\pi$ a
+ceiling of $4\pi n$ suffices. For $n\ge2$ the necessary
+ceiling from \eqref{eq:anglecount} is $4\pi/\sin(\pi/n)$,
+so the required ceiling grows linearly for these lists.
+
+If a fixed law has a nonzero absolutely continuous part,
+even a bounded scaled \emph{mean} is insufficient for reliability.
+\end{theorem}
+
+\subsection{A bound by comparing slopes}
+
+After making the test invariant, any point $s$ of the
+limiting support is a limit of rotations with vanishing
+conditional mean error. Indeed every open neighborhood
+has positive lower limiting probability and the integrated
+error tends to zero. Thus in a fixed limiting law of
+Section~\ref{sec:levels} all support angles are good.
+A ceiling implies $E\le C$ almost surely. We already have
+$C\ge4\pi$ from a single good angle by Theorem~\ref{th:hardlaw}.
+
+Take any finite set of distinct good angles
+$s_1<\cdots<s_n<s_{n+1}=s_1+\pi$ and the corresponding
+extreme slopes $a_i,b_i$ in Lemma~\ref{lem:maximum}, with
+indices repeated after one period. We claim
+\begin{equation}\label{eq:slopetime}
+   \arcsin(b_i/C)-\arcsin(a_{i+1}/C)
+                       \le 2(s_{i+1}-s_i).
+\end{equation}
+Otherwise choose a profile maximizing at the left endpoint
+with slope $b_i$ there, and a profile maximizing at the right
+endpoint with slope $a_{i+1}$ there. By \eqref{eq:arcspeed}
+the first has strictly larger derivative throughout the
+interval. Since it starts no lower, it ends strictly higher,
+contradicting maximality of the second. This argument needs
+no differentiability of the maximum over profiles.
+
+For a given width at least $8\pi$ in $[-C,C]$ the arcsine
+difference is minimized at the centered interval of width
+$8\pi$, since the derivative of $\arcsin$ increases with
+absolute argument. Sum \eqref{eq:slopetime} over the period
+and apply \eqref{eq:profilewidth}. This gives
+\eqref{eq:anglecount} for every finite subset, which proves
+finiteness.
+
+\subsection{At the minimum ceiling}
+
+At $C=4\pi$, suppose two distinct angles are possible.
+Rotate coordinates to make one zero and denote the other
+by $s\in(0,\pi)$. Form joint limits also keeping the
+first doublet. Theorem~\ref{th:joint} applied at both
+rotations requires
+\[
+       X_1(0)=X_1(s)=2\pi,\quad Y_1(0)\le2\pi,\quad
+       Z_1(0)=2\phi,\quad \phi\sim\zeta\in\mathcal H_q .
+\]
+Consequently $Y_1(0)-2\pi=2Z_1(0)\cot s$. Since $Z_1(0)$
+has both signs, $\cot s=0$ and $Y_1(0)=2\pi$.
+
+This would spend the entire ceiling on the first doublet.
+In that case the translation constraint implies
+$X_1Y_1-Z_1^2=0$. Here is the precise estimate.
+In the circular basis at the first harmonic let $n_+,n_-$
+be the occupation numbers and $\alpha_\pm$ the corresponding
+coherent coordinates. The two rescaled squared moduli
+$2|\alpha_\pm|^2/\Lambda$ have the gamma mixture of
+Section~\ref{sec:hard}. They can be coupled to
+$2n_\pm/\Lambda$ with differences tending to zero in
+$L^1$ exactly as in Lemma~\ref{lem:forced}. We need only
+this marginal coupling. On physical vectors the other
+harmonics must carry weighted number at least $|n_+-n_-|$,
+since it bounds the absolute angular momentum they can
+supply. Thus the ceiling requires in the limit
+\[
+                X_1+Y_1+2\sqrt{X_1Y_1-Z_1^2}\le4\pi .
+\]
+Indeed the rescaled sum of the two moduli squared is
+$X_1+Y_1$ and their rescaled absolute difference is twice
+the absolute planar angular momentum divided by $\Lambda$.
+This forces $|Z_1(0)|=2\pi$, in contradiction with the
+absolutely continuous angular law. The translation condition
+prevents an apparent two-angle equality case.
+
+\subsection{Finite phase lists can be handled}
+
+For a fixed list of $n$ distinct rotations, use an independent
+pair of doublets for each one. For the $i$th use harmonic $i$,
+$1\le i\le n$, and an otherwise unused fixed harmonic $k_i>n$.
+Use the one-history preparation for exact ticks, with radius
+$2\pi$ and angles in $[-\pi,\pi]$, undoing the $i$th rotation
+on this pair at preparation. The construction of
+Section~\ref{sec:longattain} applies with angular indices
+$(k_i l,-i l)$. The phase estimates use only fixed harmonics
+and angular indices of order $1/h$, and the limiting ceiling
+for this pair is $4\pi i$ by the sectorwise projections in
+Theorem~\ref{th:hard}. The inverse rotations preserve the
+ceiling and the translation constraint.
+
+The observer can select the correct pair at negligible
+leading price. Choose a further fixed harmonic $j$ such that
+the candidate angles $js_i$ are distinct modulo $\pi$.
+Only finitely many denominators of nonintegral rational
+differences $(s_i-s_l)/\pi$ need be avoided, so a sufficiently
+large prime suffices. At this harmonic take a real coherent
+displacement of magnitude $R$ in an initial axis, with a
+fixed phase $\xi$, and project onto zero angular momentum.
+Choose $\xi$ so that $\sin^2(\xi-js_i)$ are distinct, avoiding
+finitely many exceptional phases. Take $R\to\infty$ slowly,
+$R^2=o(\Lambda)$. The spectral projection adding a ceiling
+$o(1)$ in scaled units costs vanishing norm. To avoid relying
+on an unquantified property of this projection we give the
+calculation below.
+
+In the coherent notation of Section~\ref{sec:motion} let
+\[
+   \alpha_\omega=R e^{i\xi}(\cos\omega,\sin\omega),
+       \qquad \psi_R\ \propto\ \int|\alpha_\omega\rangle
+                                                   \,dH(\omega).
+\]
+The squared norm before normalization is
+$\int\exp[-R^2(1-\cos\omega)]dH(\omega)\asymp1/R$
+by the quadratic cosine bounds on $[-\pi,\pi]$. The same
+integral with factor $R^2\cos\omega$ gives the unnormalized
+number mean by the coherent matrix elements, so the normalized
+mean is at most $R^2$. Projection to number at most
+$R\sqrt\Lambda$ has the stated properties by Markov's inequality.
+
+Measure the dilation at this doublet. After the true rotation
+and any bounded log-area evolution, the observable
+$-D_j/(b_* L R^2)$ tends in probability to
+$2\sin^2(\xi-js_i)$, uniformly over marks. Indeed in the
+transported axes $D_j=D(Q_j,P_j)-\chi_j|P_j|^2$,
+$\chi_j/(b_*L)\to1$ and the rotation of axes over the
+window tends to zero. Its rescaled quadratic symbol at
+each rotated coherent center therefore has the claimed
+common limit, independently of $\omega$. Subtract the
+exact value of that symbol, common over $\omega$ also
+before taking limits. The norm of the centered operator
+on each coherent vector is $O(1/R)$, by shifting the
+oscillator variables to the vacuum and retaining linear
+and quadratic terms. Integrate the vector error and divide
+by the pre-normalization norm to get $O(R^{-1/2})$.
+The small spectral projection error changes probabilities
+by $o(1)$. This measurement commutes with all gains.
+Thus the correct pair can be selected with error $o(1)$.
+
+The tensor product uses a ceiling $2\pi n(n+1)+o(1)$,
+sufficient for any such list. If the angles are equally
+spaced, undo the first rotation and use only doublets $n,2n$
+with indices $(2l,-l)$. The rotation by $\pi/n$ acts
+trivially on this preparation, by the even first angular
+index and the full turn at the second harmonic. This gives
+the stated $4\pi n$ ceiling. These constructions use the
+actual finite set of phases, not just a weak limiting set.
+
+\subsection{An absolutely continuous component}
+
+A tail of high excitation cannot overcome an absolutely
+continuous error in the original angle. Assume only bounded
+scaled mean. Let $f(s)\,ds$ be a nonzero part of this kind
+on the circle of period $\pi$. Use a common gain-invariant
+measurement and call the conditional mean error $r_w(s)$.
+For every fixed real $t$,
+\[
+   \int f(s)r_w(s+2t/\Lambda)\,ds\longrightarrow0.
+\]
+Indeed the same holds at $t=0$ by assumption and
+translations are continuous in $L^1$. Pass to a subsequence
+with joint profile and spectral limits, and further so that
+the errors at all these shifts for rational $t$, including
+zero, tend to zero at almost every $s$ under $f(s)\,ds$.
+This uses countably many $L^1$ convergences.
+
+Fix such an $s$ and a rational $t$. For every fixed
+$k\ge q$, some pair of marks $k$ apart has both errors
+tending to zero, the first at rotation $s$ and the second
+at $s+2t/\Lambda$. Their preparations differ precisely
+by $U_w(t)$ of \eqref{eq:twist} before evolution. The
+comparison of Theorem~\ref{th:atomic}, using the coefficient
+$z/j$ of Lemma~\ref{lem:forced}, now gives
+\[
+       \mathbb E\exp\{ikU'(s)/4-itE-izU(s)\}=0 .
+\]
+The same common coupling works for all $s$ by rotation
+covariance and invariance of $S$ and of the high spectral
+label. By continuity extend from rational to real $t$.
+Fourier uniqueness in $t,z$ gives \eqref{eq:goodangle}
+conditional also on $E$. In particular choose a countably
+infinite set of distinct such $s$. Disintegrate over $E$
+and intersect the countably many full-measure sets.
+At almost every finite $E$ all those angles must be good
+for the same conditional profile law. At $E=0$ this is
+impossible since the slope is zero. At $E>0$ apply
+\eqref{eq:anglecount} with $C=E$, using \eqref{eq:arcspeed}.
+This contradiction proves the final assertion of
+Theorem~\ref{th:orient}. The bounded-mean argument here
+uses absolute continuity. We have not treated every singular
+phase law without a spectral ceiling.
