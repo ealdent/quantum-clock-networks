@@ -214,3 +214,166 @@ orbit. The maximum over those gains is at least the average.
 This also proves the fixed-positive-interval assertion at the start
 of Section~\ref{sec:early} by keeping $w$ fixed and using a small
 constant $\Delta$.
+
+\subsection{Proof of Theorem~\ref{thm:earlysharp}}
+
+\paragraph{Sampling the best frequencies.}
+Write $i_u(y)=i(e^uy)$ and $J_w(u)$ for $1/s$ times the sum of the
+$T$ largest $i_u(j/w)$ among $j\le N$. Then $J_w\to J$ uniformly
+and $J$ is continuous and bounded away from zero. Here are details
+to account for cutoffs and ties. The profiles are jointly continuous
+on the compactified half-line, with value zero at either end,
+and bounded by $C/(1+y^2)$ uniformly in $u$. This follows from
+\eqref{eq:earlyinformation} and the two integrals. For $\tau>0$
+the small and large ends therefore contribute arbitrarily little
+to the normalized sum and integral, uniformly in the selection.
+On a retained compact interval, partition into short cells and
+replace the values by constants. The capacity of a cell in units
+of $w$ tends to its length inside $(0,A)$, and the optimum for
+constant values fills cells in decreasing order of their values.
+Integer rounding at finitely many cells costs $o(1)$.
+The error from the approximation is at most the total retained
+length times the uniform oscillation, up to $o(1)$.
+This proves the assertion also for $\tau=\infty$.
+Equivalently, every threshold $\lambda\ge0$ gives the upper bound
+\[
+    \frac{T\lambda}{w}+
+      \frac1w\sum_{j\le N}(i_u(j/w)-\lambda)_+
+\]
+with equality at the $T$th largest value.
+For $\tau=0$ each fixed interior cell eventually contains more
+than $T$ addresses. The same approximation gives the supremum.
+A fixed interior cell suffices for strict positivity in all cases.
+
+\paragraph{A lower bound allowing quantum memory.}
+Take axis gains on the vacuum orbit. After a fixed rotation the
+doublet has covariance eigenvalues $e^{\xi_j},e^{-\xi_j}$ in
+each member. Choose normalized real positive wavefunctions in that
+basis. Differentiating the overlap, or the Gaussian itself, gives
+\[
+ \langle\psi_j,\partial_u\psi_j\rangle=0,\qquad
+ 4\|\partial_u\psi_j\|^2=(\partial_u\xi_j)^2=i_u(j/w).
+\]
+Purify the finite sequence of address choices as in
+Lemma~\ref{lem:adaptive}. Appending the requested vector to a
+sector $a$ increases the squared derivative norm by
+$\|a\|^2\|\partial_u\psi_j\|^2$. The cross term vanishes by
+orthogonality. Common isometries preserve the norm and all
+fresh tensor factors are differentiable. Thus the output
+purification $\Psi$ satisfies
+\begin{equation}\label{eq:earlyadaptive}
+        4\|\Psi'\|^2=\sum_{j\le N}\Pr_u(j\text{ used})\,i_u(j/w)
+                     \le s J_w(u).
+\end{equation}
+The inequality allows fractional expected visits, since each
+address can occur at most once.
+
+For a continuously differentiable real bump $g$ supported inside
+the window with $\int g^2=1$, put $q=g\Psi$. Realize the clipped
+answer as a bounded self-adjoint operator $X$ on the enlarged
+output space, adding a fixed isometry as needed. For a normal
+measurement this is the multiplication operator in a dilation
+of its outcome measure. Integration of the derivative of
+$\langle q,(X-u)q\rangle$ gives
+\[
+  1=2\Re\int\langle q',(X-u)q\rangle\,du .
+\]
+Consequently the risk $R(u)$ satisfies the scalar quantum
+van Trees inequality \cite[Sec.~VI.A]{GillMassar}
+\begin{equation}\label{eq:earlybayes}
+ \int g^2 R\,du\ \ge\
+ \frac{1}{4\int |g'|^2\,du+4\int g^2\|\Psi'\|^2\,du}.
+\end{equation}
+Only Cauchy--Schwarz and $\Re\langle\Psi,\Psi'\rangle=0$
+are needed. First let $w$ increase, then localize the bump at
+any desired label, approaching an endpoint from the interior.
+This proves the worst-mark bound.
+
+For the uniform mean, fix gains across the window as follows.
+At each $j$ draw $\log g_j$ uniformly on an interval of length
+$Ns^2$ centered at its axis value for $u=0$. The product law at
+each $u$ differs in total variation by $O(s^{-2})$ from using the
+axis choices at $u$ plus the same independent uniform offsets.
+This uses the derivative bound in the previous subsection.
+The risk difference is $o(1/s)$ by clipping. Given any fixed
+offset vector the comparison experiment differs from the smooth
+axis family by fixed squeezes, so \eqref{eq:earlyadaptive} and
+\eqref{eq:earlybayes} apply. Partition the window into finitely
+many subintervals. In each take an interior smooth bump nearly
+constant on the interval with squared supremum at most
+$(1+\epsilon)$ divided by the interval length. This bounds the
+unnormalized integral of risk on that subinterval from below by
+its length times the bump risk divided by $1+\epsilon$.
+Successive limits in $w$, mesh size and $\epsilon$ prove the mean
+bound. Randomizing the fixed gains gives a lower bound on their
+worst case.
+
+\paragraph{A finite list of scalar estimates.}
+Fix a small tolerance. By the cell argument above and compactness
+there is a finite list of designs. For each design the main
+addresses lie in a fixed compact subinterval of $(0,A)$ in $j/w$
+units. Reserve $o(s)$ distinct addresses in an interior band for
+a preliminary estimate, with the number reserved tending to
+infinity. Using slightly reduced cell capacities before rounding
+leaves room for this step. At $\tau=\infty$ use only $O(w)$ main
+addresses. At $\tau=0$ use the remaining visits in a single cell.
+All main designs have size comparable to $s$. Different unexecuted
+designs may share addresses.
+
+For a center $v$ fix the design nearly maximizing information there.
+Use the strictly positive weights
+\[
+ \alpha_j=\frac{d(je^v/w)}{1+\chi(je^v/w)^2},\qquad
+ m(z)=\frac1s\sum_{\rm design}\alpha_j\chi(je^z/w).
+\]
+Return the clipped inverse of $m$ at the observed weighted sum
+$s^{-1}\sum\alpha_j Z_j$. Both derivatives of $m$ through order
+two are uniformly bounded, and $-m'$ is uniformly positive on
+$[0,U]$. In the product reference, the noise about $m(u)$ is
+centered with variance $V(u)/s$, where
+$V(u)=s^{-1}\sum\alpha_j^2(1+\chi(je^u/w)^2)$. Its fourth
+moment is $O(s^{-2})$ by independence and \eqref{eq:earlylaw}.
+The inverse Taylor bound, with the observation first projected
+onto the range, gives mean squared error at most
+\[
+ \frac{V(u)}{s\,m'(u)^2}+O(s^{-3/2}).
+\]
+At $u=v$, $V(v)=-m'(v)$ equals the selected information divided
+by $s$. By uniform continuity this bound approximates $1/(sJ(u))$
+to the desired accuracy near $v$ and is $O(1/s)$ throughout.
+One may choose finitely many centers on a fine grid. Estimate $u$
+first by an unweighted inverse mean on the reserved addresses and
+use the nearest center to that answer. Under the reference this
+preliminary estimate is uniformly consistent, and the main data are
+independent of it. These facts give the asserted upper coefficient.
+For a fixed tolerance all constants here can depend on the compact
+band and the number of centers.
+
+\paragraph{Unknown, correlated input.}
+For any fixed schedule of the whole list, split a purification as
+$\psi=\psi_0+\psi_1$ by projecting all listed addresses, including
+the preliminary ones, onto their joint reference vacuum. Denote by
+$e$ the sum of their unweighted excesses. Then
+$\|\psi_1\|^2\le e/2$, and their total number expectation on
+$\psi_1$ is the original one. For each fixed main estimate the
+unnormalized squared error on $\psi_1$ is at most
+\begin{equation}\label{eq:earlytransfer}
+            C(\|\psi_1\|^2+e)/s .
+\end{equation}
+In fact apply \eqref{eq:weakmoment} to its normalization with
+coefficients $O(1/s)$, bounded $C_0$ and constant cutoff, then
+multiply back by $\|\psi_1\|^2$. The estimate only depends on a
+joint law of commuting dilations. Dropping the event selecting
+each main estimate and summing over the finite list proves the
+same order for the two-stage procedure. On $\psi_0$ the reference
+bound applies. The triangle inequality for the square root of the
+positive loss operator controls the cross term.
+
+For $p>0$ we have $e\le Cw^{-p}\sum j^p e_{H,j}$. At $\tau=0$
+and $p=0$ randomly permute the addresses within each cell before
+allocating its visits. Each inclusion probability in the list is
+$O(T/w)$ and the reference bounds hold for every permutation if
+the cells are sufficiently small. Thus the expected $e$ vanishes
+in this case as well. The argument holds after averaging over
+the mark, using Cauchy--Schwarz and only its mean occupation.
+Taking the tolerance to zero completes both upper bounds.

@@ -109,3 +109,48 @@ $jt\in[\epsilon,C]$ can be made an arbitrarily large fraction of
 the full reference information by taking $\epsilon$ small and $C$
 large. This statement concerns the order of limits in the measured
 band, even on a single exact orbit.
+
+\subsection{The best precision for a given number of visits}
+
+Allow unrestricted measurements and let $N/w\to A\in(0,\infty]$.
+Put $T\le N$ and assume $T\to\infty$, $T/w\to\tau\in[0,A]$,
+including the possibility $\tau=\infty$. Define
+\begin{equation}\label{eq:earlychoice}
+ \begin{array}{c|c|l}
+   &s& J(u)\\ \hline
+ \tau>0&w&
+ \displaystyle\sup_{0\le q\le1,\ \int_0^A q\le\tau}
+            \int_0^A q(y)i(ye^u)\,dy\\[4pt]
+ \tau=0&T&\displaystyle\sup_{0<y<A}i(ye^u).
+ \end{array}
+\end{equation}
+Here $q$ is a measurable fraction of addresses and $y=j/w$.
+For $\tau>0$ one fills the frequencies of highest information
+first. The apparent dependence of this rule on the answer $u$ is
+removed by using a vanishing fraction of the visits to choose
+among a finite list of designs.
+
+\begin{theorem}[Sharp precision on one field]\label{thm:earlysharp}
+Let $\mathcal R_{\max}$ and $\mathcal R_{\rm av}$ denote the minimax
+\emph{mean squared} errors of Theorem~\ref{thm:early} for the worst
+mark and for a uniform mark. If $p>0$ or $E=0$, then
+\begin{equation}\label{eq:earlysharp}
+ s\mathcal R_{\max}\longrightarrow\max_{[0,U]}1/J(u),\qquad
+ s\mathcal R_{\rm av}\longrightarrow \frac1U\int_0^U\frac{du}{J(u)} .
+\end{equation}
+If $\tau=0$ both conclusions hold also for $p=0$ and fixed finite $E$.
+\end{theorem}
+
+When both $N/w$ and $T/w$ diverge, $J(u)=e^{-u}I_*$ with
+\[
+        I_*=\int_0^\infty i(x)\,dx\simeq 0.29054451 .
+\]
+The decimal is numerical quadrature. The exact constant is defined
+by the integral. The reference root mean squared log error at area
+$t$ is then $\sqrt{t/I_*}\simeq1.8552\sqrt t$ to leading order
+in the local minimax sense. At finite excitation energy ($p=1$),
+even correlations between all the harmonics do not change this
+constant under the stated budget. At $p=0$, sparse random visits
+make the chance of hitting an excitation small. When a positive
+fraction of the informative modes is used, this last argument
+no longer applies.

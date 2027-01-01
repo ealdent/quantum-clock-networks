@@ -45,6 +45,8 @@ For finite resources let $k_0$ be the bandwidth in (17.6), determined by the fou
 
 Section 24 and Appendix L take a single observation of the field as the area approaches zero. With transported Hankel occupation bounded by $E$, raw momentum and unknown independent reciprocal gains, use $t=e^u/w$ on a fixed log window. For $n=\min(N,\lfloor w\rfloor)$, $b=\min(n,T)$ and $\ell=1+\log(w/n)$ the worst or uniform mean squared error in $u$ has order $\min(1,\ell^2/b+w\ell^2/(\mathcal B\min(R,b)))$. Omit the heat term for an unrestricted reader. Thus $\Theta(w)$ harmonics on one slice suffice for RMS log error of order $1/\sqrt w$. They must be accessible as the scale moves.
 
+Theorem 45 gives sharp constants when $p>0$ or $E=0$ for all limits of $T/w$ with $N/w$ bounded away from zero and converging, including infinity. It also covers $p=0$ at sparse access $T/w\to0$. In the limit $T/w,N/w\to\infty$ the integrated information is numerically $0.29054451$ and the local minimax RMS log error is asymptotic to $1.8552\sqrt t$ (rounded coefficient).
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -57,6 +59,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 
 | Part | Formal entry points under [ModularTime](formal/ModularTime/) | Boundary |
 | --- | --- | --- |
+| Precision on one field | AreaEarlyMesh, AreaEarlyRiemann, AreaEarlyBand, AreaEarlyBayes, AreaEarlyPrior, AreaEarlySelection, AreaEarlyFit | Integral limits, Hilbert space risk bound, adaptive threshold given speed updates, fit and occupation transfer. |
 | Single field | AreaEarlyKernel through AreaEarlyInformation | Integral bounds, differentiations, exact limiting constants, positivity and scaling. Assumes the classical Nicholson identity for the physical power. |
 | Preparation | AreaGeometry, AreaAmbiguity, AreaDynamics, AreaBare | The direct WKB proof takes physical moment equations as input. |
 | Sampling | AreaDesign, AreaUpper, AreaConverse, AreaAdaptive | Assumes the indicated Born probabilities, projection bounds and purified updates. |
