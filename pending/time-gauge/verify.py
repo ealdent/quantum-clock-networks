@@ -9885,6 +9885,21 @@ EXPECTED = {
     "gravity/GowdyVolumeUVDensityBase.lean": 3,
     "gravity/GowdyVolumeUVDensity.lean": 1,
     "gravity/GowdyVolumeUVSpeed.lean": 7,
+    "gravity/GowdyVolumeUVFirstBase.lean": 7,
+    "gravity/GowdyVolumeUVFirstScale.lean": 5,
+    "gravity/GowdyVolumeUVFirst.lean": 8,
+    "gravity/GowdyVolumeUVRiemannBase.lean": 3,
+    "gravity/GowdyVolumeUVRiemannTail.lean": 3,
+    "gravity/GowdyVolumeUVRiemann.lean": 2,
+    "gravity/GowdyVolumeUVProfile.lean": 7,
+    "gravity/GowdyVolumeUVParseval.lean": 6,
+    "gravity/GowdyVolumeUVSurvive.lean": 4,
+    "gravity/GowdyVolumeUVCuspBase.lean": 6,
+    "gravity/GowdyVolumeUVCuspMesh.lean": 5,
+    "gravity/GowdyVolumeUVCuspDistance.lean": 6,
+    "gravity/GowdyVolumeUVCuspOverlap.lean": 7,
+    "gravity/GowdyVolumeUVInterpolate.lean": 3,
+    "gravity/GowdyVolumeUVCusp.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -19629,6 +19644,19 @@ IMPORTS = {
     "gravity/GowdyVolumeUVDensityBase.lean": ("gravity/GowdyVolumeUVCdf.lean", "gravity/GowdyVolumeTraceDerivative.lean"),
     "gravity/GowdyVolumeUVDensity.lean": ("gravity/GowdyVolumeUVDensityBase.lean", "gravity/GowdyVolumeUVReverseBand.lean"),
     "gravity/GowdyVolumeUVSpeed.lean": ("gravity/GowdyVolumeUVSpeedLimit.lean", "gravity/GowdyVolumeUVDensity.lean"),
+    "gravity/GowdyVolumeUVFirstBase.lean": ("gravity/GowdyVolumeUVShortLow.lean", "gravity/GowdyVolumePhaseBase.lean"),
+    "gravity/GowdyVolumeUVFirstScale.lean": ("gravity/GowdyVolumeUVFirstBase.lean",),
+    "gravity/GowdyVolumeUVFirst.lean": ("gravity/GowdyVolumeUVFirstScale.lean",),
+    "gravity/GowdyVolumeUVRiemannTail.lean": ("gravity/GowdyVolumeUVRiemannBase.lean",),
+    "gravity/GowdyVolumeUVRiemann.lean": ("gravity/GowdyVolumeUVRiemannTail.lean",),
+    "gravity/GowdyVolumeUVProfile.lean": ("gravity/GowdyVolumeUVFirst.lean", "gravity/GowdyVolumeUVRiemann.lean", "gravity/GowdyVolumeUVOdeBase.lean", "gravity/GowdyVolumeUVPhaseBound.lean"),
+    "gravity/GowdyVolumeUVParseval.lean": ("gravity/GowdyVolumeUVFirst.lean", "gravity/GowdyVolumeAccelBox.lean", "gravity/GowdyArealEnergyBase.lean"),
+    "gravity/GowdyVolumeUVCuspBase.lean": ("gravity/GowdyVolumeUVReverseStart.lean", "gravity/GowdyVolumeUVProfile.lean", "gravity/GowdyVolumeUVParseval.lean", "gravity/GowdyVolumeUVSurvive.lean"),
+    "gravity/GowdyVolumeUVCuspMesh.lean": ("gravity/GowdyVolumeUVCuspBase.lean",),
+    "gravity/GowdyVolumeUVCuspDistance.lean": ("gravity/GowdyVolumeUVCuspMesh.lean",),
+    "gravity/GowdyVolumeUVCuspOverlap.lean": ("gravity/GowdyVolumeUVCuspDistance.lean", "gravity/GowdyVolumeUVLog.lean"),
+    "gravity/GowdyVolumeUVInterpolate.lean": ("gravity/GowdyVolumeUVLog.lean",),
+    "gravity/GowdyVolumeUVCusp.lean": ("gravity/GowdyVolumeUVCuspOverlap.lean", "gravity/GowdyVolumeUVInterpolate.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
