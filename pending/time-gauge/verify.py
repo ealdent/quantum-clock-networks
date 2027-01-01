@@ -9597,6 +9597,13 @@ EXPECTED = {
     "gravity/GowdyVolumeStrongFixed.lean": 2,
     "gravity/GowdyVolumeStrongArrival.lean": 4,
     "gravity/GowdyVolumeStrong.lean": 2,
+    "gravity/GowdyVolumeSequenceBase.lean": 18,
+    "gravity/GowdyVolumeSequenceError.lean": 4,
+    "gravity/GowdyVolumeSequenceOne.lean": 4,
+    "gravity/GowdyVolumeSequenceLimit.lean": 4,
+    "gravity/GowdyVolumeSequencePredict.lean": 4,
+    "gravity/GowdyVolumeSequenceOverlap.lean": 6,
+    "gravity/GowdyVolumeSequence.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -19056,6 +19063,13 @@ IMPORTS = {
     "gravity/GowdyVolumeStrongFixed.lean": ("gravity/GowdyVolumeStrongBudget.lean",),
     "gravity/GowdyVolumeStrongArrival.lean": ("gravity/GowdyVolumeStrongTracks.lean", "gravity/GowdyVolumeCrossing.lean", "gravity/GowdyVolumeConcentrationCalibration.lean"),
     "gravity/GowdyVolumeStrong.lean": ("gravity/GowdyVolumeStrongFixed.lean", "gravity/GowdyVolumeStrongArrival.lean"),
+    "gravity/GowdyVolumeSequenceBase.lean": ("gravity/GowdyVolumeStrongArrival.lean",),
+    "gravity/GowdyVolumeSequenceError.lean": ("gravity/GowdyVolumeSequenceBase.lean",),
+    "gravity/GowdyVolumeSequenceOne.lean": ("gravity/GowdyVolumeSequenceError.lean",),
+    "gravity/GowdyVolumeSequenceLimit.lean": ("gravity/GowdyVolumeSequenceOne.lean",),
+    "gravity/GowdyVolumeSequencePredict.lean": ("gravity/GowdyVolumeSequenceLimit.lean",),
+    "gravity/GowdyVolumeSequenceOverlap.lean": ("gravity/GowdyVolumeSequencePredict.lean",),
+    "gravity/GowdyVolumeSequence.lean": ("gravity/GowdyVolumeSequenceOverlap.lean", "gravity/GowdyVolumeStrong.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

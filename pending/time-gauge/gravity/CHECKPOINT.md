@@ -144,9 +144,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [General incoming packets](GowdyVolumeStrong.md) converge in norm to a product with an explicitly translated envelope in both spatial limits. The result covers arbitrary fixed scalar $L^2$ envelopes. The inverse calibration governs the area distribution measured at a volume reading.
 
+[Sequential clock tests](GowdyVolumeSequence.md) have a joint limit. All finite sharp log-volume histories on the indicated carrier sector reduce to a single random initial volume plus the calibrated displacement. Disjoint histories have vanishing complex overlap.
+
 ## Where to resume
 
-Check sequential measurements, including order dependence, and test whether the two chart limits differ. Quantify convexity in joint refinements and characterize the volume generator locally.
+Identify the intrinsic generator and velocity of the volume clock. Test persistence of chart dependence, compare radiation preparations and quantify what remains after scalar subtraction.
 
 ## Other results saved at `c963265a`
 
@@ -156,4 +158,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,377 registered Lean modules and 8,369 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,384 registered Lean modules and 8,412 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
