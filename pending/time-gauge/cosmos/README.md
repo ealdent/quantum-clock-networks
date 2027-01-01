@@ -94,6 +94,8 @@ The last point can also be read as a warning. If only few histories keep all the
 
 > **States that obey all equations, if the places do not act on each other.** Let the equation of each place depend only on one heavy variable of this place. Then products of solutions, with any amplitudes that can also entangle the places, obey the equations of all places at once, and there are such states for every start ([Placestates](Placestates.lean) `product_state`, `exists_states`). For plane waves everything can be estimated. The answer along the history is not zero, and the error is at most $C/\sqrt K$ times *this answer*, with the age $\int N_x\,ds$ at each place (`places_example`, `two_places`).
 
+> **When the error is small against the answer.** Let the states be bounded near the history, by a number that does not depend on $K$. Let them be one quick wave near the start of the history, with the slope and the bend of the packet and with a content that is not small. Then the answer is not zero, and the error is at most $C/\sqrt K$ times this answer along the whole history. This holds for any metric, any lapse and one equation for each of finitely many places that act on each other ([Contained](Contained.lean) `contained`, `contained_places`). Only the start has to be checked, and the equation does the rest.
+
 **What the error is compared with.** The bound contains the neighbours of the answer and the weight of the state near the history. If the state contains the history, they are about as large as the answer, and the relative error is of the order $1/\sqrt K$ (`usual_time_part`). If it does not, the answer is almost zero, and the theorem is true and says nothing. The square of the answer is not a probability. It can only be compared with other answers of the same state.
 
 **What is put in by hand.** The packet turns with the classical action of gravity. So the parameter $s$ of the history is put in with the packet, as the marks of the clock are in the method of Page and Wootters. What is derived is that the content changes with it by Schrödinger's equation. That a body at rest has the energy $N_x$ times its own energy comes from relativity. And the content does not act back on the history in this order of $1/K$.
@@ -110,7 +112,13 @@ and three rules for the momentum. $R$ is the curvature of space and $E$ the ener
 
 DeWitt's metric is written out and put into the theorem ([Placegravity](Placegravity.lean) `six_form`, `place_fine`, `place_ham`). It is negative in the direction of the size and positive in directions of the shape (`two_signs`). For a space that is the same in all directions, the rule is Friedmann's equation (`friedmann`).
 
-On finitely many places the curvature has to be made from differences between neighbours, and there are many ways to do it. The theorem holds for each of them, because $R$ can be any smooth function of the metrics at all places. So it does not use that $R$ is a curvature.
+On finitely many places the curvature has to be made from differences between neighbours, and there are many ways to do it. The theorem holds for each of them, because $R$ can be any smooth function of the metrics at all places. So it does not use that $R$ is a curvature. One way is written out in full ([Latticegravity](Latticegravity.lean)). The Christoffel symbols, the curvature and the momentum rules are made from differences between the two neighbours in each direction. They obey all conditions of the theorem (`curv_smooth`, `laws_smooth`). For a smooth metric on space they become the curvature and the momentum rules of general relativity when the distance between the places goes to zero (`curv_limit`, `push_limit`). This is a limit of the equations, not of the theorem on time.
+
+**Places that act on each other.** With this curvature each place pulls on its neighbours. Then a rule that is true at one moment need not stay true, because space is cut into places. So is there any history on which all rules stay true?
+
+> **Yes: a space that is the same at all places.** It can stretch along its three axes by any solution of the equations for one place. The forces between the places then add up to zero, and the rules of all places are true at every moment ([Evenspace](Evenspace.lean) `even_moves`, `even_rule`, [Allrules](Allrules.lean) `stretch_moves`, `stays`). Every state that obeys all equations of the lattice contains time along such a history, and bodies at rest get older by the time of relativity (`stretch_time`). Examples are Kasner's universe, which stretches at three different rates, and a universe that grows at a constant rate because of a cosmological constant (`kasner`, `growing`).
+
+In these examples all bodies get older at the same pace. If the lapse is different at different places, space bends, and for this lattice it is not shown that the rules stay true.
 
 ## Three remarks
 
@@ -272,6 +280,10 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Placestates.lean](Placestates.lean) | States that obey the equations of all places, and an example in which the error is small against the answer. Sixty-four reports |
 | [Placegravity.lean](Placegravity.lean) | The equations of gravity at finitely many places, with DeWitt's metric. Fifty reports |
 | [Gravitytime.lean](Gravitytime.lean) | Time in every state that obeys the equations of gravity at every place. Eight reports |
+| [Latticegravity.lean](Latticegravity.lean) | The curvature and the momentum rules made from differences between neighbours, and their limit. Fifty-seven reports |
+| [Evenspace.lean](Evenspace.lean) | A space that is the same at all places is a history of gravity on such a lattice. Twenty-three reports |
+| [Allrules.lean](Allrules.lean) | Universes that stretch unevenly, with all rules true at all times, and the theorem on time for them. Twenty-two reports |
+| [Contained.lean](Contained.lean) | States that contain a history, with an error that is small against the answer. Forty-nine reports |
 | [packets.py](packets.py) | The answers along many histories, computed for random states with two to four heavy variables. Floating point |
 | [gravity.py](gravity.py) | The waves of gravity and the uneven space, computed and compared with Einstein's equations. Floating point |
 | [onestory.py](onestory.py) | A clock and a body in such a state, computed and compared with one history. Floating point |
