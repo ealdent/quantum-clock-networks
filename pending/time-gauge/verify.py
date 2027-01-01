@@ -9236,6 +9236,20 @@ EXPECTED = {
     "gravity/GowdyVolumeCrossingCovariant.lean": 4,
     "gravity/GowdyVolumeCrossingSwitch.lean": 7,
     "gravity/GowdyVolumeCrossing.lean": 5,
+    "gravity/GowdyVolumeTraceBase.lean": 16,
+    "gravity/GowdyVolumeTraceScalar.lean": 1,
+    "gravity/GowdyVolumeTraceAE.lean": 4,
+    "gravity/GowdyVolumeTraceDerivative.lean": 9,
+    "gravity/GowdyVolumeCurrentBase.lean": 3,
+    "gravity/GowdyVolumeCurrentRate.lean": 4,
+    "gravity/GowdyVolumeCurrentContinuous.lean": 7,
+    "gravity/GowdyVolumeCurrentInterval.lean": 3,
+    "gravity/GowdyVolumeCurrentDensity.lean": 6,
+    "gravity/GowdyVolumeCurrentCore.lean": 10,
+    "gravity/GowdyVolumeCurrent.lean": 3,
+    "gravity/GowdyVolumeTraceNorm.lean": 5,
+    "gravity/GowdyVolumeTraceOperator.lean": 10,
+    "gravity/GowdyVolumeTrace.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -18337,6 +18351,20 @@ IMPORTS = {
     "gravity/GowdyVolumeCrossingCovariant.lean": ("gravity/GowdyVolumeCrossingEffects.lean",),
     "gravity/GowdyVolumeCrossingSwitch.lean": ("gravity/GowdyVolumeCrossingCovariant.lean", "gravity/GowdyHistoryQuotient.lean"),
     "gravity/GowdyVolumeCrossing.lean": ("gravity/GowdyVolumeCrossingSwitch.lean",),
+    "gravity/GowdyVolumeTraceBase.lean": ("gravity/GowdyArealFourier.lean", "gravity/GowdyArealWindow.lean"),
+    "gravity/GowdyVolumeTraceScalar.lean": ("gravity/GowdyArealFourier.lean",),
+    "gravity/GowdyVolumeTraceAE.lean": ("gravity/GowdyVolumeTraceBase.lean", "gravity/GowdyVolumeTraceScalar.lean"),
+    "gravity/GowdyVolumeTraceDerivative.lean": ("gravity/GowdyVolumeTraceAE.lean",),
+    "gravity/GowdyVolumeCurrentBase.lean": ("gravity/GowdyVolumeFlowGenerator.lean", "gravity/GowdyVolumeTraceDerivative.lean"),
+    "gravity/GowdyVolumeCurrentRate.lean": ("gravity/GowdyVolumeCurrentBase.lean",),
+    "gravity/GowdyVolumeCurrentContinuous.lean": ("gravity/GowdyVolumeCurrentRate.lean",),
+    "gravity/GowdyVolumeCurrentInterval.lean": ("gravity/GowdyVolumeCurrentContinuous.lean",),
+    "gravity/GowdyVolumeCurrentDensity.lean": ("gravity/GowdyVolumeCurrentInterval.lean", "gravity/GowdyVolumeCrossing.lean"),
+    "gravity/GowdyVolumeCurrentCore.lean": ("gravity/GowdyVolumeCurrentContinuous.lean",),
+    "gravity/GowdyVolumeCurrent.lean": ("gravity/GowdyVolumeCurrentDensity.lean", "gravity/GowdyVolumeCurrentCore.lean"),
+    "gravity/GowdyVolumeTraceNorm.lean": ("gravity/GowdyVolumeTraceDerivative.lean",),
+    "gravity/GowdyVolumeTraceOperator.lean": ("gravity/GowdyVolumeTraceNorm.lean",),
+    "gravity/GowdyVolumeTrace.lean": ("gravity/GowdyVolumeTraceOperator.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

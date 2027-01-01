@@ -120,9 +120,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [The crossing measurement](GowdyVolumeCrossing.md) changes between the two physical history spaces. The probability of crossing volume $c$ by area $b$ equals the probability of being above $c$ at $b$, in log variables. Each separate orientation has a projection defect of at least $1/\pi^2$ on a suitable state at every threshold.
 
+[The local current](GowdyVolumeCurrent.md) gives the crossing density as the sum of drift and wave contributions on a dense linear domain. All states have absolutely continuous crossing laws, including states of one orientation.
+
 ## Where to resume
 
-Test the wave assumptions and their refinement on a concrete regulator. Derive the local current and the volume-time equations in an area representation. Full quantum constraints and slicing independence remain open.
+Check the local volume-time equations and use the flux to test clock readings under wave refinement. Full quantum constraints and slicing independence remain open.
 
 ## Other results saved at `c963265a`
 
@@ -132,4 +134,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,016 registered Lean modules and 6,131 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,030 registered Lean modules and 6,214 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
