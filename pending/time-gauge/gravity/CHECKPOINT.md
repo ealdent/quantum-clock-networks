@@ -150,9 +150,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [The exact velocity law](GowdyVolumeVelocity.md) identifies the displacement as the time integral of a bounded projection times $4/3$. A single area threshold distinguishes any two volume readings in every nonzero solution, with no moment hypothesis.
 
+[Sustained maximal speed](GowdyVolumeRigid.md) is impossible in the moving two-field rotor after any admissible scalar subtraction, even one that creates a kernel at every area. The finite ground energy is strictly concave as a function of squared area.
+
 ## Where to resume
 
-Test speed saturation at maximal energy subtraction, chart dependence in large spatial lattices, and how radiation and clock stay correlated under simultaneous refinement.
+Test which chart distinctions and radiation correlations survive scalar subtraction in large spatial lattices and under simultaneous refinement.
 
 ## Other results saved at `c963265a`
 
@@ -162,4 +164,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,436 registered Lean modules and 8,664 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,454 registered Lean modules and 8,731 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
