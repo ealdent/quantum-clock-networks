@@ -862,6 +862,19 @@ EXPECTED = {
     "light/Sizedial.lean": 5,
     "light/Sizelife.lean": 12,
     "light/Sizeclock.lean": 18,
+    "light/Zerosum.lean": 9,
+    "light/Cells.lean": 13,
+    "light/Cellrest.lean": 16,
+    "light/Goodcuts.lean": 7,
+    "light/Cutpoints.lean": 13,
+    "light/Cellcourse.lean": 10,
+    "light/Norepeat.lean": 6,
+    "light/Newround.lean": 6,
+    "light/Twohands.lean": 8,
+    "light/Markrounds.lean": 4,
+    "light/Handclock.lean": 2,
+    "light/Strongcells.lean": 5,
+    "light/Roundcount.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1617,6 +1630,19 @@ IMPORTS = {
     "light/Sizedial.lean": ("light/Wavedial.lean", "light/Anystrength.lean"),
     "light/Sizelife.lean": ("light/Sizedial.lean", "light/Exactmarks.lean"),
     "light/Sizeclock.lean": ("light/Sizelife.lean",),
+    "light/Zerosum.lean": ("light/Exactmarks.lean", "light/Zeroenergy.lean"),
+    "light/Cells.lean": ("light/Wavedial.lean", "light/Asklight.lean"),
+    "light/Cellrest.lean": ("light/Cells.lean",),
+    "light/Goodcuts.lean": ("light/Cellrest.lean",),
+    "light/Cutpoints.lean": ("light/Goodcuts.lean",),
+    "light/Cellcourse.lean": ("light/Cutpoints.lean", "light/Coursetime.lean", "light/Lawstands.lean"),
+    "light/Norepeat.lean": ("light/Mustturn.lean", "light/Coursetime.lean", "light/Lawmoves.lean", "light/Sharpstates.lean"),
+    "light/Newround.lean": ("light/Norepeat.lean",),
+    "light/Twohands.lean": ("light/Cellcourse.lean", "light/Newround.lean"),
+    "light/Markrounds.lean": ("light/Twohands.lean",),
+    "light/Handclock.lean": ("light/Markrounds.lean",),
+    "light/Strongcells.lean": ("light/Handclock.lean", "light/Weaklight.lean"),
+    "light/Roundcount.lean": ("light/Strongcells.lean", "light/Zerosum.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1631,7 +1657,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
-          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py",
+          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py", "light/rounds.py",
           "holes/lifetimes.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"

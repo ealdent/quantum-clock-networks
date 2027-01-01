@@ -360,11 +360,31 @@ The error falls like $1/N$. Six marks are too few. The change is the difference 
 
 **What these marks do not show.**
 
-- **Only the time within one round.** After $2J$ marks the same answers begin again. So $\psi$ is a movement that comes back to itself after each round, up to its phase and the error. The marks cannot tell one round from the next. A change that takes many rounds cannot be seen with one wave.
+- **Only the time within one round.** After $2J$ marks the same answers begin again. So $\psi$ is a movement that comes back to itself after each round, up to its phase and the error. The marks cannot tell one round from the next. A change that takes many rounds of every wave cannot be seen. If a second, slower wave acts on the matter too, it tells the rounds of the first one apart, as shown below.
 - **The question is made for the energy.** The $2J$ numbers lie around $E/f$. Nothing in the universe puts this question. Other questions have exclusive answers too and tell no time. If one asks for the number of quanta, each answer leaves the atom of the example up or down, and no law of motion joins the answers.
 - **No direction.** The marks are in the order in which the wave passes them. In the other order the same answers fit a law in which the energy of the matter and its interaction have the opposite sign.
 - **The answers agree with the given law and do not fix it.** One course of states fits more than one law if the law may be any function of the time. What the state fixes, if the form of the law is known, is in the theorem before this section.
 - **One answer.** Asking gives one mark. The marks are not events that follow each other in the state.
+
+**In a closed universe with the energy zero.** The clock works the same way there. Let the universe have a size whose energy is negative, $-2m$ on its level $m$, one wave of light and matter, and let the whole energy be zero. Ask for the size. At every size that can be found, light and matter have one exact energy, and the theorem above holds for them with the same $Q$ ([Zerosum](Zerosum.lean) `every_size`). There are such universes in which the matter changes, for every error one allows (`universe_clock`, `atom_universe`). In these examples the size has one sharp level and acts on nothing.
+
+**Two waves at once.** Let a slow wave have the frequency $f$ and a fast one $q f$, with a whole number $q$, and let both act on the same quantity of the matter. Divide the numbers of quanta of each wave into blocks of $2J$ neighbouring numbers. An answer now names a block and a mark for each of the two waves. All these answers exclude each other, and nearly nothing is left out ([Cells](Cells.lean) `exclusive`, `strangers`).
+
+> **Two waves together tell one time, and the slow one counts the rounds of the fast one.** Let the matter have finitely many levels, and let no state be left alone both by its energy and by the quantity that acts on the waves. Then for every error $\delta$ there are states with one exact energy of which the following holds. The answers belong to histories. In one history the slow wave goes on by one mark and the fast one by $q$ marks at each step. Along each history the states of the matter are the moments of one solution of Schrödinger's equation with two classical waves. The sum of the squares of all errors, over all answers, is at most $\delta$. Compare two answers of one history in which the fast wave shows the same mark and has made $r$ rounds in between, with $0<r<q$. Summed over all answers, the states of the matter differ by at least a fixed $y>0$, which does not depend on $\delta$ ([Roundcount](Roundcount.lean) `round_clock`). The same holds in closed universes with the energy zero (`round_universe`), and for an atom with two levels (`round_atom`).
+
+So the matter at the same mark of the fast wave is in different states in different rounds, and the unchanging state knows which round it is. Three limits belong to this. The time still ends after one round of the slow wave, and the slow wave alone would show the same stretch of it. What is new is that two waves which both act on the matter are asked at once, with answers that exclude each other, and agree on one time. The two frequencies have to have a whole number as their ratio. And the error is small in the mean over all answers and not at each single one. For every two blocks there are $2J$ histories, one for each mark that the fast wave can show at the first mark of the slow one.
+
+The script computes one exact state for an atom with two levels ([rounds.py](rounds.py)). The error is the root of the mean of the squares over all answers.
+
+| Energy | Strength of a quantum | $q$ | Marks | Error | Difference between the rounds |
+|---|---|---|---|---|---|
+| 240 | 0.05 | 2 | 8 | 0.56 | 0.44 |
+| 240 | 0.05 | 2 | 16 | 0.39 | 0.41 |
+| 240 | 0.05 | 2 | 32 | 0.34 | 0.39 |
+| 490 | 0.035 | 2 | 32 | 0.33 | 0.37 |
+| 240 | 0.05 | 3 | 24 | 0.31 | 0.74 |
+
+At these sizes the error is still about as large as the effect. It falls slowly, because something is lost at the edges of every block. That it can be made as small as one likes is what the theorem says. The table does not show it.
 
 States of a wave with a sharp phase on finitely many numbers of quanta are known from Pegg and Barnett. That an exact energy and a clock that is asked give Schrödinger's equation is the idea of Page and Wootters. The picture of a driven atom in the phase of the wave is from Shirley, Białynicki-Birula and Guérin and others. Added here are the bound at every single mark for all solutions, with the clock acting on the matter, the change, and the proof in Lean.
 
@@ -924,6 +944,19 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Sizedial](Sizedial.lean) | Exclusive marks of the size of a closed universe, and the size in each of them. Five machine-checked statements |
 | [Sizelife](Sizelife.lean) | The equation of general relativity without time, and the story of the matter that the size tells in every solution. Twelve machine-checked statements |
 | [Sizeclock](Sizeclock.lean) | There are such universes of every largest size, and the matter changes within one life. Eighteen machine-checked statements |
+| [Zerosum](Zerosum.lean) | The marks of one wave tell a time of the matter at every size of a closed universe with the energy zero. Nine machine-checked statements |
+| [Cells](Cells.lean) | Exclusive marks for several waves on blocks of neighbouring numbers of quanta. Thirteen machine-checked statements |
+| [Cellrest](Cellrest.lean) | How much light differs from a classical wave on one block. Sixteen machine-checked statements |
+| [Goodcuts](Goodcuts.lean) | What is lost at the edges of all blocks together. Seven machine-checked statements |
+| [Cutpoints](Cutpoints.lean) | For every state the blocks can be cut where little is lost. Thirteen machine-checked statements |
+| [Cellcourse](Cellcourse.lean) | The marks of several waves on a block belong to histories that follow Schrödinger's equation. Ten machine-checked statements |
+| [Norepeat](Norepeat.lean) | If the force on the matter is another one later, its states do not come back. Six machine-checked statements |
+| [Newround](Newround.lean) | In a slow and a fast classical wave the matter differs from round to round of the fast one. Six machine-checked statements |
+| [Twohands](Twohands.lean) | The histories of a slow and a fast wave, and the chances along them. Eight machine-checked statements |
+| [Markrounds](Markrounds.lean) | The marks see the difference between the rounds. Four machine-checked statements |
+| [Handclock](Handclock.lean) | What the two waves show, in one statement, for every state whose blocks are good. Two machine-checked statements |
+| [Strongcells](Strongcells.lean) | Most answers belong to light with a strength between fixed bounds. Five machine-checked statements |
+| [Roundcount](Roundcount.lean) | There are unchanging states in which a slow wave counts the rounds of a fast one. Eight machine-checked statements |
 | [Softly](Softly.lean) | A state is divided by the positions of hands, with weights that rise and fall step by step. Seventeen machine-checked statements |
 | [Fewquanta](Fewquanta.lean) | How many quanta are enough for matter to obey Schrödinger's equation with a moving classical wave, in numbers, and why no finite number makes it exact. Seventeen machine-checked statements |
 | [Warmtime](Warmtime.lean) | Matter in ordinary equilibrium changes in strong light also if only the waves have positions, if none of its quantities is conserved. Eleven machine-checked statements |
