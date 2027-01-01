@@ -138,9 +138,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [The maximal scalar subtraction](GowdyVolumeCompared.md) changes the critical clock law by a strictly increasing displacement. [Concentration](GowdyVolumeConcentration.md) gives an explicit two-field refinement with a pure limiting phase, global recalibration and an inverse Lipschitz bound for both prescriptions. The carrier and the physical scale diverge.
 
+[Changing coordinates before quantization](GowdyVolumeMoving.md) removes the linear momentum term directly in the ADM one-form. The resulting two-field regulator has globally strictly convex mean log volume under the stated packet hypotheses. A single threshold distinguishes the two regulators with the same input at unit launch area.
+
 ## Where to resume
 
-Compare spatial sizes at fixed field grid, and compare discretization before and after shifting the field coordinate by log area. Test pure-phase convergence for arbitrary incoming packets. Identify the local domain of the generator in volume time.
+Take the spatial limit at fixed field grid and test whether chart dependence persists. Test pure-phase convergence for arbitrary incoming packets. Identify the local domain of the generator in volume time.
 
 ## Other results saved at `c963265a`
 
@@ -150,4 +152,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,307 registered Lean modules and 7,970 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,332 registered Lean modules and 8,153 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
