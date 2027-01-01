@@ -52,8 +52,8 @@ theorem cross {i j : ι} (hij : i ≠ j) (v : H) :
       exact (real_inner_le_norm _ _).trans
         (mul_le_mul (A.created_bound i _) (A.created_bound j _) (norm_nonneg _) (norm_nonneg _))
 
-theorem created_sum (s : Finset ι) (w : ι → ℝ) (v : H)
-    (hw : ∀ i ∈ s, 0 ≤ w i) (hv : ‖v‖ = 1) :
+theorem created_sum_le (s : Finset ι) (w : ι → ℝ) (v : H)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (hv : ‖v‖ ≤ 1) :
     ‖∑ i ∈ s, w i • A.created i v‖ ^ 2 ≤
     (∑ i ∈ s, w i ^ 2) + (∑ i ∈ s, w i * ‖A.Q i v‖)^2 := by
   classical
@@ -72,7 +72,7 @@ theorem created_sum (s : Finset ι) (w : ι → ℝ) (v : H)
       · subst j
         rw [if_pos rfl, real_inner_self_eq_norm_sq]
         have hc : ‖A.created i v‖ ^ 2 ≤ 1 := by
-          nlinarith only [(A.created_bound i v).trans_eq hv, norm_nonneg (A.created i v)]
+          nlinarith only [(A.created_bound i v).trans hv, norm_nonneg (A.created i v)]
         calc
           _ ≤ w i * (w i * 1) := by gcongr
           _ ≤ _ := by nlinarith only [sq_nonneg (w i * ‖A.Q i v‖)]
@@ -95,8 +95,8 @@ theorem created_sum (s : Finset ι) (w : ι → ℝ) (v : H)
 
 /-- A second-moment inequality about the product-reference prediction. It
 continues to hold if different blocks are entangled, including across trials. -/
-theorem fluctuation (s : Finset ι) (w : ι → ℝ) (v : H)
-    (hw : ∀ i ∈ s, 0 ≤ w i) (hv : ‖v‖ = 1) :
+theorem fluctuation_le (s : Finset ι) (w : ι → ℝ) (v : H)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (hv : ‖v‖ ≤ 1) :
     ‖∑ i ∈ s, w i • A.B i v‖ ^ 2 ≤
     2*(∑ i ∈ s, w i ^ 2) + 4*(∑ i ∈ s, w i * ‖A.Q i v‖)^2 := by
   have split : (∑ i ∈ s, w i • A.B i v) =
@@ -115,7 +115,19 @@ theorem fluctuation (s : Finset ι) (w : ι → ℝ) (v : H)
     exact (pow_le_pow_left₀ (norm_nonneg _) (norm_add_le _ _) 2).trans
       (by nlinarith only [sq_nonneg (‖a‖ - ‖b‖)])
   refine (aux _ _).trans ?_
-  linarith only [A.created_sum s w v hw hv, pow_le_pow_left₀ (norm_nonneg _) hb 2]
+  linarith only [A.created_sum_le s w v hw hv, pow_le_pow_left₀ (norm_nonneg _) hb 2]
+
+theorem created_sum (s : Finset ι) (w : ι → ℝ) (v : H)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (hv : ‖v‖ = 1) :
+    ‖∑ i ∈ s, w i • A.created i v‖ ^ 2 ≤
+    (∑ i ∈ s, w i ^ 2) + (∑ i ∈ s, w i * ‖A.Q i v‖)^2 :=
+  A.created_sum_le s w v hw hv.le
+
+theorem fluctuation (s : Finset ι) (w : ι → ℝ) (v : H)
+    (hw : ∀ i ∈ s, 0 ≤ w i) (hv : ‖v‖ = 1) :
+    ‖∑ i ∈ s, w i • A.B i v‖ ^ 2 ≤
+    2*(∑ i ∈ s, w i ^ 2) + 4*(∑ i ∈ s, w i * ‖A.Q i v‖)^2 :=
+  A.fluctuation_le s w v hw hv.le
 
 end Blocks
 end ModularTime.Gowdy.Pair
