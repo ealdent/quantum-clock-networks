@@ -1,0 +1,68 @@
+\subsection{Root mean square excitation and higher powers}\label{sec:power}
+
+Another restriction is to bound $\|Q_w\|_{L^k(P)}$ for
+$1\le k\le\infty$. Let $H_p(B,k)$ denote the least limiting
+value for the task of Theorem~\ref{th:between}.
+At $k=2$ this is the root mean square over time of the
+\emph{expected} excitation in a conditional state. The
+quantum variance of the excitation in that state does not
+enter this definition.
+
+Every fixed finite power gives the same initial rate as the
+mean. To see a different rate the power has to grow on the
+scale $1/B$. To reproduce even the cubic term of a ceiling
+requires a still larger power.
+
+For $0<\sigma<\infty$ and $V>0$ define
+\begin{equation}\label{eq:densitymin}
+ S_\sigma(V)=\min_\rho
+    \left\{\sqrt{1+4V\int_0^1 |G_\rho'|^2 dt}
+                  +\frac{D_p}{\sigma}\int_0^1\rho\log\rho\,dt\right\},
+ \qquad -G_\rho''=\rho,\quad G_\rho(0)=G_\rho(1)=0 .
+\end{equation}
+Here $\rho$ is a probability density on the unit interval.
+Write $S_0(V)=\sqrt{1+V/3}$ and $S_\infty(V)=1$.
+
+\begin{theorem}[Power means]\label{th:power}
+With the order of limits of Theorem~\ref{th:fraction}, uniformly
+for $1\le k\le\infty$, put $\sigma=kB$. Then
+\begin{equation}\label{eq:power}
+ H_p(B,k)=D_p-
+    \max_{(V,K)\in\mathcal O_p}
+       \left\{B S_\sigma(V)+\frac{K B^3}{24}\right\}
+             +o\left(\frac B{1+\sigma}+B^3\right).
+\end{equation}
+At $p=1$ the pair is $(V_1,K_1)$ and the error is
+$O_q(B^2\log(2+\sigma)/(1+\sigma)+B^5)$, interpreting the
+first term as zero at infinity. The function $S_\sigma(V)$
+is continuous and strictly decreasing in $\sigma$.
+\end{theorem}
+
+The minimizing density in \eqref{eq:densitymin} is explicit.
+For $0<b<\pi$, set $z=\tan(b/2)$, $\lambda=4bz$ and
+$J_\rho=(2\lambda-4b^2)/\lambda^2$. Use the unique $b$ satisfying
+\[
+         \lambda\sqrt{1+4V J_\rho}=4V\sigma/D_p .
+\]
+Then
+\begin{equation}\label{eq:secant}
+     \rho(t)=\frac{b}{2z}\sec^2\!\big(b(t-1/2)\big),
+     \qquad
+     \int_0^1\rho\log\rho\,dt
+           =\log\frac{b}{\sin b}-2+\frac{b}{z}.
+\end{equation}
+The density starts uniform and concentrates equally at the two
+ends as $\sigma$ grows. Its large-$\sigma$ expansion gives
+\[
+ S_\sigma(V)=1+\frac{D_p}{\sigma}
+          \left(\log\frac{V\sigma}{2D_p}-1+o(1)\right).
+\]
+For example, if $k B^3/\log(1/B)\to c\in(0,\infty)$, then
+\[
+       H_p(B,k)+B
+           = D_p-\left(\frac{K_p}{24}+\frac{2D_p}{c}\right)B^3
+                +o(B^3).
+\]
+The coefficient of the ceiling alone is recovered exactly
+when this ratio tends to infinity. Appendix~\ref{sec:densityproof}
+proves these assertions.

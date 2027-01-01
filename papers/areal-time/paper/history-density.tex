@@ -1,0 +1,170 @@
+\section{The change of rate for high powers}\label{sec:densityproof}
+
+\subsection{Passing time restrictions to one step}
+
+There is an exact one-step formula here as well. For either
+\eqref{eq:fraction} or the $L^k$ charge, minimize the same
+functional on the unit interval applied to
+$Q(t)=\mathbb E\,W|f(t)|^2$ subject to
+\eqref{eq:cellsuccess}--\eqref{eq:cellaction}.
+Indeed both charges bound the mean, which suffices for the
+initial cutoff of Section~\ref{sec:between}. Both are suprema
+of positive linear functionals over weights of mass at most
+one, using the nonnegative unit ball of the dual power in
+the second case, including $L^1$ weights for $k=\infty$.
+A weight on one step can be repeated on every retained step
+of \eqref{eq:cellblock} and extended by zero on the omitted
+steps. Its normalized pairing then changes by the factor
+$T'/T$ and it stays admissible. For the fraction charge one
+can fill any missing mass within the density cap.
+For a peak use essential suprema, equal to pointwise suprema
+on the limiting continuous vector paths with lower semicontinuous
+price. In Section~\ref{sec:cellclosure} the price is lower
+semicontinuous at every time under the indicated convergence
+of measures. Fatou's lemma applies to every fixed weight on
+the same subsequence. For the reverse direction, cutting the
+price decreases it pointwise. On the retained part the
+interpolant approximation is uniform in value and the sector
+construction preserves its price uniformly up to a vanishing
+error. The resulting scalar cost repeats exactly in the
+ideal construction. This proves the formula with a minimum.
+
+\subsection{The associated probability density}
+
+Write $D=D_p$, $G=G_\rho$,
+$J_\rho=\int |G'|^2=\int G\rho$ and $M=\sqrt{1+4VJ_\rho}$.
+The function $M$ is convex in the density since it is the
+norm of $(1,2\sqrt V G')$. Along a change of density $v$
+of integral zero, the derivative of $M$ is
+$(4V/M)\int Gv$ by integration by parts. With $\lambda=4V\sigma/(D M)$
+the sufficient condition for the unique minimizer in
+\eqref{eq:densitymin} is therefore
+\begin{equation}\label{eq:powerstat}
+          \rho=e^{-\lambda G}/Z,\qquad
+          Z=\int_0^1 e^{-\lambda G}\,dt .
+\end{equation}
+Indeed add the two tangent inequalities at this positive
+density, using strict convexity of $x\log x$. All functions
+in the pairing are bounded for each fixed $\sigma$.
+The solution is \eqref{eq:secant}, with
+\[
+ G(t)=\frac2\lambda
+       \log\frac{\cos(b(t-1/2))}{\cos(b/2)} .
+\]
+Differentiation verifies the equation and gives
+$J_\rho=(2\lambda-4b^2)/\lambda^2$. The substitution
+$y=\tan(b(t-1/2))$ makes $\rho\,dt$ uniform on $[-z,z]$,
+giving the entropy $L=\int\rho\log\rho$ in \eqref{eq:secant}.
+As $b$ runs from zero to $\pi$, $\lambda^2+4V(2\lambda-4b^2)$
+increases continuously from zero to infinity, since
+$d\lambda/db=4z+2b(1+z^2)>4b$.
+
+The minimum is strictly increasing in $V$ and strictly
+decreasing in $\sigma$ at finite positive arguments. Use the
+minimizer for the larger $V$ or the smaller $\sigma$ as a
+trial for the other value and note that $J_\rho,L>0$.
+At $\sigma\downarrow0$ the density tends uniformly to one,
+$J_\rho\to1/12$, and $L=O(\sigma^2)$ since $\rho=1+O(\sigma)$.
+At $\sigma\to\infty$, $\lambda\sim4V\sigma/D$,
+$J_\rho\sim2/\lambda$ and $L=\log(\lambda/8)-2+o(1)$.
+These give all the assertions on $S$ including its expansion.
+All estimates are uniform for the possible $V$ by compactness
+and strict positivity in Section~\ref{sec:between}.
+
+Put $a=(1+\sigma)^{-1}$ and $c=a\log(2+\sigma)$ for the
+rest of the proof. Uniformly in $\sigma>0$,
+\begin{equation}\label{eq:greenpower}
+ J_\rho=O(a),\qquad
+ \|G\|_\infty+\int_0^1 r\rho\,dt=O(c),\qquad
+ \|\log\rho\|_\infty=O(\log(1+\sigma)).
+\end{equation}
+For large $\sigma$ use $\rho(t)\le C\sigma/(1+\sigma r(t))^2$
+from \eqref{eq:secant}, with $r(t)=\min(t,1-t)$.
+For $k\ge2$,
+\begin{equation}\label{eq:dualpower}
+   \log\|\rho\|_{k/(k-1)}
+       =\frac Lk+O(B^2 c),\qquad
+   \log Z=-L-\lambda J_\rho .
+\end{equation}
+For the first estimate expand
+$\log\int\rho\exp((\log\rho)/(k-1))$ to first order.
+The error after multiplication by $(k-1)/k$ is
+$O(\log^2(1+\sigma)/k^2)=O(B^2 c)$.
+The second identity follows from \eqref{eq:powerstat}.
+
+\subsection{Matching both sides uniformly}
+
+Fix an optimal exact-history pair $(V,K)$. In the trial of
+Appendix~\ref{sec:fractionproof} replace $G_l$ by the $G$ above,
+and take $U=B/M-C B^2 a$. The same derivative computation
+gives $H^2=4 U^2 V J_\rho+O(B^3a)$, since
+$\int G^2\le\int |G'|^2$. Hence the speed is admissible.
+The pointwise price is bounded above by
+\begin{align*}
+ \bar W-4U V G(t)+O(B^2 c)
+        &=\bar W\exp(-\lambda G(t)/k)+O(B^2 c),\\
+ \bar W &=D-B/M-KB^3/24+O(B^2 c+B^5).
+\end{align*}
+We used $1-1/M=O(a)$ in the cubic term.
+Taking the norm gives $\bar W Z^{1/k}+O(B^2c)$ as an
+upper bound. Now $(L+\lambda J_\rho)/k=O(Bc)$.
+Expand the exponential of $\log Z/k$ and use
+\[
+          \frac B M+\frac{D\lambda J_\rho}{k}
+                 =B M .
+\]
+This gives the upper bound of \eqref{eq:power} with
+error $O(B^2 c+B^5)$ for any fixed $p$.
+
+Conversely take a minimizing curve and use its one-step
+price weighted by $\rho$ in the proof of \eqref{eq:weightedtag}.
+The density can be chosen using any $V$ in the compact range
+above. In terms of $D_*,V_*,H,U$ from that proof,
+\[
+       \int Q\rho\,dt
+          \ge D_*-2H\sqrt{J_\rho V_*}
+                     -C_\epsilon(B^2c+B\sqrt c H).
+\]
+Indeed the errors use only $\int r\rho$ and its square root.
+The linear term uses $\int w\rho=\int\dot w G'$.
+The bound \eqref{eq:smalltags} for $D_*$ is independent of
+the time weight. Combine by Cauchy--Schwarz as before, using
+$J_\rho=O(a)$ and $a=O(c)$, to obtain
+\begin{equation}\label{eq:powerlower}
+  \int Q\rho\,dt
+       \ge D-B\sqrt{1+4V_*J_\rho}
+            - K_*U^3/24-O_\epsilon(B^2c+B^5)
+\end{equation}
+with the same additional $\Delta$ at $p=1$.
+
+Since $\int Q\le\|Q\|_k\le D$, the compactness argument for
+the unweighted mean gives, along subsequences, $V_*\to V$,
+$K_*\to K$ for a single optimal pair. Here one can use
+Appendix~\ref{sec:fractionproof} with $l=1$, since its
+exclusion of small tags needs just the upper bound $D+o(1)$.
+Now use this $V$ in the choice of $\rho$. Replacing $V_*$
+by $V$ costs $o(Ba)$, and the cubic term can use $K B^3$
+up to $o(B^3)$ since $K>0$. For $k\ge2$ divide
+\eqref{eq:powerlower} by $\|\rho\|_{k/(k-1)}$ and use
+Hölder's inequality and \eqref{eq:dualpower}. This yields
+\[
+       \|Q\|_k\ge D-B S_\sigma(V)-K B^3/24
+                     -O_\epsilon(B^2c+B^5)-o(Ba+B^3).
+\]
+For $p=1$ take $(V_1,K_1)$ directly. As at the end of
+Appendix~\ref{sec:fractionproof}, absorb the errors
+$C_q(Ba+B^3)\sqrt\Delta$ into the excess $\Delta$ at cost
+$O_q(B^2a^2+B^6)$ and use $V_*\le V_1+C_q(\sqrt\Delta+B)$.
+This removes the little-oh error.
+For $1\le k<2$ the unweighted lower bound suffices, since
+$S_\sigma(V)=S_0(V)+O(\sigma)$ by the small-$\sigma$
+density estimates. The peak is Theorem~\ref{th:cubic}.
+
+Finally $B^2 c=o(Ba+B^3)$ uniformly, by splitting at
+$\sigma=B^{-2}$. This proves \eqref{eq:power}.
+If $\sigma\to\infty$, the extra saving beyond the peak
+from the $S$ term is asymptotic to $D\log(\sigma)/k$,
+uniformly over optimal pairs. At $k=c_0 B^{-3}\log(1/B)$,
+$c_0>0$, this gives $2D B^3/c_0$. Monotonicity of the
+norm in $k$ and comparison with every fixed $c_0$ prove the
+stated necessary and sufficient growth for the peak coefficient.
