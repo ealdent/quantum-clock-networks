@@ -1,0 +1,209 @@
+\section{Searching across a range of areas}\label{sec:blindproof}
+
+\subsection{Upper bounds for Theorem~\ref{thm:searchband}}
+
+We estimate the two terms in
+$\log v=\log z_v+(L_v-1)$ separately. Bounds are given at every
+$v$, with uniform constants. All inversions below first project
+the observation onto the model range. This proof can use the joint
+spectral law of $Z_j=-D_j$ even when the decisions use the same
+address several times.
+
+\paragraph{Finding the band.}
+Let $P(x)$ here denote the reference probability of $Z>0$ at
+product $x$, temporarily suppressing the notation for position
+power. It is smooth and strictly decreasing with negative derivative.
+Indeed in \eqref{eq:earlylaw}, differentiation in $\theta$
+gives the covariance of $\mathbf1_{\{Z>0\}}$ with $Z$, which is
+positive since the density is positive on both half-lines.
+The other derivative has the sign of $-d(x)$.
+
+For $b=1,2,4,\ldots$ with $2b\le N$, flag the band $b\le j<2b$
+if the mean of these signs (encoded as zero and one) exceeds
+$P(1)$. Use the largest flagged $b$, defaulting to one if
+none was flagged. The chance of a wrong threshold decision when
+the reference average is separated from $P(1)$ by a fixed positive
+amount is at most
+\begin{equation}\label{eq:blindtail}
+       C\left(m^{-2}+\frac{E}{b^p m}\right)
+\end{equation}
+for $m$ distinct signs in this band. In fact on the joint band
+vacuum the centered fourth moment of the average is $O(m^{-2})$.
+On the orthogonal component of a purification the unnormalized
+second moment is at most $C(\|\psi_1\|^2+e)/m$, by
+\eqref{eq:fluct} and Cauchy--Schwarz, with $e\le E/b^p$ the sum
+of the excesses of the tested modes. The squared norm of this
+component is at most $e/2$. Use the triangle inequality after
+projecting on the error event. In this subsection $m=b$.
+
+Write $z=z_v$. Call $b$ good if $z/8\le b\le2z$.
+When $z\ge4$ there is a dyadic band $z/8<b\le z/4$ with
+$j/v\le1/2$. Missing it has probability at most
+$C(z^{-2}+Ez^{-p-1})$. If $z<4$ the default already prevents
+a choice below $z/8$. Every $b>2z$ in the list has $j/v>2$
+and its flag probability is bounded by \eqref{eq:blindtail}.
+These are statements about separate events, with no conditioning
+on how the band was chosen.
+
+\paragraph{Fitting within a band.}
+For each possible $b$, use the readings in $b/4\le j<8b$ truncated
+to $1\le j\le N$. Give them weights proportional to
+$d(j/(2b))/(1+\chi(j/(2b))^2)$, normalized to sum to one.
+They are comparable to $1/b$. Let $m_b(y)$ be the weighted average
+of the corresponding $\chi(j/y)$. Fit $\log y$ by the inverse
+of this curve on
+\[
+                \max(1,b/2)\le y\le\min(8b,N).
+\]
+Project this answer further onto $[\log z_A,\log z_B]$.
+
+For good $b$ the first interval contains $z$. Its reference slope
+in $\log y$ is bounded below even on extension to $y>N$, since
+$d(x)$ is bounded below on $0<x\le16$. If $\widehat z$ is the
+first fitted value and $v>N$, a nonzero error requires
+$\widehat z<N$. The magnitude of the deviation of the observed
+average from $m_b(v)$ is then at least
+$c(\log(v/N)+\log(N/\widehat z))$. For $v\le N$ the usual inverse
+slope estimate applies. Since $|\log(\widehat z/z)|$ is bounded
+on the good band, in both cases its square is at most a constant
+times the squared deviation divided by $L_v^2$, clipped at one.
+In \eqref{eq:weakmoment} divide the weights by $L_v$ and take
+$C_0=O(L_v)$. The result is an $O((1+E)/z)$ mean squared error
+for each good $b$. Dropping the choice event costs only a fixed
+factor since the good set has bounded cardinality.
+
+For a choice below $z/8$ the squared error is at most
+$C(1+\log^2(z/z_A))$. For a choice above $2z$ it is at most
+$C(1+\log^2(b/z))$. Multiply by the separate probability bounds
+and sum over dyadic scales. The upper tail is bounded using
+$\sum_{k\ge0}2^{-k}(1+k^2)<\infty$. Thus the first component
+has risk
+\begin{equation}\label{eq:blindbase}
+ R^{(1)}_v\ \lesssim\ \frac{1+E}{z}
+       +\left(z^{-2}+ E z^{-p-1}\right)(1+\log^2(z/z_A)).
+\end{equation}
+
+\paragraph{Extrapolating beyond the cutoff.}
+Use the unweighted $Z$ mean on the upper half of the accessible
+band. Invert its reference mean for $\log(y/N)$ from $L_A-1$
+to $L_B-1$, returning zero when $B\le N$. The slope is bounded
+below since $j/y\le1$ on the fit interval. For $v<N<B$ the
+reference mean is below the lower endpoint, so projection to
+that endpoint only helps. Apply \eqref{eq:weakmoment} with
+$C_0=O(L_v)$, cutoff $J$ of order $L_B$ and
+$\sum_{j>N/2} e_{H,j}\le 2^p E/N^p$. This yields
+\begin{equation}\label{eq:blindtop}
+ R^{(2)}_v\ \lesssim\
+     (1+E)\frac{L_v^2}{N}+\frac{E L_v L_B}{N^{p+1}} .
+\end{equation}
+There is no independence requirement between the two fits.
+
+Taking the supremum, \eqref{eq:blindbase} costs $O(1/z_A)$
+because $(1+\log^2 x)/x$ is bounded on $[1,\infty)$.
+Equation~\eqref{eq:blindtop} costs $O(L_B^2/N)$.
+Combining with the constant answer proves the global upper bound.
+After multiplication by $r_v$, the first bound is constant for
+$p>0$, and incurs the stated log penalty for $p=0$ when $E>0$.
+For the second bound one can also return $L_A-1$ for all $v$,
+at weighted cost at most $N$. For all sufficiently large $N$,
+$K<1$ implies $A>N$ and $L_B<2L_A$. Indeed if $B\le N$ the
+log width is at least $\log 2$ and $L_B=1$. For $B>N\ge A$
+the width is at least both $\log 2$ and $L_B-1$. For $A>N$
+the ratio of the width to $L_B$ is $1-L_A/L_B$.
+In the case $K<1$ return $\log A$ for the entire answer.
+The weighted error is at most $K$ since $1-L_A/L_v$ increases
+in $v$. This proves the second upper bound.
+For the reader with no supplied range take $A=1$ and
+$B=N\exp(\sqrt N)$ in the two fits. Along \eqref{eq:blindtest}
+the true $v$ eventually lies in this range and both pointwise
+bounds vanish, even for $p=0$.
+
+\subsection{Lower bounds for Theorem~\ref{thm:searchband}}
+
+First take the vacuum orbit. When $A\le N$, compare $A$ with
+$A\exp(c/\sqrt A)$ for small fixed $c$. As in
+\eqref{eq:earlycount}, the sum of squared rapidity changes is
+$O(c^2)$ so these labels cost at least order $1/A$ in unweighted
+error and order one in weighted error. When $B\ge N$, compare $B$
+with $B\exp(-\delta)$ where
+$\delta=c\min\{\log(B/A),L_B/\sqrt N\}$. Along the segment
+the slope magnitudes of the rapidities are at most $C/L_B$
+by \eqref{eq:earlyorders}, since $L_v\ge L_B-\delta$.
+This gives a global lower bound of order $\delta^2$. If $A>N$, the weighted lower bound from this pair is of order
+$K$ since both weights are at least $N/L_B^2$. For $K<1$ the
+two terms beyond one in the bracket of \eqref{eq:blindrelative}
+are bounded. It remains to establish the penalties when they
+can grow.
+
+\paragraph{Imitating a later label.}
+For $A<N$, take $v=z_B$ and use the state which with probability
+$q$ imitates $A$ on every measured mode. Choose the gains to realize
+$J(\chi)$ for the unperturbed reference of each candidate. Thus the
+imitating component at $v$ is a product of physical radial Gaussian
+substitutions. Its unweighted price is at most
+\begin{equation}\label{eq:blindcost}
+ \sum_{j\le N}D\big(J(\chi(j/v)),J(\chi(j/A))\big)
+    \ \le\sum_{j\le N}\chi(j/v)^2
+    \ \le v\int_0^\infty\chi(x)^2\,dx .
+\end{equation}
+Indeed $D(J(a),J(b))=(a-b)^2-(\sqrt{1+a^2}-\sqrt{1+b^2})^2$
+and $0\le b\le a$. The integral is finite by
+\eqref{eq:earlylow} and the high-frequency limit. For $p=0$,
+choose $q=c_E/v$ with small fixed $c_E>0$, using the true
+vacuum otherwise. For nonnegative weights $m_1,m_2$ on a common
+data law the maximum of the two weighted squared errors is at least
+$\min(m_1,m_2)$ times one fourth the squared label separation.
+Use $m_1=qv,m_2=A$. This proves the first penalty.
+
+\paragraph{Imitating an earlier label.}
+Suppose $L_B\ge2L_A$ and take $v_0=\max(A,N)$. Now a state at
+$v_0$ occasionally imitates $B$. For $a\ge b\ge0$,
+$D(J(a),J(b))\le 2\sqrt{1+a^2}/\sqrt{1+b^2}$. At $j\le N$
+the two widths are comparable respectively to
+$L_B+\log(N/j)$ and $L_A+\log(N/j)$. Thus the price is at most
+$C N^{p+1} L_B/L_A$. Use the mixture probability
+$q=c_E L_A/(N^{p+1}L_B)$. The common law now has weights
+$qN/L_A^2$ and $N/L_B^2$, and the log separation is
+$L_B-L_A\ge L_B/2$. This proves the last penalty. Both mixtures
+are on finite bands at positive area and define initial states of
+exact histories by inverse evolution. No choice of gain depends
+on which mixture component occurred.
+
+\subsection{Proof of Corollary~\ref{cor:blindsharp}}
+
+Use the same search, now flagging each band with
+$m_b=\max(1,\lfloor b/(1+\log b)\rfloor)$ reserved signs.
+No estimates in the rest of the proof use those addresses.
+Since $N/v\to\infty$, eventually $z=v$. A choice below $v/8$
+has probability bounded by \eqref{eq:blindtail} with $b\asymp v$,
+$m=m_b$. Its contribution to squared log error, even multiplied
+by $O(1+\log^2 v)$, is $o(1/v)$ if $p>0$ or $E=0$.
+The upper dyadic tail with error $O(1+\log^2(b/v))$ is likewise
+$o(1/v)$, since each estimate for a selected $b$ lies in
+$\log[b/2,8b]$.
+
+For each good $b$, run the fixed-tolerance list construction in
+the proof of Theorem~\ref{thm:earlysharp} on the window
+$v\in[b/2,8b]$. This uses $w=8b,\ U=\log16$, with log output
+converted back to $\log v$. The omitted search signs use a
+vanishing fraction of every fixed compact cell of $j/b$.
+If the full list would extend beyond $N$ return $\log b$ on
+that branch. This exception eventually never applies on a good
+branch. With the tolerance chosen sufficiently small, on the
+reference each such estimate has squared error bounded above
+in expectation by $(1/I_*+\epsilon/2+o(1))/v$.
+
+At the true $v$ consider the union of the main lists for all
+good choices, including their local preliminary estimates.
+This is a proof device, and all its addresses lie between fixed
+positive multiples of $v$. Project this union onto the joint
+vacuum. On that component the local observations are independent
+of the entire preliminary search. Their risks are therefore
+averaged with the branch probabilities, with no multiplicity
+factor on the leading term. On the orthogonal component apply
+\eqref{eq:earlytransfer} and sum over the bounded number of good
+choices. The resulting error is $O(Ev^{-p-1})$. The cross term
+is $o(1/v)$ by Cauchy--Schwarz. This proves the upper assertion.
+For the lower assertion restrict to any fixed-width log window
+and use the local bump bound \eqref{eq:earlybayes} followed by
+localization, with $J(u)=e^{-u}I_*$.

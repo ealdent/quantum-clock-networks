@@ -1,0 +1,81 @@
+\section{Can the field locate its own frequency band?}\label{sec:searchband}
+
+The rough window in \eqref{eq:earlywindow} already gives the order
+of the answer. We now remove that help. Retain one field, the
+transported occupation budget, the raw momentum and arbitrary
+reciprocal gains. Allow unrestricted access to all $N$ doublets,
+with no bound on heating. Use $v=1/t\ge1$ and measure squared
+error in $\log v$. Define
+\begin{equation}\label{eq:blindscale}
+ z_v=\min(v,N),\qquad L_v=1+\log(v/z_v),\qquad
+ r_v=z_v/L_v^2 .
+\end{equation}
+Below the spatial cutoff the reader has order $v$ informative
+harmonics. Above it the best accessible harmonics lose sensitivity
+logarithmically. The quantity $1/r_v$ gives the local squared error
+scale before clipping.
+
+For a possible range $A\le v\le B$ write $R_v$ for the mean
+squared error at $v$, maximized over all allowed inputs and gains
+for a given reader. Define two minimax errors
+\[
+   M=\inf_{\rm readers}\sup_{A\le v\le B}R_v,\qquad
+   M_{\rm rel}=\inf_{\rm readers}\sup_{A\le v\le B} r_vR_v .
+\]
+The second asks how closely one procedure can match the local
+precisions across the whole range.
+
+\begin{theorem}[Unknown area scale]\label{thm:searchband}
+Let $1\le A\le B/2$ and $p\ge0$ with fixed $0<E<\infty$. Uniformly
+in the endpoints as $N\to\infty$, put
+$K=\min\{1,N\log^2(B/A)/L_B^2\}$. Then
+\begin{align}
+ M&\asymp\min\left\{\log^2(B/A),\ \frac1{z_A}+\frac{L_B^2}N\right\},
+ \label{eq:blindglobal}\\
+ M_{\rm rel}&\asymp
+ K\left[1+\mathbf 1_{\{p=0\}}\log^2(z_B/z_A)
+       +\min\left\{N,\frac{L_B}{N^p L_A}\right\}\right].
+ \label{eq:blindrelative}
+\end{align}
+At $E=0$, \eqref{eq:blindglobal} still holds and $M_{\rm rel}\asymp K$.
+Moreover there is a sequence of readers depending on $N$ alone,
+with $R_v\to0$ along \emph{every} sequence
+\begin{equation}\label{eq:blindtest}
+          v\to\infty,\qquad \log_+(v/N)=o(\sqrt N).
+\end{equation}
+Here $\log_+ x=\max(0,\log x)$. The statements permit restriction
+to single exact histories, with the initial state unknown.
+\end{theorem}
+
+The factor $K$ accounts for a range entirely beyond the cutoff
+whose given width can already be smaller than the nominal
+measurement error. It equals one in every consistent regime.
+Thus knowing the scale in advance is unnecessary for consistency.
+For all marks in a range of nonvanishing log width, the exact
+conditions are $A\to\infty$ and $\log_+(B/N)=o(\sqrt N)$.
+For finite energy the reader also attains the local error orders
+simultaneously in every such range. In contrast, a finite expected
+particle count permits a rare state that mimics a much later label.
+Its cost in log error can grow like the squared log width of the
+search below the cutoff. A different penalty can occur above the
+cutoff. For example, let $A=N$ and $B=N\exp(N^\alpha)$ with
+$0<\alpha<1/2$. Uniform consistency holds for all $p\ge0$, but
+matching the local orders uniformly requires $p\ge\alpha$ for
+positive budget.
+
+\begin{corollary}[Precision without a known scale]\label{cor:blindsharp}
+For $p>0$ or $E=0$, and every $\epsilon>0$, a reader that does not
+know $v$ or a window for it satisfies
+\[
+    \limsup_{v\to\infty,\ N/v\to\infty} v R_v\le 1/I_*+\epsilon .
+\]
+The coefficient $1/I_*$ cannot be reduced uniformly.
+\end{corollary}
+
+The proofs in Appendix~\ref{sec:blindproof} use signs of dilation
+readings to locate the band and the readings themselves to fit the
+area. All required observables on different harmonics commute.
+The result still assumes the original momentum, an area unit, mode
+identification and access to the whole circle. The statistical
+limit does not provide a theory of how an internal apparatus would
+acquire that access.

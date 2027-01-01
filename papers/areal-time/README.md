@@ -47,6 +47,8 @@ Section 24 and Appendix L take a single observation of the field as the area app
 
 Theorem 45 gives sharp constants when $p>0$ or $E=0$ for all limits of $T/w$ with $N/w$ bounded away from zero and converging, including infinity. It also covers $p=0$ at sparse access $T/w\to0$. In the limit $T/w,N/w\to\infty$ the integrated information is numerically $0.29054451$ and the local minimax RMS log error is asymptotic to $1.8552\sqrt t$ (rounded coefficient).
 
+Section 25 and Appendix M remove the rough area window. One reader depending only on $N$ consistently estimates log area as $v=1/t\to\infty$ whenever $\log_+(v/N)=o(\sqrt N)$. The range version gives an if and only if statement. Theorem 46 also identifies when matching the local precisions simultaneously costs more. With $p>0$ and $N/v\to\infty$, Corollary 47 retains the sharp constant to arbitrary tolerance. The numerical [band search](checks/search_band.py) tests the two imitation costs and a concrete reader on six unannounced scales in the product reference.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -60,6 +62,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Part | Formal entry points under [ModularTime](formal/ModularTime/) | Boundary |
 | --- | --- | --- |
 | Precision on one field | AreaEarlyMesh, AreaEarlyRiemann, AreaEarlyBand, AreaEarlyBayes, AreaEarlyPrior, AreaEarlySelection, AreaEarlyFit | Integral limits, Hilbert space risk bound, adaptive threshold given speed updates, fit and occupation transfer. |
+| Unknown scale | AreaEarlyCrossCost, AreaEarlyImitation, AreaEarlyWidth, AreaEarlyPenalty, AreaEarlyBlind | Two covariance prices, weighted decisions, width cap and limit tests conditional on risk estimates. |
 | Single field | AreaEarlyKernel through AreaEarlyInformation | Integral bounds, differentiations, exact limiting constants, positivity and scaling. Assumes the classical Nicholson identity for the physical power. |
 | Preparation | AreaGeometry, AreaAmbiguity, AreaDynamics, AreaBare | The direct WKB proof takes physical moment equations as input. |
 | Sampling | AreaDesign, AreaUpper, AreaConverse, AreaAdaptive | Assumes the indicated Born probabilities, projection bounds and purified updates. |
@@ -98,7 +101,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done
