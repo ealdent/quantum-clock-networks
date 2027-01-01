@@ -42,7 +42,7 @@ The [new study map](explainer/index.html#frontiers) connects sixteen collections
 
 ## Papers
 
-[GitHub releases III](https://github.com/ealdent/quantum-clock-networks/releases/tag/direction-window-v0.1.0) · [IV](https://github.com/ealdent/quantum-clock-networks/releases/tag/programmable-measurements-v0.1.0) · [V](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.1.0). The table uses current copies, including the later Paper V revision. [Areal-time manuscripts and all companion PDFs](PROGRAM.md#manuscripts) are listed separately.
+[GitHub releases III](https://github.com/ealdent/quantum-clock-networks/releases/tag/direction-window-v0.1.0) · [IV](https://github.com/ealdent/quantum-clock-networks/releases/tag/programmable-measurements-v0.1.0) · [V, v0.2.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.2.0). [Areal-time manuscripts and all companion PDFs](PROGRAM.md#manuscripts) are listed separately.
 
 | Paper | Question | Files |
 | --- | --- | --- |

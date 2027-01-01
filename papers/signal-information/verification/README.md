@@ -1,6 +1,6 @@
 # Verification record
 
-The [standalone Lean archive](../release/signal-information-lean.zip) contains the complete Lean project for [Paper V](../release/signal-information.pdf), including the finite mixed-state results, the six implications in Appendix A, both equality proofs and the [sharp bounds](#sharp-bounds-in-lean) with their alternative proofs. The [release hashes](../release/SHA256SUMS) identify the draft, the [editable source](../release/signal-information-source.zip), the [arXiv ZIP](../release/signal-information-arxiv.zip) and the proof archive. This is an unreleased expansion of the seven-module package at `signal-information-v0.1.0`. Independent human review is pending.
+The [standalone Lean archive](../release/signal-information-lean.zip) contains the complete Lean project for [Paper V](../release/signal-information.pdf), including the finite mixed-state results, the six implications in Appendix A, both equality proofs and the [sharp bounds](#sharp-bounds-in-lean) with their alternative proofs. The [release hashes](../release/SHA256SUMS) identify the draft, the [editable source](../release/signal-information-source.zip), the [arXiv ZIP](../release/signal-information-arxiv.zip) and the proof archive. [Version 0.2.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.2.0) expands the seven-module package at `signal-information-v0.1.0`. Independent human review is pending.
 
 The [ZIP builder](build_archives.py), [archive checker](check_release.py), [standalone Lean verifier](../formal/verify.py), [companion export](export_companions.py), [authoring-source verifier](check_equivalence.py) and [numerical experiments](check_signal_information.py) use [Apache 2.0](../formal/LICENSE). This guide uses [CC BY 4.0](../paper/CC-BY-4.0.txt).
 
@@ -23,7 +23,7 @@ LEAN=/path/to/lean LEAN_PACKAGES=/path/to/.lake/packages python3 verify.py --off
 
 ### Evidence from the extracted archive
 
-The [1 January 2027 offline run](logs/lean.txt) used a fresh extraction of the draft archive and a precompiled dependency tree on Apple silicon. It matched all nine pinned Git revisions. The earlier [Lake run](logs/lean-lake.txt) covers the previous 152-module package. The current draft was verified offline.
+The [Lake run](logs/lean-lake.txt) and the [offline run](logs/lean.txt) used separate fresh extractions of the version 0.2.0 ZIP on Apple silicon on 1 January 2027. Both matched all nine pinned Git revisions. The Lake run used the Mathlib cache and the offline run used a precompiled dependency tree. Neither used prebuilt Paper V modules.
 
 Both modes run the same audit, proof dependency checks, kernel replay and paper index checks. A successful run ends with `PASS  Signal information verification complete.`
 

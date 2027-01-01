@@ -10,7 +10,7 @@ Suggested primary category
 quant-ph
 
 Comments
-27 pages, 1 figure. Standalone Lean 4.24.0 proofs linked on page 1. Section 9.2 describes AI use.
+Working draft v0.2.0. 27 pages, 1 figure. Standalone Lean 4.24.0 proofs linked on page 1. Section 9.2 describes AI use.
 
 License in the manuscript
 Creative Commons Attribution 4.0 International (CC BY 4.0)

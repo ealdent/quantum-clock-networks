@@ -1,6 +1,6 @@
 # Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing
 
-**Working draft for verification** by [Jason Adams](https://github.com/ealdent). Independent human review is pending.
+**[Version 0.2.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.2.0) · Working draft for verification** by [Jason Adams](https://github.com/ealdent). Independent human review is pending.
 
 [Read the paper](release/signal-information.pdf) · [Editable LaTeX and figure](release/signal-information-source.zip) · [arXiv source ZIP](release/signal-information-arxiv.zip) · [Draft metadata](paper/arxiv-metadata.txt) · [Download the standalone Lean project](release/signal-information-lean.zip) · [Check the files](release/SHA256SUMS) · [Authorship and AI contributions](AUTHORSHIP.md) · [Licences and citation](#licences-and-citation)
 
@@ -68,17 +68,17 @@ Lean checks the optimized entropy over priors. The operational capacity interpre
 | Manuscript PDF, LaTeX, TikZ figure, written derivations and explanatory documentation | [Creative Commons Attribution 4.0 International](paper/CC-BY-4.0.txt) (`CC-BY-4.0`) |
 | Lean definitions and proofs, build configuration, theorem inventories, Python verification code and numerical experiments | [Apache License 2.0](formal/LICENSE) (`Apache-2.0`) |
 
-For the mathematical results, cite Jason Adams (2027), *Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing*. When using the formalization, please also cite the **expanded Lean verification package** and include the [archive SHA-256 digest](release/SHA256SUMS). This working draft builds on version 0.1.0. [BibTeX entries](paper/CITATION.bib) · [Citation File Format record](formal/CITATION.cff) · [Provenance notice](formal/NOTICE.md).
+For the mathematical results, cite Jason Adams (2027), *Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing*. When using the formalization, please also cite the **Lean verification package v0.2.0** and include the [archive SHA-256 digest](release/SHA256SUMS). [BibTeX entries](paper/CITATION.bib) · [Citation File Format record](formal/CITATION.cff) · [Provenance notice](formal/NOTICE.md).
 
 ## Reproduce the results
 
-Download the four draft files and `SHA256SUMS` from [release/](release/) into the same directory. Run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS from that directory. The earlier `signal-information-v0.1.0` tag contains the seven-module proof package.
+Download the PDF, three ZIPs and `SHA256SUMS` from the [v0.2.0 release](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.2.0) into the same directory. Run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS from that directory. The earlier `signal-information-v0.1.0` tag contains the seven-module proof package.
 
 ### Lean
 
-[Download the exact proof archive linked on page 1](https://raw.githubusercontent.com/ealdent/quantum-clock-networks/1b201133b2ea1c442609e11425c670002b233670/papers/signal-information/release/signal-information-lean.zip). Its SHA-256 is `ba0a357dd2797664cbdd245a818848f3c0f585802bbba265a6d754c40b6c5377`.
+[Download the exact proof archive linked on page 1](https://raw.githubusercontent.com/ealdent/quantum-clock-networks/082861d0dd314c3528af3cf022bc4e3230ab6c16/papers/signal-information/release/signal-information-lean.zip). Its SHA-256 is `57407399965671443ae48ab12e34f5bb824645252d9b4107616df344982dec55`.
 
-Extract [signal-information-lean.zip](release/signal-information-lean.zip) into an empty directory. With Python 3.10+, Git, Lean 4.24.0 and Lake, verify the entire archive, including the sharp bounds and both appendices. The first run downloads the pinned Mathlib dependencies.
+Extract [signal-information-lean.zip](release/signal-information-lean.zip) into an empty directory. With Python 3.10+, Git, Lean 4.24.0 and Lake, verify the entire archive, including the sharp bounds and all three appendices. The first run downloads the pinned Mathlib dependencies.
 
 ```sh
 cd signal-information-lean
