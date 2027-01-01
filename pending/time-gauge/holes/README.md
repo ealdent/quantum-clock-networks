@@ -2,7 +2,7 @@
 
 30 December 2026 · Research notes · Unreviewed, with Lean checks
 
-**A black hole with two sides does. Its state does not change if time runs forwards on one side and backwards on the other, and it still contains a row of moments with a law. The state itself supplies the energy that drives them, and three natural demands leave no other. This own time is the time of the outside, multiplied by the temperature. The number of completely different moments is finite, and it is at most the exponential of the entropy. One side alone does not show this time. A black hole with one side, which is what a star leaves behind, contains a time together with its radiation, as long as it has more states than the radiation. After that the own time of the radiation runs backwards. An evaporating black hole is also a clock itself, for its whole life, if its quanta come out as the literature describes. What has come out shows the outside time, with an error that shrinks like one over the square root of the entropy. Inside a black hole the size of the sphere is a clock without any error, for every content whose energy depends only on this size. No clock made of matter or light can be like that.**
+**A black hole with two sides does. Its state does not change if time runs forwards on one side and backwards on the other, and it still contains a row of moments with a law. The state itself supplies the energy that drives them, and three natural demands leave no other. This own time is the time of the outside, multiplied by the temperature. The number of completely different moments is finite, and it is at most the exponential of the entropy. One side alone does not show this time. A black hole with one side, which is what a star leaves behind, contains a time together with its radiation, as long as it has more states than the radiation. After that the own time of the radiation runs backwards. An evaporating black hole is also a clock itself, for its whole life, if its quanta come out as the literature describes. What has come out shows the outside time, with an error that shrinks like one over the square root of the entropy. Inside a black hole the size of the sphere is a clock without any error, for every content whose energy depends only on this size. For every other content it is a clock with a small error, and a body at rest inside then shows the proper time of relativity. No clock made of matter or light can be without error.**
 
 - **What is used for two sides.** That a black hole has a finite number of states with different energies, and that the two sides are joined in the state that belongs to its temperature. Both are widely held and not proved for real black holes.
 - **What is used for one side.** That hole and radiation have one state with one total energy, that the number of states of the hole is the exponential of its entropy, and that all states with the right energy have the same chance.
@@ -137,12 +137,50 @@ The largest error is $9\cdot10^{-5}$ of the length of the state. It falls by a f
 **What this does not show.**
 
 - **Space has only two sizes.** Waves of gravity and a rotation are left out. Near the centre of a real black hole they are expected to matter most.
-- **Energies that depend on $a$ are not included.** Particles at rest and light that moves are of this kind. For them the clock should be good only if $\kappa$ is large. This is not proved here.
+- **Energies that depend on $a$ are not included.** Particles at rest and light that moves are of this kind. For them the clock has an error. This is the next section.
 - **The known contents of this kind change little.** An energy that does not depend on $a$ means a pressure along the tube that is minus the density of the energy. Fields along the tube, strings along it and the energy of empty space keep their levels, so only the phases between the levels change. For levels that pass into each other, as in the script, Lean has the law but not that a fading solution exists.
 - **The momentum $k$ is part of the question.** Without it the stories for different $k$ are mixed. They differ only in the pace, by the factor $\kappa/k$.
 - **$c$ can be negative.** This is the space outside of the horizon. There $b$ is a radius and not a time. The equation does not separate the two.
 - **An exact clock can be described away.** For a clock with exact marks one can choose a description in which the content stands still (the frame that freezes an ideal clock, [overview](../README.md)). What is exact here is the law for a fixed description, in which the content is what it is at each size.
 - **The order of the factors and the pace are choices.** With another pace the quantum theory is a different one.
+
+### Inside, every content has a time, and a body at rest shows the proper time
+
+A body at rest in the tube has an inner energy $H$. In the pace in which the sphere shrinks evenly this counts as $H/a=H\sqrt{b/c}$. So the energy depends on both sizes of space, and the exact argument fails. Let $s=r-b$ be how far the sphere has shrunk from a first size $r$. For a content with any energy $h(s,c)$ the equation without time is
+
+$$\partial_s\,\partial_c\,\Psi=-\kappa\,\bigl(\kappa-h(s,c)\bigr)\,\Psi$$
+
+The known black holes are the paths $c=n+s$ with the mass $2m=r+n$. Let $\varphi(s,c)$ be the state that Schrödinger's equation gives for the content in the black hole that passes through the sizes $s$ and $c$.
+
+> **Every content has a time inside.** Let the energy of the content be bounded for each pair of sizes, with two continuous slopes in $c$. It may have any levels that pass into each other. Take any smooth family of starting states, one for each mass. Then for every large $\kappa$ there is a solution $\Psi$ of the equation without time in which the sizes $s$ and $c$ leave the content in the state $\varphi(s,c)$. The mean square of the error over the sizes is at most $C/\kappa^2$, and $C$ does not depend on $\kappa$. The same holds at every single size of the sphere, if $\partial_c\Psi$ is used in place of $\Psi$ ([Timeinside](Timeinside.lean) `Within.time`).
+
+> **A body at rest shows the proper time of relativity.** Let the content be a body at rest with the inner energy $H$, for example an atom or a clock. Left alone for the time $t$ it goes from $\xi$ to $y(t)$. Then the sizes of space leave it in the state $y(\tau)$, with
+> $$\tau=\int_b^r\frac{db'}{\sqrt{\frac{2m}{b'}-1}},\qquad 2m=b+c$$
+> This is the proper time that relativity gives for a body at rest inside a black hole with the mass $m$ ([Bodyinside](Bodyinside.lean) `shows_proper_time`, `known`). It was not put in. The equation has only the two sizes of space and the energy $H/a$. The sphere may shrink to the size zero.
+
+> **The bound has no large exponential.** It is written out ([Anyinside](Anyinside.lean) `in_mean`, `at_each_size`, `size`). The energy appears in an exponent only as its slope divided by $\kappa-M$, where $M$ is its largest value. This is possible because the energy is self-adjoint, so the large terms cancel (`energy`).
+
+The solution exists and is fixed by its values on two edges ([Twoedges](Twoedges.lean) `exactly_one`, `only_one`), and the stories are smooth in the mass ([Smoothstory](Smoothstory.lean) `there_is`).
+
+A script solves the equation without time for a body with two levels that pass into each other. It uses Schrödinger's equation only on the two edges ([body.py](body.py)). The black hole has $2m=1.5$, $r=1$ and $\kappa=400$.
+
+| Size of the sphere | Proper time of relativity | Chance of the second level, from the state without time | From the proper time |
+|---|---|---|---|
+| 0.70 | 0.3461 | 0.5795 | 0.5796 |
+| 0.40 | 0.5752 | 0.9824 | 0.9825 |
+| 0.10 | 0.7083 | 0.9606 | 0.9606 |
+
+The error of the state is 0.059 for $\kappa=50$, 0.031 for 100, 0.016 for 200 and 0.008 for 400. So it falls like $1/\kappa$, as in the theorem. A grid that is twice as fine gives the same.
+
+**How large is $\kappa$?** It is the length of the tube divided by twice the square of the Planck length. For one metre it is about $2\cdot10^{69}$ per metre. So for bodies that are light compared with the hole the error is very small.
+
+**What this does not show.**
+
+- **It holds for many states, not for all.** The states of the content on the two edges are put in, as one puts in a start. A general solution is a sum of such waves and of others that belong to spheres that grow.
+- **The energy $H/a$ is taken from relativity.** The theorem shows that the state without time then contains the right time. It does not derive this energy.
+- **Everything is even along the tube.** A body is spread over the tube, and there are no waves of gravity and no rotation. Near the centre this is not expected to hold.
+- **The energy is bounded**, and smaller than $\kappa$.
+- **There is no direction.** Nothing here says that the time runs towards the centre and not away from it.
 
 ## Numbers
 
@@ -210,7 +248,7 @@ The parts are known. No paper was found that puts them together as a statement o
 
 ## What Lean does not cover
 
-- That the energy of the inside is $-p_bp_c/\kappa-\kappa$. It is the known one. Lean has that the known inside follows from it.
+- That the energy of the inside is $-p_bp_c/\kappa-\kappa$, and that a body at rest adds $H/a$. Both are the known ones. Lean has that the known inside follows from the first.
 - That black holes have these states and energies, and the smooth formula.
 - That every state of two parts can be written with weights $p_k$ on both sides at once. This is a textbook theorem (Schmidt). `Nearly` has the part that is used for one side.
 - The numbers above.
@@ -240,5 +278,10 @@ The parts are known. No paper was found that puts them together as a statement o
 | [Hawking.lean](Hawking.lean) | The same for quanta with random energies and the average loss of Hawking's law. Nine. |
 | [Insidehole.lean](Insidehole.lean) | The size of the sphere as an exact clock inside. Eighteen. |
 | [Holepacket.lean](Holepacket.lean) | States of the inside to which this applies. Ninety-one. |
+| [Anyinside.lean](Anyinside.lean) | The bound for the error, for every content of the inside. Fourteen. |
+| [Twoedges.lean](Twoedges.lean) | The equation without time has exactly one solution for values on two edges. Twenty-one. |
+| [Smoothstory.lean](Smoothstory.lean) | What a content does depends smoothly on the mass of the hole. Seventeen. |
+| [Timeinside.lean](Timeinside.lean) | Every content has a time inside. Twenty. |
+| [Bodyinside.lean](Bodyinside.lean) | A body at rest shows the proper time of relativity. Nine. |
 | [Neverexact.lean](Neverexact.lean) | No clock whose energy has a lowest value is exact. Eight. |
-| [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py) | Examples with fractions, the model with random energies, the hole as a clock, and the inside. |
+| [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py), [body.py](body.py) | Examples with fractions, the model with random energies, the hole as a clock, the inside, and a body at rest inside. |

@@ -913,6 +913,11 @@ EXPECTED = {
     "holes/Insidehole.lean": 18,
     "holes/Holepacket.lean": 91,
     "holes/Neverexact.lean": 8,
+    "holes/Anyinside.lean": 14,
+    "holes/Smoothstory.lean": 17,
+    "holes/Twoedges.lean": 21,
+    "holes/Timeinside.lean": 20,
+    "holes/Bodyinside.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1717,6 +1722,10 @@ IMPORTS = {
     "holes/Insidehole.lean": ("light/Lawstands.lean",),
     "holes/Holepacket.lean": ("holes/Insidehole.lean",),
     "holes/Neverexact.lean": ("accord/OneTime.lean",),
+    "holes/Anyinside.lean": ("holes/Insidehole.lean",),
+    "holes/Smoothstory.lean": ("questions/Solve.lean",),
+    "holes/Timeinside.lean": ("holes/Anyinside.lean", "holes/Smoothstory.lean", "holes/Twoedges.lean"),
+    "holes/Bodyinside.lean": ("holes/Timeinside.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1732,7 +1741,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
           "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py", "light/rounds.py", "light/anyrest.py", "light/manylevels.py", "light/twohands.py",
-          "holes/lifetimes.py", "holes/inside.py")
+          "holes/lifetimes.py", "holes/inside.py", "holes/body.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
