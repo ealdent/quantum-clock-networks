@@ -104,9 +104,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Global energy clock](GowdyArealCovariant.md) replaces the compact range by an exact translation law. For any target accuracy and failure probability, a finite energy band suffices for all positive orbit areas with a continuous output. This uses a reference area and an orientation.
 
+[Energy bounds](GowdyArealPrice.md) fix the inverse-error scaling of the required clock energy at fixed failure probability. Some clock effects have a nonzero projection defect even on the full two-sign space.
+
 ## Where to resume
 
-Quantify the energy cost and check the change of clock on the physical states. Test whether a second gravitational polarization keeps the clock and the residual constraint. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
+Check the change of clock on the physical states. Test whether a second gravitational polarization keeps the clock and the residual constraint. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -116,4 +118,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 810 registered Lean modules and 4,727 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 829 registered Lean modules and 4,864 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
