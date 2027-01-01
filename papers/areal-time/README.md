@@ -23,6 +23,8 @@ Section 16 and Appendix D impose a single orbit of the reduced dynamics. The min
 
 Section 17 and Appendix E quantify imperfect evolution. In the transported frame the mean excitation is bounded by $E$ and the integrated squared speed with weight $(1+K)^a$ by $\delta^2$. For raw momentum at finite energy, put $S=1+\log(1+\min(N,m,m\mathcal B,R\mathcal B))$ and omit heat entries for unrestricted measurements. The minimax worst-mark mean squared error has order $\min(1,S^{-1}+\delta S^{-(1+a)/2})$. Thus even a bounded nonzero state-norm residual can slow the RMS rate. The exact leading constant also requires control of the residual at the scale in (17.5). All of this concerns a prescribed clock law and a family of conditional states.
 
+Section 18 and Appendix F treat a finite register with arbitrary probabilities and specified propagation links. For raw momentum, the minimum point capacity times the occupation scale in (18.5), divided by $E$, must diverge for consistency when the mark values have nonvanishing spread. The same criterion works when only changes in occupation probabilities are restricted, with arbitrary phases. At finite energy the reciprocal price gives the error order once the price is large. Two clocks with identical propagation spectra can give the sharp leading precision and maximal worst-case error respectively. The propagation links are assumptions, not a proposed fundamental Hamiltonian.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -47,6 +49,8 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Clock record | AreaMark, AreaMarkBudget, AreaMarkHeat, AreaMarkSeparation | Two-pair reduction, conditional budgets, first-input heating comparison and three-risk example given the price bounds. |
 | Common history | AreaHistoryCenter, AreaHistoryTail, AreaHistoryPhase, AreaSineBand, AreaSineSum, AreaHistoryWindow, AreaHistoryInstant | Optimal finite weighted covariance, comparisons on a tail, whole-band phase bound and the exact linear slope from the specified amplitude and phase bounds. Analytic Bessel inputs remain in the paper. |
 | Departures from evolution | AreaClockTrace, AreaClockExtend, AreaClockFlag, AreaClockScale, AreaClockRate, AreaClockTruncate, AreaClockMixture | Point estimate and exponential extension, flag normalization, spectral truncation, rate exponents and strict four-label penalty. The extension to Hilbert-space paths is in the text. |
+| Finite clocks | AreaClockCapacity, AreaClockNetwork, AreaClockGreen, AreaClockSpectral, AreaClockPopulation | Finite variational minimum, normalized extension, price scaling, spectral cutoff, population-only trace and its implication from bounds on vectors. |
+| Clock comparison | AreaClockPath, AreaClockEndpoint, AreaClockGap, AreaClockSpectrum, AreaClockThree | Path bounds, gap inequality and equality case, projected resolvent comparison, single-mark substitution costs and the three-label strict risk penalty. The spectral decomposition and asymptotic transfer are in the paper. |
 | Entangled systems | AreaOccupation, AreaCutoff, AreaShared, AreaRotation, AreaSharedRisk | Clipped bound given the ladder and spectral inputs, cyclic randomization, actual random schedule and risk given the conditional score bounds. |
 
 The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. For example, the passage from continuous meter outcomes to conditional sector integrals needs human mathematical review.
@@ -54,7 +58,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history defect
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history defect clock_graph
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

@@ -1,0 +1,194 @@
+\section{Proof of Theorem~\ref{thm:graph}}\label{sec:graphproof}
+
+\subsection{Price, cutoff and risk}
+
+Write $F_z(r)=\mathbb E_r\min(K,z)$, the conditional mean of the
+truncated occupation in the transported frame. Since
+$\min(k,z)/(1+k)^a\le z/(1+z)^a$, the reverse triangle inequality
+for vectors with entries $\sqrt{\min(k,z)p_{rk}}$ gives
+\begin{equation}\label{eq:scalarclock}
+ M(\sqrt{F_z})\le E,\qquad
+ D(\sqrt{F_z})\le \frac{z}{(1+z)^a}\delta^2,\qquad
+ F_z(r)\le\frac{2E}{P_r(\rho_z)}.
+\end{equation}
+The last inequality follows by point evaluation. Thus the upper
+bounds only use a restriction on the changes of truncated moments.
+For the converse, $C_r(z)$ is nondecreasing and concave in $z$.
+Indeed it is the infimum over profiles of nonnegative combinations
+of $z$ and $(1+z)^a$, with the linear interpretation at $\delta=0$.
+Consequently a state of mean at most $z$ has mean price at most
+$C_r(z)$. It also follows that
+$C_*(cz)\ge\min(1,c)C_*(z)$ for $c>0$.
+
+Use \eqref{eq:cliploss} with $y\ge1$, $z=yJ(y)$. The strategy
+again respects average heating because the average occupation is
+at most $E$. By \eqref{eq:scalarclock}
+\begin{equation}\label{eq:graphupper}
+ \mathcal R\lesssim J(y)^{-1}+C_*(yJ(y))^{-1}.
+\end{equation}
+For $A\ge1$, \eqref{eq:chargedcut} implies uniformly for $1\le y\le Y$
+that $J(y)\gtrsim(Y/y)^{1/p}$. At $p=1$, the bandwidth for budget
+$y$ is at least $k_0$. At $p>1$ use $Y\asymp k_0^{p-1}$. The
+bandwidth at $y$ is at least a constant times $(y k_0)^{1/p}$.
+For example $T\ge k_0^2$ gives
+$(yT)^{1/(p+1)}\ge(y k_0^2)^{1/(p+1)}\gtrsim(y k_0)^{1/p}$,
+and the other three constraints give the same bound.
+The comparison of designs in \eqref{eq:chargedcut} is algebraic
+and applies to these growing budgets.
+
+Put $C=C_*(Y)\le Y/E$. When $C\ge1$ choose
+$y=\max(1,Y/C)$. Then $J(y)\gtrsim C^{1/p}$ and
+$C_*(yJ(y))\ge\min(C,J(y))$. For $C<1$ a constant estimate
+suffices, as also when $A<1$, since then $Y=1$.
+At $J(1)\asymp S_N$ take $y=1$ directly.
+This proves the upper estimates.
+
+For the lower estimate pick a mark $r$ of smallest price at $Y$.
+The spread assumption implies that marks a fixed positive distance
+away in inverse area have total probability bounded below uniformly
+in $r$. Indeed $\sum_s\pi_s(v_s-v_r)^2\ge\operatorname{Var}_\pi(v)$
+and $|v_s-v_r|\le H-l$. On the exact reference history choose
+such a mark $s$ with conditional heating at most a fixed multiple of
+$\mathcal B$. As in Appendix~\ref{sec:defproof} this is possible by
+nonnegativity on the product input. In either experiment keep
+gains fixed across marks within each explanation. At the two
+tested marks the gains of the second explanation can match the
+reference precisions of the first. A common change of coordinates
+makes both one.
+
+At $r$ take the observed product of $s$ up to
+$k=\min(N,\lceil c k_0\rceil)$ for a large fixed $c$, with true
+references above. Its occupation is at most $C'Y$ by
+$|\chi_j(v_s)-\chi_j(v_r)|\lesssim j^{-1}$ and the power sums.
+If $k<N$, one of the resource terms in \eqref{eq:fourcaps} at
+$\nu=1$ is $O(1/c)$ by \eqref{eq:graphscale}. The one-sided
+comparison in Appendix~\ref{sec:sharp} makes the total variation
+distance at most $1/2$ by increasing $c$. For $k=N$ it is zero.
+Thus the sum of the two conditional squared risks on the products
+is bounded below by a positive constant.
+
+The altered product has mean price at most
+$\max(1,C')C_*(Y)$ by concavity. Dilute by the vacuum down to
+price one if necessary and apply Lemma~\ref{prop:graphtrace}.
+The realized fraction of the product at $r$ is at least a constant
+times $(1+C_*(Y))^{-1}$. This proves the lower estimate. It also
+gives the claim for $J(1)\asymp S_N$, since $Y\le S_N$.
+
+\subsection{Sharp precision}
+
+Write $S=S_N$ and $\beta=1-\min_r P_r(\rho_S)$.
+For $0<t\le1$ one has
+\begin{equation}\label{eq:shrink}
+ 1-P_r(t\rho)\le (1-P_r(\rho))/t .
+\end{equation}
+For a minimizing profile $f$ at $t\rho$, insert $1+t(f-1)$ in
+the minimization at $\rho$. The saving from the constant profile
+is $t(1-P_r(t\rho))+t(1-t)M(f-1)$.
+If $\beta\to0$, choose $L/S\to\infty$ and $\varepsilon\to0$
+so slowly that $\beta/t\to0$ for $t=\varepsilon S/L$.
+Since $t\rho_S\le\varepsilon\rho_L$, use
+\eqref{eq:scalarclock} at $L$ with this reduced penalty to obtain
+\[
+ (1-\beta/t) F_L(r)\le E(1+\varepsilon)
+\]
+at every mark. At zero residual the same conclusion follows
+directly by averaging within the component. As in the proof using
+\eqref{eq:sharptrace}, discard the high sector in the analysis
+at cost $o(1/\sqrt S)$ in root mean squared error. The low sector
+has normalized mean at most $E+o(1)$. This proves sufficiency.
+
+For necessity of the resource condition restrict first to exact
+histories. Use the ordinary two-label lower bound and the strict
+penalties of Appendix~\ref{sec:sharp}. In the charged case,
+choose the base mark from the stated interior interval with heat
+at most $\mathcal B$ divided by its probability on the exact
+reference input. Compare both possible observations to that
+reference as in Appendix~\ref{sec:defproof}. In the uncharged case
+use any interior base. Replace the targets by nearest listed values.
+Their change is $o(S^{-1/2})$, so the weighted norm of the change
+in the reference cross vector up to any bandwidth at most $N$ is
+$o(1)$. This consumes less than the fixed slack in the local
+alternatives, leaving their separation to leading order. In the
+logarithmic case keep the true references above the hidden band
+at the rounded values. The bound on high-mode differences is
+unchanged up to a constant. Taking the slack to zero gives the
+benchmark lower bound. The finite-resource tests give the same
+strict penalties.
+
+\paragraph{A defect at one mark.}
+Suppose along a subsequence that $P_r(\rho_S)\le1-B$ at some
+$r$ with $B>0$ fixed. Take the profile $0\le f\le1$ minimizing
+the cost there. Then $f_r=1$, $M(f)\le1-B$ and
+$D(f)\le \delta^2 S/[E(1+S)^a]$, including at $\delta=0$.
+
+Put $u=v_r$, $A_0=2\sqrt E$ and choose a direction into the interval
+with at least $(H-l)/2$ room. Use coordinates increasing in that
+direction. Choose a remote mark $w$ with $w-u=c+o(1)$ for
+$c=(H-l)/4$. Set $g=\gamma c^2$ for small fixed $\gamma>0$ and
+\[
+ d_1=A_0-\frac{(1-B/2)g}{2A_0},\qquad
+ d_2=A_0-\frac{Bg}{16A_0}.
+\]
+Choose a nearby mark $v$ at distance $(d_1+d_2+o(1))/\sqrt S$
+from $u$ in the same direction. At $u$ and $v$ use a common
+ordinary observed product, the reference cross vector at
+$u+d_1/\sqrt S$ in these coordinates. As usual we normalize
+the measured precisions at the tested marks. The two costs are
+$d_1^2/4+o(1)$ and $d_2^2/4+o(1)$. At $w$ use the exact reference.
+The latter product, if reproduced at $u$, costs
+$(c^2/4+o(1))S$ by \eqref{eq:cross}. In these comparisons only
+the first $N$ harmonics are changed.
+
+At $v,w$ extend by exact histories. At the first mark pull the
+ordinary and remote products back from $u$, giving unit vectors
+$\psi_0,\psi_1$. On the entire graph take
+\[
+ \phi_s=\sqrt{1-\alpha f_s^2}\,\psi_0
+                \ \oplus\ \sqrt\alpha f_s\,\psi_1,
+ \qquad \alpha=\gamma/S .
+\]
+The mean occupation is at most
+$[d_1^2+(1-B)g]/4+o(1)<E$ for $0<g\le B A_0^2$.
+Also $0<d_2<A_0$. The first amplitude is Lipschitz in $f_s$
+with constant at most $\sqrt\alpha$ when $\alpha\le1/2$.
+Concavity of $(1+k)^a$ bounds the squared weighted differences by
+$C\alpha(1+S)^a$ times the squared profile differences. Thus the
+propagation cost is at most $C\gamma\delta^2/E$, within budget
+after reducing $\gamma$.
+
+Let $R_0$ be any reader's largest squared risk on the three inputs.
+The ordinary observations agree at $u,v$. The second component
+at $u$ has exactly the law at $w$. For $0<\eta<1$, use
+$(x-u)^2+\eta^{-1}(x-w)^2\ge(1-\eta)(w-u)^2$ for the latter
+and the two-point squared loss identity on the former. Averaging
+the first two risks gives
+\[
+ \left(1+\frac{\alpha}{2\eta}\right)R_0
+ \ge (1-\alpha)\frac{(v-u)^2}{4}
+                 +\frac{\alpha(1-\eta)}2(w-u)^2 .
+\]
+Multiply by $S$ and set $\eta=B/8$. The limiting right side is
+\[
+ \left(\frac{d_1+d_2}{2}\right)^2+(1-B/8)\frac g2
+ \ \ge\ 4E+Bg/8 .
+\]
+This strict penalty completes the necessity proof, including for
+a single exceptional mark that has no nearby exceptional neighbors.
+
+\subsection{Path prices}
+
+Take $D(f)=(n-1)\sum_{i=1}^{n-1}(f_{i+1}-f_i)^2$ and uniform mass.
+Telescoping squared differences and using Cauchy--Schwarz gives
+\[
+ 1=f_r^2\le M(f)+\sqrt{8M(f)D(f)}
+        \le (1+\sqrt{2/\rho})(M(f)+\rho D(f)).
+\]
+Also $M(f)\ge1/n$. For an upper bound at the endpoint put
+$x=\rho n(n-1)$ and $q=\sqrt{x}/(1+\sqrt{x})$.
+The trial $f_i=q^{i-1}$ gives a cost at most
+$(1+\sqrt{x})/n\le1/n+\sqrt\rho$ by the geometric series.
+The constant trial gives one. These estimates prove the order
+and sufficiency of $\rho\to\infty$ for price one. For necessity
+use $f_i=1-t(i-1)/(n-1)$. Its cost is at most
+$1-t+(1+\rho)t^2$. Choosing $t=1/[2(1+\rho)]$ gives a uniform
+strict saving on bounded $\rho$.

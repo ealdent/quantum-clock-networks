@@ -1,0 +1,242 @@
+\section{Which correlations protect a finite clock?}\label{sec:clockgraph}
+
+For an imperfect clock the location of a deviation matters. Two
+clocks can have the same probabilities of every reading, the same
+propagation spectrum and vanishing mean propagation error. One
+can still be read with the precision of an exact history while the
+other permits confusion of the two endpoints. We give a criterion
+that distinguishes them.
+
+\subsection{Propagation along specified links}
+
+Keep the transported reference, $K$, and raw momentum of the
+preceding section. The clock has $n$ marks with known values
+$v_r\in[l,H]$ and probabilities $\pi_r>0$ summing to one. The
+field reader knows this list but does not see the realized mark.
+On a graph of these marks choose nonnegative strengths $w_{rs}$
+for unordered pairs. For scalar or vector values put
+\[
+ M(f)=\sum_r\pi_r\|f_r\|^2,\qquad
+ D(f)=\sum_{r<s}w_{rs}\|f_r-f_s\|^2 .
+\]
+In this section $D$ denotes the graph form. Let $L_w$ be the
+matrix of $D$ on scalar vectors and $\Pi=\operatorname{diag}(\pi)$.
+A normalized joint state, allowing an auxiliary purification, has
+the form
+\begin{equation}\label{eq:graphstate}
+ \sum_r\sqrt{\pi_r}\,|r\rangle\otimes U_r\phi_r,\qquad
+ U_r=U(1/v_r)^{\otimes m}\otimes I,\qquad \|\phi_r\|=1 .
+\end{equation}
+Impose two bounds
+\begin{equation}\label{eq:graphcost}
+ M(K^{1/2}\phi)\le E,\qquad
+ D((1+K)^{a/2}\phi)\le\delta^2,\qquad 0\le a\le1 .
+\end{equation}
+After undoing the controlled evolution the second cost is the
+expectation of
+$\Pi^{-1/2} L_w\Pi^{-1/2}\otimes(1+K)^a$.
+The first factor will be called the propagation operator.
+On a connected graph, zero cost forces a single history.
+Propagation operators on histories, prescribed clock weights and
+reduction to a graph Laplacian have precedents in
+\cite[Sec.~2]{BC} and \cite[Sec.~II]{Chu}. All transports here are
+consistent around loops. The links are an assumption on a register
+coupled to the reduced field. They are not derived from the Gowdy
+equations.
+
+There is a weaker, population-only assumption. Let $p_{rk}$ be
+the conditional probability of occupation eigenvalue $k$ of $K$
+after undoing the evolution at $r$. Allow arbitrary conditional
+states with those probabilities. Require
+\begin{equation}\label{eq:graphpopulation}
+ \sum_{r,k}\pi_r k p_{rk}\le E,\qquad
+ \sum_k(1+k)^a D\left((\sqrt{p_{rk}})_r\right)\le\delta^2 .
+\end{equation}
+This measures changes of the distribution using square roots of
+probabilities. The reverse triangle inequality on each spectral
+subspace shows that \eqref{eq:graphcost} implies \eqref{eq:graphpopulation}.
+The converse need not hold, since phases and motion within a
+subspace are free in \eqref{eq:graphpopulation}. All the following
+precision statements hold for \emph{either} class.
+
+\subsection{A test at one occupation scale}
+
+For $z>0$ define
+\begin{align}
+ P_r(\rho)&=\min_{f_r=1}\{M(f)+\rho D(f)\},&
+ \rho_z&=\frac{E(1+z)^a}{\delta^2 z},\nonumber\\
+ C_r(z)&=\frac{z}{E} P_r(\rho_z),&
+ C_*(z)&=\min_r C_r(z).
+ \label{eq:graphprice}
+\end{align}
+Use real profiles $f$. The minimum is the standard point capacity
+for a quadratic form with a positive potential \cite[p.~8]{Fischer}.
+Its calculation uses just a diagonal element of an inverse,
+\[
+ P_r(\rho)=\frac{1}{[(\Pi+\rho L_w)^{-1}]_{rr}}.
+\]
+Indeed the minimizing column of the inverse is rescaled to be one
+at $r$. Clipping each coordinate to $[0,1]$ cannot increase either
+term. Consequently $\pi_r\le P_r\le1$. At $\delta=0$ take
+$\rho_z=\infty$, imposing $D(f)=0$. Then $P_r$ is the total
+probability of the connected component of $r$. Put $C_r(0)=0$.
+
+The meaning of $C_r$ is direct. An excursion confined to a very
+unlikely mark pays little mean occupation but may pay heavily on
+its links. The minimum accounts for the possibility of extending
+it to some neighbors to reduce that cost.
+
+\begin{lemma}[Conditional populations]\label{prop:graphtrace}
+Under \eqref{eq:graphpopulation}, every reading obeys
+$\sum_k C_r(k)p_{rk}\le2$. Conversely, every conditional state
+of cost $\sum_k C_r(k)p_k\le1$ can occur with weight $1/2$ at $r$
+in a history satisfying \eqref{eq:graphcost}. The remainder at $r$
+is vacuum.
+\end{lemma}
+\begin{proof}
+The scalar inequality $C_r(k)|f_r|^2\le
+(k/E)M(f)+(1+k)^a D(f)/\delta^2$ applied to square roots of
+probabilities proves the bound on summation. For the converse
+purify the state at $r$, pull back and multiply its component
+at each $k$ by the minimizing profile in \eqref{eq:graphprice}.
+Use the constant one for $k=0$. This gives vectors $z_s$ of
+norm at most one with both costs within their allowances.
+Normalize with the orthogonal vacuum flag of
+Theorem~\ref{thm:trace}. The function $z\mapsto
+\sqrt{1-\|z\|^2/2}$ on the unit ball is $1/\sqrt2$-Lipschitz,
+so the two normalized components together cost no more per link
+than the original vector differences. At zero residual use
+componentwise constant profiles throughout.
+\end{proof}
+
+Let $p\ge1$, $E>0$ fixed. Define the scale
+\begin{equation}\label{eq:graphscale}
+ k_0=\left\lfloor\max\left(1,\min\left\{N,m,\sqrt T,
+    \sqrt{m\mathcal B},(R\mathcal B)^{1/3}\right\}\right)\right\rfloor,
+ \qquad Y=S_{k_0},\quad S_i=\sum_{j\le i}j^{p-2}.
+\end{equation}
+Omit the last two entries without heating constraints. This is
+the cost scale for hiding a \emph{fixed} change of inverse area.
+For $p=1$, $Y\asymp 1+\log(1+\min(N,A))$ of
+Theorem~\ref{thm:precision}.
+
+\begin{theorem}[Reliability of a finite clock]\label{thm:graph}
+Allow the graph, law, marks, resources and $\delta$ to vary with
+$N\to\infty$. Assume $\operatorname{Var}_\pi(v)$ is bounded below
+by a positive constant. Use worst conditional mean squared error
+$\mathcal R$ and, when charged, heating averaged over marks.
+\begin{enumerate}
+\item Consistency is equivalent to $C_*(Y)\to\infty$.
+At finite resources,
+\[
+ (1+C_*(Y))^{-1}\ \lesssim\ \mathcal R\
+              \lesssim\ (1+C_*(Y))^{-1/p}.
+\]
+In particular the bounds match at finite energy $p=1$.
+For any $p\ge1$ with $J(1)\asymp S_N$ they can be sharpened to
+$\mathcal R\asymp (1+C_*(S_N))^{-1}$.
+\item Suppose also that
+$\sup_{v\in[l,H]}\min_r |v-v_r|=o(S_N^{-1/2})$.
+For the charged resource converse suppose that a fixed closed
+interior subinterval has probability bounded below.
+Then the raw benchmark $\sqrt{\mathcal R}\sim 2\sqrt{E/S_N}$
+holds if and only if the resource condition of
+Theorem~\ref{thm:simultaneous} holds and
+\begin{equation}\label{eq:greencriterion}
+ \min_r P_r(\rho_{S_N})\longrightarrow1 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The spread assumption excludes clocks concentrated near one value.
+The extra mesh assumption prevents a coarse known list from giving
+an advantage over interval estimation. The proof is in
+Appendix~\ref{sec:graphproof}. In particular, the necessity of
+\eqref{eq:greencriterion} only requires one poorly protected mark.
+The results concern the worst history satisfying each restriction.
+Large excitation need not obscure the label of a particular state.
+
+\subsection{Adjacent readings and a spectral counterexample}
+
+For $n\ge2$ equiprobable marks joined in order with weight $n-1$
+on each link, uniformly in $n$,
+\[
+ \min_r P_r(\rho)\asymp\min\{1,\max(n^{-1},\sqrt\rho)\}.
+\]
+Moreover, the minimum tends to one exactly when $\rho\to\infty$.
+Thus at $p=1$, for marks satisfying the spread assumption,
+\[
+ \mathcal R\asymp
+ \min\{1,\ Y^{-1}+\min(n/Y,\delta Y^{-(1+a)/2})\}.
+\]
+A finite number of marks limits the cost of hiding a failure.
+Increasing the number while controlling adjacent differences
+recovers the continuous-clock law.
+
+There is a sharp bound from the spectral gap alone. Normalize the
+gap to one, meaning $D(f)\ge M(f)-(\sum\pi_r f_r)^2$. Then
+\[
+ P_r(\rho)\ge\frac{\pi_r(1+\rho)}{1+\rho\pi_r}.
+\]
+For equality take $D$ equal to the variance, with
+$w_{rs}=\pi_r\pi_s$. Minimization then gives the constant
+$\rho\pi_r/(1+\rho\pi_r)$ off the prescribed mark. But even knowing
+\emph{every} eigenvalue need not determine reliability.
+
+For an even $n$ divide the uniform clock into two nonempty classes.
+Use the weights
+\[
+ w_{rs}=\frac1{n^2}+
+   \frac{n-1}{n\,d_r}\,\mathbf1_{\{r,s\ \mathrm{in\ the\ same\ class}\}},
+\]
+where $d_r$ is the size of the class containing $r$.
+The form is total variance plus $n-1$ times the mean within-class
+variance. The propagation eigenvalues are $0,1,n$ with multiplicities
+$1,1,n-2$. They correspond respectively to constants, the contrast
+between classes and vectors with zero sum in each class.
+Weighted graphs with prescribed Laplacian spectra are well studied
+\cite[Prop.~7.1]{DLM}. Here the three orthogonal projections give
+\begin{equation}\label{eq:split}
+ P_r(\rho)^{-1}=1+\frac{n/d_r-1}{1+\rho}+
+                       \frac{n-n/d_r}{1+n\rho}.
+\end{equation}
+The coefficient of the slow nonconstant mode depends on the mark.
+
+Use evenly spaced values from $l$ to $H$, $n=2\lceil S_N^2\rceil$,
+$a=0$, $\delta^2=4/n$ and resources sufficient for the sharp
+benchmark. Two equal classes give $P_r^{-1}\le1+2/\rho$.
+Since $\rho_{S_N}\to\infty$, every reading has the sharp guarantee.
+Now make the mark at $l$ a class of its own. Then its price is
+$(1+\rho)/(n+\rho)$, attaining the gap bound. In fact
+\begin{equation}\label{eq:isomax}
+ \mathcal R=(H-l)^2/4\qquad\text{for all sufficiently large }N.
+\end{equation}
+
+To see this, use the exact reference at $H$ in one explanation.
+In a second explanation use the pulled-back vacuum at all marks
+except $l$. There substitute a product which reproduces the
+observed reference at $H$ on the entire band, taking true
+references outside it. Choose fixed gains within each explanation
+to give unit measured precision at its tested mark. The mean
+cost of the change is
+\[
+ \frac1n\sum_{j\le N}j^p(\chi_j(H)-\chi_j(l))^2
+   \sim\frac{(H-l)^2 S_N}{4n}\longrightarrow0.
+\]
+The changed vector has norm one and its squared distance from the
+old one is at most four, including for all $m$ systems together.
+The incident weights sum to $(1-1/n)/n$, so the substitution
+obeys \eqref{eq:graphcost}. The joint vector differs from an exact
+history by at most $2/\sqrt n$ in norm. At the two tested marks
+the field laws agree under every allowed measurement. The midpoint
+estimate attains \eqref{eq:isomax}.
+
+For $p=1$, $E=1$, $[l,H]=[1,3]$ and $N=65\,536$, there are
+$274$ marks. The normalized minimum prices from \eqref{eq:split}
+are about $0.761$ and $0.0246$ respectively. In the second clock
+the substituted state costs about $10.24$ at its mark and $0.0374$
+on average. These are finite examples of the price and the
+indistinguishable inputs. The comparison of sharp constants is
+asymptotic. The two graphs are deliberately chosen propagation
+penalties, with links even between distant times. The example
+does not presume that a local clock Hamiltonian realizes them.
