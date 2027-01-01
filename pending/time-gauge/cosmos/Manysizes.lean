@@ -11,7 +11,7 @@ So the content is not a function of one time. It is a function of one time for e
 
 **Why it works.** Seen from one place, with the other sizes fixed, the state obeys the equation with one size (`one_place`), and `Everysize` can be used. Then one place after the other is moved from its first size to the last one (`move`).
 
-What this does not show. Nothing goes from place to place: no light, no waves of gravity, no matter. So clocks at two places can never be compared in this model. The equations of relativity for the momentum at each place are left out. That solutions exist is shown in `Manystates`. -/
+What this does not show. Nothing goes from place to place: no light, no waves of gravity, no matter. So clocks at two places can never be compared in this model. It describes places so large that no signal passes between them, larger than the part of space that can be seen from one point. Five of the six numbers that say how space is stretched at each place are left out, and so are the equations of relativity for the momentum at each place. The energies at different places must not disturb each other for solutions to exist for every start. That they exist then is shown in `Manystates`. If a fixed volume is cut into `N` equal places, each has the action `K / N`, and the bound grows like `N² C / K`. So nothing follows for infinitely many places. -/
 namespace Manysizes
 open scoped InnerProductSpace
 open Set OneTime ContinuousLinearMap Anyinside Askedsizes Branches Branchtime Onesize Sizeweight Everysize Twohistories Everyuniverse Anycontent Topology Function

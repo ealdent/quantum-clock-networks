@@ -8,6 +8,7 @@
 - **With one condition at the size zero there is only one history.** If the state is zero where space has the size zero, the contents of both parts are one solution of Schrödinger's equation on the whole line of time, the expanding part at the time $\tau$ and the contracting part at $-\tau$. Whether this is one universe that passes through the size zero, or two that leave it in opposite directions of time, the theorem does not say.
 - **More of gravity than the size.** The same is proved with weak waves of gravity, and for a space that is stretched differently in its three directions.
 - **One equation for each place.** Relativity has an equation without time for each place. With finitely many places that do not act on each other, every state contains one time for each place, and no time that is common to all.
+- **Any number of heavy things.** If other heavy things change beside the size, such as heavy fields, a state is no longer a sum of two quick waves. Then the statement is this: along *every* history that relativity allows, every state contains a content that changes by Schrödinger's equation in the time of this history. And it contains almost nothing of histories that relativity forbids.
 - **The amount of matter need not be known.** A state can be spread over universes with very different amounts of matter. Then each amount has a universe of its own and a time of its own, and questions that do not ask for the amount find a mixture of these.
 - **What is put in.** That a body at rest has the energy that relativity says. So how fast each clock runs is not derived. What comes out is that a state without time contains the clock at all its ages, one for each size, in the right order and with the right distances.
 
@@ -53,7 +54,25 @@ There are three ways to read this. One universe contracts, passes the size zero 
 
 > **One equation and one time for each place.** Let space have $N$ places, each with its own size, matter and content, and let the state obey one equation without time for each place. Every such state is a sum of $2^N$ parts, one for each choice of places that expand and places that contract. In each part the content is a function of $N$ times, one for each place, and follows Schrödinger's equation in each of them, up to about the sum of the errors of the places ([Manysizes](Manysizes.lean) `every_place`). Each of these times is the one that relativity gives to a body at rest at this place ([Owntimes](Owntimes.lean) `own_times`). If energies at different places do not disturb each other, such states exist for every start ([Manystates](Manystates.lean) `there_are_many`).
 
-So a state without time does not contain one time for all of space. It does not say which moments at two places belong together. That fits relativity, which has no common now. In the model nothing goes from place to place, so no clock can be compared with one elsewhere.
+So a state without time does not contain one time for all of space. It does not say which moments at two places belong together. Relativity says something weaker: of two moments that a signal can connect, one is the earlier. In the model nothing goes from place to place, so no clock can be compared with one elsewhere.
+
+## Every state, every history
+
+So far the size is the only heavy thing that changes freely. Now let there be any number of heavy variables $q$: the size, heavy fields, the unevenness of space. They act on each other through any smooth potential $V(q)$. The equation without time is
+
+$$\frac1{K^2}\sum_i\eta_i\,\partial_i^2\Psi=V(q)\,\Psi+\frac2K\,h(q)\,\Psi ,$$
+
+where $\eta$ has the signs that relativity gives: the size counts with the other sign. A solution can now be a sum of very many quick waves. So the question is put differently. Take a history $q(s)$ of the heavy variables, and ask the state what the content is while the heavy variables go along this history. The question is put with a narrow wave packet that goes along the history. This is the method of Page and Wootters, with gravity itself as the clock.
+
+> **Every state, every history.** For every solution $\Psi$ and every history that obeys Einstein's equations, the answer follows Schrödinger's equation with the energy that the content has on this history ([Everyhistory](Everyhistory.lean) `every_history`). The error is at most $C/\sqrt K$ times the neighbours of the answer, and a part that falls with any power of $1/\sqrt K$. The neighbours are the answers for packets displaced by about their own width of $1/\sqrt K$, in place or in motion. $C$ depends on the history and not on the state.
+
+> **Only true histories.** Einstein's equations also say which expansion rate goes with which density. Ask a state about a history that breaks this rule. How much it breaks the rule, times the answer, is at most of the same small size ([Truehistory](Truehistory.lean) `only_true`, [Fieldtime](Fieldtime.lean) `only_friedmann`).
+
+> **The time is the one of relativity.** For a universe with a size and any number of heavy fields, Friedmann's equation and the equation of Klein and Gordon hold along each such history, in the time of relativity, and a body at rest ages by this time ([Fieldtime](Fieldtime.lean) `friedmann`, `field`, `ages`).
+
+> **There are such states.** If the potential and the energy of the content depend on the size alone, there is a state for every finite sum of waves in the fields as a start ([Somestates](Somestates.lean) `many_states`). In general this is a known theorem about wave equations and is not proved here.
+
+Two things must be said with this. A state has one answer for each history, each with its own content, and the theorem does not say how likely a history is. And the error is no longer about $(E/E_P)^2$ but about $E/E_P$ while the universe grows by a factor of about three, where $E$ is how far apart the energies of the body are. For a hydrogen atom this is about $10^{-27}$. The first power cannot be avoided for a state that lies a little beside the history.
 
 Two things that could have mattered do not. The size and its momentum do not commute, so the equation can be written in several orders. Other orders change the energy of the content only by a number that is the same for all its states and is of the order $1/K$ ([Everyuniverse](Everyuniverse.lean) `any_order`). And an energy that is the same for all states of the content can be counted in $p^2$ or in $h$ (`regroup`).
 
@@ -105,8 +124,9 @@ The square of the energy is a real effect. More energy makes the universe expand
 ## What this does not show
 
 - **Gravity is cut down.** In the main theorems it is only the size of space. Waves of gravity are weak and do not act on each other, and there are finitely many of them with finitely many quanta each. What is left out by this is larger than the error of the theorem, about $1/\sqrt K$ by counting powers. There are no clumps.
-- **The places do not act on each other.** In relativity this is the lowest order if everything changes slowly from place to place. The equations for the momentum at each place are left out.
-- **All heavy things but the size have a momentum that never changes.** If the size is the only one, each state is a sum of two quick waves, and this is no surprise. What had to be proved is the bound. With more heavy variables that act on each other a state is a sum of very many quick waves or of none.
+- **The places do not act on each other.** The theorem describes places so large that no signal passes between them, larger than the part of space that can be seen from one point. Five of the six numbers that say how space is stretched at each place are left out, and so are the equations for the momentum at each place. If a fixed volume is cut into $N$ places, the bound grows like $N^2/K$, so nothing follows for infinitely many places. The energies at different places must not disturb each other.
+- **With one heavy variable the result is no surprise.** Each state is a sum of two quick waves there, and what had to be proved is the bound. With more heavy variables the answer along a history is asked for, and the theorem does not choose the history.
+- **Long histories in a chaotic universe.** The packet spreads, and the number $C$ then grows quickly with the length of the history.
 - **The condition at the size zero is put in.** The equation does not ask for it. A condition that acts on the content would change the content there. And all this holds for the order of the factors in which the equation has no term with $\Psi'$. Most other orders have such a term, and it is singular at the size zero. Whether general relativity can be used at all at such small sizes is not known.
 - **A universe that stops and turns around is left out at the turn.**
 - **Not everything is spread freely.** The energies of what is watched have to lie in a band far below the Planck energy. For real matter, whose energies have no upper limit, this is a condition on the state. Only amounts that never change can be spread without limit, and only finitely many of them are treated. That matter turns into light, as in stars, is not covered for the universe as a whole.
@@ -135,6 +155,10 @@ That time comes out of this equation in some limit is old. What was not found in
 | Gryb and Thébault 2018, [arXiv:1801.05789](https://arxiv.org/abs/1801.05789); Gielen and Menéndez-Pidal, [arXiv:2005.05357](https://arxiv.org/abs/2005.05357), [arXiv:2109.02660](https://arxiv.org/abs/2109.02660) | If a fluid gives the time, such a condition turns the contraction into an expansion. Read in parts. | The same turn. Here no fluid is the clock, and the history of a content is followed. |
 | Boyle, Finn and Turok 2018, [arXiv:1803.08928](https://arxiv.org/abs/1803.08928) | The universe before the size zero is the mirror image of the one after it. Read in parts. | One of the readings of `one_history`. |
 | Tomonaga 1946; Schwinger 1948 | The equation of a field with one time for each place. Cited from memory. | The equations that come out in `every_place`. |
+| Pilati 1982; Teitelboim 1982; Husain 1988 (cited from memory); Salopek 1998, [arXiv:gr-qc/9802025](https://arxiv.org/abs/gr-qc/9802025) | Gravity without any action between places. The equation at each point is the one of a homogeneous universe, and solutions are products over the points. | The model of `every_place`, which also has a content with its own law at each place. |
+| Lapchinsky and Rubakov 1979; Banks 1985; Giulini and Kiefer 1995, [arXiv:gr-qc/9409014](https://arxiv.org/abs/gr-qc/9409014) | The equation with one time for each place, from the equation without time, for one chosen quick wave. The first two from memory, the last from its abstract. | Here it holds for every state, with a bound, but only if the places do not act on each other. |
+| Brown and Kuchař 1995, [arXiv:gr-qc/9409001](https://arxiv.org/abs/gr-qc/9409001); Calcinari and Gielen 2025, [arXiv:2407.03432](https://arxiv.org/abs/2407.03432) | Exact equations with many times, if a time is put in at each place, by dust or by other clocks. Abstracts. | Here the size of each place is its clock. |
+| Kiefer, Müller-Hill and Vaz 2006, [arXiv:gr-qc/0512047](https://arxiv.org/abs/gr-qc/0512047); Kiefer and Schmitz 2019, [arXiv:1904.13220](https://arxiv.org/abs/1904.13220); Cafaro and Soltani 2026, [arXiv:2603.04995](https://arxiv.org/abs/2603.04995) | A cloud of dust as shells that do not act on each other. Each shell is like a universe of its own. | An exact example of places that do not act on each other. |
 | Gielen and Turok 2016, [arXiv:1510.00699](https://arxiv.org/abs/1510.00699) | A universe with light passes through the size zero. The equation is solved exactly and goes on around zero through complex sizes. They reject the condition that the state is zero. Small waves on top are treated step by step. | Another way through the size zero. There is no content with a clock whose history is followed. |
 | Piazza and Vareilles 2025, [arXiv:2505.08703](https://arxiv.org/abs/2505.08703) | A universe with light turns around near the size zero, in the time of a test clock. The later sections were read in a summary. | The same physical picture. It is computed for wave packets, without a bound. |
 | [arXiv:1504.08156](https://arxiv.org/abs/1504.08156) | Bounds for the error of approximate solutions for a universe with one size. | The same kind of bound, without a content that changes. |
@@ -160,6 +184,16 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Manysizes.lean](Manysizes.lean) | One equation without time for each place gives one time for each place. Thirteen reports |
 | [Manystates.lean](Manystates.lean) | Such states exist for every start, and so do the contents with many times. Twelve reports |
 | [Owntimes.lean](Owntimes.lean) | The time of each place is the one of relativity. Three reports |
+| [Manyheavy.lean](Manyheavy.lean) | A state without time with any number of heavy variables, looked at with a wave that changes. Twelve reports |
+| [Movingwave.lean](Movingwave.lean) | A wave packet that moves along a path, and what it does not follow. Twenty-nine reports |
+| [Goodwave.lean](Goodwave.lean) | The packet is narrow, so what it does not follow is small. Eleven reports |
+| [Manyorders.lean](Manyorders.lean) | Slopes of every order in many variables. Seven reports |
+| [Widths.lean](Widths.lean) | The width of a packet along a history exists for all times. Seventeen reports |
+| [Historywave.lean](Historywave.lean) | Histories of the heavy variables, their packets, and the answer of a state. Nineteen reports |
+| [Everyhistory.lean](Everyhistory.lean) | Every state follows Schrödinger's equation along every history. Twenty reports |
+| [Truehistory.lean](Truehistory.lean) | A state contains almost nothing of histories that relativity forbids. Twelve reports |
+| [Fieldtime.lean](Fieldtime.lean) | The time of relativity, Friedmann's equation and heavy fields along every history. Eight reports |
+| [Somestates.lean](Somestates.lean) | There are many such states. Five reports |
 | [gravity.py](gravity.py) | The waves of gravity and the uneven space, computed and compared with Einstein's equations. Floating point |
 | [onestory.py](onestory.py) | A clock and a body in such a state, computed and compared with one history. Floating point |
 | [everysize.py](everysize.py) | The equation solved on a computer, and the numbers for our universe. Floating point |

@@ -960,6 +960,16 @@ EXPECTED = {
     "cosmos/Manysizes.lean": 13,
     "cosmos/Manystates.lean": 12,
     "cosmos/Owntimes.lean": 3,
+    "cosmos/Widths.lean": 17,
+    "cosmos/Manyheavy.lean": 12,
+    "cosmos/Movingwave.lean": 29,
+    "cosmos/Goodwave.lean": 11,
+    "cosmos/Manyorders.lean": 7,
+    "cosmos/Historywave.lean": 19,
+    "cosmos/Everyhistory.lean": 20,
+    "cosmos/Truehistory.lean": 12,
+    "cosmos/Fieldtime.lean": 8,
+    "cosmos/Somestates.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1810,6 +1820,16 @@ IMPORTS = {
     "cosmos/Manysizes.lean": ("cosmos/Anycontent.lean",),
     "cosmos/Manystates.lean": ("cosmos/Manysizes.lean", "cosmos/Threesizes.lean"),
     "cosmos/Owntimes.lean": ("cosmos/Manystates.lean", "holes/Dustroad.lean", "cosmos/Onestory.lean"),
+    "cosmos/Widths.lean": ("questions/Solve.lean",),
+    "cosmos/Manyheavy.lean": ("cosmos/Everysize.lean",),
+    "cosmos/Movingwave.lean": ("cosmos/Manyheavy.lean",),
+    "cosmos/Goodwave.lean": ("cosmos/Movingwave.lean",),
+    "cosmos/Manyorders.lean": ("cosmos/Goodwave.lean",),
+    "cosmos/Historywave.lean": ("cosmos/Manyorders.lean", "cosmos/Widths.lean"),
+    "cosmos/Everyhistory.lean": ("cosmos/Historywave.lean",),
+    "cosmos/Truehistory.lean": ("cosmos/Everyhistory.lean",),
+    "cosmos/Fieldtime.lean": ("cosmos/Truehistory.lean", "questions/Solve.lean"),
+    "cosmos/Somestates.lean": ("cosmos/Fieldtime.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

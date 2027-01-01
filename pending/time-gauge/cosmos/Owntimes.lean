@@ -8,7 +8,7 @@ The setting is the one of `Manysizes`. Each place `i` has its own light `r i`, m
 
 **What is proved** (`own_times`). Take any state that obeys all equations without time, one for each place. There is a content `Φ (t 1, …, t N)` that depends on one time for each place and follows Schrödinger's equation in each of them. The part of the state in which the places expand or contract as `w` says, at the sizes `a i`, is `Φ` at the times `± τ i (a i)`. Here `τ i` is the time of relativity at the place `i`, from Friedmann's equation with the matter of this place. The error is at most `∏ (1 + C i / K i) - 1`.
 
-So a state without time does not contain one time for all of space. It contains the time of each place, and it does not say which moments at two places belong together. That is what relativity says too: it has no common now.
+So a state without time does not contain one time for all of space. It contains the time of each place, and it does not say which moments at two places belong together. Relativity says something weaker: of two moments that a signal can connect, one is the earlier. Here no signal passes, so no two moments have an order.
 
 What this does not show. See `Manysizes`. The places do not act on each other, so nothing can carry a message from one clock to another. -/
 namespace Owntimes
