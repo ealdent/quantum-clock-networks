@@ -992,6 +992,8 @@ EXPECTED = {
     "cosmos/Evenspace.lean": 23,
     "cosmos/Allrules.lean": 22,
     "cosmos/Contained.lean": 49,
+    "cosmos/Localgravity.lean": 125,
+    "cosmos/Ownages.lean": 36,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1874,6 +1876,8 @@ IMPORTS = {
     "cosmos/Evenspace.lean": ("cosmos/Latticegravity.lean", "cosmos/Gravitytime.lean"),
     "cosmos/Allrules.lean": ("cosmos/Evenspace.lean",),
     "cosmos/Contained.lean": ("cosmos/Wholestory.lean",),
+    "cosmos/Localgravity.lean": ("cosmos/Gravitytime.lean", "cosmos/Everysize.lean"),
+    "cosmos/Ownages.lean": ("cosmos/Localgravity.lean", "cosmos/Contained.lean", "cosmos/Allrules.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

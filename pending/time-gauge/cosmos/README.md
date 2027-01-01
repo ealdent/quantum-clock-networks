@@ -120,6 +120,16 @@ On finitely many places the curvature has to be made from differences between ne
 
 It is not shown that a state other than zero obeys all equations of such a lattice. In these examples all bodies get older at the same pace. If the lapse is different at different places, space bends, and for this lattice it is not shown that the rules stay true.
 
+## A complete example with a different age at each place
+
+If the curvature term is left out, or depends only on the metric at its own place, the places do not act on each other. Near a singularity gravity is believed to become like this (Belinski, Khalatnikov and Lifshitz). The momentum rules are left out as well. Then the states can be written down, and nothing has to be assumed about them.
+
+> **Each body gets older by the lapse of its own place.** Take finitely many places with a body at each, which has finitely many levels of any energies. Let space at each place stretch as in Kasner's universe, with its own rates, its own start and its own lapse $\nu_x$. Let the bodies start in any common state $f$, which may entangle them. Then for every large $K$ there is a state that obeys the equation of gravity at every place, and its content along this history starts as $f$ and has changed after the time $t$ by $\prod_x\exp(-i\,\nu_xt\,H_x)$. The error is at most $C/\sqrt K$ times the content itself ([Ownages](Ownages.lean) `paces_age`).
+
+So two bodies that are entangled in one state without time get older by different amounts, and each amount is the one that relativity gives for its place. The same is proved for space that grows at a constant rate because of a cosmological constant (`growing_age`) and for every lapse that is a smooth function of the metrics (`story_age`). The states are made in [Localgravity](Localgravity.lean) (`state_obeys`, `there_are`). They depend on three of the six numbers of the metric at each place, and the order of the factors is chosen so that the equations can be solved.
+
+Each equation has slopes only in the variables of its own place, so that they agree with each other is easy here. Nothing follows from this for places that act on each other.
+
 ## Three remarks
 
 A state has one answer for each history, each with its own content, and the theorem does not say how likely a history is. And the error is no longer about $(E/E_P)^2$ but about $E/E_P$ while the universe grows by a factor of about three, where $E$ is how far apart the energies of the body are. For a hydrogen atom this is about $10^{-27}$. The first power cannot be avoided for a state that lies a little beside the history.
@@ -285,6 +295,8 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Latticegravity.lean](Latticegravity.lean) | The curvature and the momentum rules made from differences between neighbours, and their limit. Fifty-seven reports |
 | [Evenspace.lean](Evenspace.lean) | A space that is the same at all places is a history of gravity on such a lattice. Twenty-three reports |
 | [Allrules.lean](Allrules.lean) | Universes that stretch unevenly, with all rules true at all times, and the theorem on time for them. Twenty-two reports |
+| [Localgravity.lean](Localgravity.lean) | States that obey the equation of gravity at every place, if the places do not act on each other. One hundred and twenty-five reports |
+| [Ownages.lean](Ownages.lean) | In such states the body at each place gets older by the lapse of its place, with nothing assumed about a history or a state. Thirty-six reports |
 | [Contained.lean](Contained.lean) | States that contain a history, with an error that is small against the answer. Forty-nine reports |
 | [packets.py](packets.py) | The answers along many histories, computed for random states with two to four heavy variables. Floating point |
 | [gravity.py](gravity.py) | The waves of gravity and the uneven space, computed and compared with Einstein's equations. Floating point |
