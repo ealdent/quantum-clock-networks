@@ -1,0 +1,195 @@
+\section{Which clock coherences require excitation?}\label{sec:clockstate}
+
+A reading distribution specifies only a diagonal. Two clocks with
+that same diagonal may have very different costs. For example,
+consider two separated log-area readings with probabilities $a,1-a$.
+If the conditional field follows one orbit, it must pay the price
+of both readings. If an orthogonal record can label two unrelated
+fields, each can be in its own ground. What controls the price
+between these extremes?
+
+\subsection{The clock after undoing the field evolution}
+
+Take either a finite set of marks in $[0,U]$ with counting measure or
+the whole log window with Lebesgue measure. In the frame of
+Section~\ref{sec:follow} write
+\begin{equation}\label{eq:transportedclock}
+ \Gamma=\operatorname{Tr}_{\rm field,aux}|h\rangle\langle h|,
+ \qquad \Gamma(u,s)=\langle h(s),h(u)\rangle .
+\end{equation}
+Inner products here are linear in the second argument. We allow an
+unobserved auxiliary system of arbitrary size. The mark law is
+$\|h(u)\|^2$ times the base measure. Off-diagonal entries compare
+field vectors \emph{after} undoing their respective evolutions.
+This is a choice of constraint and of transport. The controlled
+change of frame need not preserve the usual clock marginal of
+$\Psi=\mathcal V h$. In particular a pure $\Gamma$ corresponds to
+a single conditional orbit up to a scalar amplitude. The physical
+field can still evolve and have different states at different marks.
+In the continuous case $\delta^2=\operatorname{Tr}(-\partial_{u,D}^2)\Gamma$
+in the quadratic-form sense, with Dirichlet boundary conditions.
+
+Use either power weights with $0\le p<5$, $\nu=p$, or Hamiltonian
+weights with $\nu=1$ from \eqref{eq:scaledoccupation}. Let
+$\mathcal P_w(\Gamma)$ be the least mean excitation with this
+marginal, divided by $w^{\nu+1}$. Thus it is the infimum of
+$4B_w/w$. No derivative bound is imposed in defining the price.
+Write $\mathcal F(\lambda)$ for the integral in
+\eqref{eq:costintegral} and define its convex roof
+\begin{equation}\label{eq:clockroof}
+ \mathcal F^{\cup}(\Gamma)=
+  \inf_{\Gamma=\int |q\rangle\langle q|\,d\mu(q)}
+           \int \mathcal F(\lambda_q)\,d\mu(q),
+ \qquad \|q\|_2=1 .
+\end{equation}
+Here $\mu$ is any probability ensemble of scalar clock vectors and
+$\lambda_q$ has density $|q|^2$. Continuous ensembles are allowed
+\cite{Shirokov}. Equivalently, one minimizes the average cost of
+single histories over decompositions of the clock state.
+
+\begin{theorem}[Clock state and excitation]\label{thm:clockroof}
+Uniformly in $\Gamma$, including changing numbers and locations of
+discrete marks,
+\begin{equation}\label{eq:clockrooflimit}
+              \mathcal P_w(\Gamma)=\mathcal F^{\cup}(\Gamma)+o(1).
+\end{equation}
+In particular, allowing fully quantum correlations does not lower
+the leading cost below what is possible with a mixture of exact
+histories with different clock amplitudes.
+\end{theorem}
+
+The uniform error here is absolute in the scaled cost. The theorem
+does not resolve the smaller costs of Section~\ref{sec:follow}.
+The upper bound is by purifying an ensemble of minimizing histories.
+The converse uses a collective measurement of the pulled-back
+field on groups of neighboring frequencies. It extracts a classical
+description at a vanishing fractional cost on this scale.
+This measurement is part of the proof. It would need the transport
+to be undone and is unavailable to the reader at a single unknown
+area.
+
+\subsection{A directly computable criterion}
+
+For a nonnegative function $\omega$ of separation set
+\[
+ I_\omega(\Gamma)=
+   \iint\omega(|u-s|)\,|\sqrt{\Gamma}(u,s)|^2\,du\,ds,\qquad
+ I_2(\Gamma)=\|[u,\sqrt\Gamma]\|_{\rm HS}^2 .
+\]
+Use sums in the discrete case. The square root is an operator
+square root and has a square-integrable kernel. The subscript $2$
+alone denotes the weight $h^2$, so $I_2$ is twice the
+Wigner--Yanase skew information for multiplication by $u$.
+The observable here is the reading coordinate. In particular
+this is distinct from a measure of asymmetry under evolution by
+the clock Hamiltonian. See \cite{Takagi,dHLM,CS} for related
+uses of asymmetry. The variance interpretation of the quantum
+Fisher information is another close precedent \cite{Yu}.
+
+\begin{theorem}[Criterion for a small energy fraction]\label{thm:cohcriterion}
+With $\omega=\omega_p$ in the power case and $\omega(h)=h^2$
+for the Hamiltonian,
+\begin{equation}\label{eq:cohcomparison}
+          \mathcal F^\cup(\Gamma)\asymp I_\omega(\Gamma).
+\end{equation}
+Consequently a sequence of prescribed clock states has realizations
+with mean excitation $o(w^{\nu+1})$ if and only if
+$I_2(\Gamma)\to0$. Quantitatively for all large $w$,
+\begin{equation}\label{eq:cohfinite}
+ I_2(\Gamma)\lesssim\mathcal P_w(\Gamma)+w^{-1},
+ \qquad \mathcal P_w(\Gamma)\lesssim I_\omega(\Gamma).
+\end{equation}
+In the continuous case every normalized clock of finite residual
+obeys $4\delta^2 I_2(\Gamma)\ge1$.
+\end{theorem}
+
+A fixed normal state on a continuous clock necessarily has
+$I_2>0$ because the diagonal has zero product measure.
+Nevertheless a \emph{fixed reading density} is compatible with
+$I_2\to0$, by changing the correlations. The cost of doing so
+can be quantified without prescribing the off-diagonal entries.
+
+\subsection{A reading law and a residual bound}
+
+For a continuous clock let
+$\mathcal K(r)=\int_0^U |r'|^2\,du$ for nonnegative normalized
+$r\in H^1_0([0,U])$. Write $\lambda_r=r^2du$.
+For such an $r$, prescribe that law and allow $\delta^2\le D$
+with $D\ge\mathcal K(r)$. By Theorem~\ref{thm:clockroof}
+the least scaled excitation, up to a uniform additive $o(1)$, is
+\begin{equation}\label{eq:clockmixture}
+ \inf\left\{\sum_i p_i\mathcal F(\lambda_{r_i}):
+ \quad \sum_i p_i r_i^2=r^2,\quad
+ \sum_i p_i \mathcal K(r_i)\le D\right\}
+\end{equation}
+over finite probability mixtures. If the law is free, drop the
+density constraint. Then at most two components are needed to
+approximate the infimum. Formula \eqref{eq:clockmixture} also
+holds without an auxiliary system in the limit for a fixed
+feasible law and bound.
+
+For a fixed $r$ the minimum excitation can be $o(w^{\nu+1})$
+exactly when the allowed $D$ tends to infinity. Necessity follows
+from \eqref{eq:cohfinite} and the uncertainty bound. For sufficiency
+take a smooth partition $\sum_i\eta_i^2=1$ into intervals of
+length $O(D^{-1/2})$, with $\sum_i|\eta_i'|^2\le D/2$ for
+large $D$. Use normalized pieces of $r\eta_i$ in the mixture,
+choosing nonnegative $\eta_i$. The total derivative cost is at most
+$\mathcal K(r)+D/2$. Each piece costs $O(\omega(D^{-1/2}))$ in
+scaled units by Theorem~\ref{thm:movingcost}. Thus even a slowly
+growing allowance permits a small energy fraction over a broad law.
+These comparisons use the mean over the clock distribution.
+
+\subsection{Two separated readings and a common field}\label{sec:binaryroof}
+
+Let the two marks be $u_0<u_1$. Write
+\[
+ \Gamma=\begin{pmatrix}a&z\\\bar z&1-a\end{pmatrix},\qquad
+ 0\le a\le1,\quad |z|^2\le a(1-a),\qquad
+ D_y=D(ye^{u_0},u_1-u_0).
+\]
+For the power weights the limit has the simple expression
+\begin{equation}\label{eq:binaryroof}
+       \mathcal F^\cup(\Gamma)=
+        2\int_0^\infty y^p\big(\sqrt{1+D_y|z|^2}-1\big)\,dy .
+\end{equation}
+Indeed for a pure state the formula is \eqref{eq:costintegral}
+since $|z|^2=a(1-a)$. The function is convex in the complex
+off-diagonal element. The standard qubit decomposition at constant
+off-diagonal element \cite[Theorem~1]{CuiLiu} attains Jensen's
+bound: mix the two pure states with the same $z$ and diagonal
+probabilities $(1\pm\sqrt{1-4|z|^2})/2$ at mark zero.
+This includes rank one by a single state. In particular equal
+off-diagonal elements cost the same even when the two reading
+distributions differ.
+
+For the Hamiltonian write $k_i=k(u_i,y)$ and $m_y(q)=qk_0+(1-q)k_1$.
+Set
+\[
+ H(q)=2\int_0^\infty\!\!
+   \left(\sqrt{m_y(q)^2+k_0 k_1 D_y q(1-q)}-m_y(q)\right)dy .
+\]
+\begin{theorem}[The cost of using one decomposition]\label{thm:binaryenergy}
+The limiting Hamiltonian price is the minimum
+\begin{equation}\label{eq:binaryopt}
+ \sum_i t_i H(q_i),\qquad
+ \sum_i t_i q_i=a,\qquad
+ \sum_i t_i\sqrt{q_i(1-q_i)}=|z|
+\end{equation}
+over at most three points $q_i\in[0,1]$ with probability weights
+$t_i$. Two suffice for area ratios at most three.
+For $0<|z|^2<a(1-a)$ this minimum is strictly greater than
+\begin{equation}\label{eq:frequencyrelax}
+    2\int_0^\infty
+      \left(\sqrt{m_y(a)^2+k_0k_1D_y|z|^2}-m_y(a)\right)dy .
+\end{equation}
+The latter would be the answer if each frequency could use its
+own decomposition of the same clock state.
+\end{theorem}
+
+Thus for a mixed clock with coherence the ability to minimize
+separately at each harmonic fails even to leading order under this
+physical weighting. This effect is absent from both the fixed-law
+one-orbit calculation and the single-qubit convexity step in
+\eqref{eq:binaryroof}. Appendix~\ref{sec:clockstateproof} gives the
+proofs, including the precise role of the common clock marginal.

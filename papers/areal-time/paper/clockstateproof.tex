@@ -1,0 +1,296 @@
+\section{Extracting an ensemble without knowing the input}\label{sec:clockstateproof}
+
+\subsection{The common ensemble limit}
+
+Use as fixed coordinates in each mode the normalized instantaneous
+ones at $u=0$. The pulled-back reference
+$B(y,u)=T(y,u)^{-1}T(y,u)^{-\top}$ is continuous in both variables.
+At fixed $w$ this is a choice of initial canonical frame. The tail
+of its vacuum differs summably in squared overlap loss from the
+original massless vacuum. For a mark law $\lambda$, put
+\[
+ M_y(\lambda)=\int k(u,y) B(y,u)\,d\lambda,\qquad
+ m_y(\lambda)=\int k(u,y)\,d\lambda,\qquad
+ f_y(\lambda)=2\{\sqrt{\det M_y(\lambda)}-m_y(\lambda)\}.
+\]
+Then $\mathcal F=\int_0^\infty f_y\,dy$ by
+\eqref{eq:costintegral}. In particular $\mathcal F$ is bounded
+and continuous on the compact space of probability laws with the
+weak topology.
+
+For the upper bound take a pure clock ensemble of $\Gamma$.
+In component $q$ choose the minimizing radial product for the law
+$\lambda_q$, pulled back to our fixed frame. Tensor it with $q$
+and keep the components in orthogonal auxiliary sectors. A
+continuous ensemble uses the direct integral over the ensemble
+measure. This is a measurable construction: the finite mode means,
+covariances and radial products with phases of positive overlap
+are measurable, and their limits exist in norm. The marginal
+is exactly $\Gamma$. Use \eqref{eq:costintegral} uniformly,
+then take the infimum. This also gives the upper estimate of
+\eqref{eq:cohfinite} once the square-root ensemble below is used.
+
+For the converse take a compact scaled frequency interval
+$[l,L]\subset(0,\infty)$ and partition it into disjoint bins
+of width at most $\epsilon$ and fixed positive lengths.
+In a bin $I$ with $M_I$ sites choose one $y_I\in I$.
+Apply the isometry of the radial measurement \eqref{eq:radjoint}
+once over the whole bin, retaining its matrix outcome $V_I$ and
+all spectator factors. There are $2M_I$ real coordinates, and the
+measurement is the identity on all angles. The wavelet inequality
+only needs this dimension and a common test covariance. Thus it
+applies with the reference $B(y_I,u)$ although the physical
+harmonic numbers are different. It is essential that the same
+isometry works at every $u$ and for every reference.
+
+Apply all the bin isometries to $h$, then expand the remaining
+vector factors in a fixed orthonormal basis, including the
+auxiliary system on its separable support. This gives a scalar
+amplitude $h_z(u)$ for the complete outcome $z$, including
+the basis index. Isometry preserves its Gram kernel exactly,
+\[
+ \Gamma=\int |h_z\rangle\langle h_z|\,dz .
+\]
+Normalize with ensemble weights $\|h_z\|_2^2\,dz$, discarding null
+components. The matrix $V_I(z)$ is fixed throughout the support
+of each resulting clock vector $q_z$.
+
+For clarity, write $V_j(u)$ for the actual conditional moments in
+the fixed frame. At each mark with positive density, \eqref{eq:radjoint}
+gives
+\[
+ (M_I-2)\,\mathbb E_{z|u}
+ [B(y_I,u),V_I(z)]
+ \ \le\ \sum_{j/w\in I}[B(y_I,u),V_j(u)] .
+\]
+The conditional expectation is with respect to $|h_z(u)|^2$ divided
+by the mark density. Multiply by $k(u,y_I)$. On the compact interval
+the matrices $k B$ are uniformly positive definite and uniformly
+continuous. Their entries are tested against positive covariances
+by a positive linear functional. Hence the right side with this
+weight is at most $1+o_\epsilon(1)$ times the sum with the true
+weights and references. Subtract the respective ground terms,
+integrate over the marks and divide by $w$. For each outcome
+the cost of its fixed $V_I$ is at least $f_{y_I}(\lambda_{q_z})$.
+Consequently for an input of scaled cost $P$,
+\begin{equation}\label{eq:binenvelope}
+ \int\sum_I\frac{M_I}{w} f_{y_I}(\lambda_{q_z})\,
+                        \|h_z\|_2^2 dz
+ \ \le\ P+\big(o_\epsilon(1)+o_{w\to\infty}(1)\big)(1+P).
+\end{equation}
+The error includes replacing $M_I-2$ by $M_I$ and the bounded
+ground terms. Take $w\to\infty$ first. It suffices to take $P$
+uniformly bounded by the preceding upper construction. The Riemann
+error tends to zero uniformly in the posterior laws by continuity
+on a compact product. Outside the interval use the integrable
+uniform bounds in \eqref{eq:costintegral}, then let $l\downarrow0$
+and $L\uparrow\infty$. This proves Theorem~\ref{thm:clockroof}.
+
+\subsection{The kernel of the operator square root}
+
+For a probability law $\lambda$ set
+$J_\omega(\lambda)=\mathbb E_{\lambda\otimes\lambda}\omega(|u-s|)$.
+By Theorem~\ref{thm:movingcost} and \eqref{eq:costintegral},
+$\mathcal F(\lambda)\asymp J_\omega(\lambda)$ uniformly.
+Consider the columns $q_s=\sqrt\Gamma(\cdot,s)$ with weights
+$\|q_s\|^2\,ds$, normalized where nonzero. This ensemble gives
+$\Gamma$. Since
+$\omega(|u-v|)\lesssim\omega(|u-s|)+\omega(|v-s|)$, averaging
+$J_\omega$ over its normalized columns costs at most
+$C I_\omega(\Gamma)$. The weight inequality follows from
+monotonicity and doubling, with constants on the fixed interval.
+The same construction works at finite $w$ by the uniform upper
+bound in Theorem~\ref{thm:movingcost}.
+
+For the reverse bound let $X$ be any bounded real multiplication
+operator. Write an arbitrary ensemble as $\Gamma=AA^*$, with $A$
+the Hilbert--Schmidt map whose columns are the clock vectors with
+their ensemble measure. For a bounded self-adjoint $Y$ on the
+ensemble space put $T=XA-AY$. Then
+\begin{equation}\label{eq:rooterror}
+ \|[X,\sqrt\Gamma]\|_{\rm HS}^2\le2\|T\|_{\rm HS}^2 .
+\end{equation}
+Indeed $[X,\Gamma]=TA^*-AT^*$. Use a singular basis for $A$
+with singular values $s_i$, adjoining zero directions if needed.
+For $s_i+s_j>0$ divide the $ij$ entry of this identity by
+$s_i+s_j$. Its squared modulus after division is at most
+$|T_{ij}|^2+|T_{ji}|^2$ by Cauchy--Schwarz. The entries for which
+both singular values vanish are zero in the desired commutator.
+Sum to get \eqref{eq:rooterror}. For $Y$ equal to the mean of
+$X$ on each column, the right side is twice the ensemble average
+variance. This proof also covers an isometry recording a measurement
+on the purifying system with $Y$ the real answer, using its
+conjugate space for the column index.
+
+For $h^2$ use $X=u$. For the remaining cases use both
+$X=\cos(zu)$ and $X=\sin(zu)$ and integrate the two inequalities.
+For $0<\alpha<2$, changing variables gives
+\[
+ \int_0^\infty(1-\cos(zh))z^{-1-\alpha}\,dz
+      =c_\alpha |h|^\alpha,\qquad 0<c_\alpha<\infty .
+\]
+The integral from $1$ to infinity with exponent $-3$ is comparable
+to $h^2(1+\log_+(1/|h|))$ on $0<|h|\le U$, by splitting at
+$1/|h|$ for small $h$ and using continuity and positivity otherwise.
+Thus \eqref{eq:rooterror} gives
+$I_\omega\lesssim\int J_\omega(\lambda_q)\,d\mu(q)$ by Tonelli.
+This proves \eqref{eq:cohcomparison}. The squared kernel has unit
+mass and all the weights are bounded, continuous and vanish only
+on the diagonal, so their vanishing criteria coincide.
+
+On the continuous clock the kinetic form of $\Gamma$ equals the
+integral of the squared derivative norms of the columns of
+$\sqrt\Gamma$. This follows by using finite sums in the Dirichlet
+sine basis and increasing the cutoff. In particular almost every
+column belongs to $H^1_0$ when the form is finite. Integrate the
+derivative of $(u-s)|q_s(u)|^2$ over $u$ and then over $s$.
+Cauchy--Schwarz gives $1\le2\sqrt{I_2}\,\delta$. This argument
+needs no regularity of the ensemble labels.
+
+\subsection{A quantitative finite-window comparison}
+
+The finite lower bound in \eqref{eq:cohfinite} requires an estimate
+on a shrinking energy scale. Work in the initial frame of
+\eqref{eq:logflow}. At $y=0$ the first entry of $B(0,u)$ is
+$1+u+u^2/2$ by the nilpotent transfer. Its $u$ derivative is
+at least one. By continuity, on $\epsilon\le y\le2\epsilon$
+for fixed sufficiently small $\epsilon>0$, the derivative remains
+at least $1/2$ and the power is uniformly bounded. Measure
+$\exp(-|X|^2)$ in the normalized initial doublet coordinates.
+Its conditional reference mean is $1/(1+B_{11}(y,u))$.
+The average over this band has slope bounded away from zero.
+Fit the inverse, clipping to its range before inversion. At a fixed
+mark, center each effect at its reference mean and use
+\eqref{eq:fluct} with $O(w)$ equally weighted summands. The squared
+error is bounded by
+\[
+ C\left(\frac1w+\frac1w\sum_{\epsilon w\le j\le2\epsilon w}
+                               e_{I,j}\right).
+\]
+Indeed the squared norm off the local ground is at most $e_{I,j}/2$
+and Cauchy--Schwarz bounds the square of the averaged norms.
+The weights $k$ are bounded below on this band. Average over the
+mark, use \eqref{eq:rooterror} with $X=u$ and this answer as $Y$,
+and infimize over purifications. This proves Theorem~\ref{thm:cohcriterion}.
+
+There is also a \emph{physical} reading bound of the same order,
+with a different operation. At the unknown mark, using the raw
+canonical pair with arbitrary reciprocal gains, apply the bit
+\eqref{eq:dil} to $\epsilon w\le j\le2\epsilon w$. Its reference
+cross signal is $A(ye^u)=(1+4y^2 e^{2u})^{-1/2}$. The derivative
+of the average bit probability is again bounded away from zero
+on the fixed window. The identical fluctuation argument gives
+a mean squared log-area error $\lesssim w^{-1}+P$ for any actual
+scaled excitation $P$. Thus a small energy fraction gives a
+consistent reading. The earlier inverse-frame measurement is
+needed for the inequality about $\Gamma$, since the raw detector
+acts after the label-dependent dynamics.
+
+\subsection{Eliminating the unspecified clock coherences}
+
+Prescribe the law and the kinetic upper bound, leaving $\Gamma$
+free. In any pure ensemble of $\Gamma$ the mean derivative cost
+is the same by the sine expansion, and replacing each scalar
+vector by its modulus preserves the law and can only decrease
+the derivative cost. Conversely, a mixture of nonnegative
+envelopes is an admissible clock marginal with those two
+constraints. This proves \eqref{eq:clockmixture} for general
+ensembles.
+
+To see why finite ensembles suffice, partition their mark laws
+into finitely many sets of small diameter for the bounded
+Lipschitz distance. In each part replace the envelopes by the
+square root of the conditional mean density. This preserves
+the total law and does not increase the derivative cost. Indeed
+the new envelope is the norm of an $H^1_0$ path in the $L^2$
+space of the conditional ensemble, and the norm map is
+one-Lipschitz. The law of the new envelope is a barycenter in
+that part, within the same diameter of every law there.
+Uniform continuity of $\mathcal F$ controls the cost error.
+When the law is free, at fixed finite support minimize over the
+probabilities by linear programming with one inequality in addition
+to normalization. An extreme optimum has at most two entries.
+
+To dispense with the auxiliary system for fixed constraints, take
+any finite mixture and put a different radial pair number $3i$ at
+$j=1$ at the initial slice for component $i$. Superpose the
+resulting tagged vectors with amplitudes $\sqrt{p_i}r_i(u)$.
+The tag makes them orthogonal, and no quadratic oscillator form
+connects different tags. For fixed finitely many tags the moments
+in the normalized first doublet remain bounded uniformly by the
+transfer estimate, so the added scaled cost is $O(1/w)$. The mark
+law and derivative budget are unchanged. Take the finite mixture
+approximation before the limit in $w$.
+
+\subsection{Two clock values}
+
+A pure clock vector with probability $q$ at $u_0$ has a complex
+off-diagonal element of modulus $c(q)=\sqrt{q(1-q)}$. Its
+Hamiltonian cost $H(q)$ follows from the determinant in
+\eqref{eq:costintegral}. An ensemble with mean diagonal $a$
+and off-diagonal $z$ must have $\sum t_i c(q_i)\ge|z|$.
+If this inequality is strict, mix its law of $q$ with basis states
+having the same mean $a$ until equality holds. The objective can
+only fall since $H\ge0$ vanishes at the endpoints. Align the
+phases to realize $z$. The resulting problem is the lower boundary
+of the convex hull of the compact curve $(q,c(q),H(q))$.
+A supporting face has dimension at most two, giving at most
+three points.
+
+At each $y$ use the triangle inequality on the real vectors
+$(m_y(q_i),\sqrt{k_0k_1D_y}\,c(q_i))$. It gives the relaxed
+value in \eqref{eq:frequencyrelax}. For this single frequency
+the two roots of $c(q)=|z|m_y(q)/m_y(a)$ bracket $a$, so mixing
+them at mean $a$ realizes equality. For strict interior data
+the roots are distinct and in $(0,1)$. A common optimizing
+decomposition would have to satisfy the equality at almost
+every $y$ with $D_y>0$. Each contact $q$ would then obey
+\[
+          c(q)\,m_y(a)=|z|\,m_y(q).
+\]
+Near zero $D_y>0$ and $k_0/k_1$ is strictly varying. Matching
+both coefficients forces $q=a$ and $c(a)=|z|$, a contradiction.
+Existence of a minimizing ensemble proves a strict gap.
+
+We finally justify the two-point assertion. For $0<|z|<c(a)$
+a supporting affine minorant at the interior point has the form
+$\beta+\ell q+\mu c(q)$ with $\mu>0$. Indeed, at fixed interior
+$a$ the value is a convex function of $|z|$, zero at zero and
+strictly positive for a positive argument. Thus the minimizing
+contacts of $H(q)-\ell q-\mu c(q)$ are interior. For $0<q<1$
+differentiate twice to get
+\[
+ \frac{H''(q)}{c''(q)}=
+  2\int_0^\infty\!\!
+  \frac{\sqrt{k_0 k_1}\,D_y(4+D_y)}
+       {(2+2\cosh(v+\log(k_0/k_1))+D_y)^{3/2}}\,dy,
+  \qquad v=\log\frac q{1-q}.
+\]
+For the factor in this formula, $c''=-1/(4c^3)$ and the second
+derivative of $2\sqrt{m_y^2+k_0k_1D_y c^2}$ is
+$-(k_0k_1)^2D_y(4+D_y)/(2(m_y^2+k_0k_1D_y c^2)^{3/2})$.
+All derivatives used here are dominated on compact interior
+intervals by the integrable bound $C(1+y)D_y$. The first
+derivative of $H$ is bounded up to the endpoints by the same
+type of bound.
+
+The peaks of the integrands as functions of $v$ lie between
+$u_0-u_1$ and zero. Each profile $(2+2\cosh x+D_y)^{-3/2}$
+is strictly concave for $|x|<\log 3$. The sign of its second
+derivative is that of $5\sinh^2 x-(2+2\cosh x+D_y)\cosh x$,
+negative for $1\le\cosh x<5/3$. Thus at $u_1-u_0\le\log3$
+the integral is strictly concave between the extreme possible
+peaks, increasing to the left and decreasing to the right.
+As $q$ increases the second derivative of $H-\ell q-\mu c$
+can therefore be negative only on a single middle interval and
+is positive on either side apart from isolated zeros.
+There are at most two minimizing contacts. Boundary data need
+at most two by inspection. This proves Theorem~\ref{thm:binaryenergy}.
+
+As a numerical check take $u_0=0$, $u_1=\log3$, $a=1/2$ and
+$|z|=0.28$. With direct Bessel transfers and 144 quadrature nodes,
+the relaxed cost is approximately $0.00326839$, the common minimum
+$0.00331050$ and the constant-off-diagonal construction
+$0.00360378$. The optimizing first-mark probabilities are near
+$0.03603$ and $0.85538$. These values illustrate the three
+different optimization problems.
