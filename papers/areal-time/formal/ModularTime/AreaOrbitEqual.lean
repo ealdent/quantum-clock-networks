@@ -1,4 +1,5 @@
 import ModularTime.AreaOrbitCircle
+import ModularTime.AreaMatrixRoot
 
 /-! Exact equal-cost ambiguity of two rotated Gaussian references. -/
 noncomputable section
@@ -16,17 +17,14 @@ theorem ground_of_positive_pair (ha : A.ground) (hv : V.det = 1)
   have ht := mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos ha.1.le h) hp.le
   linarith only [he,ht,sq_pos_of_pos ha.1,sq_nonneg V.P,sq_nonneg (A.R*V.P-V.R*A.P)]
 
-def combine (V W : Cov) (c d : ℝ) : Cov :=
-  ⟨c*V.P+d*W.P,c*V.Q+d*W.Q,c*V.R+d*W.R⟩
-
 theorem combine_form (A V W : Cov) (c d : ℝ) :
-    A.form (combine V W c d) = c*A.form V+d*A.form W := by
+    A.form (combine c d V W) = c*A.form V+d*A.form W := by
   unfold combine form
   dsimp only
   ring
 
-theorem combine_det (V W : Cov) (c d : ℝ) :
-    (combine V W c d).det = c^2*V.det+d^2*W.det+c*d*V.form W := by
+theorem det_linear_combination (V W : Cov) (c d : ℝ) :
+    (combine c d V W).det = c^2*V.det+d^2*W.det+c*d*V.form W := by
   unfold combine form det
   dsimp only
   ring
@@ -57,12 +55,12 @@ theorem common_circle (ha : A.ground) (hb : B.ground) :
   obtain ⟨hx,hy⟩ := shared ha hb
   change A.form V - 2 = A.price B at hx
   change B.form V - 2 = A.price B at hy
-  have hA : A.form (combine V W c d) = e+2 := by
+  have hA : A.form (combine c d V W) = e+2 := by
     rw [combine_form,h1,mul_zero,add_zero,show A.form V = A.price B+2 by linarith only [hx],hs]
-  have hB : B.form (combine V W c d) = e+2 := by
+  have hB : B.form (combine c d V W) = e+2 := by
     rw [combine_form,h2,mul_zero,add_zero,show B.form V = A.price B+2 by linarith only [hy],hs]
-  refine ⟨combine V W c d, ground_of_positive_pair ha ?_ (by rwa [hA]),?_,?_⟩
-  · rw [combine_det,hm,hw,hd,show V.det = 1 from hv.2]
+  refine ⟨combine c d V W, ground_of_positive_pair ha ?_ (by rwa [hA]),?_,?_⟩
+  · rw [det_linear_combination,hm,hw,hd,show V.det = 1 from hv.2]
     ring
   · unfold loss; rw [hA];ring
   · unfold loss; rw [hB];ring
