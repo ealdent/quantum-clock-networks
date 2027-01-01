@@ -9907,6 +9907,12 @@ EXPECTED = {
     "gravity/GowdyVolumeUVPacketLimit.lean": 6,
     "gravity/GowdyVolumeUVPacketRay.lean": 4,
     "gravity/GowdyVolumeUVPacket.lean": 4,
+    "gravity/GowdyVolumeUVSwap.lean": 3,
+    "gravity/GowdyVolumeUVKet.lean": 3,
+    "gravity/GowdyVolumeUVTurn.lean": 2,
+    "gravity/GowdyVolumeUVSingleBase.lean": 2,
+    "gravity/GowdyVolumeUVSingleTurn.lean": 4,
+    "gravity/GowdyVolumeUVSingle.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -19671,6 +19677,12 @@ IMPORTS = {
     "gravity/GowdyVolumeUVPacketLimit.lean": ("gravity/GowdyVolumeUVPacketField.lean",),
     "gravity/GowdyVolumeUVPacketRay.lean": ("gravity/GowdyVolumeUVPacketLimit.lean",),
     "gravity/GowdyVolumeUVPacket.lean": ("gravity/GowdyVolumeUVPacketRay.lean", "gravity/GowdyVolumeUVSpeed.lean"),
+    "gravity/GowdyVolumeUVSwap.lean": ("gravity/GowdyVolumeUVHigh.lean",),
+    "gravity/GowdyVolumeUVKet.lean": ("gravity/GowdyVolumeUVLocal.lean",),
+    "gravity/GowdyVolumeUVTurn.lean": ("gravity/GowdyVolumeUVSwap.lean", "gravity/GowdyVolumeUVKet.lean", "gravity/GowdyVolumeUVSpeed.lean", "gravity/GowdyVolumeUVInfer.lean"),
+    "gravity/GowdyVolumeUVSingleBase.lean": ("gravity/GowdyVolumeUVTurn.lean", "gravity/GowdyVolumeUVInfer.lean"),
+    "gravity/GowdyVolumeUVSingleTurn.lean": ("gravity/GowdyVolumeUVSingleBase.lean",),
+    "gravity/GowdyVolumeUVSingle.lean": ("gravity/GowdyVolumeUVSingleTurn.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
