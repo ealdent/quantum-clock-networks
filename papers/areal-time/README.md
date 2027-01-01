@@ -11,6 +11,8 @@ The preparation condition weights the occupation of harmonic $j$ by $j^p$. There
 
 Sections 7–11 give numerical-budget bounds and many-preparation limits. Section 12 counts the increase in the scaled field Hamiltonian from balanced dilation measurements on systems at a common area. These systems may be jointly entangled under the total occupation allowance $mE$. For bandwidth and copy count tending to infinity and a sufficient occupation weight, consistency requires and suffices that $\min(R,m)\mathcal B$ diverge. Here $R$ counts coherent interactions per independently initialized meter, $m$ counts copies, and $\mathcal B$ bounds the total expected field energy added. The result excludes apparatus costs.
 
+Section 13 derives an exact many-copy risk under the joint allowance at fixed bandwidth. A shared draw between two Gaussian states per label suffices for the lower bound. Raw momentum with an instantaneous vacuum has the same limiting worst-case risk on the full interval as independent preparations. For two prescribed slices, even a rare shared draw can create a strictly positive error where independent preparations would give perfect asymptotic discrimination.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -29,6 +31,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Momentum | AreaEnergy, AreaConvention, AreaOrbit, AreaFusion | Includes propagation, the observation bound as a hypothesis, cross moments and inverse stability. |
 | Disturbance | AreaHeating, AreaCharge, AreaHeatPair, AreaAlignment, AreaMeterBound, AreaCoherence, AreaPointer | Energy identity, charged design, local comparisons, coherence groups and pointer normalization. |
 | Adaptive lower bound | AreaAffinity, AreaRecords, AreaCapped, AreaBlockRisk | Finite records, refinement and risk given the local physical comparisons. |
+| Shared errors | AreaProxy, AreaProxyEnergy, AreaTwoPoint, AreaEnvelope, AreaSupport, AreaBinary, AreaInterval | Posterior inequalities for finite sums and exact minimax risk in the classical problem for two labels and the raw instantaneous interval. |
 | Entangled systems | AreaOccupation, AreaCutoff, AreaShared, AreaRotation, AreaSharedRisk | Clipped bound given the ladder and spectral inputs, cyclic randomization, actual random schedule and risk given the conditional score bounds. |
 
 The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. For example, the passage from continuous meter outcomes to conditional sector integrals needs human mathematical review.
@@ -36,7 +39,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated
+for name in design vacua calibration diameter momentum disturbance correlated shared
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

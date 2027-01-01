@@ -1,0 +1,267 @@
+\section{Exactly when shared preparation errors matter}\label{sec:shared}
+
+The rate in Theorem~\ref{thm:heating} leaves a question about the
+error itself. Many copies can reveal a shared fluctuation with great
+precision. They need not reveal which part of it came from the area.
+We give an exact limiting experiment at fixed bandwidth and two
+different consequences for the same momentum observable.
+
+Allow any nonempty compact set $\mathcal T$ of labels
+$\alpha=(v_\alpha,\mu_\alpha)$ in Section~\ref{sec:raw}, with a
+fixed reference convention and arbitrary reciprocal gains. Let
+$\xi_{\alpha j}=\operatorname{arsinh}\chi_{\alpha j}$ and set
+\[
+ C_\alpha(x)=\sum_{j\le N}4j^p
+        \sinh^2\!\left(\frac{x_j-\xi_{\alpha j}}2\right),\qquad
+ x\in\mathbb R^N .
+\]
+This is the occupation cost of the observed pure covariances
+$J(\sinh x_j)$ when the references are $J(\chi_{\alpha j})$.
+Denote the ordinary radius in Theorem~\ref{thm:orbit}, restricted to
+$\mathcal T$, by $D_E$. Write $\Omega_{\alpha\beta}$ for
+\eqref{eq:orbit}. A random variable $X$ below represents a single
+observation in a classical estimation problem.
+
+\begin{theorem}[A single observation with a mean cost constraint]\label{thm:shared}
+Fix $N,p,E$. Take $m\to\infty$ with
+$K=\min(m,R)$ and $K\mathcal B\to\infty$. In the balanced
+dilation experiment of Section~\ref{sec:backaction}, independent
+identical preparations have limiting minimax mean squared error $D_E^2$.
+Under the joint allowance $mE$ the limiting mean squared error is
+\begin{equation}\label{eq:jointvalue}
+ V_E=\inf_g\ \sup_{\alpha\in\mathcal T}
+       \ \sup_{\mathbb E C_\alpha(X)\le E}
+                 \mathbb E(g(X)-v_\alpha)^2 .
+\end{equation}
+Here $g$ ranges over Borel rules into $[l,H]$. The same two limits
+hold with unrestricted joint measurements of the observed band.
+For $E>0$ the finite-$m$ joint minimax risk lies between $V_E$ and
+\[
+ V_E\big(1+O_{N,p,E}(1/(E Z))\big),\qquad
+ Z=\min\{\sqrt{mK},K\mathcal B\}.
+\]
+The lower bound only needs mixtures of two Gaussian product
+preparations with the mixture choice shared by all copies.
+\end{theorem}
+
+\subsection{The classical criterion and the physical lower bound}
+
+For $E>0$, $V_E$ is the infimum of $r\ge0$ for which there are
+numbers $0\le a_\alpha\le r/E$ such that, for every $\alpha,\beta,x$,
+\begin{equation}\label{eq:envelope}
+ |v_\alpha-v_\beta|\le U_\alpha(x)+U_\beta(x),\qquad
+ U_\alpha(x)=\sqrt{r+a_\alpha(C_\alpha(x)-E)} .
+\end{equation}
+This is a one-moment duality calculation. For related general results
+see \cite{BP} and the transport dual in \cite[Eq.~(9)]{BM}.
+Here the nominal distribution is a point mass at $\xi_\alpha$.
+A direct argument also proves that two possible observations per
+label suffice.
+
+Indeed let $L(x)=(g(x)-v_\alpha)^2$, $C=C_\alpha$. Suppose the risk
+is at most $r$ for every law on at most two points with expected
+cost at most $E$. Then $L\le r$ on $C\le E$. Mixing $x,y$ with
+$C(x)<E<C(y)$ to give mean cost $E$ yields
+\[
+ \frac{L(y)-r}{C(y)-E}\le\frac{r-L(x)}{E-C(x)} .
+\]
+Choose $a_\alpha$ between all these lower and upper bounds and
+nonnegative. The zero-cost point gives $a_\alpha\le r/E$. Thus
+$L\le r+a_\alpha(C-E)$ everywhere. Conversely this inequality
+controls arbitrary laws by averaging. Such a rule exists exactly
+when the intervals $[v_\alpha-U_\alpha,v_\alpha+U_\alpha]$
+intersect at each $x$. Pairwise overlap suffices. Take the supremum
+of the lower endpoints and clip to $[l,H]$. The supremum is lower
+semicontinuous since each endpoint is continuous in $x$.
+
+For a physical realization fix the gains at each label to put all
+observed references in the $J$ frame, once for the entire mixture.
+Draw $x$ just once. At each frequency prepare $J(\sinh x_j)$
+as a rotation-invariant pure Gaussian in that frame in every copy.
+Leave the unobserved modes in their references. The total expected
+cost is at most $mE$. Conditional on $x$ all measured states coincide
+across labels. Even for a joint measurement the conditional mean
+of a clipped estimate is a single rule $g(x)$, with no higher risk.
+This proves the lower bound. For independent preparations use
+the common midpoint at price $\Omega_{\alpha\beta}\le E$ as before.
+At $E=0$ the only possible classical observation is $\xi_\alpha$,
+so $V_0=D_0^2$ by taking midpoints of the compatible label ranges.
+
+\subsection{Recovering a proxy without a fourth moment}
+
+The important direction is to reduce arbitrary joint inputs to
+\eqref{eq:jointvalue}. We do not assume permutation symmetry or
+independence. The required control of a cost follows from the state
+conditional on the meter readings.
+
+\begin{lemma}\label{lem:proxy}
+In the stated limit there is a vector of readings $Y$ such that
+$X_j=\operatorname{arsinh}Y_j$ satisfies
+$\mathbb E C_\alpha(X)\le E+O_{N,p,E}(1/Z)$ uniformly.
+\end{lemma}
+
+\begin{proof}
+Assign $M=\lfloor m/N\rfloor$ distinct systems to each frequency
+by a random permutation, with no system used twice. For each
+$j$ let $A_j=-M^{-1}\sum D_{\ell j}$ on the assigned systems.
+Group them into blocks of at most $K$ systems, filling all but
+the last. Use one independent pointer of Section~\ref{sec:backaction}
+per block, now with common coupling $S=\lambda P_G$ and
+$\lambda^2=c Z/(mK)$ for a small fixed $c>0$. Read the pointers
+after all couplings and sum the positions divided by $M\lambda$
+at each frequency. For the commuting spectral values $A_j$,
+\[
+ Y_j=A_j+\eta_j,\qquad
+ \mathbb E\eta_j=0,\qquad
+ \mathbb E\eta_j^2=O_N(1/(mK\lambda^2))=O_N(1/Z).
+\]
+The noise is independent of the spectral values conditional on the
+schedule. Indeed there are $\lceil M/K\rceil$ pointers per frequency.
+The average initial occupation cost of the assigned doublets, summed
+over $j$ after division by $M$, is at most $E$ by uniform sampling.
+Equation~\eqref{eq:heating} bounds the expected total heating by
+$O_{N,p,E}(m\lambda^2)$, within $\mathcal B$ for a small enough $c$.
+
+For one frequency write $\chi=\chi_{\alpha j}$,
+$w_b=\sqrt{1+b^2}$ and $F(b)=2(w_\chi w_b-1-\chi b)$.
+In the analysis use the frame with reference $J(\chi)$, which leaves
+$D$ unchanged. A balanced pair of dilations $\pm s$ increases
+the mean excess of a doublet by
+$2w_\chi\sinh^2(s)(P+Q)$ in this frame. Since
+$P+Q\le 2w_\chi(e+2)$, the expected post-measurement cost,
+averaged as above, is at most $E+O_{N,p,E}(\lambda^2)$.
+This computation uses the unconditioned field state and traces out
+the pointers in their momentum representation.
+
+Condition now on all the recorded positions and the schedule.
+Write $B_j$ for the conditional mean of $A_j$. These conditional
+means exist even without an initial variance bound, since
+$\mathbb E(A_j-Y_j)^2<\infty$. They are the negatives of the
+averaged post-measurement cross moments. To see this, a spectral
+measurement of $A_j$ after the readout has the joint law with
+$Y$ above, since it commutes with all interactions. Its conditional
+second moment is finite almost surely. Apply the form derivative
+argument in Theorem~\ref{thm:orbit} to the finite sum on the
+conditional state, which almost surely has finite oscillator energy.
+By the covariance bound in that theorem and convexity, $F(B_j)$ is
+at most the conditional average post-measurement excess.
+
+Finally $0\le F''\le2w_\chi$ and $F'$ is bounded. With subscripts
+suppressed,
+\[
+ \mathbb E[F(Y)-F(B)]\le\mathbb E[F'(Y)(Y-B)]
+ =\mathbb E[(F'(Y)-F'(A))\eta]\le2w_\chi\mathbb E\eta^2.
+\]
+The equality uses conditional averaging and independent centered noise.
+Sum with weights $j^p$ and use $\lambda^2\le c/Z$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:shared}]
+For $E>0$ apply the interval rule in \eqref{eq:envelope} to the proxy.
+Its risk is at most $r(1+O_{N,p,E}(1/(EZ)))$ by the multiplier
+bound. Take the infimum. For $E=0$, Markov's inequality gives a
+vanishing cost with probability tending uniformly to one.
+
+For independent identical preparations use
+$k=\lfloor Z^{1/3}\rfloor$ disjoint batches, each with
+$\lfloor m/k\rfloor$ copies and allowance $\mathcal B/k$.
+Their effective $Z$ is at least a constant times $Z/k^2$.
+Clip $Y_j$ to the range between the extreme $\chi_{\alpha j}$,
+which cannot increase any $F$. Average these bounded vectors across
+batches. By convexity the mean vector has cost at most $E+o(1)$
+after applying $\operatorname{arsinh}$, and the empirical average
+concentrates uniformly about it. Hence the true label is compatible
+with the averaged proxy at cost $E+o(1)$ with probability tending
+uniformly to one, taking a sufficiently slowly decreasing slack.
+
+In either concentration argument return the midpoint of the
+extreme compatible $v$ values, or $l$ if there are none.
+These extrema are measurable by compactness of the label set.
+Two compatible labels have $\Omega_{\alpha\beta}$ at most the
+relaxed budget, so the bound tends to $D_E$ in root mean square
+by compactness and continuity of the price.
+\end{proof}
+
+\subsection{Two labels and an interval give different answers}
+
+A useful sufficient condition for \eqref{eq:envelope} is a single
+line of nonnegative slope $a$, with $aE\le r$, such that
+\begin{equation}\label{eq:support}
+ \frac{(v_\alpha-v_\beta)^2}{4}
+    \le r+a(\Omega_{\alpha\beta}-E)
+ \quad\text{for all }\alpha,\beta .
+\end{equation}
+Indeed
+\[
+ 2\sqrt{r-aE+a\Omega_{\alpha\beta}}
+ \le\sqrt{r-aE+a C_\alpha(x)}+\sqrt{r-aE+a C_\beta(x)} .
+\]
+For each coordinate use convexity of $|\sinh|$ at the midpoint of
+$(\xi_{\alpha j}-x_j)/2$ and $(x_j-\xi_{\beta j})/2$. Apply the
+Euclidean triangle inequality, including the constant coordinate
+$\sqrt{r-aE}$.
+
+\begin{corollary}\label{cor:binary}
+For two labels at distance $d$ in $v$ with price $P>0$,
+\[
+ V_E=\tfrac14 d^2\min(1,E/P).
+\]
+For independent preparations, $D_E=0$ when $E<P$.
+\end{corollary}
+\begin{proof}
+With probability $\min(1,E/P)$ both labels produce the midpoint of
+their rapidity vectors. Otherwise each produces its own reference.
+The first event alone forces the claimed mean squared error.
+For $E\le P$ use \eqref{eq:support} with $a=d^2/(4P)$ and $r=aE$.
+For $E\ge P$ use the constant midpoint estimate.
+\end{proof}
+
+\begin{corollary}[Instantaneous reference and raw momentum]\label{cor:whole}
+For the full interval $v\in[l,H]$, fixed $\mu=1/2$ and the
+instantaneous vacuum, $V_E=D_E^2$ at every finite bandwidth.
+In fact $2D_E$ is the largest $d\le H-l$ with
+$\Omega(H,H-d)\le E$.
+\end{corollary}
+\begin{proof}
+Here $\xi_j(v)=\operatorname{arsinh}(v/\sqrt{4j^2+v^2})$ has
+derivative
+\[
+ \frac{4j^2}{(4j^2+v^2)\sqrt{4j^2+2v^2}},
+\]
+positive and decreasing. For a given separation $d$ each rapidity
+difference is smallest for $H,H-d$. Write
+$f_j(d)=2\sinh((\xi_j(H)-\xi_j(H-d))/4)$.
+These functions are increasing and convex, with $f_j(0)=0$.
+Therefore $P(z)=\Omega(H,H-\sqrt z)=\sum j^p f_j(\sqrt z)^2$
+is convex. For $z=d^2>0$ each unweighted derivative
+$f_j(d)f'_j(d)/d$ is a product of two nonnegative increasing
+functions.
+
+If the full diameter is affordable, always return the midpoint.
+Otherwise take $P(z_*)=E>0$. For any label pair of separation $d$,
+\[
+ \Omega_{\alpha\beta}\ge P(d^2)
+ \ge E+P'(z_*)(d^2-z_*).
+\]
+This is \eqref{eq:support} with $r=z_*/4$, $a=1/(4P'(z_*))$.
+The lower bound comes from the common midpoint at price $E$.
+The zero-budget case follows by strict monotonicity.
+\end{proof}
+
+Finally the leading constants of Theorem~\ref{thm:orbit} and
+Corollary~\ref{cor:shiftcost} for arbitrary reciprocal gains are
+unchanged by joint preparations in the same ordered limits.
+To see this, write $\|x\|_p^2=\sum j^p x_j^2$. Then
+$C_\alpha(x)\ge\|x-\xi_\alpha\|_p^2$. If
+$|v_\alpha-v_\beta|\le L_N\|\xi_\alpha-\xi_\beta\|_p$,
+the infimum of $v_\alpha+L_N\|x-\xi_\alpha\|_p$ over $\alpha$,
+clipped to the parameter interval, has squared risk at most $L_N^2 E$.
+For raw momentum the differentiated expansion gives
+$L_N=(2+o(1))/\sqrt{\sum j^{p-2}}$ for $p\ge1$.
+With an unknown shift under the hypotheses of
+Corollary~\ref{cor:shiftcost}, the projection there gives
+$L_N=(1+o(1))/(s_*\sqrt{V_N^\perp})$ for $p\ge5$.
+Indeed $|\Delta M|\sqrt{Z_N}$ is bounded by a constant times
+$\|\Delta\xi\|_p$, so its contribution to the projected coefficient
+is relatively negligible since $V_N/Z_N\to0$. The independent
+lower bounds already attain both leading values.

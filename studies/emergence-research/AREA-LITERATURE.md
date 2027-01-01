@@ -156,3 +156,13 @@ Consensus returned ten papers each on correlated state estimation and on energy-
 ### Adaptive records
 
 For finite classical records the quantity lost in the block proof equals the Petz divergence of the two direct sums of unnormalized pure states for the function $(t-1)^2/(2(t+1))$. See the spectral formula in [Hiai, Mosonyi, Petz and Bény, Eq. (2.6)](https://arxiv.org/pdf/1008.2529#page=6). The use of this quantity here is to weigh an incremental cost under either actual request law. The draft proves the needed identities directly, including the risk comparison after refinement. A separate Consensus search on quantum divergences returned ten nearby papers. The primary equation supplied the attribution.
+
+### Shared errors at fixed bandwidth
+
+The reduction in Section 13 of the draft has three logically separate parts.
+
+* [Foucart and Liao](https://arxiv.org/abs/2111.02601) examine deterministic optimal recovery with bounded observation errors. Their framework helps distinguish a hard cost cutoff from a bound on its mean.
+* The affine upper bound on loss under a moment constraint is classical. Compare [Bertsimas and Popescu, Section 2](https://web.mit.edu/~dbertsim/www/papers/ioana/Optimal-inequalities-in-probability-theory-A-convex-optimization-approach-SIAM15.pdf), and more directly [Blanchet and Murthy, Eq. (9)](https://arxiv.org/pdf/1604.01446#page=7) with a point mass as the reference measure. The manuscript gives the elementary two-point proof.
+* The physics step requires both the common pure Gaussian lower experiments and an upper experiment whose output cost is bounded uniformly over arbitrary joint states. The latter uses commuting dilation generators, conditional field moments and independent pointer noise. The calculation of the exact risk on the instantaneous interval also uses the shape of the Gowdy rapidity curve. The preceding statistical work alone would not yield those conclusions.
+
+Consensus searches on optimal recovery, moment inequalities, correlated metrology and transport each returned ten results. Relevant fetched results include Foucart and Liao [[1]](https://consensus.app/papers/foucart-liao-optimal-recovery-from-inaccurate-data-in-hilbert/w:45da9afe-b6f8-4be6-b2e3-83a9da01aced/?utm_source=chatgpt), Bertsimas and Popescu [[2]](https://consensus.app/papers/bertsimas-popescu-optimal-inequalities-in-probability-theory-a/w:e31c2bcd-89a3-4f7b-9ce4-8c89f8dfeb86/?utm_source=chatgpt) and Blanchet and Murthy [[1]](https://consensus.app/papers/blanchet-murthy-quantifying-distributional-model-risk-via-optimal/w:39c1c7e8-ad6c-49db-ace4-e1e1559000a5/?utm_source=chatgpt). These comparisons are bounded and do not establish priority.
