@@ -326,6 +326,16 @@ If one asks for the path of a black hole without matter in this state, the ampli
 
 $\kappa$ is the length of the tube divided by twice the square of the Planck length. For one metre of tube it is about $1.9\cdot10^{69}$ per metre. For a tube of one metre with one hydrogen atom in it, in a black hole with ten times the mass of the sun, while the sphere shrinks from 20 to 15 km, the error is about $5\cdot10^{-35}$. It grows with the square of the energy in the tube, and reaches one when the tube of one metre holds about $2\cdot10^{-10}$ kg. For a tube of the length $L$ with a fixed mass per metre the error grows like $L$. For more matter its mean energy has to be put into the path of the black hole, as in the last section. There is then room for up to about $7\cdot10^{26}$ kg for each metre at $a=1$, and only the part of the energy that differs from the mean counts for the error. These numbers were estimated by hand from the leading term of the bound.
 
+### Every black hole that does not turn, with any charge
+
+The theorems above are about Schwarzschild's black hole. They say much about one state as a whole. The general theorem of [the pages on the universe](../cosmos/README.md) asks a state about one history at a time, and it holds inside every black hole that does not turn. Let $X$ be the length of the tube and $Y$ the radius of the sphere. There can be a charge $Q$ and a cosmological constant $\Lambda$.
+
+> **Time inside every black hole, in every state.** Take any state that obeys the equation without time where both sizes are positive, with any order of the factors. Take any mass $M$, and the history in which $Y$ falls while $X^2=\frac{2M}Y-1-\frac{Q^2}{Y^2}+\frac{\Lambda Y^2}3$ stays positive. Along this history the content follows Schrödinger's equation, and a body at rest in the tube gets older by $\int dY/X$, as relativity says ([Chargedhole](Chargedhole.lean) `inside_time`, `inside_age`). The error is at most $C/\sqrt\kappa$ times the neighbours of the answer, and a part that falls with a power of $1/\sqrt\kappa$.
+
+> **There are no other histories.** Every history of the two sizes has a mass that does not change, and the radius moves as it does inside the black hole with this mass, inwards or outwards (`mass_kept`, `radius_moves`).
+
+So every state contains the inside of every black hole, each with its own time. How strongly it contains each of them depends on the state. If the answer along a history is almost zero, the theorem says nothing about it. Nothing is left out here for slow waves, and the matter need not fade. The price is a larger error than in the theorems above, $1/\sqrt\kappa$ and not $1/\kappa$, and that only one history is asked for at a time.
+
 **What this does not show.**
 
 - **Each theorem has its own questions.** For *every* state there are two theorems. One follows the part along one given wave (`every`). The other one asks for the sizes of space through a window, and leaves out what is not a quick wave at the first size (`every_question`). For questions about the sizes of space that are as fine as $1/\kappa$ the state must be a sum of finitely many quick waves, and it needs a clock inside that was set at the first size (`no_sum_shows`).
@@ -475,4 +485,5 @@ The parts are known. No paper was found that puts them together as a statement o
 | [Dustroad.lean](Dustroad.lean) | The exact path of the sizes of space with matter at rest. Sixty-seven. |
 | [Heavyinside.lean](Heavyinside.lean) | In a space that is filled with matter a body shows the proper time of relativity. Eleven. |
 | [Neverexact.lean](Neverexact.lean) | No clock whose energy has a lowest value is exact. Eight. |
+| [Chargedhole.lean](Chargedhole.lean) | Time in every state inside every black hole that does not turn, with any charge. Twenty-two. |
 | [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py), [body.py](body.py), [heavy.py](heavy.py), [mixed.py](mixed.py), [asked.py](asked.py), [record.py](record.py) | Examples with fractions, the model with random energies, the hole as a clock, the inside, bodies inside: at rest, moving, and in any state, a space that is filled with matter, a state that contains two black holes, any state asked for the sizes of space, and a clock as the record of the black hole. |

@@ -92,6 +92,8 @@ The dots are the terms that depend on the order of the factors. All coefficients
 
 The last point can also be read as a warning. If only few histories keep all the rules true, a state that obeys all the equations has little to say. That there are such states is not shown, except where the places do not act on each other.
 
+> **States that obey all equations, if the places do not act on each other.** Let the equation of each place depend only on one heavy variable of this place. Then products of solutions, with any amplitudes that can also entangle the places, obey the equations of all places at once, and there are such states for every start ([Placestates](Placestates.lean) `product_state`, `exists_states`). For plane waves everything can be estimated. The answer along the history is not zero, and the error is at most $C/\sqrt K$ times *this answer*, with the age $\int N_x\,ds$ at each place (`places_example`, `two_places`).
+
 **What the error is compared with.** The bound contains the neighbours of the answer and the weight of the state near the history. If the state contains the history, they are about as large as the answer, and the relative error is of the order $1/\sqrt K$ (`usual_time_part`). If it does not, the answer is almost zero, and the theorem is true and says nothing. The square of the answer is not a probability. It can only be compared with other answers of the same state.
 
 **What is put in by hand.** The packet turns with the classical action of gravity. So the parameter $s$ of the history is put in with the packet, as the marks of the clock are in the method of Page and Wootters. What is derived is that the content changes with it by Schrödinger's equation. That a body at rest has the energy $N_x$ times its own energy comes from relativity. And the content does not act back on the history in this order of $1/K$.
@@ -267,6 +269,7 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Anygoes.lean](Anygoes.lean) | There is a packet along every history, and the theorem for the usual equation. Twenty-four reports |
 | [Anylapse.lean](Anylapse.lean) | Any lapse, one equation for each place, and the age at each place. Twenty-eight reports |
 | [Wholestory.lean](Wholestory.lean) | A state that obeys all equations contains only whole histories. Four reports |
+| [Placestates.lean](Placestates.lean) | States that obey the equations of all places, and an example in which the error is small against the answer. Sixty-four reports |
 | [Placegravity.lean](Placegravity.lean) | The equations of gravity at finitely many places, with DeWitt's metric. Fifty reports |
 | [Gravitytime.lean](Gravitytime.lean) | Time in every state that obeys the equations of gravity at every place. Eight reports |
 | [packets.py](packets.py) | The answers along many histories, computed for random states with two to four heavy variables. Floating point |
