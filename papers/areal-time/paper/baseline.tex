@@ -1,0 +1,161 @@
+\section{What finite energy means near zero area}\label{sec:baseline}
+
+The one-field result permits a single preparation throughout the
+evolution. How much energy does that field already carry before
+the meter is switched on? Write $v=1/t$, $x=j/v$,
+$r(x)=\sqrt{1+1/(4x^2)}$, $\rho(x)=xr(x)$, $I(x)=A(r(x),0)$.
+We distinguish two quantities,
+\begin{equation}\label{eq:twoenergies}
+ E_H=\sum_{j\ge1}j e_{H,j},\qquad
+ \mathcal E(t)=\sum_{j\ge1}a_j e_{I,j},\qquad
+ a_j=\frac{jr(x)}{2}=\frac{v\rho(x)}2 .
+\end{equation}
+The first is conserved on a common history. The second is the
+expectation of the scaled Hamiltonian after the instantaneous
+ground subtraction in \eqref{eq:energy}. The subtraction is fixed
+mode by mode. We count each real cosine--sine doublet once and omit
+the zero mode.
+
+Particle production and the choice of vacuum in Gowdy cosmology
+have a long history \cite{Berger74,Berger84,Pierri,CCM,CK}.
+In particular the asymptotically free out modes are already
+described in \cite[Sec.~VIII]{CCM}. Berger's adiabatically regularized
+stress tensor and the time-dependent reduced Hamiltonian in
+\eqref{eq:twoenergies} address different questions. Our result
+concerns the latter, with the particular canonical variables and
+subtraction just specified. It gives no curvature bound, equation
+for backreaction or energy of an external clock.
+
+\begin{theorem}[Two limits for one physical history]\label{thm:baseline}
+If $\mathcal E(t)$ is finite at any one positive area, $E_H$ is
+finite, $\mathcal E(t)$ is finite at every positive area, and
+\begin{equation}\label{eq:baselimit}
+ \lim_{t\to\infty}\mathcal E(t)=E_H/2,\qquad
+ \lim_{t\downarrow0}t^2\mathcal E(t)
+   =C_*:=\frac{\gamma+\log 2}{8}=0.15879535\ldots ,
+\end{equation}
+where $\gamma$ is Euler's constant. More generally for $p<5$ and
+finite $\sum j^p e_{H,j}$ the instantaneous sum with those weights
+tends to the transported sum at late times. Mode by mode the latter
+limit holds for any finite covariance. Vanishing instantaneous
+excitation of a given mode along even one sequence $t_k\to\infty$
+forces its covariance to equal $H$ throughout the history.
+\end{theorem}
+
+The second limit in \eqref{eq:baselimit} is uniform over all
+preparations with $E_H\le E(t)$, allowed to change with the mark,
+\emph{if and only if}
+\begin{equation}\label{eq:universality}
+        t\log^2(1/t)\,E(t)\longrightarrow0.
+\end{equation}
+Here and below $E\ge0$ measures occupation in the convention $e=4\langle
+\hat n\rangle$. The criterion follows already from a finite-area
+bound and a single-mode substitution in Appendix~\ref{sec:baselineproof}.
+No assumptions of Gaussianity or independent modes enter the upper bounds.
+
+In particular an area-independent finite cap on $\mathcal E(t)$
+would exclude every fixed finite-energy history near zero. It is
+consistent to impose an area-independent cap on $E_H$.
+With this cap, access to order $v$ doublets and known scale,
+the balanced meters of Theorem~\ref{thm:early} attain the unrestricted
+order with heating of order $v$ for full coherence, or $v^2$ with
+fresh pointers. Only the former is a vanishing fraction of the
+pre-existing excitation. This comparison uses the worst-case
+order of the required heating. Measuring $\mathcal E(t)$ itself
+would require knowledge of the instantaneous frequencies, so
+\eqref{eq:baselimit} alone supplies no target-independent reader.
+
+\subsection{How much a mark-dependent preparation can disguise}
+
+Let $\mathcal E_*(t)$ denote the value on the transported ground.
+It satisfies $\mathcal E_*(1/v)=C_*v^2+O(v\log^2 v)$.
+Consider the largest possible rise and fall at one area,
+\[
+ \Delta_\pm(v,E)=\sup_{E_H\le E}
+      \big\{\pm(\mathcal E(1/v)-\mathcal E_*(1/v))\big\}.
+\]
+Both vanish for $E=0$. The optimizing pure radial states may depend
+on $v$. The next statement gives asymptotic equivalents, including
+the dependence on a growing budget.
+
+\begin{theorem}[Different costs of raising and lowering the energy]\label{thm:extrema}
+Put $L=\log v$, $m=vL^2/(2\pi)$ and let $v\to\infty$.
+For every sequence $E>0$,
+\begin{equation}\label{eq:energyplus}
+ \Delta_+(v,E)\sim m
+ \begin{cases}
+   \sqrt{EL/5}, & E\le L/20,\\
+   E+L/20, & E\ge L/20.
+ \end{cases}
+\end{equation}
+For $0<E=o(v^2)$ put $L_E=\log(v/\max(1,\sqrt E))$. Then
+\begin{equation}\label{eq:energyminus}
+ \Delta_-(v,E)\sim\frac{v\sqrt E}{2\pi\sqrt5}\,L_E^{5/2}.
+\end{equation}
+In particular a budget $E\sim b v/L^2$, $0<b<\infty$, changes the
+largest possible limit of $t^2\mathcal E(t)$ to $C_*+b/(2\pi)$.
+The smallest limit stays $C_*$ until the budget reaches order $v^2$.
+\end{theorem}
+
+For example, at fixed $E>0$ both extrema have the same leading
+size $v\sqrt E\,L^{5/2}/(2\pi\sqrt5)$. On any \emph{one} history of
+finite $E_H$,
+\begin{equation}\label{eq:fixedorbitenergy}
+     \mathcal E(1/v)-C_*v^2=o(v L^{5/2}).
+\end{equation}
+The same conclusion holds for any family with uniformly vanishing
+tails of $\sum j e_{H,j}$ and uniformly bounded total cost.
+A shift at the extremal scale therefore detects a failure of that
+tail condition. It cannot distinguish classical mark dependence
+from quantum correlations. Nor does a smaller shift certify a
+common history.
+
+\begin{theorem}[Which modes carry the cost]\label{thm:condense}
+Suppose $E/L\to b\in[0,\infty]$ and a sequence of preparations
+achieves $(1-o(1))\Delta_+$. The fraction $e_{H,1}/E$ tends to
+$q_b=(1-1/(20b))_+$, with $q_0=0$, $q_\infty=1$.
+The weighted distribution
+$\sum_j(j e_{H,j}/E)\delta_{\log j/L}$ converges weakly to
+\begin{equation}\label{eq:modeallocation}
+ q_b\delta_0+(1-q_b)\,5(1-y)^4\,\mathbf 1_{[0,1]}(y)\,dy .
+\end{equation}
+At the transition, for the exact maximizer and fixed real $s$,
+\begin{equation}\label{eq:criticalfirst}
+ E=L/20+sL^{1/3}+o(L^{1/3})
+ \quad\Longrightarrow\quad
+ \frac{e_{H,1}}{L^{1/3}}\longrightarrow z_s,\qquad
+ z_s-\frac{1}{10z_s^2}=s,\quad z_s>0 .
+\end{equation}
+\end{theorem}
+
+Thus the first harmonic can take a nonvanishing fraction of a large
+budget in the maximizing preparation. Exactly at the transition its
+share goes to zero slowly, as $20\,10^{-1/3}L^{-2/3}$. The critical
+scale in \eqref{eq:criticalfirst} requires exact optimization.
+The leading energy alone cannot resolve so small a fraction.
+
+\subsection{When an order-one reduction becomes possible}
+
+Set $c(x)=D(H(x),I(x))$, $a(x)=\rho(x)/2$ and
+$e_0=\int_0^\infty x c(x)\,dx$. The integral is finite and positive.
+For $\mu\ge0$ define
+\[
+ d_\mu(x)=2\left(\sqrt{(a(x)+\mu x)^2+\mu x a(x)c(x)}
+             -(a(x)+\mu x)\right).
+\]
+\begin{theorem}[Minimum energy at the quadratic scale]\label{thm:energylower}
+If $E/v^2\to e\ge0$, then
+\begin{equation}\label{eq:lowercurve}
+ \lim_{v\to\infty}\ \inf_{E_H\le E} v^{-2}\mathcal E(1/v)
+    =\sup_{\mu\ge0}\left(\int_0^\infty d_\mu(x)\,dx-\mu e\right).
+\end{equation}
+The right side decreases strictly from $C_*$ to zero on $[0,e_0]$
+and stays zero thereafter. For $0<e<e_0$ its maximizing $\mu$ is
+the unique solution of $\int_0^\infty\partial_\mu d_\mu\,dx=e$.
+\end{theorem}
+
+These are restrictions on conditioning a physical field at a mark.
+The preparation that cancels the energy at a specified mark is its
+instantaneous ground. Propagating it to other marks changes its
+instantaneous cost. Appendix~\ref{sec:baselineproof} gives the
+proofs and the finite-area optimizers.

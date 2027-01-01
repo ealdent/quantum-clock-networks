@@ -49,6 +49,10 @@ Theorem 45 gives sharp constants when $p>0$ or $E=0$ for all limits of $T/w$ wit
 
 Section 25 and Appendix M remove the rough area window. One reader depending only on $N$ consistently estimates log area as $v=1/t\to\infty$ whenever $\log_+(v/N)=o(\sqrt N)$. The range version gives an if and only if statement. Theorem 46 also identifies when matching the local precisions simultaneously costs more. With $p>0$ and $N/v\to\infty$, Corollary 47 retains the sharp constant to arbitrary tolerance. The numerical [band search](checks/search_band.py) tests the two imitation costs and a concrete reader on six unannounced scales in the product reference.
 
+Section 26 and Appendix N identify what the finite energy assumption buys near zero area. Theorem 48 proves that one history of finite excitation at any positive area satisfies $t^2\mathcal E(t)\to(\gamma+\log 2)/8$ and that its late-time excitation tends to half its transported budget. This is the reduced Hamiltonian above the instantaneous ground. The uniform early limit holds for all changing preparations exactly when $t\log^2(1/t)E(t)\to0$. Theorems 49–51 give the different costs of raising and lowering that energy, allocation among harmonics, and the limiting minimum at budgets of order $t^{-2}$. These results do not make the unknown frequencies into a calibrated measurement.
+
+The [energy check](checks/baseline.py) compares direct mode functions and an independent logarithmic integral. The [extremum check](checks/contrast.py) uses matrices, then two numerical grids and the small-product expansion for very early areas. Its first-mode test concerns the transition at $E=\log(1/t)/20$. The long logarithmic grids are numerical tests of the optimization.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -61,6 +65,9 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 
 | Part | Formal entry points under [ModularTime](formal/ModularTime/) | Boundary |
 | --- | --- | --- |
+| Energy endpoints | [AreaEarlyHamiltonianLaw](formal/ModularTime/AreaEarlyHamiltonianLaw.lean), AreaEarlyFuture, AreaEarlyWaveBudget, AreaEarlyLateBudget | Both limits of the full energy for any solution of the moment equations of finite instantaneous energy at one area. Includes finite weighted late-time convergence and uniqueness by a cofinal sequence. |
+| Ground coefficient | AreaEarlyConservation, AreaEarlyDynamics, AreaEarlyNicholsonMoment, AreaEarlyEnergyIntegral, AreaEarlyCovarianceTail, AreaEarlyEnergySum | Construct the real out covariance directly, evaluate the logarithmic integral, bound the mesh and prove the sixth-power tail. |
+| Changing preparations | [AreaEarlyThreshold](formal/ModularTime/AreaEarlyThreshold.lean), AreaEarlySqueeze, AreaEarlySingleMode, AreaEarlyEnergyUniform | Uniform criterion for arbitrary physical marginal families with changing budgets, including the sharp counterfamily. The complete extremal asymptotics remain in Appendix N. |
 | Precision on one field | AreaEarlyMesh, AreaEarlyRiemann, AreaEarlyBand, AreaEarlyBayes, AreaEarlyPrior, AreaEarlySelection, AreaEarlyFit | Integral limits, Hilbert space risk bound, adaptive threshold given speed updates, fit and occupation transfer. |
 | Unknown scale | AreaEarlyCrossCost, AreaEarlyImitation, AreaEarlyWidth, AreaEarlyPenalty, AreaEarlyBlind | Two covariance prices, weighted decisions, width cap and limit tests conditional on risk estimates. |
 | Single field | AreaEarlyKernel through AreaEarlyInformation | Integral bounds, differentiations, exact limiting constants, positivity and scaling. Assumes the classical Nicholson identity for the physical power. |
@@ -101,7 +108,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

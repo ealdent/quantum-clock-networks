@@ -1,0 +1,394 @@
+\section{Energy on a fixed history and at one mark}\label{sec:baselineproof}
+
+\subsection{An integral construction of the out covariance}
+
+There is a way to verify the entire real covariance used here without
+differentiating asymptotic series or taking the Wronskian as input.
+Write $P$ for the right side of \eqref{eq:nicholson}, $\chi,d$ for
+\eqref{eq:earlypositive}, $D_x=x\,d/dx$ and $A=P/x$. With $L$
+temporarily denoting the kernel in \eqref{eq:earlypositive}, we have
+\[
+   L'(z)=-zK_0(z),\qquad
+   D_x A=-2\chi,\qquad D_x\chi=-d,\qquad D_xd=-2x(P-2x\chi).
+\]
+For the first identity differentiate $e^{-\sqrt{z^2+s^2}}$
+under the integral and set $s=z\sinh a$. The derivative has modulus
+at most $e^{-s}$. For the last identity use
+$z^2K_0(z)\le z L(z)\le 2z e^{-z/2}\le4$ and
+$y^2(1+y^2)^{-3/2}=(1+y^2)^{-1/2}-(1+y^2)^{-3/2}$.
+The middle identities were proved in Appendix~\ref{sec:earlyproof}.
+The derivative of $P^2+Ad-\chi^2$ now vanishes. Its limit at
+infinity is one. Hence
+\begin{equation}\label{eq:realout}
+ R=P/(2x)-\chi,\qquad Q=r^2P+(d-\chi)/x,\qquad PQ-R^2=1.
+\end{equation}
+Here $P>0$ by the integral. Substitution gives
+$P'=2R$, $R'=Q-r^2P$, $Q'=-2r^2R$.
+The limits of $P,Q,R$ are $1,1,0$ at infinity.
+
+For any other physical trajectory $V$, the paired quantity
+$[H,V]-2$ is constant by these three equations. With
+$c=D(H,I)$ and $e=e_H(V)$ the version of \eqref{eq:angular}
+for general $V$ reads
+\begin{equation}\label{eq:edgeangular}
+ \left|e_I(V)-c-(1+c/2)e\right|
+      \le \tfrac12\sqrt{c(c+4)e(e+4)} .
+\end{equation}
+Indeed in the coordinates where $H$ is the identity the squared
+eigenvalue difference of $V$ is $(2+e)^2-4\det V\le e(e+4)$.
+Both signs in \eqref{eq:edgeangular} are attained by a
+determinant-one covariance with the eigenvectors of $I$ in these
+coordinates, ordered in either direction. The same substitution
+on each member of a doublet gives a physical radial Gaussian.
+
+As $x\to\infty$, $c\to0$, so $e_I(V)\to e$. If $e=0$ the
+trace and determinant imply $V=H$ in the same coordinates.
+This also identifies \eqref{eq:realout} uniquely with the covariance
+in Section~\ref{sec:vacua}. In particular the real construction
+needs only the free asymptotic normalization to select the solution.
+
+For use in summation, $c$ is nonincreasing. Indeed
+\[
+ x\chi(x)=\frac1\pi\int_0^\infty
+       \frac{K_0(z)}{(1+z^2/(4x^2))^{3/2}}\,dz
+\]
+is increasing, so $\chi-d\ge0$. Differentiating
+$c=rP+Q/r-2$ gives $c'=-(\chi-d)/(4x^4r^3)$.
+We recall $c\sim 1/(64x^6)$ at infinity from \eqref{eq:orders0},
+so in particular $c>0$ everywhere. For $t$ sufficiently large
+$c(jt)\le1$ for every $j$. Equation~\eqref{eq:transfer} then
+bounds $e_{I,j}(t)$ by $4e_{H,j}+2c(j)$ when also $t\ge1$.
+These terms are summable with weights $j^p$ for $p<5$ and finite
+transported sum. Dominated convergence applies also with the
+additional factor $r(jt)$ since it is uniformly bounded there and
+tends to one. This proves the late limits in Theorem~\ref{thm:baseline}.
+
+For comparison, the formal proof obtains the tail from the kernels
+as well. The integrals of $z^2 K_0(z)$ and $z^2 L(z)$ equal
+$\pi/2$ and $3\pi/2$, respectively. Integrate the derivatives
+of $z L(z)$ and $z^3 K_0(z)$ using $zK_0(z)\le L(z)\le 2e^{-z/2}$.
+For $x\chi$ and $xd$ apply dominated convergence to the difference
+from $1/2$, multiplied by $x^2$. The difference multiplier
+$x^2[1-(1+z^2/(4x^2))^{-3/2}]$ is bounded by $3z^2/8$ and tends
+to that bound. Thus $x^2(1/2-x\chi)\to3/16$ and
+$x^2(1/2-xd)\to9/16$. The invariant gives
+$x^2(P-1)\to-1/8$, whence $x^3R\to1/8$ and
+$x^4(rP-1)\to3/16$ by \eqref{eq:realout}.
+Finally $c=((rP-1)^2+R^2)/(rP)$.
+
+\subsection{The energy coefficient and the discrete sum}
+
+On $H$ put
+\[
+ f(x)=a(x)c(x)=\frac x2(Q+r^2P-2r)
+       =\rho^2 P/x+(d-\chi)/2-\rho .
+\]
+At small $x$, $D_xd=O(x^2\log^2 x)$ by \eqref{eq:earlylow}.
+Integration first for $d$ and then for $\chi,A$ improves the remainders
+to $d=2/\pi+O(x^2\log^2 x)$,
+$\chi=(2/\pi)\log(1/x)+O(1)$ and
+$A=(2/\pi)\log^2(1/x)+O(\log(1/x))$. Thus
+\begin{equation}\label{eq:endsdensity}
+ \begin{split}
+ f(x)&=\frac{1}{2\pi}\log^2(1/x)+O(\log(1/x))
+                 \quad(x\downarrow0),\\
+ f(x)&\sim 1/(128x^5)\quad(x\to\infty).
+ \end{split}
+\end{equation}
+Both boundary terms $xf(x)$ vanish. Since
+$(Q+r^2P)'=-P/(2x^3)$,
+\[
+ (xf)'=2f-\frac{P-1/r}{4x},\qquad
+ \int_0^\infty f(x)\,dx=\frac18\int_0^\infty(P-1/r)\,\frac{dx}{x}.
+\]
+For $z>0$ the difference in the next integral has one sign, and
+\[
+ \int_0^\infty
+ \left(\frac1{\sqrt{1+z^2/(4x^2)}}-\frac1{\sqrt{1+1/(4x^2)}}\right)
+ \frac{dx}{x}
+ =\left[\operatorname{arsinh}(2x/z)-\operatorname{arsinh}(2x)\right]_0^\infty
+ =-\log z .
+\]
+Consequently Fubini in \eqref{eq:nicholson} is justified by
+$\int_0^\infty |\log z|K_0(z)\,dz<\infty$.
+The normalized log moment $(2/\pi)\int K_0(z)\log z\,dz$
+is $-\gamma-\log 2$ by differentiating the Mellin formula
+\cite[10.43.19, 5.4.13]{DLMF}. Equivalently mix exponentials
+of rate $\cosh u$ with mixing density $(2/\pi)/\cosh u$.
+The unit exponential has log moment $-\gamma$, and
+the mean of $\log\cosh u$ in this mixture is $\log 2$, by
+$\theta=\arctan(\sinh u)$ and the integral of $-\log\cos\theta$
+on $(0,\pi/2)$. Both log moments are absolutely convergent, as is
+also clear from this representation. This proves $\int f=C_*$.
+
+There is a two-sided estimate for every $t>0$,
+\begin{equation}\label{eq:groundmesh}
+ \frac{C_*-\int_0^t f(x)\,dx}{1+2t}
+   \le t^2\mathcal E_*(t)=t\sum_{j\ge1}f(jt)
+   \le (1+2t) C_* .
+\end{equation}
+Indeed $\rho$ is 1-Lipschitz and at least $1/2$, and $c$ is
+nonincreasing. Thus $f(y)\le(1+2t)f(x)$ for $x\le y\le x+t$.
+Apply this first to $x$ and the next grid point, then to that
+grid point and $x+t$, and integrate in $x$. This proves the
+stated error estimate including the first interval.
+
+\subsection{State dependence at fixed area}
+
+Abbreviate $c_j=c(j/v)$, $e_j=e_{H,j}$ and set
+\[
+ M_j=\frac{a_j(c_j+2)}{j},\quad
+ s_j=\frac{a_j^2 c_j(c_j+4)}j,\quad
+ M=M_1,\qquad S=\sum_j s_j .
+\]
+Here $M_j$ decreases. Using $\sqrt{e(e+4)}\le e+2\sqrt e$
+in \eqref{eq:edgeangular} and then Cauchy--Schwarz gives
+\begin{equation}\label{eq:variationestimate}
+ |a_j(e_{I,j}-c_j)|\le M_j j e_j+\sqrt{s_j j e_j},\qquad
+ |\mathcal E-\mathcal E_*|\le ME+\sqrt{SE}.
+\end{equation}
+The bound works on any subset of modes using its own maximum,
+sum and cost. Also $S\le 2M\mathcal E_*$.
+As $M\sim m$ by \eqref{eq:endsdensity}, this already proves the
+sufficient part of \eqref{eq:universality} and completes the
+early limit for a fixed history. Conversely place cost $E$ at
+$j=1$ using the positive sign of \eqref{eq:edgeangular}. The rise
+is at least $a_1 c_1 E\sim m E$ whenever $E>0$.
+This proves necessity even along a subsequence.
+
+\subsection{Exact optimization at a specified reading}
+
+A single real multiplier solves both problems at finite $v$.
+Take $\sigma=+1$ to maximize the energy and $\sigma=-1$ to minimize
+it. Put
+\begin{align}
+ b_j&=a_j/j,\qquad
+ \lambda_j^\pm=b_j(1+c_j/2\pm\sqrt{c_j(c_j+4)}/2),\nonumber\\
+ T_j&=\lambda jH_j-\sigma a_j I_j,\qquad
+ D_j=\sqrt{(\lambda j-\sigma a_j)^2-\sigma\lambda j a_j c_j},
+ \qquad U_j=2\lambda j-\sigma a_j(2+c_j).
+ \label{eq:dualenergy}
+\end{align}
+For the plus sign take $\lambda>\lambda_1^+$.
+For the minus sign take $\lambda\ge0$. Then $T_j>0$,
+$\det T_j=D_j^2$, since the two generalized eigenvalues of
+$a_j I_j$ against $j H_j$ are $\lambda_j^\pm$ and $\lambda_j^+$
+is strictly decreasing. Denote the normalized pure covariance by
+$V_j^\lambda=T_j/D_j$. Taking the trace in these coordinates yields
+\begin{align}
+ \sigma a_j e_{I,j}-\lambda j e_{H,j}
+     &\le 2(\lambda j-\sigma a_j-D_j),\nonumber\\
+ e_H(V_j^\lambda)&=\frac{U_j}{D_j}-2
+     =\frac{a_j^2 c_j(c_j+4)}{D_j(U_j+2D_j)} .
+ \label{eq:dualattain}
+\end{align}
+Equality in the first line is equivalent to $V_j=V_j^\lambda$.
+Indeed the only positive matrix with determinant at least one and
+trace two is the identity. The second identity follows from
+$U_j^2-4D_j^2=a_j^2 c_j(c_j+4)$.
+
+The total transported cost of $V^\lambda$ is continuous and strictly
+decreasing in $\lambda$, tending to zero at infinity.
+For each term differentiate $U_j/D_j$ to get
+$-j a_j^2 c_j(c_j+4)/(2D_j^3)$. At any fixed admissible
+$\lambda$ the large-$j$ occupation is $O(c_j)$ by
+\eqref{eq:dualattain}. This supplies a summable majorant on
+half-lines starting there. The radial product realizes these
+covariances. Indeed $\sum e_H(V_j^\lambda)<\infty$ ensures convergence
+of the product relative to $H$ by the doublet overlap calculation
+of Section~\ref{sec:model}. For $\sigma=1$ the first term alone diverges as
+$\lambda\downarrow\lambda_1^+$. For $\sigma=-1$ the total cost at
+$\lambda=0$ is $E_0(v)=\sum j c_j$, the cost of the instantaneous
+ground. Thus for any $E>0$ choose $\lambda$ to exhaust $E$, or zero
+for the minimum if $E\ge E_0(v)$. Summing \eqref{eq:dualattain} and
+using this feasible optimizer proves exact optimality without an
+infinite-dimensional duality assumption. All sums of differences
+converge absolutely by the tail bound. The zero budget selects $H$.
+
+\subsection{The logarithmic sums}
+
+We return to $L=\log v$ and $m=vL^2/(2\pi)$. For an integer
+$1\le J=o(v)$ put $K=\log(v/J)$. Uniformly as $K\to\infty$,
+\begin{align}
+ \sum_{j\ge J}s_j&=\frac{v^2}{4\pi^2}
+       \left(\frac{K^5}{5}+O((1+K)^4)\right),\nonumber\\
+ M_J&\sim \frac{v K^2}{2\pi J},\qquad
+ \sum_{j<J}a_j c_j=O(vJ(1+K)^2).
+ \label{eq:logsums}
+\end{align}
+In fact $js_j/v^2=f(x)^2+2\rho(x) f(x)$.
+For $j\le v$ this is
+$(4\pi^2)^{-1}\log^4(v/j)+O(1+\log^3(v/j))$.
+These decreasing log powers divided by $j$ can be integrated with
+an error bounded by their first term. The remaining tail contributes
+$O(v^2)$ by \eqref{eq:endsdensity}. The estimate for $M_J$ uses
+$jM_j=v(f(x)+\rho(x))$. For the last sum integrate the small-$x$
+bound down to zero. The same integral comparison gives
+\begin{equation}\label{eq:loglaw}
+ \frac{\sum_{j\ge J}s_j\delta_{\log(j/J)/K}}{\sum_{j\ge J}s_j}
+ \ \Longrightarrow\ 5(1-y)^4\mathbf1_{[0,1]}(y)\,dy
+\end{equation}
+by taking tail probabilities at $j=J e^{yK}$, rounding up.
+
+\paragraph{The fall.}
+Take $J=\max(1,\lceil\sqrt E\rceil)$ in \eqref{eq:logsums}.
+When $J>1$, the energy saved below $J$ is at most the entire
+ground contribution there, $O(v\sqrt E(1+K)^2)$. The same error
+bounds $M_J E$ for every $J$ in this choice. Write
+$S_J=\sum_{j\ge J}s_j$. By \eqref{eq:variationestimate} the
+remaining saving is at most $\sqrt{S_J E}+M_J E$.
+Set $j e_j=E s_j/S_J$ for $j\ge J$ and zero elsewhere, with the
+negative angular sign in \eqref{eq:edgeangular}. Since
+$\sqrt{e(e+4)}\ge2\sqrt e$, this saves at least
+$\sqrt{S_J E}-M_J E$. The products are physical as above.
+Now $K=L_E+O(1)$ and $L_E\to\infty$. This proves
+\eqref{eq:energyminus}. In fact any asymptotically optimal saving
+puts $1-o(1)$ of its budget above or at $J$, with the distribution
+in \eqref{eq:loglaw}. Equality to leading order in Cauchy--Schwarz
+forces the two normalized vectors of square roots to have inner
+product tending to one, hence the distributions approach each
+other in total variation.
+
+\paragraph{The rise.}
+Take $J=\lceil L\rceil$ and let $B$ be the cost below $J$.
+Here $S-S_J=o(S)$, $M_J=o(m)$ and $M\sim m$.
+Keeping the linear term on low modes and the square root term on
+the rest in \eqref{eq:variationestimate} gives the upper bound
+\begin{equation}\label{eq:splitrise}
+     m B+\sqrt{S(E-B)}+o(mE+\sqrt{SE}),
+                  \qquad 0\le B\le E .
+\end{equation}
+The remainder is uniform in the allocation. To match it put $B$
+at $j=1$ and allocate $E-B$ proportionally to $s_j$ for $j\ge J$
+as before, this time with the positive sign. The low term is at
+least $a_1 c_1 B$ and the high term at least $\sqrt{S_J(E-B)}$.
+Maximizing in $B$ gives $B=(E-S/(4m^2))_+$ and
+$S/m^2\sim L/5$, proving \eqref{eq:energyplus}.
+
+If $E/L\to b$, divide \eqref{eq:splitrise} by $mE+\sqrt{SE}$
+and optimize on the compact interval of fractions $B/E$.
+The limiting maximizer is unique, including the two extreme
+values of $b$, and equals $q_b$. When $q_b>0$,
+$M_2/M\to1/2$ forces all but $o(E)$ of the low budget onto
+the first harmonic. When $q_b<1$ the high budget must saturate
+Cauchy--Schwarz as for the fall. Since $\log J=o(L)$,
+\eqref{eq:loglaw} yields \eqref{eq:modeallocation}.
+
+\paragraph{One common history.}
+At fixed $E$, the contribution of any fixed finite set is
+$O(vL^2)$ by \eqref{eq:variationestimate}. On the rest replace
+$E$ by the tail cost. Divide by $v L^{5/2}$, take $v$ to
+infinity and then send the cutoff to infinity. This proves
+\eqref{eq:fixedorbitenergy}, including the uniform tail version.
+
+There is no single vanishing improvement factor valid eventually
+for every fixed history, even allowing the onset to depend on the
+history. For any positive $\epsilon(v)\to0$, choose disjoint bands
+$v_n^{1/4}\le j\le v_n^{3/4}$. In band $n$ spend $E_n=2^{-n^2}$
+proportionally to $s_j(v_n)$ and align for a rise at $1/v_n$.
+Pull these finite substitutions back to a common initial slice.
+The summable costs give one physical product history. By
+\eqref{eq:loglaw} each selected band contributes at least a fixed
+positive multiple of $\sqrt{E_n}\,v_n(\log v_n)^{5/2}$ at its mark.
+Choose $v_n$ so large that $\epsilon(v_n)=o(\sqrt{E_n})$ and both
+the earlier finite bands and the ground quadrature error contribute
+$o(\sqrt{E_n})$ on the normalized scale. This is possible recursively,
+for example by requiring a factor $1/n$ at step $n$. The as yet
+unchosen later bands together have cost $o(E_n)$, so
+\eqref{eq:variationestimate} controls their possible cancellation.
+The normalized difference in \eqref{eq:fixedorbitenergy} therefore
+exceeds $\epsilon(v_n)$ for all sufficiently large $n$.
+
+\subsection{Resolution of the transition}
+
+For the positive optimizer let
+\[
+   \lambda=\lambda_1^++m\,u L^{-2/3}, \qquad u>0.
+\]
+Use fixed $u$ for the moment. We have
+$\lambda_1^+/m=1+O(L^{-1})$ by \eqref{eq:endsdensity},
+$\lambda_1^-/m=O(L^{-4})$, and
+$\lambda_2^+/\lambda_1^+\to1/2$. The first cost in
+\eqref{eq:dualattain} is
+\[
+ e_H(V_1^\lambda)
+ =\frac{2\lambda-\lambda_1^+-\lambda_1^-}
+        {\sqrt{(\lambda-\lambda_1^+)(\lambda-\lambda_1^-)}}-2
+ = L^{1/3}u^{-1/2}+O(1).
+\]
+For $j\ge2$, both ratios $\lambda_j^\pm/\lambda$ stay bounded
+away from one. Expanding the denominator of the last expression
+in \eqref{eq:dualattain} gives uniformly
+\[
+ j e_H(V_j^\lambda)
+     =\frac{s_j}{4\lambda^2}\big[1+O(M_j/\lambda)\big].
+\]
+The summed error is $O(1)$. Indeed for $2\le j\le v$ both
+$s_j/m^2$ and $M_j/m$ are $O(1/j)$ by the bounds on $f$.
+For $j>v$ even $\sum s_j/m^2=O(L^{-4})$ there.
+Thus by \eqref{eq:logsums}
+\[
+ \sum_{j\ge2}j e_H(V_j^\lambda)
+   =\frac L{20}\frac{m^2}{\lambda^2}+O(1)
+   =\frac L{20}-\frac u{10}L^{1/3}+O(1).
+\]
+The normalized budget offset tends to $u^{-1/2}-u/10$.
+This continuous function decreases strictly from $+\infty$
+to $-\infty$. Bracketing the true multiplier by two fixed trial
+values of $u$ and using monotonicity gives \eqref{eq:criticalfirst}
+with $z_s=u^{-1/2}$. This proves Theorem~\ref{thm:condense}.
+
+\subsection{The minimum at large budgets}
+
+For the negative sign write $\mu=\lambda$.
+The optimal unconstrained sum of instantaneous energy plus
+$\mu$ times transported cost is $v\sum_j d_\mu(j/v)$.
+The derivative of $d_\mu$ is the transported cost density
+$x e_H(V^\mu)$ in the rescaled formula. It decreases strictly
+from $x c(x)$ to zero. Moreover $0\le d_\mu\le f$ by comparison
+with $H$, and $d_\mu\uparrow f$ as $\mu\to\infty$.
+Each of these integrals is approximated by its mesh sum with
+step $1/v$ for fixed $\mu$. For completeness the profiles are
+continuous away from zero, dominated near zero by
+$C(1+\log^2 x)$ and at infinity by $Cx^{-5}$. These decreasing
+bounds make the discarded end sums uniformly small. In particular
+$E_0(v)/v^2\to e_0$.
+
+For any $\mu\ge0$ the dual inequality gives the lower limit in
+\eqref{eq:lowercurve}. For $0<e<e_0$ let $\mu_*$ solve the stated
+derivative equation. Continuity, strict decrease and the endpoint
+limits follow by domination by $xc(x)$. Use any fixed
+$\mu>\mu_*$ in the optimizing covariances. Their cost is eventually
+feasible, so the upper limit is at most
+$\int(d_\mu-\mu\partial_\mu d_\mu)\,dx$.
+Send $\mu\downarrow\mu_*$. The same proof with $\mu_*=0$ works
+for $e\ge e_0$. At $e=0$ use $H$ for the upper bound and send
+$\mu\to\infty$ for the lower bound. Strict decrease up to $e_0$
+follows by comparing supporting lines with positive $\mu_*$ and
+by positivity of the minimum before $e_0$.
+This proves Theorem~\ref{thm:energylower}.
+
+One can also check the connection with \eqref{eq:energyminus}
+at the continuum endpoint. Write $F(e)$ for the right side of
+\eqref{eq:lowercurve}. As $e\downarrow0$,
+\[
+ C_*-F(e)\sim
+ \frac{\sqrt e}{2\pi\sqrt5}\log^{5/2}(1/\sqrt e).
+\]
+Indeed \eqref{eq:dualattain} gives
+\[
+ \int\partial_\mu d_\mu\,dx
+   \sim \frac{1}{4\mu^2}
+       \int_{(\log\mu)^3/\mu}^\infty
+          \frac{a(x)^2 c(x)(c(x)+4)}{x}\,dx
+   \sim \frac{\log^5\mu}{80\pi^2\mu^2}.
+\]
+Above the cutoff the denominator expansion is uniform since
+$a(x)(c(x)+2)/(\mu x)=o(1)$. Below $1/\mu$ use the bound
+$xc(x)$, giving $O(\mu^{-2}\log^2\mu)$. In between use the
+displayed leading integrand including $1/(4\mu^2)$ as an upper
+bound, giving $O(\mu^{-2}\log^4\mu\log\log\mu)$.
+Integrating the derivative from $\mu$ to infinity therefore
+gives a deficit asymptotic to $\log^5\mu/(80\pi^2\mu)$.
+The term $\mu e$ at the maximizing multiplier contributes the
+same amount, and $\log\mu\sim\log(1/\sqrt e)$.
