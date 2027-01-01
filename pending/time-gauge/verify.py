@@ -994,6 +994,16 @@ EXPECTED = {
     "cosmos/Contained.lean": 49,
     "cosmos/Localgravity.lean": 125,
     "cosmos/Ownages.lean": 36,
+    "cosmos/Manystarts.lean": 1,
+    "cosmos/Familypackets.lean": 46,
+    "cosmos/Manytones.lean": 37,
+    "cosmos/Wholeweight.lean": 48,
+    "cosmos/Allneighbours.lean": 54,
+    "cosmos/Fromstart.lean": 5,
+    "cosmos/Mostof.lean": 8,
+    "cosmos/Moststates.lean": 8,
+    "cosmos/Mostgood.lean": 10,
+    "cosmos/Mostgravity.lean": 7,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1878,6 +1888,16 @@ IMPORTS = {
     "cosmos/Contained.lean": ("cosmos/Wholestory.lean",),
     "cosmos/Localgravity.lean": ("cosmos/Gravitytime.lean", "cosmos/Everysize.lean"),
     "cosmos/Ownages.lean": ("cosmos/Localgravity.lean", "cosmos/Contained.lean", "cosmos/Allrules.lean"),
+    "cosmos/Manystarts.lean": ("cosmos/Anytime.lean",),
+    "cosmos/Familypackets.lean": ("cosmos/Manystarts.lean", "cosmos/Anygoes.lean"),
+    "cosmos/Manytones.lean": ("cosmos/Manystarts.lean", "holes/Alltones.lean"),
+    "cosmos/Wholeweight.lean": ("cosmos/Manytones.lean", "cosmos/Anytrue.lean", "cosmos/Strongweak.lean"),
+    "cosmos/Allneighbours.lean": ("cosmos/Manystarts.lean", "cosmos/Anytrue.lean"),
+    "cosmos/Fromstart.lean": ("cosmos/Manystarts.lean",),
+    "cosmos/Mostof.lean": ("cosmos/Fromstart.lean", "cosmos/Manytones.lean", "cosmos/Familypackets.lean"),
+    "cosmos/Moststates.lean": ("cosmos/Mostof.lean", "cosmos/Allneighbours.lean", "cosmos/Wholestory.lean"),
+    "cosmos/Mostgood.lean": ("cosmos/Moststates.lean", "cosmos/Wholeweight.lean"),
+    "cosmos/Mostgravity.lean": ("cosmos/Mostgood.lean", "cosmos/Gravitytime.lean", "cosmos/Allrules.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

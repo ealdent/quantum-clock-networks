@@ -9,6 +9,7 @@
 - **More of gravity than the size.** The same is proved with weak waves of gravity, and for a space that is stretched differently in its three directions.
 - **One equation for each place.** Relativity has an equation without time for each place. With finitely many places that do not act on each other, every state contains one time for each place, and no time that is common to all.
 - **Any number of heavy things.** If other heavy things change beside the size, such as heavy fields, a state is no longer a sum of two quick waves. Then the statement is this: along *every* history that relativity allows, every state contains a content that changes by Schrödinger's equation in the time of this history. This holds for any metric on the space of the heavy variables, any shift and any order of the factors, as in the equations of relativity for finitely many places. And the answer to a question about a motion that relativity forbids falls faster than any power of $1/K$.
+- **No history has to be chosen.** Ask a state about all starts in a region at once. Nearly all of what it says comes from starts at which the content follows Schrödinger's equation in the time of relativity. This holds for every state that obeys the equations of gravity at finitely many places, if its momenta are bounded.
 - **The amount of matter need not be known.** A state can be spread over universes with very different amounts of matter. Then each amount has a universe of its own and a time of its own, and questions that do not ask for the amount find a mixture of these.
 - **What is put in.** That a body at rest has the energy that relativity says. So how fast each clock runs is not derived. What comes out is that a state without time contains the clock at all its ages, one for each size, in the right order and with the right distances.
 
@@ -120,6 +121,35 @@ On finitely many places the curvature has to be made from differences between ne
 
 It is not shown that a state other than zero obeys all equations of such a lattice. In these examples all bodies get older at the same pace. If the lapse is different at different places, space bends, and for this lattice it is not shown that the rules stay true.
 
+## Nearly all of every state
+
+The theorems above ask about one history that somebody has chosen. If the state has almost no answer there, they are true and say nothing. And they leave a doubt: could it be that a state contains time only in a few places, and something else everywhere else?
+
+To answer this, ask the state about all starts at once. A start is a place and a momentum of the heavy variables, for gravity the metric of space and its momentum at every place. Take a grid of starts, with the distance $1/\sqrt K$ between the places and $\pi/(2RK)$ between the momenta, where $R$ is the size of the packets. From each start goes one history. Weigh each start by the square of the answer that the state gives there. All momenta and all places together then have the weight of the whole state, $\int\|\Psi\|^2$, up to two fixed factors. This is Parseval's equation ([Manytones](Manytones.lean) `all_momenta`, `all_starts`, `nothing_missed`).
+
+> **Nearly all of every state of gravity follows Schrödinger's equation.** Choose any lapse and any shift. Take any closed and bounded set $k_0$ of positive metrics at finitely many places. Choose the error $\eta$ that is allowed, the share $\varepsilon$ that may fail, the amount $\delta$ by which a start may break the rules of relativity, and a bound $P$ for the momenta of gravity in the state. Then there is a time $T>0$ such that for all large $K$, and for every state with such momenta that obeys all the equations at all places: of all starts of the grid with metrics in $k_0$, with momenta of any size, those that are not good weigh together at most $\varepsilon$ times the state near $k_0$ ([Mostgravity](Mostgravity.lean) `gravity_follow`).
+
+A start is good if three things are true. It breaks no rule of Hamilton and of the momentum at any place by more than $\delta$. The history of Arnowitt, Deser and Misner that starts there goes on for the time $T$. And what the state says about the content along this history follows Schrödinger's equation with the energy $\sum NE+\sum SP$, with the relative error $\eta$ at all moments. The good starts together have at least the weight $c_0$ times the state on a set $Q$ a little inside $k_0$, less $\varepsilon$ times the state near $k_0$. The number $c_0>0$ does not depend on the state or on what was chosen. So if the state is not much smaller on $Q$ than around it, there are good starts, and nearly all of the weight is theirs.
+
+No history is given in this theorem, and no wave of a special form is assumed. $K$ is the action of gravity in units of $\hbar$. The same is proved for any equations with one equation for each place ([Mostgood](Mostgood.lean) `most_follow`), with the error written out:
+
+$$E\,\frac{P^2+1/K}{\rho^2}+E\,\frac{(1+\rho^2)^2}{\delta^2K}+\frac{D}{\lambda^2}$$
+
+is the share of the starts with a momentum above $\rho$, with a rule broken by more than $\delta$, or with a relative error above $\lambda/\sqrt K$ (`places_good`). $E$ and $D$ do not depend on the state.
+
+If the set of starts is given, no bound for the momenta is needed, and the time $T$ can be as long as the histories last ([Mostgravity](Mostgravity.lean) `gravity_few`). Near every history that relativity allows, the set can be a whole ball (`gravity_near`).
+
+**Why it works.** The error along a history can be bounded by what the state says at its start alone ([Fromstart](Fromstart.lean) `from_start`), with one number for all histories of the region ([Allneighbours](Allneighbours.lean) `neighbours_move`, [Familypackets](Familypackets.lean) `flows_starts`). The squares of these bounds can be added up over the grid, and by Parseval's equation the sum is at most a number times the whole of the state. So the squares of all errors together are at most $D/K$ times the whole ([Mostof](Mostof.lean) `sum_errors`). The starts with large momenta weigh little because the slopes of the state are bounded. The starts that break a rule weigh little because the state obeys the equation ([Wholeweight](Wholeweight.lean) `fast_share`, `off_share`).
+
+**What the share is, and what it is not.**
+
+- It is a share of $\int\|\Psi\|^2$ over the metrics near the region. If the state has almost all of its weight elsewhere, nothing follows for the small part in the region. In the test below such a region has larger relative errors.
+- It is not a probability. The integral depends on the variables that are used for the metric, and a history counts as often as it passes places of the grid.
+- The bound for the momenta is asked of the state. It does not follow from the equations, because DeWitt's metric has both signs.
+- The time $T$ can be short. It gets shorter if larger momenta are let in. For longer times the histories have to be known to last, and some end at a singularity.
+- No number is given for $E$, $D$, $T$ or for the size of $K$ that is needed.
+- It is still not shown that there are states other than zero, if the places act on each other.
+
 ## A complete example with a different age at each place
 
 If the curvature term is left out, or depends only on the metric at its own place, the places do not act on each other. Near a singularity gravity is believed to become like this (Belinski, Khalatnikov and Lifshitz). The momentum rules are left out as well. Then the states can be written down, and nothing has to be assumed about them.
@@ -170,6 +200,18 @@ For our universe no wave can be computed, but the error has a simple leading ter
 The numbers are the chance of one answer of the body. The third and the fourth column differ by at most 0.043, because such a clock is not perfectly sharp. The last column belongs to a state that does not meet the condition. For our universe from the size zero until today the proved bound for a body at rest with energies as far apart as in a hydrogen atom is $2\cdot10^{-43}$. Such a body is only thought of: there were no atoms near the size zero.
 
 [gravity.py](gravity.py) tests the waves of gravity and the uneven space. For a wave with the wave number 2 and twelve levels beside a body with two levels, the error times $K$ goes to a limit, 58 in the expanding and 47 in the contracting part. If the energy of the wave is kept as it was at the start, the error does not get smaller. The classical wave says that the expansion makes 0.2952 quanta out of none, and Schrödinger's equation gives 0.2954. For the uneven space the error times $K$ stays between 1.1 and 1.4. With the age of an even space the error stays at 0.2. Einstein's equations, solved without the formulas of the theorem, give the same size and the same stretching to all digits.
+
+[mostof.py](mostof.py) tests "most of every state". It solves the equation for two heavy variables and a content with two levels, follows starts drawn from the whole grid, and adds up what they weigh. $D$ is $K$ times the sum of the squared errors, over the sum of the weights.
+
+| State | $D$ for $K=50$ to $400$ | Share with an error above $1/\sqrt K$ | above $2/\sqrt K$ |
+|---|---|---|---|
+| random | 0.53 to 0.62 | 0.13 to 0.16 | at most 0.007 |
+| one quick wave | 0.44 to 0.54 | 0.11 to 0.16 | at most 0.006 |
+| a narrow beam | 0.41 to 0.49 | 0.07 to 0.10 | at most 0.003 |
+| waves that almost cancel | 0.45 to 0.53 | 0.08 to 0.13 | at most 0.008 |
+| the worst that was found ($K=50$, $100$) | 0.66 to 0.71 | 0.17 to 0.23 | at most 0.011 |
+
+The number does not grow with $K$, as the theorem says. If the content is kept as it was at the start, or if time goes 1.6 times as fast, or if the metric has the wrong sign, nearly all starts fail, and $D$ grows in proportion to $K$. In a region that the state avoids, $D$ measured with the weight of this region alone grows too, from 2 to 5.
 
 [packets.py](packets.py) solves the equation for two, three and four heavy variables with random states, and asks along many histories.
 
@@ -237,6 +279,10 @@ That time comes out of this equation in some limit is old. What was not found in
 | Piazza and Vareilles 2025, [arXiv:2505.08703](https://arxiv.org/abs/2505.08703) | A universe with light turns around near the size zero, in the time of a test clock. The later sections were read in a summary. | The same physical picture. It is computed for wave packets, without a bound. |
 | [arXiv:1504.08156](https://arxiv.org/abs/1504.08156) | Bounds for the error of approximate solutions for a universe with one size. | The same kind of bound, without a content that changes. |
 | Shvedov 2001, [arXiv:hep-th/0111265](https://arxiv.org/abs/hep-th/0111265) | Packets for equations without time, one or many. A packet has a length other than zero only if its middle obeys the rules, and its shape follows an equation like Schrödinger's. Read in part. | The nearest work to `places_time` together with `any_true`. There the packets are the states, the rules must fit together, and there are no bounds and no separate content. |
+| Halliwell and Thorwart 2002, [arXiv:gr-qc/0201070](https://arxiv.org/abs/gr-qc/0201070) | How likely it is that a state without time enters a region or crosses a surface: the classical formula with the Wigner function, for oscillators with the squared answers of packets. Read in part. | The same way to weigh the starts. There are no bounds there and no content that changes. |
+| Liu, Ralston, Runborg and Tanushev 2013, [arXiv:1304.1291](https://arxiv.org/abs/1304.1291) | Sums of packets for an equation without time (Helmholtz), with a proved error. Read in part. | There one solution is built from a source. Here every solution is asked. |
+| Stiepan and Teufel 2012, [arXiv:1201.4608](https://arxiv.org/abs/1201.4608) | Averages over all starts follow the classical paths, and the content turns along them, with a proved error, for an equation with a time. The theorem was read. | The nearest proved statement to `places_most`, with a time in the equation. |
+| Zworski, *Semiclassical Analysis*, chapter 5; Fermanian Kammerer and Gérard; Lasser and Teufel 2005 | For $K\to\infty$ the weight of a solution lies where Hamilton's function is zero and is carried along the histories. Cited from memory. | The limit of `places_most`. New here is at most the form at finite $K$, with one number for all states, and the use for gravity. |
 | Spohn and Teufel, [arXiv:math-ph/0104024](https://arxiv.org/abs/math-ph/0104024); Panati, Spohn and Teufel, [arXiv:math-ph/0201055](https://arxiv.org/abs/math-ph/0201055) | Heavy and light variables with proved errors for every start, for an equation with a time. Known from the abstracts. | The same kind of statement with a time in the equation. |
 | Hagedorn and Joye, [arXiv:math-ph/0005006](https://arxiv.org/abs/math-ph/0005006), and Hagedorn 1980 to 1985 | Packets along classical paths, with bounds, for Schrödinger's equation. Known from abstracts and from memory. | The packets of `goes_exist`. |
 | Gérard, Markowich, Mauser and Poupaud 1997; Dencker 1982 | Quick waves with an inner content: where they can be, and how the content changes along the paths. Cited from memory. | The nearest mathematics to `any_time` and `any_true`, in the limit and without a content energy of this kind. |
@@ -295,9 +341,20 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Latticegravity.lean](Latticegravity.lean) | The curvature and the momentum rules made from differences between neighbours, and their limit. Fifty-seven reports |
 | [Evenspace.lean](Evenspace.lean) | A space that is the same at all places is a history of gravity on such a lattice. Twenty-three reports |
 | [Allrules.lean](Allrules.lean) | Universes that stretch unevenly, with all rules true at all times, and the theorem on time for them. Twenty-two reports |
+| [Manystarts.lean](Manystarts.lean) | A family of histories with their packets, and the packet at the start. One report |
+| [Familypackets.lean](Familypackets.lean) | Histories and packets that depend continuously on the start, for every closed and bounded set of starts. Forty-six reports |
+| [Manytones.lean](Manytones.lean) | What a state says at all starts of a grid, added up. Parseval's equation for many variables. Thirty-seven reports |
+| [Wholeweight.lean](Wholeweight.lean) | Starts with large momenta and starts that break a rule weigh little. Forty-eight reports |
+| [Allneighbours.lean](Allneighbours.lean) | How the answers beside a history change, with one number for all histories of a family. Fifty-four reports |
+| [Fromstart.lean](Fromstart.lean) | The error along a history, from what the state says at its start. Five reports |
+| [Mostof.lean](Mostof.lean) | The errors of all starts together, and the share of the starts that fail. Eight reports |
+| [Moststates.lean](Moststates.lean) | The same for one equation at each place and any lapse. Eight reports |
+| [Mostgood.lean](Mostgood.lean) | Nearly all of a state follows Schrödinger's equation, for all starts of a grid and with no history given. Ten reports |
+| [Mostgravity.lean](Mostgravity.lean) | The same for the equations of gravity. Seven reports |
 | [Localgravity.lean](Localgravity.lean) | States that obey the equation of gravity at every place, if the places do not act on each other. One hundred and twenty-five reports |
 | [Ownages.lean](Ownages.lean) | In such states the body at each place gets older by the lapse of its place, with nothing assumed about a history or a state. Thirty-six reports |
 | [Contained.lean](Contained.lean) | States that contain a history, with an error that is small against the answer. Forty-nine reports |
+| [mostof.py](mostof.py) | Which share of a state follows Schrödinger's equation, computed for five kinds of states and three wrong laws. Floating point |
 | [packets.py](packets.py) | The answers along many histories, computed for random states with two to four heavy variables. Floating point |
 | [gravity.py](gravity.py) | The waves of gravity and the uneven space, computed and compared with Einstein's equations. Floating point |
 | [onestory.py](onestory.py) | A clock and a body in such a state, computed and compared with one history. Floating point |
