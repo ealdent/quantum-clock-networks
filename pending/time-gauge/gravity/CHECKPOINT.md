@@ -62,9 +62,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [On flat vacuum data](SplitFlat.md) the uniform normal applied to the oscillator vacuum goes to zero in norm exactly when ℏ N^(7/2) goes to zero. N counts sites per side. At fixed nonzero ℏ the norm diverges even after any scalar subtraction. Both bounds use equal metric and momentum widths.
 
+[Arbitrary uniform squeezing](SplitSqueeze.md) improves this to ℏ N^(5/2) → 0 for the best choice of widths. A nonzero strong limit after scalar subtraction can only be the scalar subtraction itself acting on the vacuum. The instantaneous generator divided by ℏ has norm at least b N^(5/2) on this vacuum for all uniform squeezes.
+
 ## Where to resume
 
-Vary the relative widths at fixed commutator and test whether the obstruction survives. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
+Test finite-duration pulses, position-dependent data and different widths by wavelength. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -74,4 +76,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 387 registered Lean modules and 2,092 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 415 registered Lean modules and 2,212 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
