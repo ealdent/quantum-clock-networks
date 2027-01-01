@@ -25,6 +25,22 @@ Section~\ref{sec:early} identifies a distinct limit in which one
 field suffices. It requires increasing the number of measured
 harmonics as the area shrinks.
 
+An energy bound makes two physically distinct predictions near
+zero. On one fixed history the scaled Hamiltonian excitation
+diverges at the universal rate of Theorem~\ref{thm:baseline}.
+If one instead allows a new history for each window while bounding
+the same excitation in the mean, the log-area variance is
+$O(w^{-2})$. The field cannot improve any bounded decision by
+more than $o(1)$ at unknown gains. Relaxing the common history
+condition allows a broad law at low energy, but costs at least
+order $w$ in squared constraint residual for a continuous
+normalized clock. On the scale of $w^{-1/2}$ in log area even
+the two-reading overlap test is incomplete. The full matrix
+of overlaps must be compatible across the possible readings.
+Finally, the coherence of the transported clock compares states
+after undoing evolution. A field with a readable record can have
+unit transported coherence.
+
 On a known interval $0<t_{\min}\le t\le t_{\max}<\infty$, clip
 the estimate to its corresponding range. Conversion back to area
 multiplies absolute errors in $\theta=t^{-2}$ by a factor between
@@ -175,6 +191,22 @@ includes the integral dynamics, the coefficient in
 \texttt{AreaEarlyThreshold} proves \eqref{eq:universality} for
 families of physical covariances, including necessity.
 The full extremal asymptotics are analytic arguments.
+
+The moving-window analysis of Section~\ref{sec:spread} uses
+the local integrals in \texttt{AreaFollowPrices}. For
+Section~\ref{sec:follow}, \texttt{AreaFollowAction} and
+\texttt{AreaFollowEnergy} derive the residual lower bound from
+the stated transition and occupation estimates.
+\texttt{AreaClockRoofTail} proves the strict penalty for one
+finite ensemble in the two-weight comparison of
+Section~\ref{sec:clockstate}. For Section~\ref{sec:local},
+\texttt{AreaLocalTriple} checks the three-mark obstruction and
+\texttt{AreaLocalLimit} proves the small-excess coefficient
+under the gapped form and inverse hypotheses.
+For Section~\ref{sec:reading}, \texttt{AreaVacuumInformation},
+\texttt{AreaVacuumPacking} and \texttt{AreaVacuumChoice} verify
+the information integral, list bound given event comparisons
+and derivative allocation for a general probability law.
 
 The construction of the physical Hilbert space and instruments,
 the Hankel representation, Gaussian integrations, passage to adaptive

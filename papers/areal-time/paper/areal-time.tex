@@ -53,30 +53,30 @@ Reading areal time from an unknown quantum state in polarized Gowdy cosmology\pa
 \vspace{6pt}
 \begingroup\small
 \noindent\textbf{Abstract.}
-In polarized vacuum $T^3$ Gowdy cosmology, can a single slice
-of the gravitational wave field tell us the area of the symmetry orbits?
-The answer depends on which observables are calibrated. For the raw
-canonical momentum, finite excitation energy of the scaled field suffices
-for recovery from exact probabilities of bounded dilation tests.
-The tests tolerate arbitrary reciprocal gains. If only positions
-with an unknown common gain are available, comparing powers at two
-harmonics requires the stronger weight $p\ge3$ on the occupation
-numbers, where finite energy corresponds to $p=1$. With both an
-unknown momentum shift and independent gain uncertainties the
-threshold can rise to $p=5$. We construct indistinguishable physical
-states below the thresholds. We also determine when the preparation
-condition itself singles out a slice. The upper threshold for
-propagation is $5$ for the instantaneous vacuum, $4n+3$ for full
-WKB iteration $n\ge1$, and infinite for a transported Hankel vacuum.
-For known numerical budgets we give matching finite-sample rates
-against adaptive readers and sharp many-preparation limits.
-At $p=4$, loss of a common position calibration increases the leading
-error for inverse squared area by $50\%$ relative to calibrated scaled
-positions. For balanced dilation probes, coherent reuse of the
-meter permits consistent estimation with vanishing total energy
-added to the scaled field, even for entangled preparations under a
-common occupation budget. These results concern an existing
-reduced time coordinate.
+Can a gravitational wave field reveal the area of the symmetry
+orbits in polarized vacuum $T^3$ Gowdy cosmology?
+With the original field momentum, finite excitation energy of the
+scaled field suffices for recovery from exact probabilities of
+bounded dilation tests, even at unknown independent reciprocal
+gains. Relative position powers require the stronger weight
+$j^3$ on occupation at harmonic $j$, and uncertainty about an
+additive momentum shift can raise the required weight to $j^5$.
+We construct indistinguishable physical states below the
+thresholds. We determine when the preparation condition itself
+singles out a time, and quantify the precision attainable at
+finite bandwidth with correlated preparations and limited
+disturbance. Near zero area a growing band on a single field can
+resolve log area to order $\sqrt t$ under a fixed excitation
+budget relative to the transported vacuum. Yet every such history
+has scaled Hamiltonian excitation asymptotic to
+$(\gamma+\log 2)/(8t^2)$ above the instantaneous ground.
+Bounding the latter instead forces possible readings on one
+history so close together that the field contributes vanishing
+decision value at unknown gains. We quantify how much departure
+from a common orbit permits a wider clock law, and relate the
+coherences of a transported clock to its energy cost and the
+probability of a correct reading. These conclusions concern
+the observability of an existing reduced time coordinate.
 \par\endgroup
 
 \section{What would make a time label observable?}
@@ -108,46 +108,55 @@ original field and its canonical momentum, that energy condition is
 enough. The same condition leaves the area ambiguous to an observer
 who reads only relative field powers. Even with exact probabilities,
 a change in which momentum is coupled can reverse the conclusion.
-Sections~\ref{sec:geometry}--\ref{sec:vacua} establish the geometry
-of the preparation class. Sections~\ref{sec:meter}--\ref{sec:radius}
-analyze position readings and their precision. Section~\ref{sec:raw}
-gives the momentum comparison and the finite-energy result.
-Section~\ref{sec:backaction} bounds the added field energy.
-Section~\ref{sec:shared} determines the effect of correlations
-between preparations on the limiting error. Section~\ref{sec:resources}
-gives the resources required to reach the leading constants as
-bandwidth increases. Section~\ref{sec:marks} separates mean error
-from error conditional on a particular clock reading.
-Section~\ref{sec:histories} imposes a single field history and
-computes the minimum cost of the clock distribution itself.
-Section~\ref{sec:defect} allows departures from the field evolution.
-Section~\ref{sec:clockgraph} gives the test for a finite clock and
-compares clocks with identical propagation spectra.
-Section~\ref{sec:aperture} replaces the whole harmonics by packets
-supported inside a shrinking arc. Section~\ref{sec:normal} treats
-normalized clock states and the possibility of unreliable readings
-near zeros of the clock amplitude. Section~\ref{sec:frontier}
-gives the limiting risk through the transition.
-Section~\ref{sec:typical} shows how the occupation thresholds
-change when the task is to estimate a mark drawn from a continuous
-distribution on a common orbit. Section~\ref{sec:phases} asks
-when those gains survive changes in the conditional state.
-Section~\ref{sec:early} asks when a single field suffices as the
-area tends to zero. Section~\ref{sec:searchband} removes the
-assumption of a known scale. Section~\ref{sec:baseline} relates the
-transported budget to the Hamiltonian of the field at both ends of
-the evolution. Section~\ref{sec:spread} shows when the field
-adds information about the mark beyond the restriction already
-imposed on the clock law by the preparation.
-Section~\ref{sec:follow} determines how much departure from the
-constraint is needed to follow the instantaneous ground.
-Section~\ref{sec:clockstate} relates the energy to coherences
-between the possible readings of a clock.
-Section~\ref{sec:local} resolves the scale at which their
-instantaneous ground states retain a nonzero overlap.
-Section~\ref{sec:reading} determines the number of labels
-distinguishable by one low-energy field and the precision
-permitted by a given constraint residual.
+
+A second example arises at small area. With $t=e^u/w$ and $u$
+in a fixed interval, a field on a transported vacuum history can
+supply a reading with vanishing error in $u$ as $w$ grows.
+If the preparation is instead close to the instantaneous ground
+at every likely reading, a common history becomes expensive.
+A sharp concentration of the possible labels can then give
+small error even before any measurement. We compare the best
+decision with and without access to the field.
+
+\subsection{Guide to the results}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}X@{}}
+\toprule
+Question & Where to find the result\\
+\midrule
+Which data identify area?
+& Sections~\ref{sec:geometry}--\ref{sec:vacua} give the preparation
+geometry and its propagation. Sections~\ref{sec:meter}--\ref{sec:radius}
+analyze position data. Section~\ref{sec:raw} gives the raw momentum
+test and the effect of a shift.\\[3pt]
+How much measurement is needed?
+& Sections~\ref{sec:backaction}--\ref{sec:resources} count heating,
+shared fluctuations, bandwidth and preparations. Section~\ref{sec:aperture}
+uses a spatial arc and an angular register.\\[3pt]
+Which clock restrictions matter?
+& Sections~\ref{sec:marks}--\ref{sec:clockgraph} separate conditional
+risk, a single orbit and departures from it. Sections~\ref{sec:normal}--\ref{sec:phases}
+include normalized clocks, rare readings, a prescribed law and
+time averages on one orbit.\\[3pt]
+Can one field suffice?
+& Sections~\ref{sec:early}--\ref{sec:searchband} find the observable
+frequency range near zero area. Sections~\ref{sec:baseline}--\ref{sec:spread}
+compare the two energy restrictions and their consequences for dating.\\[3pt]
+Can a readable clock stay coherent?
+& Sections~\ref{sec:follow}--\ref{sec:reading} give the constraint
+residual, the cost of a prescribed clock state, the local
+oscillator limit and the probability of reading the correct mark.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The shorter companion \emph{How much coherence can a readable
+quantum clock retain in polarized Gowdy gravity?} takes the
+preparation to be known and optimizes it for a list of nearby
+marks. It uses the conserved out occupation as the resource.
+Here we study the guarantees for an unknown preparation as well
+as the consequences of a bound on instantaneous excitation.
 
 \subsection{Relation to prior work}
 The reduction, scaled field and unitary implementation of its
