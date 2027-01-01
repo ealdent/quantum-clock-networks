@@ -94,9 +94,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [The quantum orbit test](GowdyOrbitRead.md) uses the derivative of the marked squared length at unit area. For smooth profiles at any common nonzero amplitude, two preparations give the same physical ray precisely up to a common translation and an additive constant. The homogeneous mode is omitted. The result holds without a mode cutoff. The physical history projector accepts different shapes with probability strictly between zero and one, tending to zero as amplitude increases.
 
+[Reading area](GowdyOrbitClock.md) uses three settings on one occupied harmonic of the projected state. With a known launch time and a local time window, a finite record on one preparation recovers both the normalized orbit area and the unknown harmonic strength. For fixed tolerance the error probability is bounded by a constant divided by the square root of preparation amplitude. The wider-window theorem specifies when additional reference harmonics are needed.
+
 ## Where to resume
 
-Test whether the waves themselves let one estimate an unknown area and check the canonical normalization against the ADM metric. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
+Derive the canonical normalization including variations of the ADM scale, and test the omitted homogeneous degree of freedom as a clock. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -106,4 +108,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 680 registered Lean modules and 3,792 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 706 registered Lean modules and 3,909 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
