@@ -100,9 +100,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Quantum mean and scale](GowdyArealHilbert.md) includes the global scale and spatial mean in the averaged Hilbert space. Both time orientations implement the classical wave transfer, and the spatial mean undergoes an exact quantum shear. A scale-dependent phase changes the conjugate translation while keeping every fixed-scale observable unchanged.
 
+[Finite mean readout](GowdyArealReadout.md) recovers log area on a compact time range with a finite set of outcomes, including correlated superpositions of scales. Its accuracy costs a growing shift in momentum. The law is insensitive to the endpoint phase, even though the preparation changes scale translations.
+
 ## Where to resume
 
-Test an internal clock for correlated quantum superpositions of scales. Test whether a second gravitational polarization keeps the clock and the residual constraint. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
+Remove the compact range assumption and determine the energy cost. Test whether a second gravitational polarization keeps the clock and the residual constraint. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -112,4 +114,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 779 registered Lean modules and 4,497 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 792 registered Lean modules and 4,585 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.

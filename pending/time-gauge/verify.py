@@ -8999,6 +8999,19 @@ EXPECTED = {
     "gravity/GowdyArealWindowTail.lean": 5,
     "gravity/GowdyArealWindowShift.lean": 2,
     "gravity/GowdyArealWindow.lean": 3,
+    "gravity/GowdyArealNestedBase.lean": 4,
+    "gravity/GowdyArealNestedTail.lean": 8,
+    "gravity/GowdyArealNestedProjection.lean": 10,
+    "gravity/GowdyArealNestedCount.lean": 3,
+    "gravity/GowdyArealNested.lean": 5,
+    "gravity/GowdyArealReadoutBase.lean": 6,
+    "gravity/GowdyArealReadoutLaw.lean": 4,
+    "gravity/GowdyArealReadoutBound.lean": 6,
+    "gravity/GowdyArealBinBase.lean": 18,
+    "gravity/GowdyArealBin.lean": 13,
+    "gravity/GowdyArealReadoutCost.lean": 5,
+    "gravity/GowdyArealReadoutHistory.lean": 4,
+    "gravity/GowdyArealReadoutPhase.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -17865,6 +17878,19 @@ IMPORTS = {
     "gravity/GowdyArealWindowTail.lean": ("gravity/GowdyArealWindowBase.lean",),
     "gravity/GowdyArealWindowShift.lean": ("gravity/GowdyArealWindowBase.lean", "gravity/GowdyWeylAction.lean"),
     "gravity/GowdyArealWindow.lean": ("gravity/GowdyArealWindowTail.lean", "gravity/GowdyArealWindowShift.lean"),
+    "gravity/GowdyArealNestedBase.lean": ("gravity/GowdyArealWindow.lean", "gravity/GowdyArealSumUnitary.lean"),
+    "gravity/GowdyArealNestedTail.lean": ("gravity/GowdyArealNestedBase.lean",),
+    "gravity/GowdyArealNestedProjection.lean": ("gravity/GowdyArealNestedTail.lean",),
+    "gravity/GowdyArealNestedCount.lean": ("gravity/GowdyArealNestedProjection.lean",),
+    "gravity/GowdyArealNested.lean": ("gravity/GowdyArealNestedCount.lean",),
+    "gravity/GowdyArealReadoutBase.lean": ("gravity/GowdyArealHilbertHistory.lean", "gravity/GowdyArealFourier.lean", "gravity/GowdyArealNested.lean"),
+    "gravity/GowdyArealReadoutLaw.lean": ("gravity/GowdyArealReadoutBase.lean",),
+    "gravity/GowdyArealReadoutBound.lean": ("gravity/GowdyArealReadoutLaw.lean",),
+    "gravity/GowdyArealBinBase.lean": ("gravity/GowdyArealReadoutBound.lean",),
+    "gravity/GowdyArealBin.lean": ("gravity/GowdyArealBinBase.lean",),
+    "gravity/GowdyArealReadoutCost.lean": ("gravity/GowdyArealReadoutBase.lean",),
+    "gravity/GowdyArealReadoutHistory.lean": ("gravity/GowdyArealReadoutBound.lean", "gravity/GowdyHistoryObservable.lean"),
+    "gravity/GowdyArealReadoutPhase.lean": ("gravity/GowdyArealReadoutLaw.lean", "gravity/GowdyArealHilbertTwist.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
