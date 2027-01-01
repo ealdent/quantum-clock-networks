@@ -1,0 +1,193 @@
+\section{Two possible phases and the cost of fluctuations}\label{sec:twophase}
+
+How much can a rare event at very high occupation help?
+We answer this in a case where the distinction between
+limiting spectra and their moments affects the price of
+time. Use one exact history, a growing list and a single
+accepted tick. Suppose there are two possible limiting
+phases at preparation, separated by $\sigma>0$. Thus
+$D=\{0,\pm\sigma\}$ in Theorem~\ref{th:atomic}. Write
+$P(\sigma)=P_1(D)$.
+
+With $x=4\pi^2/A\ge2\pi$ the price floor for $U=|\phi|/\pi$
+is
+\begin{equation}\label{eq:pairfloor}
+         y=4\pi^2/x+xU^2,\qquad U\sim{\rm Unif}[0,1].
+\end{equation}
+There must be one complex number $\mathbb E(e^{i\sigma E}\mid
+\phi)$ common to every angle, up to null sets.
+At each angle the cheapest choice of occupation can then be
+specified by a chord of the unit disk.
+
+\subsection{A sharp first and second moment comparison}
+
+Given $|u|\le1$, $u\ne1$, write uniquely
+\[
+    u=1-\lambda+\lambda e^{id},\qquad
+    0<d<2\pi,\qquad
+    \lambda=\frac{|1-u|^2}{2(1-\Re u)} .
+\]
+Define $C_j(u)=\lambda d^j$ for $j=1,2$, with $C_j(1)=0$.
+
+\begin{lemma}[Two occupied values above a floor]\label{lem:chordphase}
+For $T\ge0$ with $\mathbb E e^{iT}=u$,
+\[
+       \mathbb E T\ge C_1(u),\qquad
+       \mathbb E T^2\ge C_2(u).
+\]
+The same two-point law achieves both, with mass $\lambda$
+at $d$ and the rest at zero. Equality in either finite
+moment bound determines this law. Both functions are
+convex on the disk.
+\end{lemma}
+\begin{proof}
+The first bound uses the supporting-cosine construction in
+Margolus--Levitin speed limits \cite[Lemma~1]{Chau}.
+See also \cite{HSspeed} for arbitrary fidelity. We keep
+the full complex number and need both moments.
+For $f(t)=t$ or $t^2$, on $0<t<2\pi$ define
+\[
+  b(t)=\frac{f(t)\sin t}{1-\cos t}-f'(t),\qquad
+  R_d(t)=\frac{f(t)-b(d)\sin t}{1-\cos t}.
+\]
+Direct differentiation gives
+\[
+  b'(t)=-\frac{f(t)-f'(t)\sin t+f''(t)(1-\cos t)}{1-\cos t},
+  \qquad R_d'(t)=\frac{b(d)-b(t)}{1-\cos t}.
+\]
+For the two costs the numerator after the minus sign
+is respectively $t-\sin t$ and
+$(t-\sin t)^2+(1-\cos t)^2$, both strictly positive.
+Thus $b$ is strictly decreasing and $R_d$ has its unique
+minimum at $d$. Consequently
+\[
+        f(t)\ge L(t):=R_d(d)(1-\cos t)+b(d)\sin t
+                     \qquad(t\ge0).
+\]
+There is equality also at zero. Positive arguments beyond
+the first turn satisfy the strict inequality by periodicity
+of $L$ and strict increase of $f$.
+
+The expectation of $L$ is fixed by $u$, so using the chord
+law gives both bounds and their equality cases. If $u=1$
+use nonnegativity directly. Convexity follows by mixing
+feasible laws.
+\end{proof}
+
+\subsection{The exact price and two different orders of limits}
+
+For $s>0$ set
+\[
+            J(s)=\min_{|z|\le1}\int_0^1
+                        C_1(z e^{-isv^2})\,dv .
+\]
+The choice of $z$ removes the common phase from the
+constant term $4\pi^2/x$ in \eqref{eq:pairfloor}.
+
+\begin{theorem}[Two alternatives]\label{th:twophase}
+The sharp price is
+\begin{equation}\label{eq:twoprice}
+  P(\sigma)=\min_{x\ge2\pi}
+       \left[\frac{4\pi^2}{x}+\frac{x}{3}
+                          +\frac{J(\sigma x)}{\sigma}\right] .
+\end{equation}
+For each fixed $x$ the minimizer in the disk is unique and
+interior. Its chord laws attain the price at that radius.
+They also minimize the second moment for the same radius
+and common phase average.
+
+At large separation
+\begin{equation}\label{eq:twolarge}
+ P(\sigma)=\frac{4\pi}{\sqrt3}+\frac{\pi}{2\sigma}
+       -\frac{\pi^2+4}{32\pi\sqrt3\,\sigma^2}
+       +O(\sigma^{-5/2}).
+\end{equation}
+At small positive separation
+\begin{equation}\label{eq:twosmall}
+       \lim_{\sigma\downarrow0}P(\sigma)
+          =4\pi\sqrt{1/3+j_0}\simeq11.81497 ,
+       \qquad 0<j_0<2/3,
+\end{equation}
+where $j_0$ is given in \eqref{eq:twoconst} below.
+The field limit is taken first at each positive separation.
+\end{theorem}
+
+For comparison, putting $\sigma=0$ at the outset gives
+$4\pi/\sqrt3\simeq7.25520$. Allowing an interval of phases
+of any fixed positive length gives $4\pi\simeq12.56637$.
+The limiting cost with just two close phase alternatives
+lies strictly between these values. The result concerns
+asymptotically certain answers. In particular there is no
+discontinuity of a fixed finite experiment asserted here.
+
+To define the constants, for $a>0$, $t$ real put
+\begin{equation}\label{eq:twokernels}
+  \theta=\arg(t+ia)\in(0,\pi),\qquad
+  H(a,t)=\frac{a^2+t^2}{a}\theta,\qquad
+  K(a,t)=2\theta H(a,t).
+\end{equation}
+At $a=0$ use $H(0,t)=t$, $K(0,t)=0$ for $t\ge0$,
+and $+\infty$ for both when $t<0$. With $a\ge0$, $c$ real,
+write
+\begin{align}
+    h(a,c)&=\int_0^1 H(a,c-v^2)\,dv,&
+    k(a,c)&=\int_0^1 K(a,c-v^2)\,dv,\notag\\
+    j_0&=\min_{a,c} h(a,c)=h(a_0,c_0),&
+    x_0&=2\pi/\sqrt{1/3+j_0} .\label{eq:twoconst}
+\end{align}
+The minimum is unique with $a_0>0$. Numerical integration
+gives $a_0\simeq0.105744$, $c_0\simeq0.769276$.
+Appendix~\ref{app:twophase} proves Theorem~\ref{th:twophase}.
+
+\subsection{Bounding fluctuations of excitation}
+
+The small-separation optimum uses high occupations with
+small probabilities. For the minimizing laws in
+\eqref{eq:twoprice}, as $\sigma\downarrow0$ the variance
+satisfies
+\begin{equation}\label{eq:twovar}
+    \sigma\operatorname{Var}(E)\longrightarrow
+    V_*:=x_0 k(a_0,c_0)\simeq4.01980 .
+\end{equation}
+We can give a sharp bound for every allowance of this
+order, including zero.
+
+For each $\sigma$ require vanishing error in the field
+limit. Let $V$ be an upper bound on
+$\limsup_{\sigma\downarrow0}\limsup_{w\to\infty}
+  \sigma\langle\mathcal E_w^2\rangle$.
+Take the least upper limiting mean, in this same order,
+among such designs. Call it $N(V)$. For bounded means
+one gets exactly the same price using variance in this
+definition.
+
+\begin{theorem}[Sharp fluctuation requirement]\label{th:twobudget}
+For $V\ge0$,
+\begin{equation}\label{eq:twobudget}
+ N(V)=\min_{x\ge2\pi,\ a\ge0,\ c\in\mathbb R}
+    \left\{\frac{4\pi^2}{x}+\frac x3+xh(a,c):
+                          xk(a,c)\le V\right\}.
+\end{equation}
+It decreases strictly from $N(0)=4\pi$ to the limit
+\eqref{eq:twosmall} at $V=V_*$ and is constant thereafter.
+As $V\downarrow0$,
+\begin{equation}\label{eq:twopower}
+       4\pi-N(V)\ \sim\ \left(\frac{3}{4\pi}\right)^{1/3} V^{2/3}.
+\end{equation}
+In particular no family with bounded variance uniformly in
+$\sigma$ can retain a fixed saving below $4\pi$ in this limit.
+\end{theorem}
+
+The proof is in Appendix~\ref{app:twobudget}. To see the
+physical origin of the scale, in the minimizing chords take
+$s=\sigma x$ and $t=c_0-v^2$. The upper value is above the
+floor by $(2\arg(t+ia_0)+o(1))/\sigma$. Its probability is
+$s(a_0^2+t^2)/(2a_0)+o(s)$. Such events raise the cost on
+some angles but allow a nonconstant conditional mean at
+leading order, even though the two alternatives have the
+same conditional phase average. A fixed ceiling or a
+uniformly integrable family of excitation laws excludes
+this mechanism. For uniformly integrable laws this also
+follows by taking the difference quotient of
+\eqref{eq:commonphase}, controlling the tail in first
+moment, and passing to a limit as in \eqref{eq:tinyshifts}.

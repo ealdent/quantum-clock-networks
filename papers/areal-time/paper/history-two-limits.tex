@@ -1,0 +1,165 @@
+\section{Optimizing a pair of phase alternatives}\label{app:twophase}
+
+\subsection{Fixed separation}
+
+Use \eqref{eq:atomic} with $q=1$.
+Condition on $\phi$ and set $T=\sigma(E-y)$, where
+$y$ is given by \eqref{eq:pairfloor}. The complex expectation
+of $e^{iT}$ must be $z e^{-isU^2}$, with $s=\sigma x$ and
+$z$ independent of $\phi$. Lemma~\ref{lem:chordphase} gives
+the minimum conditional means of $E$ and $E^2$ simultaneously,
+since $y>0$. Explicitly they are
+\begin{equation}\label{eq:twomom}
+       y+C_1/\sigma,\qquad
+       y^2+2y C_1/\sigma+C_2/\sigma^2 ,
+\end{equation}
+where the $C_j$ are evaluated at $z e^{-isU^2}$.
+The chord law is measurable and bounded at fixed $x,\sigma$.
+This proves \eqref{eq:twoprice} with the required realizations.
+
+For $s>0$ the disk integral is continuous in $(z,s)$.
+Indeed $C_1$ is bounded and continuous except at one, and
+the rotating argument equals one only on a null set of $v$.
+For distinct points of the disk the integral has a strict
+convexity inequality. Equality would require, for almost
+all $v$, equality for the mixture of the two rotated chord
+laws. By uniqueness in Lemma~\ref{lem:chordphase} the chord
+endpoints other than one would have to coincide. The line
+through the two original points would then contain $e^{isv^2}$
+almost everywhere, which is impossible. The minimizer is interior.
+At a boundary point $e^{id}$ with $0<d<2\pi$, differentiation
+of $C_1((1-\epsilon)e^{id})$ at $\epsilon=0+$ gives
+\[
+                    \frac{\sin d-d}{1-\cos d}<0 .
+\]
+For example this is the inward derivative of the supporting
+plane in Lemma~\ref{lem:chordphase}, which agrees to first
+order with the chord formula there. By convexity the difference
+quotients are bounded above by the secant to zero, hence by
+$\pi/2$. Reverse Fatou gives a strictly negative upper
+directional derivative for the integral. The point $u=1$
+itself occurs on a null set. Finally the search in $x$ can
+be restricted to a fixed compact interval by the lower bound
+$4\pi^2/x+x/3$ and the feasible value $4\pi$.
+
+\subsection{Two convex functions}
+
+For $u$ in the disk write $u=1-sa+ist$ with $s>0$.
+The geometric relations on a chord are
+\begin{equation}\label{eq:twolocal}
+ d=2\arg(t+ia),\qquad
+ \lambda=s\frac{a^2+t^2}{2a},\qquad
+ C_1(u)=sH(a,t),\qquad C_2(u)=sK(a,t)
+\end{equation}
+when $u\ne1$. The last two identities also hold at one.
+Both $H,K$ are nonnegative, lower semicontinuous and convex
+on their extended domains. On $a>0$ this follows by scaling
+\eqref{eq:twolocal} into the disk with small common $s$.
+Equivalently both are perspectives $a f(t/a)$, with
+\[
+    f_1(v)=(1+v^2)\theta,\qquad
+    f_2(v)=2(1+v^2)\theta^2,\qquad
+    \theta=\arg(v+i).
+\]
+Their second derivatives are
+\[
+ f_1''(v)=2\left(\theta-\frac{v}{1+v^2}\right)>0,\qquad
+ f_2''(v)=4\left[\left(\theta-\frac{v}{1+v^2}\right)^2+
+                          \frac{1}{(1+v^2)^2}\right]>0.
+\]
+The first sign uses $\theta>\sin\theta\cos\theta$.
+Their limits as $a\downarrow0$ at fixed $t$ give the stated
+boundary values, with lower semicontinuity at the origin
+from nonnegativity. Also
+\begin{equation}\label{eq:twolower}
+          H(a,t)\ge\sqrt{a^2+t^2},\qquad K(a,t)\ge2a ,
+\end{equation}
+since $\theta\ge\sin\theta$.
+
+The minimum of $h$ exists by \eqref{eq:twolower} and Fatou,
+and is strictly positive. On $a=0$ feasibility requires
+$c\ge1$, giving minimum $2/3$. Move from $(0,1)$ to
+$(\epsilon,1-\epsilon)$. At each $v<1$ the right derivative
+of $H(\epsilon,1-\epsilon-v^2)$ at zero is $-1$, since at
+positive $t$ one has $H(a,t)=t+O(a^2/t)$ as $a/t\to0$.
+Convexity bounds the difference quotients above by the
+integrable secant for fixed positive $\epsilon$.
+Thus $j_0<2/3$ by reverse Fatou. The minimizer is interior
+and unique by strict convexity of $f_1$. Indeed equality
+between two interior parameter pairs requires
+$(c-v^2)/a=(c'-v^2)/a'$ almost everywhere.
+
+\subsection{Small separation}
+
+We claim that $J(s)/s\to j_0$. For any $a>0,c$ real,
+choose $z=1-sa+isc$, which is feasible for sufficiently
+small $s$. Then uniformly in $0\le v\le1$,
+\[
+  a_s(v)=\frac{1-\Re(z e^{-isv^2})}{s}\longrightarrow a,\qquad
+  t_s(v)=\frac{\Im(z e^{-isv^2})}{s}\longrightarrow c-v^2 .
+\]
+By \eqref{eq:twolocal} this gives the upper estimate, and
+also convergence of the integrated $C_2/s$ to $k(a,c)$.
+
+Conversely, bounded $\int C_1/s$ implies $|1-z|=O(s)$,
+since $C_1(u)\ge|1-u|$. Put
+$a_s=(1-\Re z)/s$, $c_s=\Im z/s$ and take a convergent
+subsequence with limits $a,c$. The two uniform limits above
+still hold, possibly with $a=0$. Fatou gives the lower
+estimates $h(a,c)$ and $k(a,c)$ for the respective integrals
+after division by $s$. This proves the claim. Uniqueness
+forces the scaled minimizing parameters to converge to
+$(a_0,c_0)$, so for minimizers \emph{both} integrals converge
+after scaling, by interior continuity.
+
+The limiting objective in \eqref{eq:twoprice} is
+$4\pi^2/x+x(1/3+j_0)$, uniquely minimized at $x_0>2\pi$.
+Compactness gives \eqref{eq:twosmall} and $x\to x_0$ for
+minimizers. Formula~\eqref{eq:twomom} now proves
+\eqref{eq:twovar}, since $y$ is bounded and the mean
+contribution of $C_1/\sigma$ stays bounded.
+
+\subsection{Large separation}
+
+Identify complex numbers with real two-vectors and write
+$R_\alpha$ for rotation by $\alpha$. At the origin the chord
+formula gives
+\[
+     C_1(u)=\frac{\pi}{2}
+        +g\cdot u+\frac{\pi}{2}(\Im u)^2+O(|u|^3),
+                  \qquad g=(-\pi/2,-1).
+\]
+For instance $C_1(u)=H(1-\Re u,\Im u)$. With
+$F(s)=\int_0^1 e^{isv^2}\,dv$,
+\[
+       F(s)=e^{i\pi/4}\frac{\sqrt\pi}{2\sqrt s}
+                           +O(s^{-1}).
+\]
+This follows by rescaling and integrating the oscillatory
+tail by parts. For the integral over the positive half-line,
+insert $e^{-\epsilon v^2}$, use the Gaussian integral by
+analytic continuation, and take $\epsilon\downarrow0$,
+using the same tail estimate uniformly.
+
+The gradient of the averaged objective at zero is
+$g_s=\int_0^1 R_{sv^2}g\,dv$ with norm $|g||F(s)|$.
+Its Hessian is $(\pi/2)I+O(s^{-1/2})$ by the estimate
+for $F(2s)$. Third derivatives are uniformly bounded on
+a fixed small disk. Consequently the minimizing $z$ is
+$O(s^{-1/2})$. Indeed on a circle of radius $M/\sqrt s$
+the quadratic term dominates the linear one for a large
+fixed $M$, and convexity excludes minimizers outside.
+Completing the square gives
+\[
+        J(s)=\frac{\pi}{2}-\frac{|g_s|^2}{\pi}
+                        +O(s^{-3/2})
+             =\frac{\pi}{2}-\frac{\pi^2+4}{16s}
+                        +O(s^{-3/2}).
+\]
+The expansion in \eqref{eq:twoprice} is uniform on the
+compact search interval. Its leading objective is strongly
+convex there with minimum at $2\pi\sqrt3$. Evaluating the
+$\sigma^{-2}$ term at that point changes the minimum by at
+most $O(\sigma^{-4})$ besides the uniform remainder, by
+its Lipschitz bound and quadratic growth. This proves
+\eqref{eq:twolarge}.
