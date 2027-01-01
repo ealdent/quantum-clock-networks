@@ -1,0 +1,192 @@
+\subsection{Small departures from an exact history}\label{sec:cubic}
+
+How much does a small allowance $B$ save? Keep $q$ and the
+required success $p>0$ fixed, with the hypotheses of
+Theorem~\ref{th:allocate}. For an angular output law $\mu$ put
+\[
+ R(\mu)^2=\int\phi^2\,d\mu,\qquad
+ J(\mu)=\frac{\int\phi^4\,d\mu}{R(\mu)^4}\quad(R>0).
+\]
+All moments use principal angles. An exact history has input
+angle zero, so its price divided by four is
+\[
+ D_p=P_p(1)=\min\{\mathbb E R(\mu_l):\ \mathbb E A_q(\mu_l)\ge p\}.
+\]
+Write $K_p$ for the largest mean of $J(\mu_l)-1$ over
+mixtures attaining this minimum. We show below that these
+mixtures stay away from $R=0$. The coefficient depends on $q$,
+suppressed in this notation.
+
+\begin{theorem}[Cubic response]\label{th:cubic}
+After the field limit, as $B\downarrow0$,
+\begin{equation}\label{eq:cubictotal}
+      P_p(\cos B)+B=D_p-\frac{K_p}{24}B^3+o(B^3),
+                          \qquad 0<K_p<\infty .
+\end{equation}
+The same expansion holds if we impose the excitation bound at
+\emph{every point of the path}, impose the speed bound pointwise
+almost everywhere and require the success bound at every mark
+and gain. At $p=1$ the remainder is $O(B^5)$ and
+\[
+      K_1=\frac{\lambda_{\max}
+       \left(T_q(\phi^4)\big|_{\mathcal E}\right)}{D_1^4}-1,
+      \quad
+      \mathcal E=\ker\big(T_q(\phi^2)-D_1^2 I\big),
+\]
+where the restriction denotes compression. For $q=p=1$ the
+saving in the combined price is $B^3/30+O(B^5)$.
+\end{theorem}
+
+The leading saving in excitation alone is $4B$ in the scaled
+units. That much could also be obtained by moving along a
+linear phase at constant speed. The cubic term measures an
+additional gain. Its coefficient is the relative variance of
+squared angle within the optimal exact-history components.
+
+\begin{proof}
+\textit{Exact-history optimizers.}
+Allow a tag to credit $0\le z\le A_q(\mu)$, a compact
+description by upper semicontinuity. For $p=1$ every output
+law is in $\mathcal H_q$, and $R\ge D_1>0$ with equality exactly
+on polynomial laws built from the ground space $\mathcal E$.
+
+For $0<p<1$ take a supporting slope $c$ of the finite convex
+function $p\mapsto D_p$. We claim
+\begin{equation}\label{eq:strictcontact}
+             m_c:=\min_{\mu,z}(R-cz)=D_p-cp<0 .
+\end{equation}
+Indeed \eqref{eq:tagarc} with zero input angle gives $z\le F(R)$.
+The right derivative $F'(0+)=q$ follows from the contact slope
+in Section~\ref{sec:ticks}, taking $u\to0$ there.
+Strict concavity up to the plateau gives $z<qR$ for $R>0$.
+Hence $D_p>p/q$. Conversely use the normalized amplitude
+proportional to $(t^2+\phi^2)^{-1}$ in $L^2(H)$ as $t\downarrow0$.
+By \eqref{eq:profile}, $R\sim t$ and the squared zeroth Fourier
+coefficient is asymptotic to $t$. Each fixed Fourier coefficient
+has ratio tending to one to the zeroth, since the amplitude
+divided by its integral concentrates at zero. Projecting on $q$
+modes therefore gives success at least $qt+o(t)$. Thus the
+right derivative of $D_p$ at zero is $1/q$. A supporting
+line at $p>0$ cannot pass through the origin, since that
+would force linearity down to zero. This proves the strict
+inequality. The supporting inequality gives $R-cz\ge D_p-cp$
+and averaging in an optimum gives equality.
+
+All exact optimizers are supported on this contact set for
+$p<1$. As $z\le qR$, the set has $R$ bounded away from zero.
+Also $z>0$ there. In both cases $J$ is continuous on the
+optimal set and strictly greater than one, since constant
+$\phi^2$ would give success zero. This proves existence and
+positivity of $K_p$ by compactness, with finite mixtures
+sufficient by preserving the means of $R,z,J$.
+
+\textit{An upper bound with control between marks.}
+Use a maximizing mixture for $K_p$ and symmetrize each output
+law by reflection, splitting any mass at the cut equally between
+the two representatives. The moments do not change and concavity
+of $A_q$ ensures no loss of success. In each tag take
+$\alpha=k\phi$ where $k>0$ is the small solution of
+$\int\cos(k\phi)\,d\mu=\cos B$. Such a solution is unique near
+zero by strict decrease for $0<k<1$. Taylor expansion, first
+giving $kR\sim B$ and then matching the fourth powers, gives
+\begin{equation}\label{eq:cubictrial}
+        kR=B+\frac{J-1}{24}B^3+O(B^5).
+\end{equation}
+The root displacement is $(1-k)R$. This yields the upper price.
+
+The common neighboring overlap is real and equal to $\cos B$
+in every component. At radius $A=2(1-k)R$ the sector price
+$A+4(1-k)^2\phi^2/A$ increases with $|\phi|$ while $\cos(k\phi)$
+decreases. Their covariance is nonpositive in each tag and
+hence in the mixture, since the conditional mean cosine is
+constant. Include the mixed moment in the finite quadrature of
+Section~\ref{sec:law}. In Theorem~\ref{th:matrix} the rounding
+of radii and angles changes the mixed moment by $o(1)$ here
+since radii stay bounded away from zero for fixed small $B$.
+Orthogonality of the angular sectors gives the same quadratic
+energy form on adjacent columns, including the cross term.
+The auxiliary first estimate contributes uniformly $o(1)$
+by the price bound and Cauchy--Schwarz. The great-circle
+interpolation of Theorem~\ref{th:departure} now charges at most
+the mark price up to $o(1)$ and has speed $B$.
+
+\textit{Uniform lower comparison.}
+For prescribed output $\mu$ define
+\[
+   L_B(\mu)=\inf\left\{d+\frac{\mathbb E(1-\cos\alpha)}B\right\}
+       =\inf_{s>0}\left\{\frac s2+\int g_{1/B,1,s}\,d\mu\right\}.
+\]
+Here the infimum on the left runs over all joint laws giving
+that output and we allow all positive $s$ in \eqref{eq:tickpotential}.
+For any $\epsilon>0$, uniformly on $R\ge\epsilon$,
+\begin{equation}\label{eq:cubicdual}
+             L_B(\mu)=R-B/2-B^3J/24+O_\epsilon(B^5).
+\end{equation}
+To check this, first confine $s$ to a compact subinterval
+of $(0,\infty)$ independent of $\mu$ for small $B$.
+The trial $\alpha=0$ costs $R\le\pi$. The inequality
+$1-\cos\alpha\ge2\alpha^2/\pi^2$ on principal angles and
+the triangle inequality give
+$g_{1/B,1,s}(\phi)\ge\phi^2/(2(s+\pi^2 B/4))$.
+Together with $s/2$ this excludes both ends.
+
+At each retained $s$, the minimizing input angle is
+$O(\sqrt B)$ by the zero trial. Take it on the same side
+of zero as the output, so that
+$s\sin\alpha=B(\phi-\alpha)$. Thus $\alpha=O(B)$ and
+$\alpha=B\phi/(s+B)+O(B^3)$. The quadratic part of the
+objective is stationary at $B\phi/(s+B)$, so substitution
+in the expansion through degree four gives
+\[
+     g_{1/B,1,s}(\phi)
+       =\frac{\phi^2}{2(s+B)}
+          -\frac{B^3\phi^4}{24(s+B)^4}+O_\epsilon(B^5).
+\]
+At the cut use either sign. Set $t=s+B$. The sum of $s/2$
+and the leading integral is $R-B/2+(t-R)^2/(2t)$.
+The next term changes by at most $C_\epsilon B^3|t-R|$
+from its value at $t=R$. The square absorbs this change
+up to $O_\epsilon(B^6)$. Taking $t=R$ for the reverse
+inequality proves \eqref{eq:cubicdual}.
+
+For $p<1$ choose $\epsilon$ so small that $cq\epsilon<-m_c$.
+Extend $J$ continuously to a bounded nonnegative $\bar J$
+on all laws by replacing $R$ in its denominator by
+$\max(R,\epsilon)$. At $R<\epsilon$ we have
+$L_B-cz\ge-cq\epsilon>m_c$. Hence for all tags
+\[
+           L_B-cz\ge m_c-B/2-B^3\bar J/24-O_\epsilon(B^5).
+\]
+For $p=1$ simply use \eqref{eq:cubicdual} on $\mathcal H_q$.
+Take an optimal mixture at speed $B$ and use the bound
+$(1-\cos B)/B=B/2-B^3/24+O(B^5)$ on the mean penalty.
+For either task we obtain
+\[
+     P_p(\cos B)+B\ge
+       D_p-\frac{B^3}{24}\mathbb E(\bar J-1)-O_\epsilon(B^5).
+\]
+Every subsequential limit of the mixtures as $B\downarrow0$
+is an optimal exact-history mixture. Indeed the input angle
+becomes zero almost surely in the limit, the costs converge by
+continuity and the hypograph $z\le A_q(\mu)$ is closed.
+Thus the upper limit of the expectation is at most $K_p$.
+This proves \eqref{eq:cubictotal}.
+
+For $p=1$, one can keep the excess $R-D_1$ in the lower
+bound. On $\mathcal H_q$,
+\[
+              J-1\le K_1+C_q\sqrt{R-D_1}.
+\]
+Indeed the sum of squared norms of the polynomial coefficients
+outside the ground space, in an eigenbasis, is $O_q(R-D_1)$
+by the gap to the next distinct eigenvalue. Projecting onto
+the ground space changes the fourth moment by at most a
+constant times the square root of that mass. If the whole
+space is ground this step is unnecessary. The projected fourth
+moment is bounded by the largest eigenvalue of the compression,
+which is also attained on a normalized ground vector. Since
+$R\ge D_1$, the claim follows. Completing the square in
+$\sqrt{R-D_1}$ gives a loss of only $O_q(B^6)$, proving the
+stronger remainder. For $q=1$ the uniform output has
+$J=(\pi^4/5)/(\pi^2/3)^2=9/5$.
+\end{proof}
