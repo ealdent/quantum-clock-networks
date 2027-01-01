@@ -9,11 +9,11 @@ import Wholestory
 1. Choose any lapse and any shift, as functions of the metric, and any history that Hamilton's equations give for them. There is a packet along it. What the state says about the content along this history follows Schrödinger's equation with the energy `∑ N E + ∑ S P`. Here `E` is the energy of the content at a place, `P` its momentum, `N` the lapse and `S` the shift (`gravity_time`).
 2. Hamilton's function of this history is the one of Arnowitt, Deser and Misner (`gravity_ham`). So the parameter of the history is the coordinate time that belongs to this lapse and this shift.
 3. If one of the equations of Hamilton or of the momentum is broken at one place and at one moment of the history, the answer of the state is small at all its moments (the second part of `gravity_time`).
-4. If the content at each place is a body at rest with a fixed energy of its own, and the energies do not disturb each other, the body at the place `x` gets older by the integral of `N x` (`gravity_ages`). This is the time that relativity gives to a body at rest at `x`.
+4. If the content at each place is a body at rest with a fixed energy of its own, and the energies do not disturb each other, the content at the place `x` gets older by the integral of `N x` (`gravity_ages`). If there is no shift, this is the time that relativity gives to a body at rest at `x`. With a shift it is the time of a body that moves at right angles to space.
 
 **What is given and not derived.** The curvature `R` and the vectors `β` of the momentum are any smooth functions here. An explicit choice is made in `Latticegravity`. The order of the factors is open.
 
-**What this does not show.** It is not shown that there are states that obey all these equations. On a lattice the equations do not go together as they do in the continuum, and there may be few such states or none. No limit of many places is taken. The content does not act back on the history in this order of `1 / K`. -/
+**What this does not show.** It is not shown that there are states that obey all these equations. On a lattice the equations do not go together as they do in the continuum, and there may be few such states or none. No limit of many places is taken. The history is one of space without the content: the content does not act back on it in this order of `1 / K`. -/
 namespace Gravitytime
 open scoped InnerProductSpace
 open Set Function Historywave Anylaw Anyhistory Anyevolution Anypart Anylapse Anygoes Strongweak Placegravity
@@ -168,7 +168,7 @@ theorem older [CompleteSpace W] {H : X → W →L[ℂ] W} (com : ∀ x y, Commut
     rw [NormedSpace.exp_sum_of_commute (𝕂 := ℂ) Finset.univ (fun x => a x t • H x) fun x _ z _ _ => ((com x z).smul_left _).smul_right _]
     simp only [e]
 
-/-- **A body at rest at the place `x` gets older by the integral of the lapse at `x`.** The content at each place has a fixed energy `H x` of its own and no momentum, and these energies commute. Take any lapse, any shift and any history for them, as in `gravity_time`. Then what the state says about the content at the time `t` is, up to the error, the product over the places of `exp (- i τ x H x)` on what it says at the start, where `τ x` is the integral of `N x` along the history. Relativity gives this time to a body at rest at `x`. -/
+/-- **A content at the place `x` with a fixed energy and no momentum gets older by the integral of the lapse at `x`.** The content at each place has a fixed energy `H x` of its own and no momentum, and these energies commute. Take any lapse, any shift and any history for them, as in `gravity_time`. Then what the state says about the content at the time `t` is, up to the error, the product over the places of `exp (- i τ x H x)` on what it says at the start, where `τ x` is the integral of `N x` along the history. If there is no shift, relativity gives this time to a body at rest at `x`. -/
 theorem gravity_ages [Nonempty X] [CompleteSpace W] {w : World X W} {n : ℕ} (o : w.Good n) {H : X → W →L[ℂ] W} (own : ∀ x, ∀ q ∈ U X, w.E x q = H x) (rest : ∀ y, ∀ q ∈ U X, w.P y q = 0) (com : ∀ x y, Commute (H x) (H y))
     {N : X → (X × Pair → ℝ) → ℝ} {S : X × Fin 3 → (X × Pair → ℝ) → ℝ} (sN : ∀ x, ContDiffOn ℝ (n + 3 : ℕ) (N x) (U X)) (sS : ∀ y, ContDiffOn ℝ (n + 3 : ℕ) (S y) (U X))
     {T : ℝ} (T0 : 0 ≤ T) {q₀ p : ℝ → X × Pair → ℝ} (y : Motion (w.law N S) T q₀ p) (inside : ∀ s ∈ Icc 0 T, q₀ s ∈ U X)

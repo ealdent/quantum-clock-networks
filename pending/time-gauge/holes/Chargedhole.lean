@@ -6,11 +6,11 @@ Inside a black hole that does not turn, space is a tube. It has a length `X` and
 
 **What is proved** (`inside_time`, `inside_age`). Take any state that obeys this equation where both sizes are positive, with any order of the factors and any content whose energy depends smoothly on the two sizes. Take the inside of any black hole: any mass `M`, with `X² = 2M/Y - 1 - Q²/Y² + Λ Y²/3`, as in the solutions of Schwarzschild, of Reissner and Nordström, and of Kottler. The radius `Y` falls from a start to any smaller value, as long as `X²` stays positive. There is a packet along this history. What the state says about the content along it follows Schrödinger's equation. A body at rest in the tube gets older by `∫ dY / √(2M/Y - 1 - Q²/Y² + Λ Y²/3)`. This is the time that relativity gives it on the way inwards.
 
-The other way around, every history of the two sizes has a mass that does not change, and in the time of a body at rest the radius moves inwards or outwards with the speed `√(2M/Y - 1 - Q²/Y² + Λ Y²/3)` (`mass_kept`, `radius_moves`). So there are no histories other than these and the ones that go outwards.
+The other way around, every history of the two sizes has a mass that does not change, and in the time of a body at rest the radius moves inwards or outwards with the speed `√(2M/Y - 1 - Q²/Y² + Λ Y²/3)` (`mass_kept`, `radius_moves`). So every history on which the radius moves is the inside of such a black hole, inwards or outwards. Nothing is said about the length on a history on which the radius stands still. Such histories exist for some numbers, and they are not the inside of a black hole.
 
 So one state contains this for every mass at once. Nothing has to be asked of the state. The error is the one of `Anytime.any_time`: at most `D / √K` times the neighbours of the answer, and a part that falls with a power of `1 / √K` for the rest of the state.
 
-**What this does not show.** If the state has no weight for a mass, the answer along this history is almost zero, and the theorem says nothing about it. The horizon (`X = 0`) and the centre (`Y = 0`) are left out. Gravity has only the two sizes here. The hole does not turn, and the charge is a fixed number. -/
+**What this does not show.** If the state has no weight for a mass, the answer along this history is almost zero, and the theorem says nothing about it. The horizon (`X = 0`) and the centre (`Y = 0`) are left out. Gravity has only the two sizes here. The hole does not turn, and the charge is a fixed number. The content is so light that it does not change the history: the mass `M` belongs to the history and not to the content. -/
 namespace Chargedhole
 open scoped InnerProductSpace
 open Set Function Movingwave Historywave Anylaw Anyhistory Anyevolution Anypart Anylapse Anygoes Strongweak
@@ -267,7 +267,7 @@ theorem inside_age [CompleteSpace W] {n : ℕ} {a : (Fin 2 → ℝ) → Fin 2 �
   have := dφ s hs
   rwa [Finset.univ_unique, Finset.sum_singleton] at this
 
-/-! ### There are no other histories -/
+/-! ### Every history has a mass -/
 
 /-- **The mass** that belongs to a length, a radius and their momenta. -/
 noncomputable def mass (Λ Q : ℝ) (p q : Fin 2 → ℝ) : ℝ := (q 1 + p 0 ^ 2 / q 1 + Q ^ 2 / q 1 - Λ * q 1 ^ 3 / 3) / 2
