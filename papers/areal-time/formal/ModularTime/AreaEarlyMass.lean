@@ -17,28 +17,56 @@ theorem sech_int : IntegrableOn (fun t => 1/cosh t) (Ioi (0:ℝ)) := by
     div_le_div_iff₀ hp (exp_pos t),cosh_eq]
   linarith only [exp_pos (-t)]
 
-theorem bessel_int : IntegrableOn bessel (Ioi 0) := by
+theorem sech_mass : (∫ t in Ioi (0:ℝ), 1/cosh t) = π/2 := by
+  have ht : Tendsto sinh atTop atTop :=
+    tendsto_atTop_mono' atTop ((eventually_ge_atTop 0).mono
+      (fun _ hx => self_le_sinh_iff.mpr hx)) tendsto_id
+  have hd (x : ℝ) : HasDerivAt (fun t => arctan (sinh t)) (1/cosh x) x := by
+    convert (hasDerivAt_arctan _).comp x (hasDerivAt_sinh x) using 1
+    have hp := cosh_pos x
+    rw [add_comm,← cosh_sq]
+    field_simp
+  rw [integral_Ioi_of_hasDerivAt_of_tendsto' (fun x _ => hd x) sech_int
+    (tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds |>.comp ht)]
+  simp
+
+theorem radial_mass {g : ℝ → ℝ} {f : ℝ → ℝ → ℝ} (hc : Continuous (Function.uncurry f))
+    (hn : ∀ z, 0 < z → ∀ t, 0 ≤ f z t)
+    (hg : ∀ z, 0 < z → (∫ t in Ioi (0:ℝ), f z t) = g z)
+    (hi : ∀ t, IntegrableOn (fun z => f z t) (Ioi 0))
+    (he : ∀ t, (∫ z in Ioi (0:ℝ), f z t) = 1/cosh t) :
+    IntegrableOn g (Ioi 0) ∧ (∫ z in Ioi (0:ℝ), g z) = π/2 := by
   let μ := volume.restrict (Ioi (0:ℝ))
-  let F := fun p : ℝ × ℝ => beam p.1 p.2
-  have hf : Continuous F := by unfold F beam;fun_prop
-  have hm : AEStronglyMeasurable F (μ.prod μ) := hf.aestronglyMeasurable
-  have he (z t : ℝ) : F (z,t) = exp (-cosh t*z) := by
-    unfold F beam
-    dsimp only
-    rw [neg_mul,neg_mul,mul_comm]
-  have hi : Integrable F (μ.prod μ) := by
-    apply (integrable_prod_iff' hm).mpr
-    constructor
-    · filter_upwards with t
-      simp_rw [he]
-      exact integrableOn_exp_mul_Ioi (neg_neg_of_pos (cosh_pos t)) _
-    apply sech_int.congr
+  have hp : Integrable (Function.uncurry f) (μ.prod μ) := by
+    apply (integrable_prod_iff' hc.aestronglyMeasurable).mpr
+    refine ⟨Eventually.of_forall hi,sech_int.congr ?_⟩
     filter_upwards with t
-    have hp := cosh_pos t
-    simp only [he,norm_eq_abs,abs_of_pos (exp_pos _)]
-    unfold μ
-    rw [integral_exp_mul_Ioi (neg_neg_of_pos hp),mul_zero,exp_zero,neg_div_neg_eq]
-  exact hi.integral_prod_left
+    rw [← he t]
+    apply integral_congr_ae
+    filter_upwards [ae_restrict_mem (μ:=volume) measurableSet_Ioi] with z hz
+    exact ((norm_eq_abs _).trans (abs_of_nonneg (hn z hz t))).symm
+  have hs : (fun z => ∫ t, f z t ∂μ) =ᵐ[μ] g :=
+    (ae_restrict_mem (μ:=volume) measurableSet_Ioi).mono (fun z hz => hg z hz)
+  refine ⟨hp.integral_prod_left.congr hs,?_⟩
+  rw [← integral_congr_ae hs,integral_integral_swap hp]
+  unfold μ
+  simp_rw [he]
+  exact sech_mass
+
+theorem bessel_mass : IntegrableOn bessel (Ioi 0) ∧ (∫ z in Ioi (0:ℝ), bessel z) = π/2 := by
+  have he (z t : ℝ) : beam z t = exp (-cosh t*z) := by
+    unfold beam
+    rw [neg_mul,neg_mul,mul_comm]
+  apply radial_mass (f:=beam) (by unfold Function.uncurry beam;fun_prop)
+    (fun z _ t => (exp_pos _).le) (fun _ _ => rfl)
+  · intro t
+    simp_rw [he]
+    exact integrableOn_exp_mul_Ioi (neg_neg_of_pos (cosh_pos t)) _
+  intro t
+  simp_rw [he]
+  rw [integral_exp_mul_Ioi (neg_neg_of_pos (cosh_pos t)),mul_zero,exp_zero,neg_div_neg_eq]
+
+theorem bessel_int : IntegrableOn bessel (Ioi 0) := bessel_mass.1
 
 theorem scaled_int {a : ℝ} (ha : 0 < a) :
     IntegrableOn (fun y => bessel (a*y)*weight y) (Ioi (0:ℝ)) := by
