@@ -256,6 +256,16 @@ So for such questions no history has to be chosen, and all histories agree on on
 
 **When the clock tells nothing.** The law is of use only if the clock is tied to the size of space. It has to show the marks in question inside the histories and not at their ends. This is a property of the state. If only one level of the clock is there at the start, only this level is there at all sizes, and the clock shows every mark equally at every place ([Nohistory](Nohistory.lean) `start_free`). Then the sum does not change with the mark at all. At each single place, without any history, the state at the mark $b$ changes with $b$ by Schrödinger's equation of the rest and by what flows in from neighbouring sizes and fields (`mark_law`, `balance`). This is exact, for every $K$. That the flow through the border of a whole region is small is not proved.
 
+**A clock that was set.** Let the clock show zero at one size of space $a_0$, for all fields, in the state and in its slope. This is a condition on the start of the state and is put in by hand. The rest at this size can be anything smooth.
+
+> **The clock tells how long ago space had this size.** Take the one state with this start, and look at the starts of histories with sizes near $a_0$. Nearly all of what the state says there comes from good histories on which the clock shows the mark $s$ at each moment $s$. The rest is then the rest of the start, moved on by its own energy for the time $s$. The clock shows another mark only as strongly as it cannot tell it from $s$ ([Clockset](Clockset.lean) `clock_tells`). With enough levels this is as small as one likes (`tells_apart`).
+
+The reason is the equation of the universe. A question about the other matter that finds nothing at the size $a_0$ finds at most the share $C\,d^2$ of the state within the distance $d$ of this size, and $C$ does not depend on $K$ ([Soonafter](Soonafter.lean) `hardly`).
+
+> **One time for all of these histories.** Add up the answers at one mark over all moments of all these histories. The sum is what the rests at the starts answer, each moved on by its own energy for the time that the mark says ([Samemark](Samemark.lean) `same_mark`). This time is the same for all histories, and no moment of a history is named. The clock shows each of these marks with nearly the whole weight, so the sum is not small (`not_empty`).
+
+Only starts near the size $a_0$ are counted. Space can grow or shrink from there. First $d$ is chosen and then $K$. The shortest time of the histories is chosen after the clock. That this time is longer than one step of the clock is not proved here.
+
 **The reading in numbers.** [clockinside.py](clockinside.py) solves the equation for one size, one field, a clock with eight levels and a rest with two, and adds the answers over histories of 8 to 12 moments. The mark is moved by one step of the clock, $0.25$. Everything is a part of what is asked, for growing and shrinking histories together.
 
 | State at the start, $K=600$ | Distance from the law | What the theorem allows, without the error of the histories | Distance if the rest is taken to stand still |
@@ -517,6 +527,12 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Mostgravity.lean](Mostgravity.lean) | The same for the equations of gravity. Twelve reports |
 | [Mostexample.lean](Mostexample.lean) | States for which all hypotheses are met, and the good starts carry at least 99% of the weight that is told. Thirteen reports |
 | [Clockinside.lean](Clockinside.lean) | A clock in the other matter: for all good histories together the rest follows one law in the reading of the clock, up to what the clock shows at their ends. Twenty reports |
+| [Clockset.lean](Clockset.lean) | A clock that shows zero at one size of space tells how long ago space had this size, in nearly all of the state near this size. Thirteen reports |
+| [Samemark.lean](Samemark.lean) | At one mark of such a clock all histories together answer as their starts do, each moved on for the same time. Five reports |
+| [Soonafter.lean](Soonafter.lean) | What a question that finds nothing at one size can find near this size, for every size. Twelve reports |
+| [Nearsize.lean](Nearsize.lean) | The same for a thin range of sizes as a whole. Seven reports |
+| [Nearstarts.lean](Nearstarts.lean) | The same for the starts of histories in this range. Twelve reports |
+| [Smallwindow.lean](Smallwindow.lean) | The theorem on every state, with a bound on how far from a start the state is asked. Four reports |
 | [Nohistory.lean](Nohistory.lean) | The same at one place without a history, and states in which the clock tells nothing. Nineteen reports |
 | [Separately.lean](Separately.lean) | Different histories in one state exclude each other, and their chances add, for every state. Sixteen reports |
 | [Separatepackets.lean](Separatepackets.lean) | What two packets with different starts have in common. Fifty-one reports |

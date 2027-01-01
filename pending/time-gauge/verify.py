@@ -1041,6 +1041,12 @@ EXPECTED = {
     "cosmos/Separately.lean": 16,
     "cosmos/Clockinside.lean": 20,
     "cosmos/Nohistory.lean": 19,
+    "cosmos/Smallwindow.lean": 4,
+    "cosmos/Soonafter.lean": 12,
+    "cosmos/Nearsize.lean": 7,
+    "cosmos/Nearstarts.lean": 12,
+    "cosmos/Clockset.lean": 13,
+    "cosmos/Samemark.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1971,6 +1977,12 @@ IMPORTS = {
     "cosmos/Separately.lean": ("cosmos/Separateanswers.lean", "cosmos/Separatepackets.lean", "cosmos/Separatehistories.lean", "cosmos/Mostgood.lean"),
     "cosmos/Clockinside.lean": ("cosmos/Anystart.lean", "holes/Clockbeside.lean", "polarized/Followed.lean"),
     "cosmos/Nohistory.lean": ("cosmos/Clockinside.lean",),
+    "cosmos/Smallwindow.lean": ("cosmos/Allthrough.lean",),
+    "cosmos/Soonafter.lean": ("cosmos/Fieldwide.lean",),
+    "cosmos/Nearsize.lean": ("cosmos/Soonafter.lean", "cosmos/Anystart.lean"),
+    "cosmos/Nearstarts.lean": ("cosmos/Nearsize.lean",),
+    "cosmos/Clockset.lean": ("cosmos/Smallwindow.lean", "cosmos/Nearstarts.lean", "cosmos/Clockinside.lean"),
+    "cosmos/Samemark.lean": ("cosmos/Clockset.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
