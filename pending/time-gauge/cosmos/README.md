@@ -246,7 +246,13 @@ That a linear wave equation has exactly one solution for each start is a theorem
 
 **Does time need a special state?** This is how it is usually told. Butterfield and Isham describe in 1999 the main idea of this approach as: "time should only emerge in the context of some special states that are approximate semiclassical solutions to the Wheeler-DeWitt equation". Anastopoulos wrote in September 2026 that "a generic solution of the Wheeler–DeWitt equation is instead a superposition", and that time "appears only for states with a well-defined WKB phase, and the formalism offers no explanation for why the physical state of the universe should belong to this class". Both texts allow sums of such states, where each part has a phase and a time of its own. That a state is such a sum is assumed there. For the universes of this section it is proved: if the momenta of the start are at most of the order $K$, and the start is not mainly at large fields, then nearly all of what the state says in a bounded range of fields is said along histories with time.
 
-The main objection of both texts is another one, and it is not answered by this. The state does not have one time for all of its histories, and nothing chooses one of them. The theorem is about what a state says if it is asked with packets, so it puts in this way to ask. And it says nothing about how different histories of the same state disturb each other if they are asked about together.
+The main objection of both texts is another one, and it is not answered by this. The state does not have one time for all of its histories, and nothing chooses one of them. The theorem is about what a state says if it is asked with packets, so it puts in this way to ask.
+
+**Are different histories in one state different answers?** Yes, if they begin a fixed distance apart. In quantum theory the chances of two answers add if the answers exclude each other. Two packets never do so exactly, but nearly.
+
+> **The chances add.** Take any state and any finitely many starts, $N$ of them, each two of which differ by at least $d$ in the values of the heavy variables and their momenta together. Ask which of them it is. The part of the state that all these answers account for together is the sum of the parts for each answer alone, up to the share $\sigma\approx NC/(\sqrt K\,d)$. After the answer "this one", the same question gets the same answer, and every other start gets an answer of at most the share $C/(\sqrt K\,d)$. The number $C$ does not depend on the state ([Separately](Separately.lean) `starts_add`). For finitely many histories with different starts the same holds at each later moment, for all large $K$ (`histories_add`).
+
+Neighbours on the fine grid of the main theorem lie closer together than this, so the sum over the whole grid is a sum of weights and not of chances that exclude each other. It becomes one if the grid is thinned out. All this is about questions at one moment. If one asks at several moments, or later asks something that does not tell the histories apart, the chances need not add unless something keeps a record of the history, and nothing is proved about this here. The part of a state is measured by the integral of $\|\Psi\|^2$ over the heavy variables, which depends on how they are written.
 
 **Why no state gets out of hand.** Look at the sum
 
@@ -491,6 +497,10 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Mostgood.lean](Mostgood.lean) | Nearly all of a state follows Schrödinger's equation, for all starts of a grid, for any length of time and with no history given. Fifteen reports |
 | [Mostgravity.lean](Mostgravity.lean) | The same for the equations of gravity. Twelve reports |
 | [Mostexample.lean](Mostexample.lean) | States for which all hypotheses are met, and the good starts carry at least 99% of the weight that is told. Thirteen reports |
+| [Separately.lean](Separately.lean) | Different histories in one state exclude each other, and their chances add, for every state. Sixteen reports |
+| [Separatepackets.lean](Separatepackets.lean) | What two packets with different starts have in common. Fifty-one reports |
+| [Separateanswers.lean](Separateanswers.lean) | When the chances of several answers add. Fourteen reports |
+| [Separatehistories.lean](Separatehistories.lean) | Two different histories of one law stay apart. Five reports |
 | [Anystart.lean](Anystart.lean) | For such a universe each smooth start at one size belongs to exactly one state, and nearly all of what this state says tells time. Seven reports |
 | [Likeours.lean](Likeours.lean) | One size, light, matter, empty space, curvature and fields that act on each other: every state tells time all the way through a range of sizes. Six reports |
 | [Allthrough.lean](Allthrough.lean) | The same for any positive potential. Nine reports |
