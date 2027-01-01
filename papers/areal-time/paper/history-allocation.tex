@@ -1,0 +1,155 @@
+\subsection{A strict comparison at every fixed tolerance}\label{sec:allocate}
+
+The sign in \eqref{eq:shares} also has a direct proof that works
+at \emph{every} finite $q$ and at every required success level.
+Let $F(B)=L_q(2\sin(\min(B,\pi/2)/2))$ be the success at zero
+leading excitation from Theorem~\ref{th:tickspeed}. It is
+increasing and strictly concave up to $B_*=\pi/(q+1)$ and
+constant thereafter, by the shape calculation in that theorem.
+For $0<p\le1$ let $B_p$ be the first speed at which $F(B_p)=p$.
+
+For the moment use $0\le B\le\pi/2$. Denote by $P_p(\cos B)$ the
+minimum of $e/4$ for limiting success at least $p$ in the angular
+optimization. Thus $P_1(\cos B)=E_q^*(\cos B)/4$. Use mark prices,
+take the field limit first, and for $p<1$ assume $h\sqrt w\to0$.
+For $p=1$ bounded $h\sqrt w$ suffices.
+
+\begin{theorem}[Allocating the two resources]\label{th:allocate}
+For every $q\ge1$ and $0<p\le1$ the function
+\[
+                       B+P_p(\cos B)
+\]
+decreases strictly on $[0,B_p]$, ending at $B_p$. In particular
+a reliable $q$-mark answer requires $e/4+B\ge\pi/(q+1)$,
+with equality possible only at $e=0$ and $B=\pi/(q+1)$.
+At $h\sqrt w\to0$, for fixed $e/4+B$ the optimum success
+increases strictly as more of the total is put into speed,
+until it reaches one.
+\end{theorem}
+
+In this statement speed is an \emph{allowance} for departure
+from the common history. The experimenter chooses the preparation
+within both allowances. A faster but uncontrolled change of state
+need not make a useful record. The comparison assigns the relative
+weight from the continuous task. It makes no claim that preparing
+a unit of speed costs a particular amount of laboratory energy.
+
+\begin{proof}
+At one tag write $\alpha$ for the input angle, $\phi$ for the
+output angle, $\theta$ for the principal difference $\phi-\alpha$
+and $\mu$ for the output law. Set
+\[
+       u=\mathbb E\cos\alpha,\qquad
+       d=(\mathbb E\theta^2)^{1/2},\qquad z=A_q(\mu).
+\]
+We need mean $u\ge r=\cos B$, mean $z\ge p$ and minimize
+mean $d$. All means across tags can use finite mixtures by
+the compact convex hull argument of Corollary~\ref{cor:spectral}.
+The function $P_p$ is convex, nondecreasing and continuous on
+$[0,1]$. Indeed it is finite and lower semicontinuous by compactness,
+and convexity bounds the endpoint limits from above.
+
+Fix $0<B<B_p$, so the minimum price is positive. For $p<1$,
+support the minimum by multipliers $a,c\ge0$ so that all tags of
+an optimal mixture maximize
+\begin{equation}\label{eq:tagdual}
+                         a u+c z-d .
+\end{equation}
+Such finite multipliers exist since one can have both
+$u>r$ and $z>p$, by taking $\alpha=0$ and an allowed output
+polynomial. Equivalently take a subgradient of the convex price
+in the two lower bounds at their interior point. Both multipliers
+are positive. If $c=0$ a tag with $u=1,d=0$ attains the
+maximum and all maximizers have $d=0$. If $a=0$ use $z=1,d=0$.
+In particular the two constraints bind. For $p=1$ restrict
+every tag to $z=1$ and take just the positive multiplier $a$
+for $r$, by the same argument. In both cases
+\begin{equation}\label{eq:tagline}
+             P_p(r')\ge P_p(r)+a(r'-r).
+\end{equation}
+A maximizer has $u\ge0$, since rotating both angles by $\pi$
+preserves $d,z$.
+
+Consider first any maximizing tag with $d>0$. Fix its output law
+and replace the subtracted root cost by
+$d/2+\mathbb E(\phi-\alpha)^2/(2d)$, using real lifts with
+the principal difference at the optimizer. This majorizes
+the new cost for every variation and agrees at the optimizer.
+Stationarity in the input angle therefore gives
+\begin{equation}\label{eq:tagstationary}
+                 \theta=a d\sin\alpha\quad\text{almost surely}.
+\end{equation}
+One can vary by every bounded measurable function of the angle
+pair. Hence $a^2\mathbb E\sin^2\alpha=1$ and
+\[
+                       a\sqrt{1-u^2}>1 .
+\]
+Equality would force $\cos\alpha$ constant. Equation
+\eqref{eq:tagstationary} would then give at most two output
+angles, so $z=0$. For $p=1$ this is excluded. For $p<1$ such
+a tag is beaten by $u=1,d=0$.
+
+There is at least one such positive-cost tag. At $p=1$ any
+tag with $d=0$ has $u\le\cos B_*<r$ by the sine eigenvalue
+bound. Since the mean is $r$, some positive-cost tag has
+$u\ge r$. This proves $a\sin B>1$ in this case.
+
+For $p<1$ we must control possible zero-cost tags with high
+overlap. Let $U=\arccos u$ for a tag. Always
+\begin{equation}\label{eq:tagarc}
+                         z\le F(U+d).
+\end{equation}
+Indeed the curve $e^{i(\alpha+s\theta)}$ for $0\le s\le1$
+on the real unit sphere of the complex $L^2$ space has length
+$d$. Its initial angle to the constant one is $U$, so the
+output angle to one is at most $U+d$. Use the output law
+itself at zero cost and Theorem~\ref{th:tickspeed} if
+$U+d<B_*$. Otherwise the inequality is automatic.
+
+Suppose a zero-cost tag maximizes \eqref{eq:tagdual} at $U_0$.
+The maximum over all zero-cost tags equals
+$\max_{0\le V\le\pi/2}\{a\cos V+cF(V)\}$, by the sharp
+zero-cost bound. Indeed, a maximizing success at budget $V$
+can be realized with $u\ge\cos V$, by \eqref{eq:law}
+and concavity of $A_q$. Thus $U_0$ maximizes this scalar
+expression and the tag has $z=F(U_0)$. Concavity gives
+\[
+         c F(V)\le c F(U_0)+a\sin U_0\,(V-U_0)
+                                  \qquad(V\ge0).
+\]
+To see this, compare to $U_0+s(V-U_0)$ at the maximum, divide
+by $s$ and let $s\downarrow0$. The maximum extends to $[0,\pi]$
+by constancy of $F$ past $B_*$ and monotonicity of cosine.
+The supporting line extends beyond $\pi$ as its slope is
+nonnegative.
+
+For any positive-cost maximizing tag put $V=U+d$ in this
+inequality and use \eqref{eq:tagarc}. The excess of its
+objective over the zero-cost maximum is at most
+\[
+   a\{\cos U-\cos U_0+\sin U_0\,(U-U_0)\}
+                          +(a\sin U_0-1)d .
+\]
+The brace is nonpositive and vanishes only at $U=U_0$ by
+strict concavity of cosine on $[0,\pi/2]$. If $a\sin U_0\le1$
+there could be equality only at $U=U_0$, contradicting the
+strict inequality for the positive-cost tag. Hence every
+maximizing tag has $u<\sqrt{1-a^{-2}}$, and so does their mean.
+
+We have proved $a\sin B>1$ throughout the open interval.
+By \eqref{eq:tagline}, for all sufficiently close $B'<B$
+the total at $B'$ is strictly larger than at $B$. Therefore
+on any compact subinterval of $(0,B_p)$ its maximum occurs
+only at the left endpoint. Continuity gives the strict
+comparison also with the endpoints.
+
+Finally fix a total $T$ and speeds $B_1<B_2\le T$. If the
+optimum at $B_1$ is $p<1$, it is positive since $T>0$ and
+one can mix in a small fraction of a reliable exact history
+when needed. If $B_2>B_p$, zero price already gives more
+than $p$. Otherwise the strict comparison gives spare
+excitation at $B_2$. Mixing in a sufficiently small fraction
+of a reliable exact history raises success while respecting
+both budgets. If already at success one, the same comparison
+or the zero-cost plateau retains it.
+\end{proof}
