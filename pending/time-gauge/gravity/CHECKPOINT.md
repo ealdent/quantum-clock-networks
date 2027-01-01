@@ -19,9 +19,15 @@ The distinction between changing and freezing the metric is measurable in the [c
 * [A third gravitational constraint](SplitRepeat.md) fails for the same grids. Translate twice with the constant unit shift along the first axis and take the uniform normal. The continuum Poisson result is identically zero. At least one fixed polynomial matrix element of the nested commutator grows at least as fast as a positive multiple of the fifth power of grid width on a subsequence. The measured defect vanishes precisely when the translation stencil is odd.
 * [The number probe](SplitEnergy.md) detects a different failure for every nonzero lapse. The first bracket is exact and the next vacuum matrix element diverges. This test uses an extra observable.
 
+## What changes when the input moves with the cutoff
+
+The [sharp lower bound](SplitMoment.md) applies to arbitrary inputs in any common Hilbert completion satisfying the adjoint graph identity. For nonzero lapse, inputs tending in norm to a nonzero vector force divergent normal outputs even after arbitrary scalar subtraction. For width \(N\) the sharp scale is \(s=N^{27/2}/32\). The [return-probability result](SplitMomentPulse.lean) excludes convergence to unitary evolution at fixed time resolution, conditional on cutoff groups with the prescribed generator.
+
+After division by \(s\), [every fixed moment](SplitTotal.md) of the normal converges on polynomial pairs to the centered Gaussian moment with variance proportional to the spatial average of the squared lapse.
+
 ## Where to resume
 
-Test whether varying the states with the regulator permits bounded normal outputs, even after scalar subtraction. Check whether removing the even part of the translation stencil preserves the full nested action. Keep the physical inner product, positivity of the metric, the metric-dependent third normal bracket and the coupling to clocks as distinct open questions.
+Test weakly convergent states, mixed lapse products and short time intervals. Check whether removing the even part of the translation stencil preserves the nested action. The physical inner product, positivity of the metric, the metric-dependent third normal bracket and the coupling to clocks remain distinct open questions.
 
 ## Other results saved at `c963265a`
 
@@ -31,4 +37,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 47 registered Lean modules and 277 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 120 registered Lean modules and 581 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
