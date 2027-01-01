@@ -459,6 +459,18 @@ The two waves have the frequencies $f$ and $g$ and act on the rest by $l\,a$ and
 
 If only one of the clocks is read, the other one is a part of the rest that follows Schrödinger's equation in the time of the first.
 
+**The moments of one question.** In `common_time` each time $t$ belongs to another question, in which both hands are turned on by this $t$. If the rates fit the marks, one question is enough.
+
+> **The answers of one question are the moments of a history.** Let the first hand go on by $u$ marks in the time $\tau$, and the second one by $v$ marks. Ask both waves once. Then the answers $(p+ku,\,q+kv)$ for $k=0,1,2,\dots$ leave the rest in the states $\psi(k\tau)$ of one solution $\psi$ of Schrödinger's equation in both classical waves, with the error of the theorem above ([Tiedclocks](Tiedclocks.lean) `one_question`). Each history contains the answers in which both hands have gone on together.
+
+With $L$ marks for the first and $M$ marks for the second hand the rates fit only if $fL/(gM)$ is a fraction of whole numbers. For two waves of the same frequency and dials with the same number of marks each step is one mark for both, and the difference of the two hands stays the same (`equal_question`, `same_difference`).
+
+**States in which the hands are tied.** Take a state of one wave and the rest with one exact energy. Share the quanta of this wave between two waves of the same frequency, each quantum with the chance $c^2$ for the first and $s^2$ for the second, $c^2+s^2=1$. This gives a state of two waves and the rest with the same exact energy ([Tiedsplit](Tiedsplit.lean) `split_both`). So the theorems about two clocks speak about states that exist (`there_are`, `tied_clocks`).
+
+> **In these states the two angles are almost always almost equal.** Ask both waves for their angles $\alpha$ and $\beta$, over all numbers of quanta at once. For equal shares the mean of $\cos(\alpha-\beta)$ is at least $1-U$, where $U$ is the mean of one divided by the number of quanta plus one ([Tiedhands](Tiedhands.lean) `hands_tied`, `equal_tied`). If few quanta are unlikely, $U$ is small. The Lean theorem is about a sum over the numbers of quanta. That this sum is the mean of the cosine is a short calculation by hand. How small $U$ is in the states that are proved to exist is not proved.
+
+Both together: for matter with finitely many levels, any coupling and two waves of the same frequency there are such states for all weak enough quanta. In them the answers of one question are the moments of histories, and the error goes to zero with the strength of a single quantum for every fixed time (`tied_question`).
+
 **Longer than one round.** One wave alone shows a time within its round, and each history repeats with it. Two hands come back together only after a time in which both have made full rounds. If the two frequencies have no common multiple, they never do. For any span of time the errors are small over all of it if the quanta are weak enough. With given strengths the bound grows with the time.
 
 **Why it works.** The energy of both waves and of the rest is exact, so moving both hands together does to the rest what its own law does. This is the same step as for one wave. New is that the errors of both waves are added up over all places of both hands, for every moment of the common time. This sum does not depend on where the hands are ([Commonhands](Commonhands.lean) `pair_moves`, `all_sides`).
@@ -477,8 +489,8 @@ After one round of the first wave the atom is not back where it was. So the two 
 
 **What this does not say.**
 
-- **That the hands are tied.** In the state of the script all pairs of places have nearly the same chance, up to a few parts in ten thousand. Then the second theorem says nothing. The reason is the one exact energy. If the frequencies are in no simple ratio, different numbers of quanta go with different energies of the rest, and no difference between the hands is preferred.
-- **That the common time comes out.** For each time $t$ the answers belong to another question, in which both hands are turned on by this same $t$. So the theorem says what happens if they are turned on together, and not that they are.
+- **That the hands are always tied.** In the shared states they are, for angles that are asked without blocks. For the marks in blocks this is not proved. In the state of the script all pairs of places have nearly the same chance, up to a few parts in ten thousand. Then the second theorem says nothing. The reason is the one exact energy. If the frequencies are in no simple ratio, different numbers of quanta go with different energies of the rest, and no difference between the hands is preferred.
+- **That the common time comes out for all rates.** If the rates do not fit the marks, each time $t$ belongs to another question, in which both hands are turned on by this same $t$. Then the theorem says what happens if they are turned on together, and not that they are.
 - **More than two clocks.** A third wave can be a part of the rest, but it is not asked together with them here.
 
 ### A field with infinitely many waves
@@ -1106,6 +1118,9 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Restmoves](Restmoves.lean) | The rest changes in this time if there is energy between it and the wave. Eight machine-checked statements |
 | [Commonhands](Commonhands.lean) | Two waves and any rest of the world, if both hands go on together. Twenty-four machine-checked statements |
 | [Clocksagree](Clocksagree.lean) | Two waves asked together: everything else follows Schrödinger's equation with both, and hands that are tied stay tied. Ten machine-checked statements |
+| [Tiedclocks](Tiedclocks.lean) | The answers of one question to two waves are the moments of histories, if the rates fit the marks. Fourteen machine-checked statements |
+| [Tiedsplit](Tiedsplit.lean) | The quanta of one wave shared between two waves: states for which two clocks can be asked. Twenty machine-checked statements |
+| [Tiedhands](Tiedhands.lean) | In these states the two angles are almost always almost equal. Six machine-checked statements |
 | [Openlaw](Openlaw.lean) | Solutions with an additional energy that has no bound. Thirty-four machine-checked statements |
 | [Openpaths](Openpaths.lean) | They form exactly one law. Sixteen machine-checked statements |
 | [Openfield](Openfield.lean) | Infinitely many waves act on matter with their true strength. Twenty-six machine-checked statements |

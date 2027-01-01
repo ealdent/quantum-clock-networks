@@ -924,6 +924,9 @@ EXPECTED = {
     "holes/Heavystates.lean": 14,
     "holes/Dustroad.lean": 67,
     "holes/Heavyinside.lean": 11,
+    "light/Tiedclocks.lean": 14,
+    "light/Tiedsplit.lean": 20,
+    "light/Tiedhands.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1738,6 +1741,9 @@ IMPORTS = {
     "holes/Heavystates.lean": ("holes/Heavyroad.lean", "holes/Twoedges.lean"),
     "holes/Dustroad.lean": ("holes/Heavyroad.lean",),
     "holes/Heavyinside.lean": ("holes/Dustroad.lean", "holes/Heavystates.lean"),
+    "light/Tiedclocks.lean": ("light/Clocksagree.lean",),
+    "light/Tiedsplit.lean": ("light/Clocksagree.lean", "light/Openstates.lean"),
+    "light/Tiedhands.lean": ("light/Tiedsplit.lean", "light/Tiedclocks.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
