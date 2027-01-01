@@ -1,0 +1,288 @@
+\section{Proof with bounded change across the window}\label{app:drift}
+
+\subsection{Continuity and compactness}
+
+All normal precisions $d$ here belong to a compact subinterval
+of $(0,\infty)$. Several properties of $Q_d$ and $J_d$ are useful.
+\begin{enumerate}
+\item $0\le Q_d\le d^{-2}$. The value depends continuously on $d$
+and the weak law $\zeta$. To see this, restrict $|v|\le R$ with
+the original unnormalized normal weights and clip decisions to
+$[-R,R]$. The omitted contribution to the optimal value is
+between zero and $4\mathbb E[v^2\mathbf1_{|v|>R}]$.
+For a weakly convergent sequence of frequency laws, tightness gives
+a common modulus of continuity in $v$ for the unit vectors
+\eqref{eq:priorwave}. Indeed their squared distance is an integral
+of $2-2\cos((v-v')\theta)$. Approximate the compact set of $v$
+and the clipped answers by finite meshes, with uniform error in the
+optimal risk. The finite Gram matrices converge entrywise and their
+positive square roots converge. This proves the assertion by
+realizing the vectors as columns of those square roots.
+The same argument applies to a uniform prior on a bounded interval
+with an additional normal observation of the location, and to
+equal-mesh approximations of that prior. The normal laws are
+uniformly continuous in total variation on these parameter sets.
+
+\item $Q_d$ is convex in $\zeta$. In a mixture one can isometrically
+map the orbit vectors to the direct sum of the two component
+orbits with square-root weights, by equality of Gram matrices.
+Measuring the summand gives the averaged risk as an available
+option. The same argument works with arbitrary mixing by finite
+approximation and continuity. It also proves convexity of $J_d$
+by conditioning on $A$.
+
+\item $J_d$ is lower semicontinuous for weak convergence of the
+joint law and convergence of $d$. First reveal just a finite
+cell of $A$ and use the combined, coherent frequency law in that
+cell. Its optimum is a lower bound by convexity of $Q_d$.
+It is continuous at a law giving zero mass to all cell boundaries.
+Take nested such partitions generating the Borel sets. Conditional
+frequency laws converge weakly almost surely by martingale
+convergence applied to a countable convergence-determining
+family. Bounded convergence recovers $J_d$. The argument also
+works for the bounded-interval experiment in the first item.
+\end{enumerate}
+
+The square of $H$ is jointly convex and weakly lower
+semicontinuous. It is the supremum of the finite partition
+values, by Cauchy--Schwarz on cells and refinement of conditional
+densities. Partitions with null boundaries for the two limiting
+laws suffice as above. In particular coarsening by a fixed
+measurable map can only reduce the action.
+
+Paths with bounded action have a common modulus
+$H(\nu_t,\nu_s)\le C\sqrt{|s-t|}$, also valid for total variation
+distance in the convention $\sup_E|\nu_t(E)-\nu_s(E)|$.
+A path is dominated by a countable mixture of its laws on a
+dense set of times. With that reference measure the nonnegative
+square roots form a unit Hilbert-space path. Its squared $H^1$
+derivative norm integrated over time equals $\mathcal A$.
+Indeed the polygonal interpolations have the partition
+energies. The action bound gives a weakly converging sequence of
+derivatives along vanishing meshes, with primitive the given path
+by uniform convergence. The reverse inequality is Cauchy--Schwarz
+on every partition interval.
+
+An integrated price bound gives uniform tightness of all time
+marginals in such a family. The price has compact sublevel sets
+since $p\ge A$ and $p\ge4|\theta|$. Average the tail bound on
+a short interval at any $t$ and use the common modulus, first
+choosing the interval length and then the price cutoff.
+By compactness for weak convergence and equicontinuity, take a
+subsequence converging uniformly in a metric for weak convergence.
+Lower semicontinuity gives the action and price bounds and the
+lower bound for the objective by Fatou. This proves existence
+in \eqref{eq:drift}.
+
+\subsection{From the field to the path of laws}
+
+Use a parallel phase and apply the coherent isometry at the
+\emph{first} area directly to $v(mt)$, pushed forward to
+$(A,\theta)=(X,Z/2)$ at scale $\Lambda$. Write $\nu_{w,t}$ for
+the resulting probability law. Since $p(X,Z/2)\le X+Y$ the
+mean integrated price is at most $e^{\rm int}_w+4M/\Lambda$.
+The Hellinger distance of two laws is bounded by the norm
+distance of their input vectors, by the reverse triangle
+inequality in each fiber, or first on finite cells.
+Consequently $\mathcal A(\nu_w)\le m^2B_w^2$. Take a limit path
+$\nu$ as above.
+
+Sample and clip to fixed blocks of length $n$ with $p_0$ samples
+per step, as in Section~\ref{sec:continuous}. Here $p_0$ denotes
+the sampling rate, distinct from the price function.
+At bounded sampled cost, consider any sequence of blocks whose
+fractional positions converge to $t$. The sampled transported
+vectors are all within $O(\sqrt{n/m})$ of one another. Their
+matrix measures thus have a common scalar limit in every entry.
+At the block start this limit on $(X,Z/2)$ is $\nu_t$, by the
+rotation estimate following \eqref{eq:exactmeasure}. Bounded
+sampled cost bounds each individual price for fixed $n,p_0$.
+Use the orbit comparison of Section~\ref{sec:fibers} and the
+bounded-loss argument of Section~\ref{sec:squaretime}. The
+conditional vectors for the sample at local position $s=i/p_0$
+now have the Gram matrix of $e^{-is\theta}$ with law
+$\nu_t(d\theta\mid A)$ at each $A$. The normal observation can
+be taken to be $s+Z_0/d(t)$, with $Z_0$ standard normal.
+Thus the risk limit inferior is at least the optimum in this
+sampled experiment. An arbitrary common multiplicity of the
+limiting vectors gives the same Gram matrices.
+
+For precision in averaging this assertion, let $g(t)$ be the
+last optimum including the $A$ average at fixed $n,p_0$. It lies
+in $[0,n^2]$ and is lower semicontinuous by the three properties
+above. Take any continuous minorant in that range. The block bound
+using this minorant is uniform up to $o(1)$ by subsequences.
+The fraction discarded above sampled cost $K$ is at most
+$(e+o(1))/K$. Send $K$ to infinity after taking the limit in
+$w$ and use increasing continuous minorants of $g$. Since the
+block positions tend to the uniform law, this gives the integral
+of $g$. Now let $p_0$ increase using the first property. We have
+the experiment with $s$ uniform on $[0,n]$.
+
+At fixed $A,t$ condition on the normal observation $y$.
+Translate the answer by $-y$ and remove $e^{-iy\theta}$ by a
+known unitary. The unknown $v=s-y$ has, before normalization,
+normal weights of variance $d(t)^{-2}$ restricted to $[-y,n-y]$.
+For $R\le y\le n-R$, retain just $[-R,R]$. The resulting
+contribution, integrated in $dy/n$, is bounded below by
+\[
+   (1-2R/n)\left[Q_{d(t)}(\nu_t(d\theta\mid A))-
+         4\mathbb E(v^2\mathbf1_{|v|>R})\right],
+\]
+where the expectation is for the full centered normal.
+Let $n$ and then $R$ increase. This proves the lower bound in
+\eqref{eq:drift}.
+
+\subsection{A location estimate from the high modes}
+
+For the converse construction we first record an efficient
+estimate $y$ of $x$ from the vacuum alone, including control of
+its error tails. For every sequence $x/m\to t$ it satisfies
+\begin{equation}\label{eq:center}
+           x-y\ \Longrightarrow\ N(0,d(t)^{-2}),
+           \qquad \sup_{w,x}\mathbb E|y-x|^4<\infty .
+\end{equation}
+Here and in this estimate one may start at sufficiently large
+$w$. Use the modes $j/w\in[\epsilon,1/\epsilon]$ for fixed
+$0<\epsilon<1/2$. At first the limiting precision is the one
+obtained by restricting the information integral to this band.
+It tends uniformly to $d(t)$ as $\epsilon\downarrow0$ by
+\eqref{eq:ends}.
+
+Use $\lfloor w^{3/4}\rfloor$ of the modes with $1\le j/w\le2$
+to estimate $u$ by matching the average of $Z_j$ in
+\eqref{eq:meixner} to the average of $\chi_j(u)$ on the window,
+clipping at both ends. The latter function has derivative bounded
+away from zero by \eqref{eq:kernels}. Uniform moment bounds and
+independence give $\|\tilde u-u\|_k=O_k(w^{-3/8})$ in every
+fixed $L^k$, for instance by expanding even moments.
+On the remaining band use the independent score $S$ and exact
+information $I$ in log-area units, and put
+\[
+       y=\frac{\tilde u-a_w+S(\tilde u)/I(\tilde u)}h .
+\]
+We may clip this to $[-m,2m]$. On the compact band all required
+derivatives are bounded. The conditional score mean differs
+from $I(\tilde u)(u-\tilde u)$ by at most $C_\epsilon w|u-\tilde u|^2$.
+The information is comparable to $w$. Thus the conditional
+centering error in steps tends to zero in $L^4$.
+The centered score has the normal limit after normalization by
+$\sqrt{I(\tilde u)}$ by the same moment argument as
+Lemma~\ref{lem:band}, since $\tilde u-u\to0$ in probability.
+Its normalized fourth moment tends to three by expansion and
+bounded moments at fixed $\epsilon$. The pilots remove a vanishing
+fraction of the information. Choose $\epsilon\downarrow0$
+diagonally, retaining a uniform fourth moment bound from these
+limits. The compact-band arguments are uniform by subsequences,
+and $N/w\to\infty$ ensures availability. Clipping changes the
+limit with vanishing probability. This proves \eqref{eq:center}.
+
+\subsection{Realizing any finite approximation}
+
+First partition $A$ alone, assigning a positive representative
+to each cell. Up to a large cutoff round up with mesh $\epsilon$,
+using $\epsilon$ for zero. Above the cutoff one may send the
+entire tail to a separate small positive radius with frequency
+zero. In the retained cells round $\theta$ towards zero with mesh
+$\epsilon$, truncating at a large absolute value. This finite
+map cannot increase action. Price increases by at most
+$\epsilon$ on retained cells and can be made smaller on the tail.
+Choose distinct radius representatives for distinct cells.
+The resulting joint laws tend weakly to the originals pointwise
+in $t$. For the objective, revealing the original $A$ with
+just the modified frequencies gives an upper bound on the
+modified optimum, by convexity of $Q_d$. The conditional laws in
+this upper bound converge weakly for each fixed $A$ at which they
+are defined. Continuity of $Q_d$ and dominated convergence give
+the matching upper limit. Thus it suffices to realize a finite
+path with nonnegative amplitudes $a_{\ell k}(t)$ equal to the
+square roots of the cell probabilities.
+
+Use the sector construction of Section~\ref{sec:matrix} with
+one distinct sector per pair $(A_\ell,\theta_{\ell k})$, with
+amplitude $a_{\ell k}(x/m)$. The radii and frequencies have
+fixed finite ranges, so the same propagation estimates apply.
+The packet vectors do not depend on $x$ in the transported frame.
+By orthogonality the integrated price has the required limit,
+and the real unit amplitude vector is parallel with
+$m^2B_w^2=\int\sum_{\ell k}|a'_{\ell k}|^2$.
+
+Measure the high modes to obtain $y$ in \eqref{eq:center}.
+Read the label and dilations and remove the angular phases
+at $y$ as in Section~\ref{sec:matrix}. For $|v|=|x-y|\le R$
+the subnormalized vectors after dropping the common radial
+envelopes are, up to uniform vanishing norm errors and common phases,
+\[
+          \left(a_{\ell k}(x/m)e^{-iv\theta_{\ell k}}\right)_k
+             \qquad\text{at label }\ell .
+\]
+Indeed \eqref{eq:wkbphase} holds for real times on the enlarged
+bounded interval, and its difference estimate costs
+$O_R(w^{-2} L^{C'})$. We may supply any fixed output on discarded
+dilation tails. Use a bounded correction to $y$ chosen for the
+normal-prior problem, with the fractional position estimated by
+$y/m$ clipped to $[0,1]$.
+
+More explicitly, divide the unit interval into short cells.
+At their centers choose measurements with outputs clipped to
+$[-R,R]$ and risk arbitrarily near the optimum under this
+restriction. The variation of risk over a cell tends uniformly to
+zero as its length decreases, by continuity of the amplitude
+vector, total variation of the normal weights with their second
+moments and bounded corrections. For each true fractional position
+away from the cell boundaries the estimated cell is correct with
+probability tending to one. Inside bounded $v$ the outcome
+probabilities of the limiting finite-vector test are continuous
+in $v$, so \eqref{eq:center} gives the required average. Beyond
+$R$ the contribution is bounded by $4\mathbb E[v^2\mathbf1_{|v|>R}]$,
+uniformly small by the fourth moment bound. Bounded convergence
+in $t$, then removal of the truncation, finite approximation
+and price slack by diagonal choice prove achievability.
+
+\subsection{Why the improvement is strict}
+
+For a law $\zeta$ of second moment $r^2$,
+\begin{equation}\label{eq:wavebound}
+                  Q_d(\zeta)\ge (d^2+4r^2)^{-1}.
+\end{equation}
+Indeed multiply \eqref{eq:priorwave} by the square root of
+the normal density and use the test isometry. The integrated
+squared norm of its derivative in $v$ is $d^2/4+r^2$,
+since the two amplitude derivatives have zero real cross term.
+For bounded decisions, integration by parts with multiplier
+$\widehat v-v$ gives one as twice the real inner product of
+the error vector and derivative. Apply Cauchy--Schwarz.
+One can truncate any finite-risk decision in mean square, and
+the derivative calculation needs only the second moment.
+A centered normal $\zeta$ attains equality. The position
+measurement after Fourier transformation of its square-root
+amplitude gives $v$ plus independent normal error of variance
+$1/(4r^2)$, followed by the posterior mean. Use the point mass
+at zero for $r=0$.
+
+Apply this with $r=r(t,A)$ the conditional root mean square
+frequency. The conditional price is $A+4r^2/A\ge4r$, with
+equality only at $A=2r$, including the zero convention.
+The minimum in Section~\ref{sec:strict}, denoted by
+$\mathcal V_\infty(e)$, is therefore a lower bound.
+For equality at positive $e$ the multiplier $\alpha>0$
+in \eqref{eq:allocate} forces the price inequality to be tight
+and $r$ to equal the unique minimizing $r(t)$ almost everywhere.
+The marginal on $A$ must be the point mass at $2r(t)$. On
+a nonempty open interval this value varies strictly. Distinct
+point masses have Hellinger distance $\sqrt2$, contradicting the
+common modulus at arbitrarily close times. Existence of a
+minimizer gives $\mathcal V_C(e)>\mathcal V_\infty(e)$ for every
+finite $C$.
+
+As $C\to\infty$ the latter bound is approached by the smooth
+mixtures of Section~\ref{sec:squaretime} with $b=0$, or by
+approximating the optimal allocation by finitely many normal
+laws with fixed labels and smooth mixing amplitudes.
+At $C=0$ only constant paths occur, giving exactly the value of
+Section~\ref{sec:singlewindow} by \eqref{eq:wavebound} and the
+matching normal laws. Finally the value is nonincreasing and
+convex in $C^2$, by joint convexity of squared Hellinger distance
+and convexity of $J_d$. Equal values at two distinct finite
+budgets would force constancy thereafter, which the strict
+gap precludes. This proves Theorem~\ref{th:drift}.

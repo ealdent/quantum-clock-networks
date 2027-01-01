@@ -1,0 +1,89 @@
+\section{A bound on the change over the entire interval}\label{sec:drift}
+
+A speed tending to zero per tick can still change the field
+preparation appreciably across the interval.
+Keep $W,\delta>0$ and replace the bound on $B_w$ by
+\begin{equation}\label{eq:totaldeparture}
+                   \limsup mB_w\le C<\infty .
+\end{equation}
+This bounds the root mean square speed in the fractional position
+$t=x/m$. In log area the limiting speed allowance is $C/W$.
+It constrains the conditional part of the parametrized residual
+in Section~\ref{sec:depart} on a fixed physical scale.
+
+Here is a variational answer for every $C$. Use the price $p(A,\theta)$
+in \eqref{eq:matrixprice} on $A\ge0$, $\theta\in\mathbb R$ without
+wrapping, with infinite price at $A=0,\theta\ne0$.
+For probability measures define
+\[
+ H(\nu,\xi)^2=\int(\sqrt{d\nu}-\sqrt{d\xi})^2,\qquad
+ {\cal A}(\nu)=\sup_{0=t_0<\cdots<t_k=1}
+      \sum_{j=1}^k
+      \frac{H(\nu_{t_j},\nu_{t_{j-1}})^2}{t_j-t_{j-1}} .
+\]
+The first integral uses densities with respect to any common
+dominating measure. This is Hellinger distance in the convention
+with maximum $\sqrt2$. The second expression is the squared
+derivative cost of the square roots along a path of laws.
+
+For a probability law $\zeta$ on the frequency line, denote by
+$Q_d(\zeta)$ the least mean squared error for estimating a
+normal random variable $v$ of mean zero and variance $d^{-2}$
+from the unit vector
+\begin{equation}\label{eq:priorwave}
+                     e^{-iv\theta}\quad\text{in }L^2(\zeta).
+\end{equation}
+Use an infimum over all measurements. Write
+$J_d(\nu)=\int Q_d(\nu(d\theta\mid A))\,\nu_A(dA)$.
+The variable $A$ is resolved by the measurement. Frequencies
+within this label can still interfere. The normal prior in
+\eqref{eq:priorwave} results from estimating the position with
+the vacuum modes under the original uniform distribution.
+
+\begin{theorem}[Finite change of the transported state]\label{th:drift}
+For integrated price at most $e$ in the limit and
+\eqref{eq:totaldeparture}, the sharp limiting worst-gain mean
+squared error in step units is
+\begin{equation}\label{eq:drift}
+ {\cal V}_C(e)=\min_{\nu}
+    \int_0^1 J_{d(t)}(\nu_t)\,dt,\qquad
+    \int_0^1\int p(A,\theta)\,d\nu_t\,dt\le e,\quad
+    {\cal A}(\nu)\le C^2 .
+\end{equation}
+The minimum is over paths of probability laws on $(A,\theta)$.
+Finite sets of labels and frequencies suffice to approach the value
+with arbitrarily small price slack. For $0<e<\infty$ it decreases
+\emph{strictly} with $C$ from the exact-history answer of
+Section~\ref{sec:singlewindow} to the freely allocated answer of
+Section~\ref{sec:strict}. No finite $C$ reaches the latter value.
+\end{theorem}
+
+Thus, at any fixed positive excitation price, even a small allowance
+for changing correlations improves the optimum. To reach the
+full improvement with vanishing speed per step requires
+\emph{unbounded} speed in log area. This distinction holds for
+squared error on a nonshrinking window. It disappears at the
+leading threshold for reliable readings within a fixed tolerance.
+
+For computation, let $\zeta$ have masses $p_j$ at $\theta_j$,
+and let $\Delta_{jk}=\theta_j-\theta_k$. Form the matrices
+\[
+   M_{jk}=\sqrt{p_jp_k}\,e^{-\Delta_{jk}^2/(2d^2)},\qquad
+   N_{jk}=-i\Delta_{jk}M_{jk}/d^2 .
+\]
+The usual Bayesian squared-error calculation
+\cite{Personick,MFD} gives
+\begin{equation}\label{eq:personick}
+    Q_d=d^{-2}-\operatorname{tr}(M L^2),\qquad
+                         ML+LM=2N .
+\end{equation}
+Indeed $M,N$ are the mean projector and its first moment in $v$.
+Take the Hermitian solution on the support of $M$ and extend by
+zero. For an estimated value $z$ and effect $E$ the excess terms
+integrate to the sum of
+$\operatorname{tr}[M(z-L)E(z-L)]$, minimized by measuring $L$.
+The dephased matrices and the estimation formula are known.
+The question addressed by Theorem~\ref{th:drift} is which
+families of such experiments can be realized simultaneously
+with one field measurement and the stated two physical bounds.
+The proof is in Appendix~\ref{app:drift}.
