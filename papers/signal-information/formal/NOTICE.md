@@ -1,6 +1,6 @@
 # Provenance and attribution
 
-These Lean sources accompany *Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing* by Jason Adams. They contain the definitions and proofs needed to check the results listed in [theorems.tsv](theorems.tsv).
+Version 0.2.0 of this Lean package accompanies *Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing* by Jason Adams. They contain the definitions and proofs needed to check the results listed in [theorems.tsv](theorems.tsv).
 
 ## Licences
 

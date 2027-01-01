@@ -1,14 +1,15 @@
 cff-version: 1.2.0
 message: >-
-  This expanded working draft includes the Paper V sharp bounds and their alternative proofs.
-  The base release was version 0.1.0. Please cite the manuscript for the
-  mathematical results and identify this unreleased Lean package by its
-  archive SHA-256 digest when using the formalization.
+  Please cite the Paper V working draft for the mathematical results
+  and the versioned Lean package when using the formalization.
 type: software
 title: "Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing: Lean verification package"
 authors:
   - family-names: Adams
     given-names: Jason
+version: "0.2.0"
+date-released: "2027-01-01"
+url: "https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.2.0"
 repository-code: "https://github.com/ealdent/quantum-clock-networks"
 license: Apache-2.0
 abstract: >-
@@ -38,6 +39,6 @@ preferred-citation:
       given-names: Jason
   status: in-preparation
   year: 2027
-  notes: "Working draft. Paper V in Quantum clock networks."
-  url: "https://github.com/ealdent/quantum-clock-networks"
+  notes: "Working draft v0.2.0. Paper V in Quantum clock networks."
+  url: "https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.2.0"
   license: CC-BY-4.0
