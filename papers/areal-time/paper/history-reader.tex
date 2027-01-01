@@ -68,10 +68,14 @@ a single exact history costs $2\pi$ in these units.
 We determine the full limiting error below threshold and give
 a construction using two doublets whose translation charges cancel.
 On a fixed grid of $m$ readings of a single history the threshold
-becomes $(4\pi/\sqrt3)\sqrt{1-m^{-2}}$. For growing lists the optimal cost equals four times the quadratic
-Wasserstein distance from uniformity of the phase law determined
-by the transported overlaps. Prescribing only neighboring coherence
-gives a linear cost up to $1/2$ and strict convexity above it.
+becomes $(4\pi/\sqrt3)\sqrt{1-m^{-2}}$. For growing lists with
+prescribed mean overlaps at each delay the optimal cost is four
+times the quadratic Wasserstein distance of their phase law from
+uniformity. We reduce the problem for an arbitrary prescribed
+transported clock state to positive matrices and a normal observation.
+At vanishing scaled cost the exact criterion for reliable reading
+is decay of the mean absolute transported overlap at every fixed
+positive delay.
 For a single history with $h\sqrt w\to0$ we also find the entire
 limiting success curve for a growing list.
 These are preparation optima in a reduced gravitational time.
@@ -267,6 +271,14 @@ window. It also gives the price for correlations at all fixed
 separations. Corollary~\ref{cor:half} treats a requirement on
 neighboring coherences alone. Theorem~\ref{th:success} gives
 the long-list success probability below threshold when $\delta=0$.
+
+Theorems~\ref{th:matrix} and \ref{th:criteria} address an arbitrary
+specified clock state after transport. They distinguish a small
+\emph{mean overlap} from a small \emph{mean of absolute overlaps}.
+The latter decides whether arbitrarily reliable readings are
+possible at vanishing scaled cost. Corollary~\ref{cor:toeplitz}
+gives the cost when all correlations depend only on the delay,
+including correlations at distances growing with the list.
 
 \paragraph{A different question for an unknown history.}
 Suppose the preparation can be adversarial and the reader has
@@ -976,6 +988,7 @@ content under a mean budget, without assuming $E$ square integrable.
 \input{history-grid}
 \input{history-phase}
 \input{history-accuracy}
+\input{history-matrix}
 
 \section{Physical interpretation and scope}
 
@@ -1074,6 +1087,8 @@ and R. Muñoz-Tapia. Quantum change point.
 \bibitem{ChenMa} X. Chen and X. Ma.
 Quantum change interval. Exact asymptotics for minimum error localization.
 \arx{2608.24543}.
+\bibitem{Mont} A. Montanaro. On the distinguishability of random
+quantum states. \arx{quant-ph/0607011}.
 \bibitem{ML} N. Margolus and L. B. Levitin.
 The maximum speed of dynamical evolution. \arx{quant-ph/9710043}.
 \bibitem{WA} S. S. Wani and S. Al-Kuwari.

@@ -1,0 +1,620 @@
+\section{Prescribing the entire clock state}\label{sec:matrix}
+
+Averages of overlaps leave open a physical question. Could the
+reader have achieved the same error while keeping \emph{every}
+matrix element of a given clock state? Here the list may be fixed
+or growing, $m\ge2$, $mh$ and $h\sqrt w$ bounded, $a_w\to a$.
+Specify at each $w$ a positive semidefinite matrix $\Gamma$ of
+size $m$ with unit diagonal. Require
+\[
+     \langle\psi_i,\psi_j\rangle=\Gamma_{ij}
+      \quad(0\le i,j<m).
+\]
+Thus the clock density matrix after transport is $\Gamma^\top/m$.
+No regularity, stationarity, rank bound or convergence is required
+of these matrices. The choice of the conditional field vectors
+with this Gram matrix is still part of the optimization.
+
+\subsection{A finite matrix experiment}
+
+Use finitely many labels $\ell$. At label $\ell$ choose a number
+$0\le A_\ell\le2\pi$ and finitely many angles
+$\theta_{\ell s}\in[-\pi,\pi]$. Choose positive semidefinite
+matrices $R_{\ell s}$ with
+\begin{equation}\label{eq:splitmatrix}
+ \sum_{\ell,s} R_{\ell s}=\Gamma,\qquad
+ F_\ell=\sum_s D_{\theta_{\ell s}}^* R_{\ell s}D_{\theta_{\ell s}},
+ \qquad D_\theta=\operatorname{diag}(e^{-ij\theta})_{j=0}^{m-1}.
+\end{equation}
+At zero $A$ only angle zero is allowed. Define
+\begin{equation}\label{eq:matrixprice}
+ p(A,\theta)=A+4\theta^2/A,\quad p(0,0)=0,\qquad
+ c_j=\sum_{\ell,s}p(A_\ell,\theta_{\ell s})(R_{\ell s})_{jj},
+ \qquad \bar c=m^{-1}\sum_j c_j .
+\end{equation}
+Under hypothesis $j$ the observer learns $\ell$ with probability
+$(F_\ell)_{jj}$ and receives the corresponding pure state.
+Use subnormalized vectors with Gram matrix $F_\ell$, dividing
+by their norms on positive-probability outcomes. The index $s$
+remains coherent. Independently given $j$, the observer receives
+a normal observation of variance one and mean
+\begin{equation}\label{eq:fullnormal}
+ z_j=2\sqrt{wJ_H}\,(e^{-a_w/2}-e^{-(a_w+jh)/2}).
+\end{equation}
+For example the best mean success for this design is
+\begin{equation}\label{eq:optmatrix}
+ \frac1m\sum_\ell\int_{\mathbb R}
+   \max_{\substack{H_y\succeq0\\ \sum_y H_y=F_\ell}}
+     \sum_j\varphi(z-z_j)(H_j)_{jj}\,dz .
+\end{equation}
+Indeed $H_y$ is the Gram matrix after applying the square root of
+the effect for answer $y$. Conversely take the direct sum of the
+columns of $\sqrt{H_y}$ over $y$ and project onto its summands.
+This gives an isometric realization on the span of the states.
+Finite nets of measurements give measurable choices arbitrarily
+close to the optimum. Thus one has semidefinite optimization and
+a scalar integral. The full $z_j$ in \eqref{eq:fullnormal} only
+interpolates the \emph{local} normal experiments. The proof will
+never require normal approximation over a diverging span in $z$.
+
+\begin{theorem}[Reduction with the marginal fixed]\label{th:matrix}
+Given any sequence of matrix experiments and decisions, there are
+physical preparations with the \emph{exact} required $\Gamma$
+and a single gain-invariant measurement at each $w$, such that
+\begin{equation}\label{eq:fwdmatrix}
+       E_H(\psi_j)/\Lambda\le c_j+o(1),\qquad
+       P_j^{\rm field}\ge P_j^{\rm matrix}-o(1)
+\end{equation}
+uniformly in $j$, where $P_j$ denotes probability of a correct
+answer. In the other direction, given physical preparations and
+a gain-invariant measurement, one can reverse the comparisons
+with $o(1)$ slack, still preserving $\Gamma$. The reverse
+probability comparison is uniform on each set
+$E_H(\psi_j)/\Lambda\le C$ for fixed $C$. The cost comparison
+holds at every mark.
+
+In particular the two problems have the same attainable limiting
+mean costs and mean successes in the sense of upper cost and lower
+success bounds at bounded mean cost. The analogous statement holds
+for maximum cost and minimum success. These conclusions apply to
+the worst gains.
+\end{theorem}
+
+Averaging over gains as in Section~\ref{sec:ref} justifies the
+last assertion for either criterion. With bounded mean cost a
+fraction at most $e_w/C$ of the labels can violate the displayed
+cutoff. The theorem concerns leading costs, so even a zero budget
+in the limit permits $o(\Lambda)$ excitation.
+
+\subsection{Finding a neighborhood without changing the marginal}
+
+\begin{lemma}[A first estimate]\label{lem:rough}
+Fix $0<\epsilon<1$. For some fixed integer $r$ there is an
+additional observation with integer answer $b$ satisfying
+$\Pr_j(|b-j|>r)\le\epsilon+o(1)$ uniformly in $j$.
+In the matrix problem this can be added to any design at
+additional cost at most $4\epsilon$ per mark. In the field
+construction it uses doublets three and four, at additional
+cost at most $12\epsilon+o(1)$ per mark in scaled units.
+In both cases it preserves $\Gamma$ exactly, and is independent
+of the original observation given $j$.
+\end{lemma}
+\begin{proof}
+Choose a smooth real $B$ supported in $(-\epsilon,\epsilon)$
+with $\int B^2dH=1$. The auxiliary states
+$B(x)e^{-ijx}$ in $L^2(H)$ give, on measurement in the Fourier
+basis $e^{-ibx}$, probabilities $|\widehat B(j-b)|^2$.
+Take $r$ with two-sided tail less than $\epsilon$ by Parseval.
+
+In the matrix experiment split every $R_{\ell s}$ with common
+weights $B(x)^2dH(x)$, use angle $\theta_{\ell s}+x$ wrapped to
+the principal interval and replace $A_\ell$ by $A_\ell+2\epsilon$.
+The old input Gram matrix is unchanged and the output Gram matrix
+at each label is the entrywise product with the auxiliary Gram
+matrix. This gives the required tensor product. The cost assertion
+uses
+\[
+ \frac{(\theta+x)^2}{A+2\epsilon}
+ \le\frac{\theta^2}A+\frac{x^2}{2\epsilon}.
+\]
+At $A=0$ take the first term as zero. Wrapping can only lower the
+price. One may always cap the new radius at $2\pi$, because the
+price increases above $2\pi$ for principal angles.
+Use a finite convex combination with the same first $m-1$
+complex Fourier moments of $B^2dH$ supported on $[-\epsilon,\epsilon]$.
+It exists by compactness and the finite-dimensional convex hull
+theorem. The new Gram matrices are exact, so the same observation
+is available by isometry, with all outside answers merged if desired.
+
+In the field use the construction of Section~\ref{sec:longattain}
+on a longer list beginning $r$ steps before the first mark, of
+length $m'=m+2r+\lceil1/h\rceil$. Transport its one initial vector
+to the actual first mark. The extra marks are used only to compute
+the measurement. The new list still has bounded $m'h$ and now
+$m'\to\infty$. In doublets three and four take indices $(4l,-3l)$,
+$\theta(\phi)=\phi$, $A=2\epsilon$, and coefficients proportional
+to $B(\phi_l)$ in place of the constant coefficients.
+Their weighted charge is zero. All estimates in
+Lemma~\ref{lem:radialprop} and \eqref{eq:angsum} persist, since
+the two harmonics are fixed and the angular indices are still
+$O(1/h)$. Doublet three pays at most
+$3(2\epsilon+4\epsilon^2/(2\epsilon))+o(1)$ and doublet four
+pays $o(1)$. For any fixed offset $k$, the inner product of the
+weighted column with the flat column $k$ places away has modulus
+tending to $|\widehat B(k)|$ by \eqref{eq:angsum} with the extra
+weight and its Riemann normalization. This is uniform in the
+true mark and in the dilation outcomes inside the cutoffs.
+The flat polar measurement columns are uniformly close to the
+flat columns by Section~\ref{sec:accuracy}. Sum the probabilities
+for $|k|\le r$, all represented on the longer list. This proves
+the claim, including at the two endpoints.
+\end{proof}
+
+We can therefore design local decisions on the windows
+$W_b=\{j:0\le j<m,\ |j-b|\le r\}$. The first estimate selects
+one such decision. It is enough to approximate the desired success
+at each true $j$ on \emph{every} window containing it. No success
+probability is multiplied by the number of windows in this argument.
+
+\subsection{Realizing the matrix experiment}
+
+Fix $\epsilon,r$ as in Lemma~\ref{lem:rough}. First reduce the
+design to a bounded number of radii and angles, independently of
+$m$. Round each $A$ up by at most $2\lambda$ to a finite mesh in
+$[\lambda,2\pi]$ and each angle within circle distance $\lambda^2$
+to a finite mesh, with $0<\lambda<1$. The price increases by at most
+$2\lambda+4\pi\lambda^2\cdot 2/\lambda$ per unit mass, since
+$\theta^2$ on the principal circle is $2\pi$-Lipschitz.
+The input matrices have not changed. In the direct sum over $s$
+choose Gram vectors $v_{\ell s,j}$ for $R_{\ell s}$. In computing
+a decision on $W_b$ we may replace every factor
+$e^{-ij\theta_{\ell s}}$ by $e^{-i(j-b)\theta_{\ell s}}$ by a
+common unitary on that window. Thus rounding angles moves each
+output vector, summed in squared norm over all components, by at
+most $r\lambda^2$ in norm. Any success changes by at most twice
+that amount. Tags with equal rounded $A$ can be merged, granting
+the observer their coherent direct sum. Projecting onto the old
+tags reproduces the original test. For each new tag, equal angles
+can be combined by adding their matrices. All such changes preserve
+the initial Gram matrix, and the Gram realization of each remaining
+matrix needs at most $m$ coordinates.
+
+Give every triple of tag, angle and coordinate a distinct angular
+sector $(2l,-l)$ of doublets one and two. We need only
+$l=O_\lambda(m)=O_\lambda(1/h)$. In that sector use the normalized
+packet \eqref{eq:longpacket} with the indicated radius and angle,
+calling it $P_{\ell s c}$ for coordinate $c$. The initial vector
+at label $j$ on these modes is
+\[
+                  \sum_{\ell,s,c}(v_{\ell s,j})_c\,P_{\ell s c}.
+\]
+Its Gram matrix is \emph{exactly} $\Gamma$. Orthogonality of
+sectors and radiality of the number operators give the prices
+\eqref{eq:matrixprice} of the rounded design up to uniform $o(1)$.
+On modes three and four use the same initial vector for every
+$j$ from Lemma~\ref{lem:rough}. Higher modes are vacuum.
+
+Measure the tag by projecting onto its sectors, and the dilations
+of the two packet doublets. On a selected nonempty window take a
+reference mark $b'$ in it. Remove the unit phases in
+\eqref{eq:wkbread} computed for $b'$ by an angular diagonal unitary
+at the observed dilations. For any candidate $j$ in the window the
+remaining relative phases are
+\[
+          e^{-i(j-b')\theta_{\ell s}}+o(1)
+\]
+up to a common unit scalar for that tag and mark. Indeed the
+difference estimate in \eqref{eq:wkbphase} leaves error at most
+$C_\lambda |j-b'|L^{C'}w^{-2}$ in the phase. No smooth dependence
+on the sector index is needed for this local calculation.
+The two envelope factors are common inside the tag and have
+asymptotically unit integrated squared norm for each mark.
+The uniform norm error of the vector approximation follows by
+summing the squared errors with the squared coordinate weights.
+After the correction we may ignore the dilation values.
+The angular vectors left in each tag have precisely the required
+local Gram matrix up to this vanishing error.
+
+For completeness, on any window of bounded size the vacuum
+posterior on modes $5,\ldots,N$ converges to the posterior of
+\eqref{eq:fullnormal} in the following sense. Pass to a subsequence
+on which the offsets from the first retained mark are fixed, that
+mark converges to $u$ in log coordinates and $h\sqrt w\to\delta'$.
+With uniform prior on the retained marks, both posterior vectors
+converge in law to the posterior for unit normal observations
+separated by $\delta'e^{-u/2}\sqrt{J_H}$ per step. The same holds
+for the upper vacuum band of Section~\ref{sec:motion}.
+In the proof of Lemma~\ref{lem:band}, the natural parameter
+increments $\Delta_{q,k}$ for $k$ steps obey
+\[
+ \sum_q(1+\chi_q^2)
+        |\Delta_{q,k}-k\Delta_{q,1}|^2=o(1).
+\]
+Use differentiability on compact $x$ intervals and the same
+summable end estimates after scaling by $w$. Hence all centered
+log likelihood ratios are multiples of the same limiting normal
+score up to $o(1)$ in mean square, and the deterministic terms
+follow from the same Taylor expansion under each true label.
+At $\delta'=0$ use pairwise total variation.
+
+A posterior can be used in place of the original data by
+conditional randomization. When two posterior laws on the finite
+simplex have the same weak limit, couple them so their expected
+$\ell^1$ distance tends to zero, by partitioning into small
+continuity cells. Under a particular label, the law relative to
+the uniform mixture is multiplied by the number of labels times
+that posterior coordinate. Thus simulating one observation from
+the other via the coupling costs $o(1)$ in each success probability.
+This argument applies to any subsequent quantum decision. It gives
+uniform comparison on bounded windows by subsequences.
+
+Use this simulation with the angular test on each window, merging
+guesses outside the window into any allowed answer. With the first
+estimate this proves \eqref{eq:fwdmatrix} up to $O(\epsilon)$
+and $O(\lambda+r\lambda^2)$ errors in addition to $o(1)$ at
+fixed parameters. Take $\lambda$ small after fixing $\epsilon,r$,
+then use a diagonal sequence.
+
+\subsection{From any physical reader to one common decomposition}
+
+This direction must produce one decomposition of the entire
+matrix, even for correlations too long to appear in a window.
+Use the coherent isometry of Section~\ref{sec:motion} at the
+\emph{first} mark, with the full unprojected inputs as given.
+Let $dG_{ij}$ be the matrix of scalar products pushed forward
+to $(X,Y,Z)$ as in \eqref{eq:variables}. Then
+\[
+    \int dG=\Gamma,\qquad
+    \int(X+Y)\,dG_{jj}\le E_H(\psi_j)/\Lambda+4M/\Lambda .
+\]
+Use continuous nonnegative weights $\rho_\ell(X)$ summing to
+one to implement the radius rounding of $\min(X,2\pi)$ from
+the previous subsection. Specifically, use linear interpolation
+between adjacent mesh nodes with labels one mesh increment above
+each node, capped at $2\pi$. Take equal mesh increments $\lambda$
+dividing $2\pi$. Similarly use continuous weights $\beta_s$
+summing to one on the circle, supported within $\lambda^2$ of
+their nodes $\theta_s$. Put
+\begin{equation}\label{eq:exactmeasure}
+     R_{\ell s}=\int \rho_\ell(X)\beta_s(Z/2)\,dG .
+\end{equation}
+These matrices are positive and have the exact required sum.
+With $\theta$ the wrapped value of $Z/2$, $p(X,\theta)\le X+Y$
+including at zero, and capping $X$ does not increase this price.
+The same rounding estimate proves the cost bound for all $j$.
+
+Fix a cost cutoff $C$ and on a nonempty window keep only marks
+with $E_H(\psi_j)/\Lambda\le C$, dropping the window if none
+remain. We claim that one local matrix decision matches or exceeds
+all retained physical successes up to $O(r\lambda^2)+o(1)$,
+uniformly over windows. To prove this, take any sequence of such
+windows. Pass to a subsequence as in the posterior argument,
+also taking a weak limit of the corresponding submatrix of $dG$.
+Tightness follows as in Section~\ref{sec:fibers}. The very same
+limit is obtained if all retained preparations are first transported
+to the start of the window and the coherent isometry is taken
+there. Indeed the other modes undergo a common unitary, and in the
+low band the axes rotate by at most $O(M^2/w^2)$ on the bounded
+log interval by \eqref{eq:axes}. Coherent vectors transform by
+these rotations of their centers. The change of $(X,Y,Z)$ is at
+most $O(M^2/w^2)(X+Y)$ and vanishes in probability. Off-diagonal
+changes follow by domination by the two diagonals.
+
+For this finite sublist \emph{only in the comparison of decisions},
+project to the upper vacuum and remove the middle motion as in
+Section~\ref{sec:motion}. The norm errors tend uniformly to zero
+on the retained inputs. A norm change $o(1)$ changes all integrals
+of bounded test functions of the coherent variables by $o(1)$
+for that submatrix. We have used no projection in
+\eqref{eq:exactmeasure}.
+
+Here are details ensuring simultaneous comparison of the success
+probabilities. First fix a prior on the retained sublist, possibly
+with zeros. Conditional on the upper vacuum data, optimize the
+remaining invariant test. For each fixed vector of posterior weights
+the argument of Section~\ref{sec:fibers} applies to all its effects
+at once. On the limiting Gram representation the vectors are
+$e^{-ikZ/2}v_j$, where $k$ is offset from the first retained mark,
+and all effects commute with $X$. On the closed span they sum to
+the identity, and can be completed on its orthogonal complement
+while preserving commutation. Splitting the vectors by
+$\sqrt{\rho_\ell(X)}$ and revealing $\ell$ can therefore reproduce
+the test. Next split coherently by $\sqrt{\beta_s(Z/2)}$, an
+isometry, and replace the phase on that summand by
+$e^{-ik\theta_s}$. The change in success is at most $4r\lambda^2$.
+For each tag the resulting vectors have exactly the limiting
+Gram matrix of the window in \eqref{eq:splitmatrix}, by continuity
+of the weights in \eqref{eq:exactmeasure}. Common phase operations
+on the summands have no effect on this conclusion.
+
+The upper bound on optimum weighted success is uniform in posterior
+weights by the $\ell^1$ Lipschitz bound for the optimum. On the
+matrix side success is continuous in the finite Gram matrices by
+continuity of the positive square root. Integrate with the posterior
+law proved above, using the uniform prior as reference and multiplying
+posterior coordinates by the required prior ratios. This proves the
+comparison for each prior, uniformly over priors by compactness.
+If no single test met all coordinate bounds, separating the vector
+of required successes from the closed convex downward hull of
+matrix successes would give a violating nonnegative weight vector,
+which can be normalized to a prior. Closure costs arbitrarily small
+slack. This proves the claim by subsequences.
+
+Append the first estimate in Lemma~\ref{lem:rough} to the common
+matrix decomposition and use the indicated local decisions.
+Finally let $C$ increase, $\epsilon$ decrease, choose $r$ accordingly
+and take $\lambda$ sufficiently small at each stage. A diagonal
+sequence proves the reverse assertion and completes the proof of
+Theorem~\ref{th:matrix}.
+
+\paragraph{Positive budgets.}
+At a prescribed constant cap $e>0$ on mean cost the optima for
+mean success differ by $o(1)$ even with the literal cap on both
+sides. The same holds for the two worst-case quantities together.
+Indeed in the matrix problem one may dilute a design by mixing
+with $A=\theta=0$, $R=\Gamma$, displaying the mixture label.
+Removing an $o(1)$ excess costs $o(1)$ success. To pass to the
+field first leave a small fixed margin by the same dilution,
+then decrease the margin diagonally. At literal zero field cost
+only the vacuum is available to the reader.
+
+\section{Which correlations prevent a reliable record?}\label{sec:criteria}
+
+For any nonnegative symmetric array $f$, set
+\[
+ D_k(f)=\frac1m\sum_{j=0}^{m-1-k}f_{j,j+k},\qquad
+ U_k(f)=\max_{0\le j<m-k}f_{j,j+k},
+\]
+with empty quantities zero. For a decomposition
+\eqref{eq:splitmatrix} put
+\[
+              f_{ij}=\sum_\ell |(F_\ell)_{ij}|,\qquad
+              g_{ij}=|\Gamma_{ij}|.
+\]
+Both arrays take values in $[0,1]$. It matters that absolute
+values are taken \emph{before} adding over observable labels.
+
+\begin{theorem}[Local overlaps]\label{th:criteria}
+With $\Gamma$ prescribed exactly, vanishing worst-gain mean error
+at $\limsup e_w\le e<\infty$ is possible if and only if there are
+decompositions \eqref{eq:splitmatrix} with $\limsup\bar c\le e$
+and
+\begin{equation}\label{eq:criterion}
+                  D_k(f)\longrightarrow0
+                    \quad\text{for every fixed }k\ge1 .
+\end{equation}
+At $e=0$ this condition reduces to
+\begin{equation}\label{eq:zerocriterion}
+        \frac1m\sum_{j=0}^{m-1-k}|\Gamma_{j,j+k}|
+           \longrightarrow0\quad\text{for every fixed }k\ge1 .
+\end{equation}
+All statements remain valid with mean error and mean cost both
+replaced by maxima and $D_k$ by $U_k$.
+\end{theorem}
+
+\begin{proof}
+Write $\epsilon_j$ for the error in the matrix problem and
+$\bar\epsilon$ for its average. Put $q_{ij}=\exp(-(z_i-z_j)^2/8)$.
+For every decision, and conversely for one simultaneous
+square-root decision, respectively, we have
+\begin{align}
+ q_{ij} f_{ij}&\le\sqrt{\epsilon_i}+\sqrt{\epsilon_j}
+                  \qquad(i\ne j),\label{eq:lowerread}\\
+ \epsilon_j&\le\tfrac12\sum_{i\ne j}q_{ij}f_{ij}.
+                       \label{eq:upperread}
+\end{align}
+Indeed append the square roots of the normal densities to the
+vectors as amplitudes. Apply the square roots of the measurement
+effects and keep separate output vectors for every tag and guess,
+with the observation coordinate in $L^2$. The inner products
+summed over guesses in a tag give $q_{ij}(F_\ell)_{ij}$ by
+Gaussian integration. In each output at least one of $i,j$
+is missed. Sum the absolute values and apply Cauchy--Schwarz
+to the missed portions for $i$ and $j$ separately.
+
+For \eqref{eq:upperread} take one tag at the actual observation
+$z$ and multiply column $i$ of its state vectors by
+$\sqrt{\varphi(z-z_i)}$. If $G$ is the new Gram matrix, let
+$d=G_{jj}$ and $b^2=\sum_{i\ne j}|G_{ij}|^2$. The pointwise
+square-root bound \cite[Eq.~(8)]{Mont} gives for $d>0$
+\[
+ d-|(\sqrt G)_{jj}|^2
+       \le d-\frac{d^3}{d^2+b^2}
+       \le b/2\le\tfrac12\sum_{i\ne j}|G_{ij}|.
+\]
+For instance, apply $x^2-3t^2x+2t^3\sqrt x\ge0$ to $G$ with
+$t^2=(d^2+b^2)/d$. The polynomial in $\sqrt x$ factors as
+$(\sqrt x-t)^2(x+2t\sqrt x)$. The case $d=0$ is immediate.
+Sum and integrate. This proof uses the observed classical value
+of $z$ to choose a measurement. It needs no coherent access to
+the normal data.
+
+Now $|z_{j+k}-z_j|\le C_0 k$ uniformly by \eqref{eq:fullnormal}.
+Also, $4|\theta|\le p(A,\theta)$ and twice the modulus of an
+entry of a positive matrix is at most the sum of its two diagonal
+entries. Consequently
+\begin{align}
+ g_{j,j+k}
+   &\le f_{j,j+k}+\tfrac{k}{8}(c_j+c_{j+k}),\nonumber\\
+ D_k(g)&\le D_k(f)+k\bar c/4
+       \le 2e^{C_0^2 k^2/8}\sqrt{\bar\epsilon}+k\bar c/4 .
+                  \label{eq:lagprice}
+\end{align}
+Use $|1-e^{-ik\theta}|\le k|\theta|$ term by term for the first
+line. The second follows by \eqref{eq:lowerread} and concavity
+of the square root. The maximum bound follows in the same way.
+Theorem~\ref{th:matrix} now gives the necessities.
+
+For sufficiency add to the angles an independent variable with
+Fejér density $K_n$ from Section~\ref{sec:accuracy}. This multiplies
+each output Gram entry of lag $k$ by $(1-k/n)_+$, leaving the
+entire input matrix unchanged. As in Lemma~\ref{lem:rough},
+add $2s$ to each radius before capping it, with
+$s=\pi/\sqrt{2n}$. The mean square of the added angle is at most
+$s^2$, so every $c_j$ increases by at most $4s$. A finite law
+preserving its first $m-1$ moments and second angular moment
+suffices. Equation~\eqref{eq:upperread} now bounds the mean
+error by $\sum_{k=1}^{n-1}D_k(f)$ and the maximum error by
+$\sum_{k=1}^{n-1}U_k(f)$. Let $n$ increase sufficiently slowly
+and apply Theorem~\ref{th:matrix}. At zero leading cost start
+simply with $R=\Gamma$ and $A=\theta=0$, so that $f=g$.
+\end{proof}
+
+\paragraph{Consequences for the clock.}
+Orthogonality of neighbors alone is insufficient. Alternating
+two orthogonal preparations gives overlap one at distance two.
+Conversely let the transported vectors repeat an orthonormal
+list of length $q_w$ with $q_w\to\infty$ arbitrarily slowly.
+Then \eqref{eq:zerocriterion} holds even in maximum form. At
+distances that are multiples of $q_w$ the states agree exactly.
+Theorem~\ref{th:criteria} permits a reliable reading at
+$o(\Lambda)$ despite these returns. The rank of the transported
+clock can grow arbitrarily slowly, but it must grow if $m\to\infty$
+and the mean cost and error vanish. Indeed for any fixed $n$
+some consecutive $n$-block has all off-diagonal entries tending
+to zero by averaging \eqref{eq:zerocriterion}, so its rank is
+eventually $n$. With a single duplicated pair amid otherwise
+orthogonal states only mean reliability is available at zero
+leading cost. Even vanishing \emph{complex} averages at every
+fixed positive lag need not help. For example identical rays with
+phases $e^{ij^2\beta}$, $\beta/\pi$ irrational, have this property
+by geometric summation and still require the full one-history price.
+
+These are statements about compatibility. If the field is in
+the vacuum at every mark and an inaccessible auxiliary system
+supplies all of $\Gamma$, the same transported clock state gives
+only the vacuum observation. Its marginal alone cannot certify
+the presence of an accessible record.
+
+\subsection{Recovering the accuracy from short windows}\label{sec:windowvalue}
+
+At zero leading cost one can also compute the optimal accuracy
+without optimizing over phases. Let $S_{w,n}$ be the mean success
+in the following problem. Use the pure states with Gram matrix
+$\Gamma$ and the observation \eqref{eq:fullnormal}. Split the
+integers into consecutive blocks of length $n$, with offset
+uniform modulo $n$ and independent of the mark. Reveal the
+offset and the true block. Intersect with the actual list.
+Only submatrices of size at most $n$ enter \eqref{eq:optmatrix}.
+
+\begin{corollary}[Zero leading cost]\label{cor:windows}
+Every physical sequence of mean scaled cost $o(1)$ satisfies,
+at fixed $n$,
+\[
+       P_w^{\rm field}\le S_{w,n}+o(1)
+\]
+for worst-gain mean success. Conversely, for any $n_w\to\infty$
+one can achieve at least $S_{w,n_w}-o(1)$ at mean scaled cost
+$o(1)$ with the exact prescribed matrix. In particular if the
+fixed-$n$ limits exist, the limiting optimum is
+$\inf_n\lim_w S_{w,n}$.
+\end{corollary}
+\begin{proof}
+In the matrix problem first grant the block. Realize each
+$R_{\ell s}$ on separate coordinates. On a block starting at $b$
+strip the constant phases $e^{-ib\theta_{\ell s}}$.
+The squared distance of a column from the unrotated vector,
+summed across tags, is at most $n c_j/2$, since
+$|1-e^{-it}|^2\le2|t|$ and $4|\theta|\le p(A,\theta)$.
+Allowing the unrotated direct sum to remain coherent can only
+help the reader. It has Gram matrix $\Gamma$. Thus the upper
+bound on success in the matrix problem is $S_{w,n}+\sqrt{2n\bar c}$.
+
+Conversely apply the Fejér construction in the proof of
+Theorem~\ref{th:criteria} to $R=\Gamma$ at zero radius. Its
+output Gram matrix is exactly that obtained by taking a coherent
+direct sum, over offsets and blocks, of the input vectors restricted
+to those blocks, with amplitude $1/\sqrt n$. Indeed the fraction
+of offsets putting $i,j$ in the same block equals
+$(1-|i-j|/n)_+$. Measuring the summand reproduces the granted
+experiment, at cost at most $4\pi/\sqrt{2n}$ for every mark.
+Use Theorem~\ref{th:matrix} in both directions. Finally $S_{w,2n}
+\le S_{w,n}$ by refinement. More generally a length-$n$ block
+is split by a random length-$N$ partition with probability at
+most $(n-1)/N$ for $N\ge n$. This gives
+$S_{w,N}\le S_{w,n}+(n-1)/N$ by simulating the larger block
+when there is no split. A slow diagonal choice gives the claim.
+\end{proof}
+
+\subsection{Fixed lists and translation-invariant correlations}
+
+For fixed $m$ and fixed $\Gamma$ the exact mean threshold has
+a compact formulation. In \eqref{eq:splitmatrix} require
+\emph{each} $F_\ell$ to be diagonal. For nonzero tags write
+$w_\ell=m^{-1}\sum_s\operatorname{tr}R_{\ell s}$. The threshold is
+\begin{equation}\label{eq:fixedprice}
+ \min\ 4\sum_\ell w_\ell
+       \left(\frac{\sum_s\theta_{\ell s}^2\operatorname{tr}R_{\ell s}}
+                        {m w_\ell}\right)^{1/2}.
+\end{equation}
+Indeed minimize in $A_\ell$ for each tag separately. To see
+compactness, normalize each tag to unit trace and take the convex
+hull of
+$(R,D_\theta^*R D_\theta,\theta^2)$ with $R\succeq0$ of unit trace
+and principal $\theta$. The resulting triples describe the two
+normalized Gram matrices and the mean squared angle at that tag.
+Use the convex hull again to average the first matrices, the
+absolute values of the off-diagonal entries of the second matrices,
+and the square roots of the third coordinates. Both hulls are
+compact and require only finitely many terms. Hence the vanishing
+conditions in Theorem~\ref{th:criteria} give the stated exact
+minimum. It never exceeds $4\sigma_m$. Use one tag and the centered
+grid of Lemma~\ref{lem:mom}, taking $R_s=\Gamma/m$ at each angle.
+For a single history equality follows from Theorem~\ref{th:grid}.
+
+There is a simpler answer for a growing list when the full
+transported matrix is Toeplitz, meaning constant along diagonals.
+Here the data on even the most distant diagonals are imposed
+exactly at each $w$.
+
+\begin{corollary}[Prescribed Toeplitz matrices]\label{cor:toeplitz}
+Let $m\to\infty$ and $\Gamma_{j,j+k}=\gamma_{w,k}$ at all
+allowed indices. Define
+\begin{equation}\label{eq:toeprice}
+       C_w=4\left(2\sum_{k=1}^{m-1}
+                                  |\gamma_{w,k}|^2/k^2\right)^{1/2}.
+\end{equation}
+Every sequence with vanishing worst-gain mean error satisfies
+$e_w\ge C_w-o(1)$. One can attain maximum cost at most $C_w+o(1)$
+with vanishing maximum error, preserving $\Gamma$ exactly.
+\end{corollary}
+\begin{proof}
+For the lower bound pass to any subsequence where all fixed
+diagonals converge. Use \eqref{eq:lags}, Theorem~\ref{th:circle}
+and the uniform summable tail of \eqref{eq:toeprice}.
+
+For the upper bound represent the given finite matrix by a law
+$\nu_w$ with moments $\gamma_{w,k}$. Indeed on its Gram vectors
+the shift from the first $m-1$ to the last $m-1$ is an isometry
+of their spans. Extend to a unitary on the total span and take
+the spectral law at the first vector, writing the eigenvalues
+as $e^{-i\alpha}$. Couple $\alpha\sim\nu_w$ optimally to
+$\phi\sim H$, and take $\theta=\phi-\alpha$ wrapped. Use just
+one tag with matrix increments
+\[
+      R(d\theta)_{ij}=
+          \mathbb E\big[e^{-i(j-i)\alpha}
+                     \mathbf1_{\{\phi-\alpha\bmod 2\pi\in d\theta\}}\big].
+\]
+This notation denotes the pushforward of a positive rank-one
+matrix times the joint law. The input is $\Gamma$, the output
+is the identity, and the optimized radius charges every mark
+$4W_2(H,\nu_w)$. Only finitely many terms are needed to preserve
+the input and output moments and the mean squared circle distance,
+by the compact convex hull theorem. The squared distance differs
+from $(C_w/4)^2$ by at most $2\sum_{k\ge m}k^{-2}$. Apply
+Theorem~\ref{th:matrix}.
+\end{proof}
+
+\paragraph{What one delay alone costs.}
+For fixed $k\ge1$ on a growing grid, if only
+$\liminf D_k(g)\ge r$ is required, the sharp price is
+$\mathcal P(r)/k$. Rephase successively along each residue class
+modulo $k$, so all the $k$-step overlaps are nonnegative.
+In any limiting law of Section~\ref{sec:long}, the image under
+$\alpha\mapsto k\alpha$ has first cosine moment at least $r$.
+Keeping just the multiples of $k$ in \eqref{eq:diaphony} and
+applying Corollary~\ref{cor:half} gives the bound. Conversely
+lift its optimizing law by choosing uniformly among the $k$ roots.
+All other coefficients vanish. Corollary~\ref{cor:toeplitz}
+gives the claim even with the lifted moments imposed exactly.
