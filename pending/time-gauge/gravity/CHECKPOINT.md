@@ -38,6 +38,12 @@ After division by \(s\), [every fixed moment](SplitTotal.md) of the normal conve
 
 A [paired measurement](SplitHistoryComparison.lean) keeps all outcomes. With the common label retained, the success probability for telling the two branches apart at relative offset \(t/s_j\) tends to \(1-\exp(-V(f)t^2)/2\). With the label erased the branches have [identical gravity statistics](SplitHistoryErase.lean). The detector is calibrated to the state and the retained label.
 
+## Composing readings
+
+At scale `1/s_j`, [every fixed finite sequence of normal evolutions](SplitPath.md) acts on each fixed vector like a single evolution with lapse equal to the sum of duration times lapse. Two paths agree asymptotically on a nonzero vector, even up to a freely chosen phase, exactly when these sums agree. This includes strong return around closed paths. The approximating single evolution still depends on the cutoff.
+
+There is a [minimal Hilbert space for the limiting overlaps](SplitGNS.md), including superpositions of paths. Its translations are continuous and distinguish different lapse sums. They commute, so the metric-dependent bracket has disappeared at this scale.
+
 ## Where to resume
 
 Test the metric-dependent third normal bracket and the corrected translation stencil. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
@@ -50,4 +56,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 209 registered Lean modules and 1,020 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 228 registered Lean modules and 1,121 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
