@@ -28,9 +28,10 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Calibration and radius | AreaMask, AreaReadout, AreaDiameter, AreaClip | Includes scalar minimization, uncertainty and compactness steps. |
 | Momentum | AreaEnergy, AreaConvention, AreaOrbit, AreaFusion | Includes propagation, the observation bound as a hypothesis, cross moments and inverse stability. |
 | Disturbance | AreaHeating, AreaCharge, AreaHeatPair, AreaAlignment, AreaMeterBound, AreaCoherence, AreaPointer | Energy identity, charged design, local comparisons, coherence groups and pointer normalization. |
+| Adaptive lower bound | AreaAffinity, AreaRecords, AreaCapped, AreaBlockRisk | Finite records, refinement and risk given the local physical comparisons. |
 | Entangled systems | AreaOccupation, AreaCutoff, AreaShared, AreaRotation, AreaSharedRisk | Clipped bound given the ladder and spectral inputs, cyclic randomization, actual random schedule and risk given the conditional score bounds. |
 
-The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. In particular, the adaptive stopping and assembly of the finite-coherence bound need human mathematical review.
+The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. For example, the passage from continuous meter outcomes to conditional sector integrals needs human mathematical review.
 
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 

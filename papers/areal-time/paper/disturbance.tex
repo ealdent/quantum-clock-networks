@@ -155,22 +155,53 @@ $R\le2mB$. By \eqref{eq:heatdual} and the bound on $\gamma_j$,
  \sum z_j\gamma_j^2\le C\Delta^2J .
 \end{equation}
 
-Purify the protocol as in Lemma~\ref{lem:adaptive}. For the comparison
-only, stop before a block if the probabilities of the classical
-history under the two hypotheses differ by a factor greater than
-four, retaining that history. For continuous records use densities
-with respect to the sum of the two laws. This ensures that a charge
-conditional on the history can be averaged against either incoming
-probability at a cost of at most a factor four. Denote the averages
-over the two hypotheses of the expected visits and of the expected
-heating at $j$ before stopping by $a_j$ and $e'_j$.
-Then $\sum e'_j\le\mathcal B$ since each conditional heating term is
-nonnegative on these product alternatives. Put
+Purify each operation, keeping a copy of every classical record.
+For a history $h$ let the two unnormalized purifications of retained
+registers have squared norms $p_h,q_h$ and complex inner product $z_h$.
+Track the quantity
 \[
- u_j=\min(a_j,R e'_j/j),\qquad
- z_j=\min(u_j,m\mathcal B/j).
+ \mathcal A=\sum_h A_h,\qquad
+ A_h=\frac{2|z_h|^2}{p_h+q_h}\le 2\min(p_h,q_h),
 \]
-These $z$ satisfy \eqref{eq:effective}.
+with zero contribution for a zero denominator. Initially
+$\mathcal A=1$. For finite records, $1-\mathcal A$ is the
+quantum $f$-divergence of the two states with these rank-one blocks,
+for $f(t)=(t-1)^2/[2(t+1)]$ in \cite[Eq.~(2.6)]{HMPB}.
+Only the following elementary properties are needed.
+
+Common processing and refinement can only increase $\mathcal A$.
+Indeed the child inner products sum to $z_h$ by isometry and their
+masses sum to $p_h+q_h$. Apply weighted Cauchy--Schwarz. For continuous
+records use densities relative to the sum of the two laws and
+conditional integrals for refinements. Equivalently, the $2$ by $2$
+matrix of complex outcome measures formed by the two purifications
+has a positive semidefinite density,
+so the same Cauchy--Schwarz argument applies. We take standard Borel
+outcomes and normal instruments.
+
+At a fixed incoming record, a fresh block produces two normalized
+output purifications $\phi_0,\phi_1$ independent of the old registers
+on the respective product inputs. Inside the block keep orthogonal
+copies of requests and outcomes. Their refinement can be made after
+tensoring the block with the old registers. The inner product becomes
+$z_h\langle\phi_0,\phi_1\rangle$. The loss in $\mathcal A$ at this
+record, including any joint processing at the boundary, is at most
+\[
+ A_h(1-|\langle\phi_0,\phi_1\rangle|^2)
+ \le 2\min(p_h,q_h)\|\phi_0-\phi_1\|^2 .
+\]
+This weight allows us to count each nonnegative term under either
+input law, even for very different history probabilities.
+
+Let $a_j,e'_j$ be the averages over the two inputs of the expected
+visits and heating at $j$. We have $\sum e'_j\le\mathcal B$ since
+each conditional heating term is nonnegative on these alternatives.
+Put
+\[
+ u_j=\min(a_j,R e'_j/j),\qquad z_j=\min(u_j,m\mathcal B/j).
+\]
+These effective counts satisfy \eqref{eq:effective}. In what follows
+the subscript $j$ denotes a frequency, distinct from a history $h$.
 
 Within a block started at a given history compare the two normalized
 meter purifications. They start equal. For each request use one of
@@ -194,33 +225,26 @@ By \eqref{eq:align} its multiplier differs from one by at most
 $C\gamma_j|\sinh S|$. The increase in squared distance is therefore
 at most $C\gamma_j\|(\sinh S)x\|\,\|y\|$.
 \end{enumerate}
-Summing sectors and iterating within the block costs a factor at most
-$(1+1/R)^R\le \exp(1)$. Between blocks there is no such factor.
-Indeed choose the overall phases of the normalized block outputs to
-give nonnegative overlap. They tensor with the incoming retained
-registers conditional on this classical record. The increase in
-squared distance is at most the block squared distance times the
-geometric mean of the two record probabilities, by expanding the
-inner product. The stopping rule bounds this weight by twice either
-probability. Common processing preserves purified distances.
-
-Consequently the first two cases together cost at most
-$C\sum z_j\gamma_j^2$ by \eqref{eq:heating}. For the third apply
-Cauchy--Schwarz over histories and interactions to obtain a cost
-at most
+Summing over sectors and iterating within a block costs a factor
+at most $(1+1/R)^R\le \exp(1)$. The loss of $\mathcal A$ adds
+across blocks. The first two cases together cost at most
+$C\sum z_j\gamma_j^2$ by \eqref{eq:heating}. In the third case apply
+Cauchy--Schwarz over records and steps, using the weight bound once
+for each input law. Its cost is at most
 \[
- C\sqrt{\mathcal B\sum_{z_j<u_j}a_j\gamma_j^2/j}
+ C\sum_{z_j<u_j}\gamma_j\sqrt{e'_j a_j/j}
+ \le C\sqrt{\mathcal B\sum_{z_j<u_j}a_j\gamma_j^2/j}
  \le C\sqrt{\sum z_j\gamma_j^2},
 \]
-since $a_j\le m$. Thus the stopped squared distance is at most
-$C(\Delta^2J+\Delta\sqrt J)$ by \eqref{eq:effgap}.
-The stopping probability under either label is at most four times
-this squared distance. On each stopped record the difference of
-the two vector norms is at least half the larger norm. Their
-orthogonal squared distances add. The original testing probabilities
-differ from the stopped ones by at most the corresponding stopping
-probability. Choosing $\varepsilon$ sufficiently small now gives a
-constant testing obstruction as in Lemma~\ref{lem:adaptive}.
+since $a_j\le m$. Thus $1-\mathcal A\le C(\Delta^2J+\Delta\sqrt J)$
+by \eqref{eq:effgap}. Choose $\varepsilon$ so that $\mathcal A\ge1/2$.
+For any final estimate $g_h$, completing the square gives
+\[
+ p_h(g_h-v_0)^2+q_h(g_h-v_1)^2
+ \ \ge\ \frac{p_hq_h}{p_h+q_h}\Delta^2
+ \ \ge\ A_h\Delta^2/2 .
+\]
+The larger mean squared error is at least $\Delta^2/8$.
 
 \paragraph{Upper bound.}
 We will estimate a weighted sum of the generators themselves.
