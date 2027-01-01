@@ -75,12 +75,19 @@ and replace the subtracted root cost by
 $d/2+\mathbb E(\phi-\alpha)^2/(2d)$, using real lifts with
 the principal difference at the optimizer. This majorizes
 the new cost for every variation and agrees at the optimizer.
-Stationarity in the input angle therefore gives
+There is one explicit test of the resulting necessary
+condition. Write $k=ad$, $y=(\theta-k\sin\alpha)/(1+k)$ and
+$L(\alpha,\theta)=\theta^2/2+k(1-\cos\alpha)$. Substituting
+$\cos(\alpha+y)\ge\cos\alpha-y\sin\alpha-y^2/2$ gives
+\[
+ L(\alpha+y,\theta-y)+(1+k)y^2/2\le L(\alpha,\theta).
+\]
+The output is unchanged, and wrapping the new displacement
+can only decrease its cost. Optimality forces $y=0$, that is,
 \begin{equation}\label{eq:tagstationary}
                  \theta=a d\sin\alpha\quad\text{almost surely}.
 \end{equation}
-One can vary by every bounded measurable function of the angle
-pair. Hence $a^2\mathbb E\sin^2\alpha=1$ and
+Hence $a^2\mathbb E\sin^2\alpha=1$ and
 \[
                        a\sqrt{1-u^2}>1 .
 \]
@@ -141,7 +148,11 @@ By \eqref{eq:tagline}, for all sufficiently close $B'<B$
 the total at $B'$ is strictly larger than at $B$. Therefore
 on any compact subinterval of $(0,B_p)$ its maximum occurs
 only at the left endpoint. Continuity gives the strict
-comparison also with the endpoints.
+comparison also with the endpoints. The Lean module
+\texttt{AreaAllocLaw} (declaration \texttt{allocation\_law})
+checks this decrease given the finite optimizing laws, the dual
+support, the stated scalar success bounds and the exclusion of
+outputs supported at one value of cosine.
 
 Finally fix a total $T$ and speeds $B_1<B_2\le T$. If the
 optimum at $B_1$ is $p<1$, it is positive since $T>0$ and
