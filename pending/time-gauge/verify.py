@@ -1039,6 +1039,8 @@ EXPECTED = {
     "cosmos/Separatepackets.lean": 51,
     "cosmos/Separatehistories.lean": 5,
     "cosmos/Separately.lean": 16,
+    "cosmos/Clockinside.lean": 20,
+    "cosmos/Nohistory.lean": 19,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1967,6 +1969,8 @@ IMPORTS = {
     "cosmos/Separatepackets.lean": ("cosmos/Wholeweight.lean", "cosmos/Strongweak.lean"),
     "cosmos/Separatehistories.lean": ("cosmos/Anyevolution.lean",),
     "cosmos/Separately.lean": ("cosmos/Separateanswers.lean", "cosmos/Separatepackets.lean", "cosmos/Separatehistories.lean", "cosmos/Mostgood.lean"),
+    "cosmos/Clockinside.lean": ("cosmos/Anystart.lean", "holes/Clockbeside.lean", "polarized/Followed.lean"),
+    "cosmos/Nohistory.lean": ("cosmos/Clockinside.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
