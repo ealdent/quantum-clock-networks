@@ -1076,6 +1076,7 @@ EXPECTED = {
     "cosmos/Tworeadings.lean": 6,
     "cosmos/Exactsteps.lean": 14,
     "holes/Readingsinside.lean": 2,
+    "cosmos/Nearsharp.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2041,6 +2042,7 @@ IMPORTS = {
     "cosmos/Tworeadings.lean": ("cosmos/Drivensteps.lean", "cosmos/Twomemories.lean"),
     "cosmos/Exactsteps.lean": ("cosmos/Sharptotal.lean", "cosmos/Statecarried.lean", "cosmos/Twomemories.lean"),
     "holes/Readingsinside.lean": ("holes/Sharpinside.lean", "cosmos/Exactsteps.lean"),
+    "cosmos/Nearsharp.lean": ("cosmos/Sharptotal.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
