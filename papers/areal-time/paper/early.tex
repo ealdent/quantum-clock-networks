@@ -1,0 +1,111 @@
+\section{A reading from one field near the singularity}\label{sec:early}
+
+Can many harmonics replace many universes? At fixed positive area,
+even a known Hankel vacuum cannot be read with arbitrarily small
+error from one field when the reciprocal gains are free. Two nearby
+labels have a positive limiting product overlap after matching the
+gains, since the squared changes of the cross moments are summable.
+This argument is uniform on a fixed compact interval of positive
+areas. It gives a different answer when the interval itself moves
+towards the singularity.
+
+We take one field, the original momentum $p_q$ and arbitrary
+independent reciprocal scales in \eqref{eq:shifted}. We use the
+transported Hankel reference. At any positive area $t$ this is a
+state in the same physical Fock space. Its excitation budget is
+conserved. We can follow a single history towards zero without
+having to change that budget. We neither place an observation at
+$t=0$ nor extrapolate a fixed large-$j$ expansion to that point.
+
+Results on asymptotic velocity domination and on regular observables
+at the singularity provide important context \cite{NSJ,NSJDirac}.
+The issue here is statistical. At fixed harmonic number $j$ the
+gradient term is small as $t$ decreases. But the modes $j$ of order
+$1/t$ retain it. What can one infer by observing a growing set
+of modes at a single area?
+
+\subsection{The accessible band and the energy of the reading}
+
+First give the reader a rough window
+\begin{equation}\label{eq:earlywindow}
+ t=e^u/w,\qquad 0\le u\le U,\qquad w\longrightarrow\infty ,
+\end{equation}
+with $U>0$ fixed and $w$ known. Use squared error in $u$, equivalently
+in $\log t$. For estimates clipped to the window it is comparable to
+\emph{squared relative} error in area. Small absolute error in area
+alone would be automatic here.
+
+Use at most $T$ distinct doublets among $1,\ldots,N$, including
+adaptive classical requests. Consider either arbitrary quantum
+measurements on the requested data or the balanced dilation meters
+of Section~\ref{sec:backaction} with coherence at most $R\le T$ and
+expected added field energy at most $\mathcal B$. Put
+\[
+ n=\min(N,\lfloor w\rfloor),\qquad b=\min(T,n),\qquad
+ \ell=1+\log(w/n),\qquad h=\min(R,b).
+\]
+The access parameters are positive integers. The input may have
+arbitrary correlations between modes.
+
+\begin{theorem}[One field]\label{thm:early}
+For any $p\ge0$ and $0\le E\le E_0<\infty$, impose
+$\sum_{j\ge1}j^p e_{H,j}\le E$. The minimax mean squared error
+has order
+\begin{equation}\label{eq:earlyrate}
+ \min\left\{1,\ \frac{\ell^2}{b}
+                   +\frac{w\ell^2}{\mathcal B h}\right\}.
+\end{equation}
+Omit the second term inside the sum for unrestricted measurements.
+The same orders hold for worst mark and for a hidden mark uniform
+in $u$. For the latter, the occupation and heating bounds can both
+be imposed in the mean. In either case the lower bounds already
+hold on one exact vacuum history with unknown, fixed gains.
+For the upper bounds no propagation assumption between conditional
+states is required.
+\end{theorem}
+
+For example, with $T,N\ge w$ the unrestricted root mean squared
+error is of order $w^{-1/2}$. For a fully coherent meter, consistency
+requires and suffices that $\mathcal B\to\infty$. A fresh meter for
+each doublet needs $\mathcal B/w\to\infty$. Attaining the unrestricted
+\emph{rate} requires allowances of order at least $w$ and $w^2$,
+respectively. The field energy already present in a reference band
+of order $w$ such doublets is of order $w^2$. A coherent reading can
+therefore achieve the rate with a vanishing \emph{fractional}
+disturbance of this band. This comparison does not charge for the
+meter or supply of couplings. At $N\ll w$, uncharged consistency
+requires $\min(T,N)\gg(1+\log(w/N))^2$, where the ratio must diverge.
+
+\subsection{Why the useful frequencies move}
+
+Write $x=jt$, $P=P_*(x)$, $R_*=P_*'(x)/2$ and
+$\chi(x)=P/(2x)-R_*$. The dilation reading $-D$ has reference
+mean $\chi$ and variance $1+\chi^2$. Define
+\[
+ d(x)=-x\chi'(x),\qquad
+ i(x)=\frac{d(x)^2}{1+\chi(x)^2}.
+\]
+In Appendix~\ref{sec:earlyproof} we derive
+\begin{align}
+ \chi(x)&=\frac2\pi\int_0^\infty
+       \frac{K_0(2xy)}{(1+y^2)^{3/2}}\,dy,\nonumber\\
+ d(x)&=\frac2\pi\int_0^\infty
+       \frac{L(2xy)}{(1+y^2)^{3/2}}\,dy,\qquad
+ L(z)=\int_0^\infty e^{-\sqrt{z^2+s^2}}\,ds .
+ \label{eq:earlypositive}
+\end{align}
+Both functions are strictly positive. The squared slope in units of
+the variance is the Fisher information of the dilation reading
+about log area in the reference state. Its limiting forms are
+\begin{equation}\label{eq:earlyinformation}
+ i(x)\sim\frac1{\log^2(1/x)}\quad(x\downarrow0),\qquad
+ i(x)\sim\frac1{4x^2}\quad(x\to\infty).
+\end{equation}
+Thus a fixed low harmonic can have a growing cross moment and
+\emph{decreasing} precision. At very high frequencies the reference
+is almost independent of the area. Between these extremes there
+are order $1/t$ informative doublets. The contribution of
+$jt\in[\epsilon,C]$ can be made an arbitrarily large fraction of
+the full reference information by taking $\epsilon$ small and $C$
+large. This statement concerns the order of limits in the measured
+band, even on a single exact orbit.

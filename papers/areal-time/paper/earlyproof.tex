@@ -1,0 +1,216 @@
+\section{A frequency band moving towards the singularity}\label{sec:earlyproof}
+
+\subsection{The reference law and its limits}
+
+We first prove \eqref{eq:earlypositive}. In \eqref{eq:nicholson}
+apply $1-x\partial_x$ to $P_*(x)$. The factor
+$(1+y^2)^{-1/2}$ at $y=v/(2x)$ becomes $(1+y^2)^{-3/2}$.
+Both the factor and its log derivative are bounded by one in
+absolute value. Divide by $2x$ and change variables to obtain
+the formula for $\chi$. Next use \cite[10.32.9]{DLMF} in the form
+$K_0(z)=\int_0^\infty e^{-z\cosh a}\,da$. For $z>0$, differentiation
+and the substitution $s=z\sinh a$ give $-zK_0'(z)=L(z)$.
+The local derivative bound uses
+$\cosh a\exp[-(z/2)\cosh a]$. Since $0<L(z)\le L(0)=1$, the
+second differentiation under the integral is dominated by
+$(1+y^2)^{-3/2}$, which integrates to one on the positive axis.
+In particular $d$ decreases from $2/\pi$.
+
+At large $x$ use $v=2xy$ in both integrals. The masses of $K_0$
+and $L$ each equal $\pi/2$, by first integrating in $v$ in the
+representations using $\cosh a$. Both reduce to
+$\int_0^\infty da/\cosh a=[\arctan(\sinh a)]_0^\infty$.
+Dominated convergence gives $x\chi,xd\to1/2$ and $P_*\to1$.
+At small $x$, integration in $\log x$ twice gives
+\begin{equation}\label{eq:earlylow}
+ \chi(x)\sim(2/\pi)\log(1/x),\qquad
+ P_*(x)/x\sim(2/\pi)\log^2(1/x).
+\end{equation}
+Indeed $\partial_{\log x}(P_*/x)=-2\chi$. These limits imply
+\eqref{eq:earlyinformation}. The local identities also give an
+independent check. With $\beta=1/(2x)$, $\widetilde Q$ as in
+\eqref{eq:heating} and all moments at the reference,
+\begin{equation}\label{eq:earlyheat}
+ P\widetilde Q=1+\chi^2,\qquad
+ d=x(\widetilde Q-P),\qquad
+ H_j:=j[\widetilde Q+(1+2\beta^2)P]
+       =j[2(1+\beta^2)P+d/x].
+\end{equation}
+The middle identity follows from $P'=2R_*$,
+$R_*'=Q_*-(1+\beta^2)P$.
+
+For clarity the entire reference distribution of $Z=-D$ is
+\begin{equation}\label{eq:earlylaw}
+       f_a(z)=\frac{\cos\theta\, e^{\theta z}}{2\cosh(\pi z/2)},
+       \qquad a=\chi(x),\qquad \theta=\arctan a .
+\end{equation}
+This is the Meixner--Pollaczek weight at index $1/2$ in a rescaled
+variable \cite[Prop.~3.1]{KVJ}. Directly, substitution $y=e^{\pi z}$
+and Euler's beta integral give
+$\int e^{qz}\,dz/(2\cosh(\pi z/2))=1/\cos q$ for
+$|\Re q|<\pi/2$. The characteristic function
+$1/(\cosh s-ia\sinh s)$ then agrees with the Gaussian dilation
+overlap in Section~\ref{sec:bitshift}. Consequently the mean is $a$,
+the variance is $1+a^2$ and the derivative of log density with respect
+to $u$ is $-d(x)(Z-a)/(1+a^2)$. On compact ranges of $a$ the law
+has a uniform exponential moment.
+
+One can choose the observed covariance $J(a)$ by a suitable gain.
+Writing $\xi=\operatorname{arsinh} a$, two such radial Gaussians
+with parameters $\xi,\xi'$ have overlap modulus
+$1/\cosh((\xi-\xi')/2)$, by diagonalizing both with the same
+phase-space rotation. This equals the integral of the geometric mean
+of their densities in \eqref{eq:earlylaw}. In particular the position
+of the most sensitive band is independent of the original gains.
+
+\subsection{Proof of Theorem~\ref{thm:early}}
+
+For each $j$ let $L_j=1+\max(0,\log(w/j))$ and $c_j=\min(1,w/j)$.
+All comparisons here are uniform on \eqref{eq:earlywindow}.
+The limits, positivity and continuity just proved give
+\begin{align}
+ (1+\chi^2)^{1/2}&\asymp L_j,\qquad d\asymp c_j,\qquad
+ |\partial_u\xi_j|\asymp c_j/L_j,\nonumber\\
+ H_j&\asymp\max(w,j)L_j^2 .
+ \label{eq:earlyorders}
+\end{align}
+The heat bracket for a general marginal times $j$ is at most
+$(2+e_{H,j})H_j$. In fact for its covariance $V$,
+$H^{-1/2}VH^{-1/2}$ is positive with trace $2+e_{H,j}$,
+where $H$ is the reference covariance. Apply the resulting matrix
+bound to both squared quadratures.
+
+\paragraph{An estimator.}
+Use $b'=\min(b,\lceil n/2\rceil)$ distinct doublets in the top
+half of $[1,n]$. The reference average of $Z$ has derivative
+negative and bounded away from zero by \eqref{eq:earlyorders}.
+Fit its inverse, projecting the observation to its range first.
+The squared error is bounded by a constant times the squared
+deviation of the average, clipped at one. In \eqref{eq:weakmoment}
+use coefficients $-1/b'$, $C_0=O(\ell)$ and cutoff $J=1$.
+Cauchy--Schwarz gives $\big(\sum a_i u_i\big)^2\lesssim
+\ell^2\sum e_{H,j}/b'$. This proves the unrestricted upper bound
+after averaging, also for an occupation budget imposed in the mean.
+
+For balanced meters partition the sample into $k=\lceil b'/R\rceil$
+groups of at most $R$ doublets. In each group use a fresh pointer as
+at the end of Section~\ref{sec:backaction}. Take the same coupling
+$S=\lambda P_G$ for all addresses in that group, with
+\[
+ \lambda^{-2}=C\big(1+b'w\ell^2/\mathcal B\big).
+\]
+Here $P_G$ is the momentum of the pointer, supported in $[-1,1]$.
+With $C$ large enough in terms of $E_0,U$,
+\eqref{eq:heating} and \eqref{eq:earlyorders} give total heating
+at most $\mathcal B$, in the same averaging convention as the
+occupation bound. When the occupation is bounded only in the mean
+but heat is charged separately at each mark, this argument does not
+assert the mixed guarantee. All controls are fixed in advance.
+Their commutativity gives the sum of the generators with independent
+additive pointer noises after rescaling. The variance added to
+the average is
+\[
+ O\big(k\lambda^{-2}/(b')^2\big)
+        =O\big(1/b+w\ell^2/(\mathcal B h)\big).
+\]
+This proves the upper bound without any independence assumption on
+the input modes.
+
+\paragraph{Two nearby labels.}
+Compare $u,u+\Delta$ with $0<\Delta\le U/4$ on the vacuum orbit.
+Use gains giving $J(\chi)$ in each comparison. For arbitrary
+$0\le a_j\le1$ of sum at most $T$,
+\begin{equation}\label{eq:earlycount}
+     \sum_{j\le N}a_j c_j^2/L_j^2\lesssim b/\ell^2,\qquad
+     \sum_{j\le N}a_j c_j^2/H_j\lesssim b/(w\ell^2).
+\end{equation}
+If $N\le w$ use $L_j\ge\ell$. Otherwise use the separate bounds
+$T$ and $\lfloor w\rfloor+\sum_{j>w}(w/j)^2=O(w)$ in the first
+sum. The second bound follows from the first.
+
+By the overlap calculation the squared distance of the two
+appropriately phased reference vectors at $j$ is at most
+$C\Delta^2 c_j^2/L_j^2$. The adaptive product comparison of
+Lemma~\ref{lem:adaptive} bounds the final squared distance by
+$C\Delta^2 b/\ell^2$, using the averaged request probabilities
+in \eqref{eq:earlycount}. This gives the count bound even for
+unrestricted measurements.
+
+\paragraph{The comparison with heating.}
+The interval of possible $\chi$ no longer lies in a fixed compact
+set. The following uniform replacement for \eqref{eq:align}
+is important. For $a=\chi(je^u/w)$, put $r_a=\sqrt{1+a^2}$,
+$z_a=(1+ia)/r_a$ and
+\[
+ \psi_a(X)=(\pi r_a)^{-1/2}e^{-z_a|X|^2/2}
+       \qquad (X\in\mathbb R^2).
+\]
+Under the squared modulus, $|X|^2/r_a$ has unit exponential law.
+Since $|z_a|=1$ and $|z_a'|=1/r_a^2$, differentiation gives
+$\|\partial_a\psi_a\|\lesssim1/r_a$, $\|D\psi_a\|\lesssim r_a$,
+$\|D\partial_a\psi_a\|\lesssim1$. For the last two estimates use
+$D\psi_a=-i(1-z_a|X|^2)\psi_a$.
+For the other label denote the cross parameter by $a'$.
+The unitary $W$ of Section~\ref{sec:backaction} sends
+$\psi_{a'}$ to $\psi_a$ with
+$\|W-I\|\lesssim\Delta c_j/L_j$.
+Subtracting at zero as in \eqref{eq:align} now gives
+\begin{equation}\label{eq:earlyalign}
+ \|W U_{\exp s}\psi_{a'}-U_{\exp s}\psi_a\|
+    \lesssim\Delta c_j\min\{1/L_j,|s|\}.
+\end{equation}
+All intervening $r_a$ are comparable to $L_j$.
+
+Use the purified block comparison following \eqref{eq:effgap}.
+Let $e'_j$ denote the first input's expected heating at $j$ and
+$a_j$ the average visit probability. If the first label has
+total heating at most $C_1\mathcal B$, the following are three
+\emph{separate} bounds for the loss $1-\mathcal A$:
+\begin{align*}
+ &C\Delta^2 b/\ell^2,\\
+ &C\Delta^2 R\sum c_j^2 e'_j/H_j
+     \lesssim\Delta^2 R\mathcal B/(w\ell^2),\\
+ &C\Delta\sum c_j\sqrt{e'_j a_j/H_j}
+     \lesssim\Delta\sqrt{\mathcal B b/(w\ell^2)} .
+\end{align*}
+Indeed use just the first comparison at every step for the first
+line. For the second line use the second comparison throughout,
+with \eqref{eq:earlyalign} and $|\sinh S|\ge |S|$.
+Here $\max c_j^2/H_j\lesssim1/(w\ell^2)$.
+For the third use the cross operator comparison throughout,
+then Cauchy--Schwarz and \eqref{eq:earlycount}.
+The first input is a product, so each conditional heating charge is
+nonnegative and given by \eqref{eq:heating}.
+For the heat bound use the second line if $R\le b$ and the third
+otherwise. Taking
+\[
+ \Delta=\epsilon\min\{1,\ \max(\ell/\sqrt b,
+                      \ell\sqrt{w/(\mathcal B h)})\}
+\]
+with fixed sufficiently small $\epsilon$ keeps the loss below $1/2$
+by at least one comparison. The decision bound of
+Section~\ref{sec:backaction} gives the result for two labels.
+
+\paragraph{A single gain assignment and a uniform mark.}
+For balanced meters the whole output law on the reference and its
+heating are independent of the gains. Even if heating is bounded
+only in the mean, a subset of $[0,U-\Delta]$ of length at least
+$U/2$ has first heating at most $4\mathcal B$, by Markov's
+inequality. Integrate the two-label comparison on this set.
+
+For unrestricted measurements, draw independent $\log g_j$ uniformly
+on intervals of length $C N$ before the mark, with $C$ large.
+The value giving the axis covariance is
+$\log g_j=(\log t+\log r_a-\log P)/2$. Its derivative in $u$
+is uniformly bounded. Indeed $\partial_u\log P=1-2x\chi/P$
+is bounded by the limits above. Couple the two gains by translating
+their logarithms by the differences of these axis choices.
+The unmatched probability is at most $C'\Delta/C$ for the
+whole sample. On the matched part both observed vectors at each
+$j$ have the same extra reciprocal squeeze, which preserves their
+overlap. Apply the count comparison and integrate in $u$. Each
+marginal is the original prior over fixed gains on the same vacuum
+orbit. The maximum over those gains is at least the average.
+This also proves the fixed-positive-interval assertion at the start
+of Section~\ref{sec:early} by keeping $w$ fixed and using a small
+constant $\Delta$.

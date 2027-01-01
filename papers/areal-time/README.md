@@ -43,6 +43,8 @@ Section 23 and Appendix K compare two physical restrictions. Even fixing the joi
 
 For finite resources let $k_0$ be the bandwidth in (17.6), determined by the four measurement limits. Theorem 43 gives the full consistency criterion. In the gap $2\nu-2\le p<2\nu-1$ one needs $k_0\to\infty$ and $\delta=o(L_{k_0})$. At the lower endpoint $L_{k_0}$ is of order $(1+\log k_0)^2$. The risk bounds agree at that endpoint and when $a=1$. They need not agree at intermediate resources for general $a$.
 
+Section 24 and Appendix L take a single observation of the field as the area approaches zero. With transported Hankel occupation bounded by $E$, raw momentum and unknown independent reciprocal gains, use $t=e^u/w$ on a fixed log window. For $n=\min(N,\lfloor w\rfloor)$, $b=\min(n,T)$ and $\ell=1+\log(w/n)$ the worst or uniform mean squared error in $u$ has order $\min(1,\ell^2/b+w\ell^2/(\mathcal B\min(R,b)))$. Omit the heat term for an unrestricted reader. Thus $\Theta(w)$ harmonics on one slice suffice for RMS log error of order $1/\sqrt w$. They must be accessible as the scale moves.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -55,6 +57,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 
 | Part | Formal entry points under [ModularTime](formal/ModularTime/) | Boundary |
 | --- | --- | --- |
+| Single field | AreaEarlyKernel through AreaEarlyInformation | Integral bounds, differentiations, exact limiting constants, positivity and scaling. Assumes the classical Nicholson identity for the physical power. |
 | Preparation | AreaGeometry, AreaAmbiguity, AreaDynamics, AreaBare | The direct WKB proof takes physical moment equations as input. |
 | Sampling | AreaDesign, AreaUpper, AreaConverse, AreaAdaptive | Assumes the indicated Born probabilities, projection bounds and purified updates. |
 | Calibration and radius | AreaMask, AreaReadout, AreaDiameter, AreaClip | Includes scalar minimization, uncertainty and compactness steps. |
@@ -92,7 +95,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

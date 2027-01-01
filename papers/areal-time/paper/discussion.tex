@@ -19,8 +19,11 @@ can reproduce the signal. The meters use whole harmonics or an arc specified rel
 an angular register and an externally supplied interaction on a chosen slice. Copies at a common
 area are a statistical resource. Nothing here makes independent copies
 of a cosmological history available to an internal observer. In
-particular, the commuting bits on a single slice of one history are
-already included in the case $m=1$.
+particular, taking $m=1$ on a fixed positive interval leaves
+nonvanishing worst-case error with the raw pair and arbitrary gains.
+Section~\ref{sec:early} identifies a distinct limit in which one
+field suffices. It requires increasing the number of measured
+harmonics as the area shrinks.
 
 On a known interval $0<t_{\min}\le t\le t_{\max}<\infty$, clip
 the estimate to its corresponding range. Conversion back to area
@@ -143,6 +146,13 @@ the coordinate integration by parts rule and derivative laws.
 \texttt{AreaOrbitLowering} bounds the extra variance of the
 adjoint sum, and \texttt{AreaOrbitConsistency} proves the
 consistency test given the band estimates.
+
+For Section~\ref{sec:early}, the \texttt{AreaEarly} files derive
+the response from the Nicholson integral, including the positive
+slope magnitude, both limiting constants for sensitivity and the
+finite positive integral in \eqref{eq:earlyinformation} integrated
+over the positive axis. The equality of the Nicholson integral
+with the Hankel power is external to this derivation.
 
 The construction of the physical Hilbert space and instruments,
 the Hankel representation, Gaussian integrations, passage to adaptive
