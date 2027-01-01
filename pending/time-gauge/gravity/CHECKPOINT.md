@@ -52,9 +52,13 @@ There is a [minimal Hilbert space for the limiting overlaps](SplitGNS.md), inclu
 
 In any larger representation, a unitary implementing a change of coordinates that moves an exact volume sector takes that sector to an orthogonal one. The resulting discontinuity at arbitrarily small stretches motivates using states distributed over a continuous range of geometries.
 
+## Can the full algebra approach classical gravity?
+
+[One common semiclassical limit](SplitSemi.md) works for all smooth data, all fixed products of nested brackets and every fixed polynomial input in Hilbert norm. A test of the varying metric gives a difference of −14 times the state. The positive threshold for ℏ is existential and goes to zero. [One necessary test](SplitSemiCritical.md) requires ℏ times the site count to vanish.
+
 ## Where to resume
 
-Construct a continuous spatial action without exact volume sectors. Test a simultaneous classical and grid limit for arbitrary fixed products. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
+Construct a continuous spatial action without exact volume sectors. Determine the actual cost of a normal deformation on a nondegenerate background. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -64,4 +68,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 300 registered Lean modules and 1,557 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 329 registered Lean modules and 1,723 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
