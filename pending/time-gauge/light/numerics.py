@@ -848,8 +848,11 @@ for i in range(24):
             end_ = by_equation(ring[a], radius_ * cmath.exp(2j * math.pi * a / ROUND), ROUND, 20, pace, PARTS)[-1]
             overlap_[p] += 2 * radius_ * STEP / ROUND * sum(c.conjugate() * d for c, d in zip(ring[(a - PARTS) % ROUND], end_))
 print(f"    The same state, if one lets the wave turn with another pace. After {PARTS}/{ROUND} of a round of the wave, with the best choice of the energy in the phase:")
-print("    pace   mean square of the error of Schroedinger's equation")
+uneven_ = math.sqrt(math.fsum((n - quanta_) ** 2 * x * x for n, x in kept_))    # how far the number of quanta is from being sharp. This times |1 - pace| is the smallest rest in the equation, up to g (Everyrate.rest_is_spread)
+print(f"    The number of quanta in the wave is uncertain by {uneven_:.3f}, as the root of the mean square.")
+print("    pace   rest in the equation, up to g   mean square of the error of Schroedinger's equation")
 errors_ = [2 - 2 * abs(x) for x in overlap_]
 for pace, x in zip(PACES, errors_):
-    print(f"      {pace:.2f}     {x:.5f}")
+    print(f"      {pace:.2f}            {abs(1 - pace) * uneven_:.3f}                         {x:.5f}")
+    assert x <= ((abs(1 - pace) * uneven_ + G_) * 2 * math.pi * PARTS / ROUND / pace) ** 2    # Ratespread.rest_from and Lighttime.light_time
 assert errors_[2] <= (G_ * 2 * math.pi * PARTS / ROUND) ** 2 and min(errors_[:2] + errors_[3:]) > 10 * errors_[2]
