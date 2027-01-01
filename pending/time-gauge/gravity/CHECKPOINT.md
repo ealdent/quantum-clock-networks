@@ -168,9 +168,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [A balanced high harmonic](GowdyVolumeUVHigh.md) reverses the sign of a vacuum detector change. The scale packet and entire initial volume law are identical in both experiments. High-pair escape works for arbitrary initial scale packets and all endpoint phases. No fixed energy cap is imposed.
 
+[Momentum recovery](GowdyVolumeUVInfer.md) uses probes transported from nearby slices. Composition and the prescribed one-pair law already imply conservation of momentum density for all states. The endpoint classification and both signs of volume change thus require no separate support assumption.
+
 ## Where to resume
 
-Determine whether the probe law itself enforces conservation of the scale momentum.
+Fix the launch, scale packet and threshold before taking short steps. Find the leading detector response and test differentiability of the radiation state.
 
 ## Other results saved at `c963265a`
 
@@ -180,4 +182,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,647 registered Lean modules and 9,832 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,656 registered Lean modules and 9,876 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.
