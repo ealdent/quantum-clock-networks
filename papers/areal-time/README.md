@@ -41,6 +41,8 @@ Section 22 and Appendix J ask for mean squared error under a fixed, bounded samp
 
 Section 23 and Appendix K compare two physical restrictions. Even fixing the joint particle-count distribution across the window allows arbitrary phases to remove the gain from averaging. Bounding the velocity of a purification after undoing the field dynamics gives the mean risk (23.1) when the resources in (22.1) reach the bandwidth. For raw momentum with finite excitation energy and ordinary state-norm speed bounded by a fixed positive constant, mean squared error has order $N^{-2/3}$. The orders for an exact orbit and for stationary occupation statistics alone are $1/N$ and $1/\log N$. The same speed formula applies to the full probability law of the normalized window with $\delta=\sqrt d$. The lower construction uses a jointly prepared mixture across systems.
 
+For finite resources let $k_0$ be the bandwidth in (17.6), determined by the four measurement limits. Theorem 43 gives the full consistency criterion. In the gap $2\nu-2\le p<2\nu-1$ one needs $k_0\to\infty$ and $\delta=o(L_{k_0})$. At the lower endpoint $L_{k_0}$ is of order $(1+\log k_0)^2$. The risk bounds agree at that endpoint and when $a=1$. They need not agree at intermediate resources for general $a$.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -82,6 +84,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Stationary counts | AreaOrbitCircle, AreaOrbitEqual, AreaOrbitLevels | Exact common covariance at prescribed prices, and equality of the joint probabilities given their geometric form. |
 | Moving vectors | AreaOrbitReflect, AreaOrbitDiagonal, AreaOrbitTest, AreaOrbitBalance, AreaOrbitCutoff | Lebesgue primitive and integrated trace estimate, transfer from fixed vectors to an evolving input, cutoff and exponents. |
 | Correlated displacements | AreaOrbitTaylor, AreaOrbitBlocks, AreaOrbitGenerator, AreaOrbitFloor, AreaOrbitStein | Taylor bound, block allocation, generator, floor estimate and second-order identity from the integration by parts rule. The Gaussian measure, calibration coupling and history embedding are treated in Appendix K. |
+| Finite access on a moving state | AreaOrbitLowering, AreaOrbitFeasible, AreaOrbitFinite, AreaOrbitConsistency | Adjoint commutator, cutoff criterion, crossing of resource bounds and exact vanishing-error test under the retained-band hypotheses. |
 | Entangled systems | AreaOccupation, AreaCutoff, AreaShared, AreaRotation, AreaSharedRisk | Clipped bound given the ladder and spectral inputs, cyclic randomization, actual random schedule and risk given the conditional score bounds. |
 
 The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. For example, the passage from continuous meter outcomes to conditional sector integrals needs human mathematical review.
@@ -89,7 +92,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

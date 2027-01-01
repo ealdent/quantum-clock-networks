@@ -381,3 +381,169 @@ $C'\epsilon s^2$ with $C'>0$. The vacuum terms are nonnegative.
 All comparisons are between valid mixtures of histories and
 calibrations, and every allowed reader must work for both.
 This proves the lower bound of order $1/Y$.
+
+\subsection{Proof of Theorem~\ref{thm:finitephase}}\label{sec:finitephaseproof}
+
+\paragraph{An upper bound without charging noise for motion.}
+For $X\ge1$ we have
+\begin{equation}\label{eq:testedband}
+ X\le Y_g(n)\quad\Longleftrightarrow\quad
+ X\le S_n\quad\text{or}\quad X\max(1,\delta X^g)\le L_n .
+\end{equation}
+Suppose $G_n\ge X$ and $Y_\gamma(n)\ge X$ at a chosen band.
+It suffices to treat arbitrarily large $X$. If $X\le S_n$,
+use the static average bound as for Theorem~\ref{thm:populations}.
+Indeed if $p=q$, $G_n\ge1$ implies $K_*\gtrsim n$. If $p>q$,
+$n\gtrsim X^{1/(p-q)}$ and the individual bounds in $G_n\ge X$
+give $K_*\gtrsim X^{1/(p-q)}$. For $p<q$ the sums $S_n$ are
+bounded.
+
+Consider the other case in \eqref{eq:testedband}, first for
+$p>q-1$. Use the top half of $1,\ldots,n$ and all the scores
+from the first subsection of Appendix~\ref{sec:typicalproof}.
+Now $H_n^2\asymp n^{p+1-q}$. The statistical variance in
+\eqref{eq:typnoise}, including the first term even when
+uncharged, is $O(H_n^2/G_n)$. Indeed for the term with both a
+count and a heating allowance use $R\le T$ when $T/n<m$.
+The batches have sufficient integer counts since
+$m\ge Xn^q$ and $T/n\ge Xn^q$.
+
+Split off the ground clock envelope in the normalized window
+as before, now applying the argument below to each component.
+Project first to $K\le X$ and then use the number cutoff
+of \eqref{eq:typscore} at a fixed large multiple of $H_n$.
+Both projections are independent of time for each schedule.
+The first discarded part contributes $O(1/X)$ to the final
+mean loss. In the unnormalized score, the second discarded
+part and the excited rows have combined squared cost
+$O(H_n n^{-p/2})=O(1)$ by the integrated occupation bound.
+
+On the retained vector $\psi$, let $B_x$ be the lowering terms
+$|0\rangle\langle1,1|$ with their actual coefficients and phases
+in a centered score at $x$. Then
+\begin{equation}\label{eq:lowering}
+  \|B_x^\dagger\psi\|^2\le\|B_x\psi\|^2+
+                   C\sum_i q_i^2\|\psi\|^2 .
+\end{equation}
+Indeed the commutator has only the same-address terms, each
+bounded by the squared coefficient. This is a pointwise estimate,
+so the extra term costs $O(H_n^2/G_n)$, regardless of the
+speed of the state.
+
+For the lowering part define a linear map $D_x$ to the direct
+sum over schedules by including their square root probabilities,
+both projections and then $B_x$. The fixed-vector estimate is
+\begin{equation}\label{eq:loworbit}
+ \int_0^1\|D_x z\|^2\,dx\lesssim\|K^{1/2}Pz\|^2 ,
+          \qquad P=\mathbf1_{\{K\le X\}} .
+\end{equation}
+To verify this use the phase calculation leading to
+\eqref{eq:typscore}. Within one frequency the lowering sum has
+squared norm at most $C\alpha_j^2$ times the average pair
+probability on the assigned systems by Cauchy--Schwarz. The
+second projection can only reduce the individual probabilities.
+Average the schedule and sum, using $\alpha_j^2\lesssim j^p$.
+There is no vacuum term in this argument. In particular
+\eqref{eq:loworbit} holds on all input vectors since $P$ is
+included.
+
+Apply the diagonal estimate for $D_x$ in place of $A_xP$.
+Its two integrated bounds are $O(1)$ and
+$O(\delta^2 X^{1-a})$. The envelope component where present
+uses \eqref{eq:loworbit} directly and a bounded multiplier.
+The integrated lowering cost is therefore
+$O(\max(1,\delta X^\gamma))$. Combining \eqref{eq:lowering},
+the excited rows, clipping and meter noise gives, after the
+same score inversions,
+\[
+ \mathcal R_{\rm av}\lesssim
+       1/X+1/G_n+\max(1,\delta X^\gamma)/L_n\lesssim1/X .
+\]
+Taking $X=Z_\gamma$ proves the upper bound. For $p=q-1$ one
+can apply Theorem~\ref{thm:motions} directly at $k_0$, since
+$\lfloor K_{\rm av}\rfloor=k_0$ there. This also gives the upper bound in
+\eqref{eq:meanfinite} by monotonicity of $Y_\gamma$.
+
+\paragraph{A comparison at a finite band.}
+For use in both lower bounds, perform the construction of
+\eqref{eq:blurblock} through any $n\le N$ with integer $b\ge1$,
+replacing $Y$ by any $U\ge1$ with $S_n+L_n/b\lesssim U$.
+Set the higher harmonics to the reference vacuum. The law in
+the first $n$ can also be rescaled to the law of $Z/\sqrt F$,
+$F\ge1$. The expected occupation is then $O(U/F)$. The
+right side of \eqref{eq:stein} is $O(F)$, since the inverse
+covariance is multiplied by $F$ and the linear remainder from
+the Gaussian input only gets smaller. Take the paired area
+separation to be $s_0/\sqrt F$. The discrepancy in the law
+of the low covariances, including calibration mismatch, is
+$O(s_0)$.
+
+Use the branch with integrated probability $\epsilon$ as before.
+If $n<N$, after matching the low covariances compare the remaining
+products as in Appendix~\ref{sec:typicalproof}. For charged
+measurements one must allow extra heating on this branch.
+Conditional on the sector and its Gaussian draw the input is
+a product, so its expected heating is nonnegative by the
+fresh-address rule. Averaged over the first mark, calibrations
+and draws, heating on this component alone is therefore at most
+$\mathcal B/\epsilon$ when normalized to the branch. This uses
+linearity of the total expected cost in the input and the
+positivity on the other components. Remove draws and marks where
+this conditional expected heating exceeds a fixed large multiple
+of $\mathcal B/\epsilon$. Markov's inequality loses only a small
+fixed part of the paired mass. The comparison parameter on the
+rest is at most
+\begin{equation}\label{eq:branchheat}
+      C\frac{s_0^2}{F}
+       \min\{m n^{-q},\,T n^{-q-1},\,
+          m\mathcal B n^{-q-1}/\epsilon,\,
+          R\mathcal B n^{-q-2}/\epsilon\}
+       \ \le\ C\frac{s_0^2 G_n}{F\epsilon}.
+\end{equation}
+In the uncharged experiment omit both heat entries and the
+discarding step. The conditional high-mode comparisons are valid
+for a joint reader with identical low inputs, even if the reader
+is not told their values. Thus if $n=N$ or $G_n\lesssim F\epsilon$
+we can fix $s_0$ small enough, after fixing the constants of the
+construction, to give risk at least a constant times $\epsilon/F$.
+
+\paragraph{A fixed mass alternative.}
+Put $Z=Z_0$. Choose $n$ largest with $Y_0(n)\le Z$, possible
+since $Y_0(1)=1$. If $n<N$, then $G_{n+1}\le Z$ by maximality
+and $G_n\le 2^{q+2}Z$. Take $b=\lceil\max(1,\delta)\rceil$,
+$U=F=Z$ and small fixed $\epsilon$. By
+\eqref{eq:motionbalance}, $S_n+L_n/b\le2Z$. The sector cost
+is now $O(1)$ even before applying the small probability.
+Its expected $(1+K)^a$ is also bounded for every $a$.
+The path has zero speed for $b=1$ and integrated squared
+speed at most $C\epsilon\delta^2$ otherwise. Use the same
+envelope in the normalized case. This proves the lower bound
+in \eqref{eq:meanfinite}.
+
+\paragraph{At the averaged threshold.}
+Take $p=q-1$, $U=Y_\gamma(k_0)$, $F=1$, $\epsilon=c/U$ and
+\[
+ n=\min(N,\lceil 2 k_0 U^{1/q}\rceil),\qquad
+ b=\lceil\max(1,\delta U^\gamma)\rceil .
+\]
+Then $G_n\le 1/U$ if $n<N$, by comparing with $G_{k_0+1}<1$.
+Since $U\le L_{k_0}\asymp(1+\log k_0)^2$, we have
+$L_n\lesssim L_{k_0}$, and $S_n$ is bounded. Consequently
+$S_n+L_n/b\lesssim U$. This time the speed and cost bounds
+are precisely the ones in the proof of Theorem~\ref{thm:motions}.
+Equation~\eqref{eq:branchheat} yields the matching lower bound
+of order $1/U$. Using the larger band here is what pays for
+possible adaptive heating on a rare part of the input.
+
+\paragraph{Consistency.}
+Divergence of $Z_0$ requires $k_0\to\infty$ since
+$Y_0(n)\le L_n$. When $p<q$, $S_n$ stays bounded. By
+\eqref{eq:testedband}, divergence of $Z_0$ then also requires
+$L_{k_0}\to\infty$ and $\delta/L_{k_0}\to0$.
+Conversely suppose $k_0\to\infty$. For any fixed $X>1$ one
+can take $n=\lfloor k_0/X^{1/q}\rfloor$ so that eventually
+$G_n\ge X$ and $L_n\gtrsim_X L_{k_0}$. If $p\ge q$, then
+$S_n\to\infty$. If $q-1\le p<q$ and $\delta=o(L_{k_0})$,
+then $X\max(1,\delta X^\gamma)\le L_n$ eventually.
+In either case $Z_\gamma\ge X$ for all sufficiently large
+resources. This proves the criterion.

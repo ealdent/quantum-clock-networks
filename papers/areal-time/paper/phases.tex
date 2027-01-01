@@ -91,3 +91,60 @@ changes gradually from one fixed initial state to another.
 Within each component, correlations between neighboring harmonics
 allow it to hide the time label over an interval. The length of
 that interval is what links precision to speed.
+
+\subsection{Arbitrary measurement resources}\label{sec:finitephase}
+
+The bandwidth $N$ of the field can grow much faster than the
+resources for reading it. One can still decide exactly when the
+mean squared error vanishes. Set $q=2\nu-1$ and define
+\begin{align}
+ G_n&=\min\{m n^{-q},\,T n^{-q-1},\,
+                m\mathcal B n^{-q-1},\,R\mathcal B n^{-q-2}\},\nonumber\\
+ k_0&=\max\big(\{1\}\cup\{1\le n\le N:G_n\ge1\}\big).
+ \label{eq:visibleband}
+\end{align}
+The bandwidths in this subsection are integers. Omit the last
+two entries without a heating constraint. In particular $G_n$
+is the tail bound \eqref{eq:fourcaps}, and $k_0$ is the scale
+for separating labels a fixed distance apart, as in
+\eqref{eq:hidescale}. Let $Y_g(n)$
+denote \eqref{eq:motion} using $n,g$ in place of $N,\gamma$.
+Put
+\[
+       Z_g=\max\left\{1,\max_{1\le n\le N}\min(G_n,Y_g(n))\right\}.
+\]
+
+\begin{theorem}[Mean reliability with finite access]\label{thm:finitephase}
+In either speed model of Theorem~\ref{thm:motions}, without any
+resource growth assumption, the mean squared minimax risk satisfies
+\begin{equation}\label{eq:meanfinite}
+        Z_0^{-1}\ \lesssim\ \mathcal R_{\rm av}\ \lesssim\ Z_\gamma^{-1}.
+\end{equation}
+In particular these bounds agree for $a=1$. At $p=q-1$ the
+risk has order $1/Y_\gamma(k_0)$ for every $a$.
+
+Consistency is equivalent to $k_0\to\infty$ together with
+one of the following conditions,
+\[
+         p\ge q,\qquad\text{or}\qquad
+         q-1\le p<q\quad\text{and}\quad
+                          \delta=o(L_{k_0}).
+\]
+For $p<q-1$ the risk is bounded away from zero.
+\end{theorem}
+
+For example, with raw momentum and a bound only on mean number,
+the required condition is $\delta=o(\log^2 k_0)$ as $k_0$
+diverges. When charging heat, $k_0$ in this example is the
+integer part of the smallest of $N,m,\sqrt T,\sqrt{m\mathcal B}$
+and $(R\mathcal B)^{1/3}$, clipped up to one. A large meter
+coherence length alone does not suffice. The occupations
+at a single reading can still allow ambiguity across an interval.
+
+The key to the upper bound is to average the part of the signal
+that removes an excited pair. Adding a pair costs an extra
+statistical variance which can be bounded before the time
+average. Charging this variance also for motion would give an
+unnecessary restriction on $\delta$. Appendix~\ref{sec:finitephaseproof}
+proves the bounds and explains why the converse can use the
+average heat of a mixture.
