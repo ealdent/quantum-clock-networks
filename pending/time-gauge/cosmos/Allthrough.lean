@@ -100,53 +100,56 @@ theorem every_state [CompleteSpace W] {V : (Fin (n + 1) → ℝ) → ℝ} {E : (
 
 /-! ### Relativity -/
 
-/-- In relativity the potential and the content fulfil all conditions between any two sizes. -/
-theorem relativity_flat (nb : Fin n → Finset (Fin n)) {Λ : ℝ} (Λ0 : 0 < Λ) (μ : ℝ) {h : ℝ → W →L[ℂ] W} (sh : ContDiff ℝ 1 h) (self : ∀ a u v, ⟪h a u, v⟫_ℂ = ⟪u, h a v⟫_ℂ) (α β : ℝ) : ∃ C, Fieldflow.Tame α β (Real.exp (6 * α) * Λ) C (energy nb Λ μ) (content h) := by
+/-- With the content of relativity, whose energy is `h a` at the size `exp a`, the conditions of `Fieldflow` are only about the potential: a lower bound `v > 0` and a bound for its slope in the size. -/
+theorem content_flat {V : (Fin (n + 1) → ℝ) → ℝ} (sV : ContDiff ℝ 1 V) {h : ℝ → W →L[ℂ] W} (sh : ContDiff ℝ 1 h) (self : ∀ a u v, ⟪h a u, v⟫_ℂ = ⟪u, h a v⟫_ℂ) {α β v C₁ : ℝ} (v0 : 0 < v) (low : ∀ q, q 0 ∈ Icc α β → v ≤ V q) (rate : ∀ q, q 0 ∈ Icc α β → |hill V q 0| ≤ C₁ * V q) : ∃ C, Fieldflow.Tame α β v C V (content h) := by
   have sc : ContDiff ℝ 1 fun a : ℝ => Real.exp (3 * a) • h a := (Real.contDiff_exp.comp (contDiff_const.mul contDiff_id)).smul sh
   obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc α β) sc.continuous.continuousOn
   obtain ⟨B', hB'⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc α β) (sc.continuous_deriv le_rfl).continuousOn
-  have v0 : 0 < Real.exp (6 * α) * Λ := by positivity
-  obtain ⟨C, hC⟩ : ∃ C, C = max 6 (max (B / (Real.exp (6 * α) * Λ)) (B' / (Real.exp (6 * α) * Λ))) := ⟨_, rfl⟩
-  have low : ∀ q : Fin (n + 1) → ℝ, q 0 ∈ Icc α β → Real.exp (6 * α) * Λ ≤ energy nb Λ μ q := (Fieldhistories.relativity_tame nb Λ0 μ α β).low
-  have c1 : 6 ≤ C := by rw [hC]; exact le_max_left _ _
-  have c2 : B ≤ C * (Real.exp (6 * α) * Λ) := (div_le_iff₀ v0).mp (by rw [hC]; exact (le_max_left _ _).trans (le_max_right _ _))
-  have c3 : B' ≤ C * (Real.exp (6 * α) * Λ) := (div_le_iff₀ v0).mp (by rw [hC]; exact (le_max_right _ _).trans (le_max_right _ _))
-  have up : ∀ q : Fin (n + 1) → ℝ, q 0 ∈ Icc α β → C * (Real.exp (6 * α) * Λ) ≤ C * energy nb Λ μ q := fun q hq => mul_le_mul_of_nonneg_left (low q hq) (by linarith)
-  refine ⟨C, v0, energy_smooth nb Λ μ, content_smooth sh, fun q _ u w => ?_, low, fun q hq => ?_, fun q hq => (hB _ hq).trans (c2.trans (up q hq)), fun q hq => ?_⟩
+  obtain ⟨C, hC⟩ : ∃ C, C = max (max C₁ 0) (max (B / v) (B' / v)) := ⟨_, rfl⟩
+  have c0 : 0 ≤ C := by rw [hC]; exact (le_max_right _ _).trans (le_max_left _ _)
+  have c1 : C₁ ≤ C := by rw [hC]; exact (le_max_left _ _).trans (le_max_left _ _)
+  have c2 : B ≤ C * v := (div_le_iff₀ v0).mp (by rw [hC]; exact (le_max_left _ _).trans (le_max_right _ _))
+  have c3 : B' ≤ C * v := (div_le_iff₀ v0).mp (by rw [hC]; exact (le_max_right _ _).trans (le_max_right _ _))
+  have up : ∀ q : Fin (n + 1) → ℝ, q 0 ∈ Icc α β → C * v ≤ C * V q := fun q hq => mul_le_mul_of_nonneg_left (low q hq) c0
+  refine ⟨C, v0, sV, content_smooth sh, fun q _ u w => ?_, low, fun q hq => ?_, fun q hq => (hB _ hq).trans (c2.trans (up q hq)), fun q hq => ?_⟩
   · rw [content, ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply, ← Complex.coe_smul, ← Complex.coe_smul, inner_smul_left, inner_smul_right, Complex.conj_ofReal, self]
-  · exact ((Fieldhistories.relativity_tame nb Λ0 μ α β).rate q hq).trans (mul_le_mul_of_nonneg_right c1 (v0.le.trans (low q hq)))
+  · exact (rate q hq).trans (mul_le_mul_of_nonneg_right c1 (v0.le.trans (low q hq)))
   · have d : HasFDerivAt (content (n := n) h) (((1 : ℝ →L[ℝ] ℝ).smulRight (deriv (fun a : ℝ => Real.exp (3 * a) • h a) (q 0))).comp (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n + 1) => ℝ) 0)) q :=
       HasFDerivAt.comp q (g := fun a : ℝ => Real.exp (3 * a) • h a) ((sc.differentiable le_rfl) (q 0)).hasDerivAt.hasFDerivAt (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n + 1) => ℝ) 0).hasFDerivAt
     rw [d.fderiv]
     have e : along (0 : Fin (n + 1)) 0 = (1 : ℝ) := by simp [along]
     simpa [e] using (hB' _ hq).trans (c3.trans (up q hq))
 
-/-- **A start tells the time of clocks at rest, all the way through a range of sizes.** From `z` there is a history of a flat universe of relativity with interacting fields for a time `t`. Its sizes stay between `α₁` and `β₁`, and at the end it goes out of this range. For a whole number of steps `τ`, up to less than one step before the end, what the state says through the packet along this history obeys Schrödinger's equation with the energy `h a` of the content at the size `exp a` of this moment, up to `η`. The time is the one of clocks at rest. -/
-def Lives (nb : Fin n → Finset (Fin n)) (Λ μ : ℝ) (h : ℝ → W →L[ℂ] W) (α₁ β₁ : ℝ) (M₀ : Fin (n + 1) → Fin (n + 1) → ℂ) (δ τ R η : ℝ) (q p : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → Fin (n + 1) → ℝ) (M : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → Fin (n + 1) → Fin (n + 1) → ℂ) (c : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → ℂ) (A : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → ℝ) (K : ℝ) (Ψ : (Fin (n + 1) → ℝ) → W) (z : (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ)) : Prop :=
-  |-(z.2 0) ^ 2 + ∑ x : Fin n, z.2 x.succ ^ 2 + energy nb Λ μ z.1| ≤ δ ∧
-  ∃ t q' p', Motion (timed (energy nb Λ μ) (content h) proper) t q' p' ∧ q' 0 = z.1 ∧ p' 0 = z.2 ∧ (∀ s ∈ Icc 0 t, q' s 0 ∈ Icc α₁ β₁) ∧ (q' t 0 = α₁ ∧ 0 < p' t 0 ∨ q' t 0 = β₁ ∧ p' t 0 < 0) ∧
-    ∃ j : ℕ, j * τ ≤ t ∧ t < (j + 1) * τ ∧ (∀ s ∈ Icc 0 (j * τ), q j z s = q' s) ∧ Goes (timed (energy nb Λ μ) (content h) proper) (j * τ) (q j z) (p j z) (M j z) (c j z) (A j z) ∧ M j z 0 = M₀ ∧ c j z 0 = 1 ∧
+/-- **A start tells the time of clocks at rest, all the way through a range of sizes.** From `z` there is a history of a universe of relativity with the potential `V` for a time `t`. Its sizes stay between `α₁` and `β₁`, and at the end it goes out of this range. For a whole number of steps `τ`, up to less than one step before the end, what the state says through the packet along this history obeys Schrödinger's equation with the energy `h a` of the content at the size `exp a` of this moment, up to `η`. The time is the one of clocks at rest. -/
+def Lives (V : (Fin (n + 1) → ℝ) → ℝ) (h : ℝ → W →L[ℂ] W) (α₁ β₁ : ℝ) (M₀ : Fin (n + 1) → Fin (n + 1) → ℂ) (δ τ R η : ℝ) (q p : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → Fin (n + 1) → ℝ) (M : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → Fin (n + 1) → Fin (n + 1) → ℂ) (c : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → ℂ) (A : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → ℝ) (K : ℝ) (Ψ : (Fin (n + 1) → ℝ) → W) (z : (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ)) : Prop :=
+  |-(z.2 0) ^ 2 + ∑ x : Fin n, z.2 x.succ ^ 2 + V z.1| ≤ δ ∧
+  ∃ t q' p', Motion (timed V (content h) proper) t q' p' ∧ q' 0 = z.1 ∧ p' 0 = z.2 ∧ (∀ s ∈ Icc 0 t, q' s 0 ∈ Icc α₁ β₁) ∧ (q' t 0 = α₁ ∧ 0 < p' t 0 ∨ q' t 0 = β₁ ∧ p' t 0 < 0) ∧
+    ∃ j : ℕ, j * τ ≤ t ∧ t < (j + 1) * τ ∧ (∀ s ∈ Icc 0 (j * τ), q j z s = q' s) ∧ Goes (timed V (content h) proper) (j * τ) (q j z) (p j z) (M j z) (c j z) (A j z) ∧ M j z 0 = M₀ ∧ c j z 0 = 1 ∧
       Schrodinger (fun s => h (q j z s 0)) (j * τ) η (answer K R (q j) (p j) (M j) (c j) (A j) Ψ z)
 
-theorem lives {nb : Fin n → Finset (Fin n)} {Λ μ : ℝ} {h : ℝ → W →L[ℂ] W} {α β α₁ β₁ : ℝ} {k₀ : Set (Fin (n + 1) → ℝ)} {M₀ : Fin (n + 1) → Fin (n + 1) → ℂ} {δ τ R η : ℝ} {q p : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → Fin (n + 1) → ℝ} {M : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → Fin (n + 1) → Fin (n + 1) → ℂ} {c : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → ℂ} {A : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → ℝ} {K : ℝ} {Ψ : (Fin (n + 1) → ℝ) → W} {z : (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ)}
-    (t : Throughout (energy nb Λ μ) (content h) proper α β α₁ β₁ k₀ M₀ δ τ R η q p M c A K Ψ z) : Lives nb Λ μ h α₁ β₁ M₀ δ τ R η q p M c A K Ψ z := by
+theorem lives {V : (Fin (n + 1) → ℝ) → ℝ} {h : ℝ → W →L[ℂ] W} {α β α₁ β₁ : ℝ} {k₀ : Set (Fin (n + 1) → ℝ)} {M₀ : Fin (n + 1) → Fin (n + 1) → ℂ} {δ τ R η : ℝ} {q p : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → Fin (n + 1) → ℝ} {M : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → Fin (n + 1) → Fin (n + 1) → ℂ} {c : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → ℂ} {A : ℕ → (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ) → ℝ → ℝ} {K : ℝ} {Ψ : (Fin (n + 1) → ℝ) → W} {z : (Fin (n + 1) → ℝ) × (Fin (n + 1) → ℝ)}
+    (t : Throughout V (content h) proper α β α₁ β₁ k₀ M₀ δ τ R η q p M c A K Ψ z) : Lives V h α₁ β₁ M₀ δ τ R η q p M c A K Ψ z := by
   obtain ⟨t, q', p', y, q0, p0, stays, leaves, j, le, lt, tells, same⟩ := t
   have time := tells.time
   simp only [proper_content] at time
   exact ⟨tells.rule, t, q', p', y, q0, p0, stays, leaves, j, le, lt, same, tells.packet, tells.shape.1, tells.shape.2.1, time⟩
 
-/-- **Time in every state of a flat universe of relativity with interacting fields.** The universe has one size `exp a`, a positive energy `Λ` of empty space, and a field with the mass `μ` at `n` places; each place acts on its neighbours `nb x`. It contains any matter with an energy `h a`, a bounded self-adjoint operator that can depend on the size. The state obeys the equation without time. At one size `a₀` it is zero for fields larger than `R₀`, and its momenta are bounded by `P`. Then nearly all of what the state says between the sizes `α₁` and `β₁` comes from starts that tell the time of clocks at rest until the universe leaves this range of sizes. -/
-theorem every_state_of_relativity [CompleteSpace W] (nb : Fin n → Finset (Fin n)) {Λ : ℝ} (Λ0 : 0 < Λ) (μ : ℝ) {h : ℝ → W →L[ℂ] W} (sh : ContDiff ℝ (2 * (n + 1) + 1 : ℕ) h) (self : ∀ a u v, ⟪h a u, v⟫_ℂ = ⟪u, h a v⟫_ℂ)
-    {α α₁ α₂ β₂ β₁ β a₀ R₀ : ℝ} (P : ℝ) (a₁ : α < α₁) (a₂ : α₁ < α₂) (w : α₂ < β₂) (b₂ : β₂ < β₁) (b₁ : β₁ < β) (h₀ : a₀ ∈ Icc α β) (R0 : 0 ≤ R₀)
+/-- **Time in every state of a universe of relativity with one size**, for any smooth potential `V` that is at least `v > 0` between the sizes `α` and `β` and whose slope in the size is at most `C₁ V` there. The time is the one of clocks at rest. -/
+theorem every_state_at_rest [CompleteSpace W] {V : (Fin (n + 1) → ℝ) → ℝ} (sV : ContDiff ℝ (2 * (n + 1) + 3 : ℕ) V) {h : ℝ → W →L[ℂ] W} (sh : ContDiff ℝ (2 * (n + 1) + 1 : ℕ) h) (self : ∀ a u v, ⟪h a u, v⟫_ℂ = ⟪u, h a v⟫_ℂ)
+    {α α₁ α₂ β₂ β₁ β v C₁ a₀ R₀ : ℝ} (v0 : 0 < v) (low : ∀ q, q 0 ∈ Icc α β → v ≤ V q) (rate : ∀ q, q 0 ∈ Icc α β → |hill V q 0| ≤ C₁ * V q) (P : ℝ) (a₁ : α < α₁) (a₂ : α₁ < α₂) (w : α₂ < β₂) (b₂ : β₂ < β₁) (b₁ : β₁ < β) (h₀ : a₀ ∈ Icc α β) (R0 : 0 ≤ R₀)
     {M₀ : Fin (n + 1) → Fin (n + 1) → ℂ} (even₀ : ∀ i j, M₀ i j = M₀ j i) (wide : ∀ x : Fin (n + 1) → ℝ, x ≠ 0 → 0 < ∑ i, ∑ j, x i * (M₀ i j).im * x j) :
-    ∃ R c₀, 0 < R ∧ 0 < c₀ ∧ ∀ δ ε τ : ℝ, 0 < δ → Real.exp (3 * (β₁ - α₁)) * δ < Real.exp (6 * α₁) * Λ → 0 < ε → 0 < τ → ∃ q p M c A, ∀ η : ℝ, 0 < η → ∃ K₀, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ Ψ Ψ₁ Ψ₂,
-      Solves univ K metric 0 0 0 0 (energy nb Λ μ) (content h) Ψ Ψ₁ Ψ₂ → Fieldflow.Starts K a₀ R₀ P Ψ Ψ₁ Ψ₂ → ∀ s₀ k₀ : Fin (n + 1) → ℝ,
-      ∃ G : Finset ((Fin (n + 1) → ℤ) × (Fin (n + 1) → ℤ)), (∀ x ∈ G, Lives nb Λ μ h α₁ β₁ M₀ δ τ R η q p M c A K Ψ (start K R s₀ k₀ x)) ∧ c₀ / (1 + ε) * ∫ q in box α₂ β₂ (R₀ + (β - α)), ‖Ψ q‖ ^ 2 ≤ ∑ x ∈ G, heft K R M₀ Ψ (start K R s₀ k₀ x) ∧
-        ∀ F : Finset ((Fin (n + 1) → ℤ) × (Fin (n + 1) → ℤ)), (∀ x ∈ F, spot K s₀ x.1 ∈ box α₁ β₁ (R₀ + (β - α) + 1) ∧ ¬Lives nb Λ μ h α₁ β₁ M₀ δ τ R η q p M c A K Ψ (start K R s₀ k₀ x)) → ∑ x ∈ F, heft K R M₀ Ψ (start K R s₀ k₀ x) ≤ ε * ∑ x ∈ G, heft K R M₀ Ψ (start K R s₀ k₀ x) := by
-  obtain ⟨C, flat⟩ := relativity_flat nb Λ0 μ (sh.of_le (by norm_cast; omega)) self α β
+    ∃ R c₀, 0 < R ∧ 0 < c₀ ∧ ∀ δ ε τ : ℝ, 0 < δ → Real.exp (3 * (β₁ - α₁)) * δ < v → 0 < ε → 0 < τ → ∃ q p M c A, ∀ η : ℝ, 0 < η → ∃ K₀, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ Ψ Ψ₁ Ψ₂,
+      Solves univ K metric 0 0 0 0 V (content h) Ψ Ψ₁ Ψ₂ → Fieldflow.Starts K a₀ R₀ P Ψ Ψ₁ Ψ₂ → ∀ s₀ k₀ : Fin (n + 1) → ℝ,
+      ∃ G : Finset ((Fin (n + 1) → ℤ) × (Fin (n + 1) → ℤ)), (∀ x ∈ G, Lives V h α₁ β₁ M₀ δ τ R η q p M c A K Ψ (start K R s₀ k₀ x)) ∧ c₀ / (1 + ε) * ∫ q in box α₂ β₂ (R₀ + (β - α)), ‖Ψ q‖ ^ 2 ≤ ∑ x ∈ G, heft K R M₀ Ψ (start K R s₀ k₀ x) ∧
+        ∀ F : Finset ((Fin (n + 1) → ℤ) × (Fin (n + 1) → ℤ)), (∀ x ∈ F, spot K s₀ x.1 ∈ box α₁ β₁ (R₀ + (β - α) + 1) ∧ ¬Lives V h α₁ β₁ M₀ δ τ R η q p M c A K Ψ (start K R s₀ k₀ x)) → ∑ x ∈ F, heft K R M₀ Ψ (start K R s₀ k₀ x) ≤ ε * ∑ x ∈ G, heft K R M₀ Ψ (start K R s₀ k₀ x) := by
+  obtain ⟨C, flat⟩ := content_flat (sV.of_le (by norm_cast; omega)) (sh.of_le (by norm_cast; omega)) self v0 low rate
   have self' : ∀ (q : Fin (n + 1) → ℝ) u v, ⟪content h q u, v⟫_ℂ = ⟪u, content h q v⟫_ℂ := fun q u v => by
     rw [content, ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply, ← Complex.coe_smul, ← Complex.coe_smul, inner_smul_left, inner_smul_right, Complex.conj_ofReal, self]
-  obtain ⟨R, c₀, R0', c0, H⟩ := every_state (m := 2 * (n + 1)) (N := proper) (by omega) (energy_smooth nb Λ μ) (content_smooth sh) proper_smooth self' P a₁ a₂ w b₂ b₁ flat (Fieldhistories.relativity_tame nb Λ0 μ α₁ β₁) (by positivity) h₀ R0 even₀ wide
+  have sub : ∀ q : Fin (n + 1) → ℝ, q 0 ∈ Icc α₁ β₁ → q 0 ∈ Icc α β := fun q hq => ⟨a₁.le.trans hq.1, hq.2.trans b₁.le⟩
+  have t := Fieldhistories.relativity_tame (n := n) (fun _ => ∅) one_pos 0 α₁ β₁
+  have tame : Fieldhistories.Tame V proper α₁ β₁ v (max C₁ 6) (Real.exp (3 * (β₁ - α₁))) :=
+    ⟨fun q hq => low q (sub q hq), fun q hq => (rate q (sub q hq)).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (v0.le.trans (low q (sub q hq)))), t.pos, t.pace, fun q hq => (t.lapse q hq).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (t.pos q hq).le)⟩
+  obtain ⟨R, c₀, R0', c0, H⟩ := every_state (m := 2 * (n + 1)) (N := proper) (by omega) sV (content_smooth sh) proper_smooth self' P a₁ a₂ w b₂ b₁ flat tame v0 h₀ R0 even₀ wide
   refine ⟨R, c₀, R0', c0, fun δ ε τ δ0 few ε0 τ0 => ?_⟩
   obtain ⟨q, p, M, c, A, H⟩ := H δ ε τ δ0 few ε0 τ0
   refine ⟨q, p, M, c, A, fun η η0 => ?_⟩
@@ -155,9 +158,21 @@ theorem every_state_of_relativity [CompleteSpace W] (nb : Fin n → Finset (Fin 
   obtain ⟨G, hG, sum, rest⟩ := H K hK Ψ Ψ₁ Ψ₂ so st s₀ k₀
   exact ⟨G, fun x hx => lives (hG x hx), sum, fun F hF => rest F fun x hx => ⟨(hF x hx).1, fun b => (hF x hx).2 (lives b)⟩⟩
 
+/-- **Time in every state of a flat universe of relativity with interacting fields.** The universe has one size `exp a`, a positive energy `Λ` of empty space, and a field with the mass `μ` at `n` places; each place acts on its neighbours `nb x`. It contains any matter with an energy `h a`, a bounded self-adjoint operator that can depend on the size. The state obeys the equation without time. At one size `a₀` it is zero for fields larger than `R₀`, and its momenta are bounded by `P`. Then nearly all of what the state says between the sizes `α₁` and `β₁` comes from starts that tell the time of clocks at rest until the universe leaves this range of sizes. -/
+theorem every_state_of_relativity [CompleteSpace W] (nb : Fin n → Finset (Fin n)) {Λ : ℝ} (Λ0 : 0 < Λ) (μ : ℝ) {h : ℝ → W →L[ℂ] W} (sh : ContDiff ℝ (2 * (n + 1) + 1 : ℕ) h) (self : ∀ a u v, ⟪h a u, v⟫_ℂ = ⟪u, h a v⟫_ℂ)
+    {α α₁ α₂ β₂ β₁ β a₀ R₀ : ℝ} (P : ℝ) (a₁ : α < α₁) (a₂ : α₁ < α₂) (w : α₂ < β₂) (b₂ : β₂ < β₁) (b₁ : β₁ < β) (h₀ : a₀ ∈ Icc α β) (R0 : 0 ≤ R₀)
+    {M₀ : Fin (n + 1) → Fin (n + 1) → ℂ} (even₀ : ∀ i j, M₀ i j = M₀ j i) (wide : ∀ x : Fin (n + 1) → ℝ, x ≠ 0 → 0 < ∑ i, ∑ j, x i * (M₀ i j).im * x j) :
+    ∃ R c₀, 0 < R ∧ 0 < c₀ ∧ ∀ δ ε τ : ℝ, 0 < δ → Real.exp (3 * (β₁ - α₁)) * δ < Real.exp (6 * α) * Λ → 0 < ε → 0 < τ → ∃ q p M c A, ∀ η : ℝ, 0 < η → ∃ K₀, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ Ψ Ψ₁ Ψ₂,
+      Solves univ K metric 0 0 0 0 (energy nb Λ μ) (content h) Ψ Ψ₁ Ψ₂ → Fieldflow.Starts K a₀ R₀ P Ψ Ψ₁ Ψ₂ → ∀ s₀ k₀ : Fin (n + 1) → ℝ,
+      ∃ G : Finset ((Fin (n + 1) → ℤ) × (Fin (n + 1) → ℤ)), (∀ x ∈ G, Lives (energy nb Λ μ) h α₁ β₁ M₀ δ τ R η q p M c A K Ψ (start K R s₀ k₀ x)) ∧ c₀ / (1 + ε) * ∫ q in box α₂ β₂ (R₀ + (β - α)), ‖Ψ q‖ ^ 2 ≤ ∑ x ∈ G, heft K R M₀ Ψ (start K R s₀ k₀ x) ∧
+        ∀ F : Finset ((Fin (n + 1) → ℤ) × (Fin (n + 1) → ℤ)), (∀ x ∈ F, spot K s₀ x.1 ∈ box α₁ β₁ (R₀ + (β - α) + 1) ∧ ¬Lives (energy nb Λ μ) h α₁ β₁ M₀ δ τ R η q p M c A K Ψ (start K R s₀ k₀ x)) → ∑ x ∈ F, heft K R M₀ Ψ (start K R s₀ k₀ x) ≤ ε * ∑ x ∈ G, heft K R M₀ Ψ (start K R s₀ k₀ x) := by
+  have t := Fieldhistories.relativity_tame (n := n) nb Λ0 μ α β
+  exact every_state_at_rest (energy_smooth nb Λ μ) sh self (by positivity) t.low t.rate P a₁ a₂ w b₂ b₁ h₀ R0 even₀ wide
+
 #print axioms all_way
 #print axioms every_state
-#print axioms relativity_flat
+#print axioms content_flat
 #print axioms lives
+#print axioms every_state_at_rest
 #print axioms every_state_of_relativity
 end Allthrough

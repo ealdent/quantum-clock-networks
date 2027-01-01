@@ -1019,7 +1019,8 @@ EXPECTED = {
     "cosmos/Fieldslopes.lean": 10,
     "cosmos/Fieldbalance.lean": 17,
     "cosmos/Fieldflow.lean": 18,
-    "cosmos/Allthrough.lean": 5,
+    "cosmos/Allthrough.lean": 6,
+    "cosmos/Likeours.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1930,6 +1931,7 @@ IMPORTS = {
     "cosmos/Fieldbalance.lean": ("cosmos/Fieldslopes.lean",),
     "cosmos/Fieldflow.lean": ("cosmos/Fieldbalance.lean",),
     "cosmos/Allthrough.lean": ("cosmos/Fieldway.lean", "cosmos/Fieldhistories.lean", "cosmos/Fieldflow.lean"),
+    "cosmos/Likeours.lean": ("cosmos/Allthrough.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1945,7 +1947,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
           "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py", "light/rounds.py", "light/anyrest.py", "light/manylevels.py", "light/twohands.py",
-          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py", "cosmos/everysize.py", "cosmos/onestory.py", "cosmos/gravity.py", "cosmos/packets.py", "cosmos/mostof.py", "cosmos/growing.py")
+          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py", "cosmos/everysize.py", "cosmos/onestory.py", "cosmos/gravity.py", "cosmos/packets.py", "cosmos/mostof.py", "cosmos/growing.py", "cosmos/fieldflow.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
