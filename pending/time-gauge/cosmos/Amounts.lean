@@ -61,7 +61,7 @@ theorem no_superposition (s : Sorted Q) (B : W →L[ℂ] W) (qB : ∀ i x, Q i (
   simp only [qB]
 
 /-- **Every state of a universe with any amount of matter is, for questions about the bodies and the light in it, a mixture of universes.** `Ψ` is any solution of the equation without time, in which the amount of matter may be spread as widely as one likes. Ask a question `B` that does not ask for the amount, and see the size through a smooth window `f`. The answer is a sum over the amounts `i` and over the two directions. In the part `v i` the universe contains the amount `i` and expands, in the part `w i` it contracts, and in each of them the content follows Schrödinger's equation with the expansion that Friedmann's equation gives for this amount. The error is of the order `1 / K`. -/
-theorem any_amount (ab : α < β) (α0 : 0 < α) (pos : ∀ i, ∀ a ∈ Icc α β, 0 < friedmann (r i) (m i) k e a) (s : Sorted Q) (sH : adjoint H = H) (sL : adjoint L = L) (qH : ∀ i x, Q i (H x) = H (Q i x)) (qL : ∀ i x, Q i (L x) = L (Q i x))
+theorem any_amount (ab : α < β) (α0 : 0 ≤ α) (pos : ∀ i, ∀ a ∈ Icc α β, 0 < friedmann (r i) (m i) k e a) (s : Sorted Q) (sH : adjoint H = H) (sL : adjoint L = L) (qH : ∀ i x, Q i (H x) = H (Q i x)) (qL : ∀ i x, Q i (L x) = L (Q i x))
     {f f₁ : ℝ → ℝ} (df : ∀ a ∈ Icc α β, HasDerivAt f (f₁ a) a) (cf : ContinuousOn f₁ (Icc α β)) :
     ∃ C K₀ : ℝ, 0 < K₀ ∧ ∀ K, K₀ ≤ K → ∀ Ψ G : ℝ → W, Open K r m k e Q H L α β Ψ G →
       ∃ v w : I → ℝ → W, (∀ i, v i α = growing K (speed (r i) (m i) k e) (phase (r i) (m i) k e α) (fun a => Q i (Ψ a)) (fun a => Q i (G a)) α) ∧ (∀ i, w i α = shrinking K (speed (r i) (m i) k e) (phase (r i) (m i) k e α) (fun a => Q i (Ψ a)) (fun a => Q i (G a)) α) ∧
@@ -106,13 +106,13 @@ theorem any_amount (ab : α < β) (α0 : 0 < α) (pos : ∀ i, ∀ a ∈ Icc α 
   gcongr
 
 /-- **At the same size a body is older in the universe that contains less.** The function that is integrated is the time that passes for a body at rest in one step of the size. So the amount of matter and the age of a clock belong together. -/
-theorem older {r m k e r' m' k' e' : ℝ} (ab : α < β) (α0 : 0 < α) (pos : ∀ a ∈ Icc α β, 0 < friedmann r m k e a) (less : ∀ a ∈ Icc α β, friedmann r m k e a < friedmann r' m' k' e' a) :
+theorem older {r m k e r' m' k' e' : ℝ} (ab : α < β) (α0 : 0 ≤ α) (pos : ∀ a ∈ Icc α β, 0 < friedmann r m k e a) (less : ∀ a ∈ Icc α β, friedmann r m k e a < friedmann r' m' k' e' a) :
     ∫ a in α..β, a / speed r' m' k' e' a < ∫ a in α..β, a / speed r m k e a := by
   have sp : ∀ a ∈ Icc α β, 0 < speed r m k e a := fun a ha => Real.sqrt_pos.mpr (pos a ha)
   have lt : ∀ a ∈ Icc α β, speed r m k e a < speed r' m' k' e' a := fun a ha => Real.sqrt_lt_sqrt (pos a ha).le (less a ha)
-  have sm : ∀ a ∈ Icc α β, a / speed r' m' k' e' a < a / speed r m k e a := fun a ha => div_lt_div_of_pos_left (α0.trans_le ha.1) (sp a ha) (lt a ha)
+  have sm : ∀ a ∈ Icc α β, a / speed r' m' k' e' a ≤ a / speed r m k e a := fun a ha => div_le_div_of_nonneg_left (α0.trans ha.1) (sp a ha) (lt a ha).le
   exact intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt ab (continuousOn_id.div (speed_cont _ _ _ _).continuousOn fun a ha => ((sp a ha).trans (lt a ha)).ne') (continuousOn_id.div (speed_cont _ _ _ _).continuousOn fun a ha => (sp a ha).ne')
-    (fun a ha => (sm a (Ioc_subset_Icc_self ha)).le) ⟨α, left_mem_Icc.mpr ab.le, sm α (left_mem_Icc.mpr ab.le)⟩
+    (fun a ha => sm a (Ioc_subset_Icc_self ha)) ⟨β, right_mem_Icc.mpr ab.le, div_lt_div_of_pos_left (α0.trans_lt ab) (sp β (right_mem_Icc.mpr ab.le)) (lt β (right_mem_Icc.mpr ab.le))⟩
 
 #print axioms own_universe
 #print axioms no_superposition

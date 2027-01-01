@@ -270,7 +270,7 @@ end close
 section final
 variable {T c₀ c₁ δ : ℝ} {e e' : ℝ → ℝ → ℝ} {h h' : ℝ → ℝ → W →L[ℂ] W} {σ σs σc σsc : ℝ → ℝ → ℝ} {χ χs χc χsc : ℝ → ℝ → W}
 
-/-- **There are states without time that carry the story**, also if the matter changes the black hole. `1 - e ≥ δ > 0` says that the matter is not heavier than the black hole allows. Then for every large `κ` there is a solution `Ψ` of the equation without time that starts as the wave of the story, stays below a bound `B` that does not depend on `κ`, and is equal to the wave of the story up to an error with the mean square `C / κ ^ 2`. -/
+/-- **There are states without time that carry the story**, also if the matter changes the space. `1 - e ≥ δ > 0` says that the energy of the matter stays below the one of space. Then for every large `κ` there is a solution `Ψ` of the equation without time that starts as the wave of the story, stays below a bound `B` that does not depend on `κ`, and is equal to the wave of the story up to an error with the mean square `C / κ ^ 2`. -/
 theorem there_are (T0 : 0 < T) (c01 : c₀ ≤ c₁) (δ0 : 0 < δ) (o : Ride e h T c₀ c₁ σ σs σc σsc χ χs χc χsc)
     (ec : ContinuousOn (fun p : ℝ × ℝ => e p.1 p.2) (Icc 0 T ×ˢ Icc c₀ c₁)) (ec' : ContinuousOn (fun p : ℝ × ℝ => e' p.1 p.2) (Icc 0 T ×ˢ Icc c₀ c₁))
     (hc : ContinuousOn (fun p : ℝ × ℝ => h p.1 p.2) (Icc 0 T ×ˢ Icc c₀ c₁)) (hc' : ContinuousOn (fun p : ℝ × ℝ => h' p.1 p.2) (Icc 0 T ×ˢ Icc c₀ c₁))

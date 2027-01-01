@@ -1,10 +1,10 @@
 import Askedhole
 
-/- **Every state without time inside of a black hole is, for questions about the content, a mixture of black holes.**
+/- **In every state without time inside of a black hole, what the first size shows as quick waves is, for questions about the content, a mixture of black holes.**
 
 **What is proved** (`every_question`). `Ψ` is any solution of the equation without time. At the size `t` of the sphere ask any question `B` about the content, and see the other size `c` of space through a window in a range of places. The chance for yes is the one of a mixture. The mixture has one black hole for each momentum `k` and each place. In each of them the content begins in the state that the same answer leaves at the first size of the sphere, and then it follows Schrödinger's equation in this black hole.
 
-The error has two parts. The first one is at most `C N (δ + 1 / (κ δ ^ 2))`. It goes to zero for large `κ` if `δ` is chosen well. The second one is the chance that the momentum is not one of those in `K`. It can be read off from the state. For a state without slow waves it is small.
+The error has two parts. The first one is at most `C N (δ + 1 / (κ δ ^ 2))`. It goes to zero for large `κ` if `δ` is chosen well. The second one is the chance that the momentum is not one of those in `K`. It can be read off from the state. If all of the state comes from quick waves at the first size, with units below the largest one in `K`, it is small. If the edges have no quick waves, it is almost everything, and then the theorem says nothing.
 
 So nothing has to be put into the state by hand to find time in it. This is the difference from `Mixedinside`, where the edges of the state are a sum of finitely many quick waves.
 

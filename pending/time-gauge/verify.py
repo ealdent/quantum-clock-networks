@@ -953,6 +953,7 @@ EXPECTED = {
     "cosmos/Everyuniverse.lean": 10,
     "cosmos/Everyage.lean": 13,
     "cosmos/Amounts.lean": 4,
+    "cosmos/Onestory.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1796,6 +1797,7 @@ IMPORTS = {
     "cosmos/Everyuniverse.lean": ("cosmos/Everysize.lean", "holes/Smoothstory.lean"),
     "cosmos/Everyage.lean": ("cosmos/Everyuniverse.lean", "cosmos/Twohistories.lean"),
     "cosmos/Amounts.lean": ("cosmos/Everyage.lean",),
+    "cosmos/Onestory.lean": ("cosmos/Amounts.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1811,7 +1813,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
           "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py", "light/rounds.py", "light/anyrest.py", "light/manylevels.py", "light/twohands.py",
-          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py", "cosmos/everysize.py")
+          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py", "cosmos/everysize.py", "cosmos/onestory.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

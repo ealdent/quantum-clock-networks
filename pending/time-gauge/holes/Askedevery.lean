@@ -4,7 +4,7 @@ import Askedall
 
 **What is proved** (`every_state`). `Ψ` is any solution of the equation without time. Take all answers with a unit of at most `Q`, and a range of places. Each answer has its own bound (`bill`) for the distance between the state that it leaves and the state that Schrödinger's equation gives in its black hole. The bounds of all answers, added up with the weight of the answers, are at most a number times `N`. Here `N` is the largest weight of the state at one size of the sphere, and the number is written out. It holds `1 / κ`, the slopes of the window, and the change of the energy inside of the window.
 
-What this does not show. Answers with a unit above `Q` are left out. They are the slow waves, with a small momentum. For them the sizes of space do not behave like the ones of a known black hole. -/
+What this does not show. Answers with a unit above `Q` are left out. Most of them belong to black holes of the same family, but the bound grows quickly with `Q`. The answer with the momentum zero belongs to no black hole. -/
 namespace Askedevery
 open scoped InnerProductSpace
 open MeasureTheory Set OneTime ContinuousLinearMap Anyinside Everyinside Askedsizes Askedall Topology

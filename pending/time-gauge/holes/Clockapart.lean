@@ -4,7 +4,7 @@ import Clockbeside
 
 /- **With a good clock inside, a state without time answers every question about the sizes of space and about the other contents like a mixture of black holes.**
 
-The content is a body with any energy `H` and a clock beside it (`Clockbeside`). The clock has `d` levels with the distance `ω`, all equally strong at the start, and it does not act on the body. The state is a solution of the equation without time. Its edges are a sum of finitely many quick waves, with the units `q i` and with any smooth states `x i` of the body.
+The content is a body with any energy `H` and a clock beside it (`Clockbeside`). The clock has `d` levels with the distance `ω`, all equally strong at the start, and it does not act on the body. The state is a solution of the equation without time. Its edges are a sum of finitely many quick waves, with the units `q i > 0` and with any smooth states `x i` of the body. At the first size the clock shows the same in each black hole.
 
 **What is proved** (`no_sum_shows`). For every `ε > 0` there is a clock so good, and then a `κ₀` so large, that for all `κ ≥ κ₀` the following holds. Take the difference between the answers of the state and of the mixture at each size of space, without its sign, and add it up over all sizes from `s₀ > 0` on. The sum is at most `ε`, for every question `B` about the body. In each black hole of the mixture the body has the age that relativity gives there. So no question about the sizes of space and about the body shows that the state is a sum, however fine it is.
 

@@ -5,7 +5,7 @@ import Alltones
 
 `Askedsizes` is about one answer. Here all momenta are taken together. For a window of the width `δ` the momenta `κ / q = π k / (2 δ)`, for all whole numbers `k`, are enough: they are the tones on an interval of the length `4 δ`. `unitOf κ δ k` is the unit `q` that belongs to `k`.
 
-**What is proved.** At each place of the window the squares of the lengths of `part`, over all whole `k`, add up to what the window sees of the state (`all_at_place`). So they are the chances of a question whose answers exclude each other and leave nothing out. The same holds as an upper bound for finitely many answers over a range of places, if the window moves with the black hole of each answer (`over_places`, `whole_window`, `spread`). `add_up` adds the bounds of `Askedsizes` over all answers.
+**What is proved.** At each place of the window the squares of the lengths of `part`, over all whole `k`, add up to what the window sees of the state (`all_at_place`). So they are the chances of the answers of one question that leaves nothing out. The same holds as an upper bound for finitely many answers over a range of places, if the window moves with the black hole of each answer (`over_places`, `whole_window`, `spread`). `add_up` adds the bounds of `Askedsizes` over all answers.
 
 What this does not show. The places of the window are not exclusive: windows at places closer than `2 δ` overlap. So the places are added up as an average, with the weight of the window. -/
 namespace Askedall

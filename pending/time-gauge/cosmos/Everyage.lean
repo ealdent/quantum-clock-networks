@@ -5,13 +5,13 @@ import Twohistories
 
 Here the conditions of `Everysize` are met by a universe with light `r`, matter `m`, curvature `k` and the energy of empty space `e`, as in Friedmann's equation (`calm`). If none of them is negative and there is matter, the universe never stops (`always`). Ours is of this kind, as far as is known, if space is flat.
 
-**What is proved.** Take any two sizes `0 < α < β` between which the universe does not stop. Then there is a number `C` that does not depend on the state or on `K`, and for every large enough `K`:
+**What is proved.** Take any two sizes `0 ≤ α < β` between which the universe does not stop. If there is light, `α` may be zero. Then there is a number `C` that does not depend on the state or on `K`, and for every large enough `K`:
 
 `every_state`: each solution of the equation without time has an expanding and a contracting part, and the content of each follows Schrödinger's equation up to `C / K²` in the square of the norm.
 
 `body_ages`: if the content is a body at rest, it is a clock that shows the time `τ` of relativity. There is one function `τ` for all states.
 
-What this does not show. The size `α` has to be above zero, so the beginning itself is left out. The energies `H` and `L` are bounded. Gravity has only the size of space. Which part we are in, the expanding or the contracting one, is not explained. -/
+What this does not show. At the size zero the two parts are not tied to each other here. `Onestory` does this with a condition. Without light `p` is zero there, and then `α` has to be above zero. The energies `H` and `L` are bounded. Gravity has only the size of space. Which part we are in, the expanding or the contracting one, is not explained. -/
 namespace Everyage
 open scoped InnerProductSpace
 open MeasureTheory Set OneTime ContinuousLinearMap Anyinside Askedsizes Branches Branchtime Onesize Sizeweight Everysize Everyuniverse Topology
@@ -63,7 +63,7 @@ theorem filled_self {H L : W →L[ℂ] W} (sH : adjoint H = H) (sL : adjoint L =
   rw [e, map_add, map_smulₛₗ, sH, sL, Complex.conj_ofReal]
 
 /-- **A universe like ours meets all conditions**, between any two sizes between which it does not stop. The bounds do not depend on `K`, so `K` only has to be large enough. -/
-theorem calm (ab : α < β) (α0 : 0 < α) (pos : ∀ a ∈ Icc α β, 0 < friedmann r m k e a) {H L : W →L[ℂ] W} (sH : adjoint H = H) (sL : adjoint L = L) :
+theorem calm (ab : α < β) (α0 : 0 ≤ α) (pos : ∀ a ∈ Icc α β, 0 < friedmann r m k e a) {H L : W →L[ℂ] W} (sH : adjoint H = H) (sL : adjoint L = L) :
     ∃ δ P P₂ M M₁ K₀ : ℝ, 0 < δ ∧ 0 < K₀ ∧ ∀ K, K₀ ≤ K → Calm K (speed r m k e) (speed₁ r m k e) (speed₂ r m k e) (phase r m k e α) (fun a => P / δ * a) (fun _ => P / δ) (filled H L) (fun _ => H) α β δ P P₂ M M₁ := by
   have sp : ∀ a ∈ Icc α β, 0 < speed r m k e a := fun a ha => Real.sqrt_pos.mpr (pos a ha)
   have c₁ : ContinuousOn (speed₁ r m k e) (Icc α β) := fun a ha => (speed₁_moves (pos a ha)).continuousAt.continuousWithinAt
@@ -80,7 +80,7 @@ theorem calm (ab : α < β) (α0 : 0 < α) (pos : ∀ a ∈ Icc α β, 0 < fried
   have δ0 : 0 < δ := hδ ▸ sp b hb
   have P0 : 0 ≤ P := (norm_nonneg _).trans (hP b hb)
   have T0 : 0 < β - α := sub_pos.mpr ab
-  have β0 : 0 < β := α0.trans ab
+  have β0 : 0 < β := α0.trans_lt ab
   refine ⟨δ, P, P₂, β * ‖H‖ + ‖L‖, ‖H‖, (4 * (β * ‖H‖ + ‖L‖) + 4 * ‖H‖ * (β - α) + 1) / δ ^ 2, δ0, by positivity, fun K hK => ?_⟩
   have big := (div_le_iff₀ (by positivity : 0 < δ ^ 2)).mp hK
   have n1 : 0 ≤ 4 * ‖H‖ * (β - α) := by positivity
@@ -104,7 +104,7 @@ theorem calm (ab : α < β) (α0 : 0 < α) (pos : ∀ a ∈ Icc α β, 0 < fried
       rwa [one_smul] at this
     hM := fun a ha => by
       refine (norm_add_le _ _).trans (add_le_add_right ?_ _)
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (α0.trans_le ha.1)]
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (α0.trans ha.1)]
       exact mul_le_mul_of_nonneg_right ha.2 (norm_nonneg _)
     hM₁ := fun _ _ => le_rfl
     big := by linarith
@@ -123,7 +123,7 @@ theorem goes {δ : ℝ} (δ0 : 0 < δ) (low : ∀ a ∈ Icc α β, δ ≤ speed 
   rw [sub_add_cancel, max_eq_left (low a ha), pull]
 
 /-- **In every state of a universe like ours, time comes out.** The universe contains light `r`, matter `m`, curvature `k` and energy of empty space `e`, and between the sizes `α` and `β` it does not stop. Its content are bodies with the inner energy `H` and light with the energy `L`. Then there is a number `C`, the same for all states and for all large `K`, with the following property. Each solution `Ψ` of the equation without time is the sum of two parts. The first one follows Schrödinger's equation while the universe expands, the second one while it contracts, both up to `C / K²` in the square of the norm. -/
-theorem every_state (ab : α < β) (α0 : 0 < α) (pos : ∀ a ∈ Icc α β, 0 < friedmann r m k e a) {H L : W →L[ℂ] W} (sH : adjoint H = H) (sL : adjoint L = L) :
+theorem every_state (ab : α < β) (α0 : 0 ≤ α) (pos : ∀ a ∈ Icc α β, 0 < friedmann r m k e a) {H L : W →L[ℂ] W} (sH : adjoint H = H) (sL : adjoint L = L) :
     ∃ C K₀ : ℝ, 0 < K₀ ∧ ∀ K, K₀ ≤ K → ∀ Ψ G : ℝ → W, Timeless K (speed r m k e) (filled H L) α β Ψ G →
       ∃ v w : ℝ → W, v α = growing K (speed r m k e) (phase r m k e α) Ψ G α ∧ w α = shrinking K (speed r m k e) (phase r m k e α) Ψ G α ∧
         (∀ a ∈ Icc α β, HasDerivAt v (-(Complex.I • pull (speed r m k e) (filled H L) a (v a))) a) ∧ (∀ a ∈ Icc α β, HasDerivAt w (Complex.I • pull (speed r m k e) (filled H L) a (w a)) a) ∧
@@ -139,7 +139,7 @@ theorem every_state (ab : α < β) (α0 : 0 < α) (pos : ∀ a ∈ Icc α β, 0 
   exact ⟨v, w, v0, w0, hv', hw', fun a ha => ⟨expands ab q o v0 hv' ha, contracts ab q o w0 hw' ha⟩⟩
 
 /-- **In every state of a universe like ours, a body ages by the time of relativity.** The content is a body at rest with the inner energy `H`. There is a time `τ`, zero at the first size, that grows with the size as Friedmann's equation says. In the expanding part of every solution `Ψ` the body at the size `a` is in the state that Schrödinger's equation gives after the time `τ a`. -/
-theorem body_ages (ab : α < β) (α0 : 0 < α) (pos : ∀ a ∈ Icc α β, 0 < friedmann r m k e a) {H : W →L[ℂ] W} (sH : adjoint H = H) :
+theorem body_ages (ab : α < β) (α0 : 0 ≤ α) (pos : ∀ a ∈ Icc α β, 0 < friedmann r m k e a) {H : W →L[ℂ] W} (sH : adjoint H = H) :
     ∃ τ : ℝ → ℝ, τ α = 0 ∧ (∀ a ∈ Icc α β, HasDerivAt τ (a / speed r m k e a) a) ∧
       ∃ C K₀ : ℝ, 0 < K₀ ∧ ∀ K, K₀ ≤ K → ∀ Ψ G : ℝ → W, Timeless K (speed r m k e) (filled H 0) α β Ψ G →
         ∃ φ χ : ℝ → W, φ 0 = growing K (speed r m k e) (phase r m k e α) Ψ G α ∧ χ 0 = shrinking K (speed r m k e) (phase r m k e α) Ψ G α ∧ (∀ t, HasDerivAt φ (-(Complex.I • H (φ t))) t) ∧ (∀ t, HasDerivAt χ (-(Complex.I • H (χ t))) t) ∧

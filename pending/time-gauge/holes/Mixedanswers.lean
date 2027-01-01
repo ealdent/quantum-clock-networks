@@ -406,7 +406,7 @@ theorem Ride.sub {σ σs σc σsc : ℝ → ℝ → ℝ} {χ χs χc χsc η ηs
         module
 
 omit [CompleteSpace W] in
-/-- **For given momenta the states fix their stories, for large `κ`.** Two families with the same momenta are given. For arbitrarily large `κ` there are states that are close to the sum of the waves of both families. Then the stories of the two families are the same. So a story cannot be put into a state from outside. -/
+/-- **For given momenta the states fix their stories, for large `κ`.** Two families with the same momenta are given. For arbitrarily large `κ` there are states that are close to the sum of the waves of both families. Then the stories of the two families are the same. So one state cannot hold two different stories for the same momenta. -/
 theorem only_these (T0 : 0 < T) (c01 : c₀ < c₁) {η ηs ηc ηsc : ι → ℝ → ℝ → W} (g : Family e h T c₀ c₁ σ σs σc σsc σcc χ χs χc χsc) (g' : Family e h T c₀ c₁ σ σs σc σsc σcc η ηs ηc ηsc)
     (both : ∀ ε, 0 < ε → ∀ K : ℝ, ∃ κ, K ≤ κ ∧ 0 < κ ∧ ∃ Ψ : ℝ → ℝ → W, (Continuous fun p : ℝ × ℝ => Ψ p.1 p.2) ∧
       ∫ s in (0 : ℝ)..T, ∫ c in c₀..c₁, ‖Ψ s c - ∑ i, wave κ (σ i) (χ i) s c‖ ^ 2 ≤ ε ∧ ∫ s in (0 : ℝ)..T, ∫ c in c₀..c₁, ‖Ψ s c - ∑ i, wave κ (σ i) (η i) s c‖ ^ 2 ≤ ε) :

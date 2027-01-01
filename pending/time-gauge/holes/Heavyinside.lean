@@ -67,7 +67,7 @@ theorem root_cont' {c₁ : ℝ} (c0 : 0 < c₀) (Tr : T < r) : ContinuousOn (fun
   have c := c0.trans_le hp.2.1
   positivity
 
-/-- The matter is not heavier than the black hole allows. -/
+/-- There is room for this matter: its energy stays below the one of space. -/
 theorem room (μ0 : 0 ≤ μ) (c0 : 0 < c₀) (Tr : T < r) (small : μ ^ 2 * r < c₀) : 0 < 1 - μ * √(r / c₀) ∧ ∀ s ∈ Icc 0 T, ∀ c, c₀ ≤ c → dust μ r s c ≤ 1 - (1 - μ * √(r / c₀)) := by
   refine ⟨?_, fun s hs c hc => ?_⟩
   · have : μ * √(r / c₀) < 1 := by
@@ -96,7 +96,7 @@ theorem edges (μ0 : 0 ≤ μ) (q0 : 0 < q) (c0 : 0 < c₀) (c01 : c₀ ≤ c₁
   have z : ∀ {n : ℝ}, ξ =ᶠ[𝓝 n] (fun _ => 0) → ξ₁ n = 0 := fun h => (d _).unique ((hasDerivAt_const _ (0 : W)).congr_of_eventuallyEq h)
   exact ⟨⟨low _ a.le, z (Filter.mem_of_superset (Iio_mem_nhds a) fun n h => low n (le_of_lt h))⟩, high _ b.le, z (Filter.mem_of_superset (Ioi_mem_nhds b) fun n h => high n (le_of_lt h))⟩
 
-/-- **In every state without time each wave carries a body at rest along the proper time of relativity, in a black hole that is filled with matter.** The matter is at rest and has the energy `κ μ / a`, which may be as large as the energy of the black hole allows. It changes the path of the black hole, and the story follows the changed path. In every solution of the equation without time the part that lies along one wave and this story is the same at every size of the sphere, up to an error that is small like `1 / κ`. -/
+/-- **In every state without time each wave carries a body at rest along the proper time of relativity, in a space that is filled with matter.** The matter is at rest and has the energy `κ μ / a`, which may be almost as large as the energy of space. It changes the path of the space, and the story follows the changed path. In every solution of the equation without time the part that lies along one wave and this story is the same at every size of the sphere, up to an error that is small like `1 / κ`. -/
 theorem every_heavy (hH : adjoint H = H) (Ut : ∀ t, HasDerivAt U (-(Complex.I • (H ∘L U t))) t) (μ0 : 0 ≤ μ) (q0 : 0 < q) (c0 : 0 < c₀) (c01 : c₀ ≤ c₁) (T0 : 0 ≤ T) (Tr : T < r) (small : μ ^ 2 * r < c₀)
     (ξc : Continuous ξ₂) (d : ∀ n, HasDerivAt ξ (ξ₁ n) n) (d₁ : ∀ n, HasDerivAt ξ₁ (ξ₂ n) n)
     (near : mass μ q r 0 c₀ < n₀) (far : n₁ < mass μ q r T c₁) (low : ∀ n ≤ n₀, ξ n = 0) (high : ∀ n, n₁ ≤ n → ξ n = 0) :
