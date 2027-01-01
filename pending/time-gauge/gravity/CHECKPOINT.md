@@ -186,9 +186,11 @@ On the full signed momentum integral the [time-dependent frame](GowdyVolumeUVFra
 
 The [global differentiability theorem](GowdyVolumeUVGlobal.md) gives a dense family of strong solutions transported onto the corresponding domain at every log area. The regular Hamiltonian defined by the velocity is symmetric and closable. Its weak equation determines every continuous history from one datum.
 
+The [instantaneous Jacobi operator](GowdyVolumeUVRow.md) now specifies the dynamics independently of the propagator. Its closed symmetric graph determines every continuous weak orbit. One normalized strong solution in any prescribed nonempty momentum interval repeats a geometric threshold probability at three log areas.
+
 ## Where to resume
 
-Specify the operator from the instantaneous Jacobi rows alone. Carry the geometric three-reading obstruction onto the all-time differentiable domain.
+Settle self-adjointness of the instantaneous graphs. Identify the sharp vacuum packet domain and restore the homogeneous mode.
 
 ## Other results saved at `c963265a`
 
@@ -198,4 +200,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,747 registered Lean modules and 10,339 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,763 registered Lean modules and 10,409 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.
