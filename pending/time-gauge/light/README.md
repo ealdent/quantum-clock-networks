@@ -9,8 +9,11 @@
 - **Matter in the light has a time.** Let matter and light act on each other, with the strength of real light and with an energy between them that does not depend on time. Take any state of both that never changes. In its histories the matter follows Schrödinger's equation with a moving classical wave, on average over the histories, for as long as one likes and up to an error as small as one likes, if a single quantum acts weakly enough. There is an example in which an atom goes up and down for ever, although the state as a whole stands still. If one asks all waves for amplitude and phase at once, there is a bound for the error that holds for every solution of the equation without time. It does not depend on the number of quanta, and on the waves only through the strengths of their single quanta.
 - **Time and change come out of a universe that stands still.** There are closed universes with a size, light and matter whose state solves the constraint exactly, so the whole never changes. Ask the light in them for amplitude and phase. From one classical light to the next, the matter follows Schrödinger's equation, and within a fixed time this equation changes the matter by a fixed amount. For every error one allows there is such a universe. An atom with two levels is an example. No state is put in: that such states exist is a part of the theorem, and every solution whose light keeps a fixed strength at the matter does the same. The size has one sharp value of its energy in these universes. It does not swing and acts on nothing. For given matter the state also fixes the rate of every wave that acts on the matter: if one of them runs too fast or too slowly, Schrödinger's equation fails, and the rest grows with the error of the rate. Amplitude and phase are not answers that exclude each other. A single wave can be asked in a way in which the answers do, and they tell the time of the matter as well, within one round of the wave.
 - **Every strong wave of light is a clock for everything else.** Here nothing is asked of the rest of the world. It can be atoms with infinitely many levels, all other waves, and the size of space, with any energy. Take any state of a wave and this rest with one exact energy. The wave then shows the rest a time, with answers that exclude each other, and the rest follows Schrödinger's equation in it. If there is energy between the wave and the rest, the rest also changes. The errors vanish if single quanta get weak and the strength of the wave stays the same.
+- **Any two strong waves tell the same time.** Ask both together, like two clocks with one hand each. Both hands go on, each at the rate of its wave, and everything else follows Schrödinger's equation in this common time, for as long as one likes. If the two clocks agree once, they agree from then on. No single round is a limit any more, because the two hands come back to their places only after a common multiple of both rounds.
+- **A whole field will do.** Light can have infinitely many waves, and all of them can act on the matter with their true strength, if very short waves act weakly enough. Then there is a law for all of it, and only one. Each single wave of the field is then a clock for the matter and all other waves.
 - **A turning body does it as well.** No quantum field is needed. Take any state of matter and a turning rigid body with one exact energy near that of very many units of angular momentum. The angle of the body tells the matter a time, with answers that exclude each other, and the matter changes in it. The state contains both directions of turning and does not prefer one.
 - **The size of the universe does it too, and here gravity sets the energy between clock and matter.** Take a closed universe with radiation and waves of a massive field with spin one half. General relativity gives an equation without time for it. In every solution the marks of the size tell one story of the matter, from the big bang to the big crunch, by Schrödinger's equation in a universe of this size. The matter changes in it: particles and antiparticles come and go. The error is as small as one likes, for every largest size in units of the Compton wavelength, if the mass is small enough compared with the mass of Planck.
+- **The size of the universe is a clock for everything in it.** The content can be any matter together with infinitely many waves of light. In every solution of the equation without time, with any spread of sizes, the size tells the whole content the time since the big bang. A wave of the light goes on together with the size, so both show the same time.
 - **Where light and matter have interaction energy, matter must move.** The energy of an unchanging state tells how much happens in its histories. The only other condition is that the waves are never empty.
 - **Light acts like a force only as a moving wave.** A state can be divided in many ways. Ask that an atom beside the light keeps a state of its own in each part, as it does under an outside force. Then the wave has a sharp position in each part, and all such divisions have the same positions with the same chances. This is proved for one atom and one wave at a time, with the strength one.
 - **An atom in light cannot keep its level.** Let an atom with two levels act on one wave with very many quanta, each of which acts weakly enough, and leave nothing out of the interaction. Then in *every* unchanging state of the two with enough quanta in the wave the atom goes up and down in the histories. No frequency has to fit, and the state need not be chosen with care. The state as a whole never changes. In weak light the atom moves very little.
@@ -431,10 +434,62 @@ The bound is far too large here. As long as it is above one it says nothing. It 
 **What this does not say.**
 
 - **One history for each block.** The state contains many histories, one for each block. They belong to different strengths of the wave. Nothing in the state picks one of them.
-- **Only one round, as before.** Each history is a movement that comes back with the wave, up to the error. Which movement it is cannot be chosen.
+- **Only one round, as before.** Each history is a movement that comes back with the wave, up to its phase and the error ([Clocksagree](Clocksagree.lean) `comes_back`). Which movement it is cannot be chosen. The next section lifts this limit with a second wave.
+- **The time does not come from the force.** It comes from the tie between the number of quanta and the energy that is left for the rest. The force of the wave only changes the law that the rest follows in this time.
+- **The cuts are chosen for the state.** With a bad cut the error is larger. In a test with a nearly sharp number of quanta it was then even larger than the error one makes if the force is left out.
+- **The bound does not fix the strength of the classical wave.** A force that is five percent stronger would also obey it. In the examples the true strength fits much better.
+- **A state with one exact energy has to exist.** For light and matter with finitely many levels this is proved. If the energies of the rest lie dense, as for a free electron, there may be no such state.
 - **A wave that acts on nothing shows a time as well.** For $d=0$ the first theorem is true and the error is zero. The rest then moves by its own law alone. It may also have one exact energy itself, and then nothing happens in it. Only the second theorem excludes this, and only if $J$ is not zero.
-- **Only two things are assumed of the rest:** that it has a law that does not depend on the time, and that the wave acts on it by a bounded quantity and in proportion to its field. For the size of space this holds if the wave is there in conformal time and has no mass.
+- **Two more things are assumed of the rest:** that it has a law that does not depend on the time, and that the wave acts on it by a bounded quantity and in proportion to its field. For the size of space this holds if the wave is there in conformal time and has no mass.
 - **What is the clock and what is the rest is given.** So is the question to the wave.
+
+### Two clocks show one common time
+
+A single clock shows only what its maker calls time. Time is more than that: different clocks agree about it. This is now proved for any two strong waves, with anything else as the rest of the world.
+
+The two waves have the frequencies $f$ and $g$ and act on the rest by $l\,a$ and $k\,b$, where $l$ and $k$ are the strengths of their single quanta. The rest is as before: any states, any law of its own. The whole state has one exact energy. Each wave is asked for a block of its numbers of quanta and for a mark of its phase, so a question has one hand for each of the two clocks. All answers exclude each other ([Clocksagree](Clocksagree.lean) `exclusive_hands`).
+
+> **Two strong waves show the rest of the world one common time.** Take *any* state of the two waves and the rest with one exact energy and finite mean numbers of quanta. Let $G$ and $H$ be bounds for the strengths of the two waves in the mean. Then the numbers of quanta can be cut into blocks so that the following is true. For each place of both hands at the start there is *one* solution $\psi$ of Schrödinger's equation for the rest in both classical waves. Let both hands go on for any time $t$, each at the rate of its wave. The state in which these answers then leave the rest is $\psi(t)$, up to its phase. The squares of all errors, over all places and all blocks, add up to at most $(t\,\varepsilon)^2$, where
+>
+> $$\varepsilon=8\sqrt{\lVert a\rVert^2(G+l)\,l+\lVert b\rVert^2(H+k)\,k}$$
+>
+> while the squares of all states add up to one. With $G$ and $H$ fixed, $\varepsilon$ goes to zero with $l$ and $k$ (`common_time`, `two_clocks`).
+
+> **Clocks that agree once agree from then on.** Compare the chance to find the two hands at some places with the chance to find them after both have gone on for the time $t$. All differences together are at most $2\,t\,\varepsilon$ (`agree`, `two_clocks`).
+
+So it does not matter which of the two clocks is read. Before the clocks are compared, their hands may stand in any way to each other. The comparison finds one difference between them, and this difference stays. If one of the clocks is read, the other one is a part of the rest that follows Schrödinger's equation in the time of the first.
+
+**Longer than one round.** One wave alone shows a time within its round, and each history repeats with it. Two hands come back together only after a time in which both have made full rounds. If the two frequencies have no common multiple, they never do. So for any span of time there are waves with quanta so weak that the two clocks tell the time over all of it.
+
+**Why it works.** The energy of both waves and of the rest is exact, so moving both hands together does to the rest what its own law does. This is the same step as for one wave. New is that the errors of both waves are added up over all places of both hands, for every moment of the common time. This sum does not depend on where the hands are ([Commonhands](Commonhands.lean) `pair_moves`, `all_sides`).
+
+The script computes one exact state of an atom and two waves with the frequencies 1 and 0.618 and follows both hands for twenty rounds of the first wave ([twohands.py](twohands.py)). The error is the root of the mean of the squares at six places of the hands that are picked at random. The change is the mean change of the chance that the atom is in its upper level.
+
+| Strength of a quantum of the first wave | Quanta in each wave | Error after 1 round | After 5 rounds | After 20 rounds |
+|---|---|---|---|---|
+| 0.01 | 400 | 0.016 | 0.021 | 0.083 |
+| 0.005 | 1,600 | 0.0039 | 0.0052 | 0.021 |
+| 0.0025 | 6,400 | 0.00098 | 0.0013 | 0.0052 |
+| 0.00125 | 25,600 | 0.00024 | 0.00033 | 0.0013 |
+| Change of the atom since the start | | 0.42 | 0.15 | 0.67 |
+
+After one round of the first wave the atom is not back where it was. So the two hands show more than one wave can. The bound of the theorem is far above one in all these cases and says nothing about them. It is useful only for much weaker quanta.
+
+**What this does not say.** The hands need not stand in a fixed way to each other before they are compared. In many states every difference between them has the same chance. Then the second theorem says only that this stays so, and the comparison itself makes the clocks agree. The theorem is for two waves. A third one can be a part of the rest, but it is not asked together with them here.
+
+### A field with infinitely many waves
+
+So far one or two waves were the clocks, and the rest had some law. For light with infinitely many waves it is not obvious that there is such a law. The strength of a wave grows like the root of its number of quanta, so the energy between light and matter has no bound.
+
+> **Matter and infinitely many waves have exactly one law.** Let the matter be anything with any law of its own. Let there be at most countably many waves with any frequencies. Each wave $k$ gives and takes single quanta with its true strength and acts on the matter by its own bounded quantity $A_k$. Let $\sum_k\lVert A_k\rVert^2$ be finite. Then there is exactly one law of the whole for which every state follows Schrödinger's equation at every pattern of the quanta ([Openlight](Openlight.lean) `exists_moves`, `one_moves`).
+
+> **Each wave of the field is a clock.** Take *any* state of the matter and the whole field with one exact energy and a finite mean number of quanta, and any wave with a positive frequency. This wave shows a time to the matter and *all other waves*. In it they follow Schrödinger's equation together, with their full interaction, in the classical wave of the clock. The error is the one of the sections above. Only single quanta of the clock have to be weak. Nothing is asked of the strength of the other waves ([Opentime](Opentime.lean) `field_time`, `weak_quanta`).
+
+> **There are such states.** Let the matter have finitely many levels, and let one wave act on it in any way. Let the other waves, also infinitely many, act on it with strengths that are the same in all its states. Then for all small enough quanta there is a state with one exact energy to which the theorem applies ([Openstates](Openstates.lean) `field_states`).
+
+**Why it works.** Apply the interaction once, twice, three times and so on, and add all this up. Each time the number of quanta grows by at most one, and the strength only like its root. So the sum has a limit at all times ([Openlaw](Openlaw.lean) `bound_adds`). This is done for states with finitely many quanta. All other states are limits of such states ([Openpaths](Openpaths.lean) `exists_law`).
+
+**What this does not say.** The sum $\sum_k\lVert A_k\rVert^2$ is finite only if waves that are very short act weakly. For point-like matter it is not. That there are states with one exact energy is not proved here for infinitely many waves that act on the matter in a general way. In the examples all waves but one only shift the energy.
 
 ### A turning body instead of a wave
 
@@ -516,7 +571,7 @@ After the largest size the same values come back in the opposite order.
 **What this does not show.**
 
 - **Gravity is only the size of space.** The radiation is a number. Its constant $R$ has to fit the matter exactly. It is a part of the solution and not chosen beforehand.
-- **Finitely many waves of the field.** The bounds get worse with every further wave, and a whole field is not treated.
+- **Finitely many waves of the field with a mass.** The bounds get worse with every further wave, and a whole field with a mass is not treated. Light in infinitely many waves is treated in the next section.
 - **$Q$ and $y$ are not computed.** They depend on $M$, and in the computation the error grows with $M$. The theorem is about universes whose largest size is a fixed number of Compton wavelengths, with a mass far below the mass of Planck. For such universes the error is tiny. For the known particles with spin one half, our universe is larger by more than thirty powers of ten.
 - **The matter cannot start as it likes.** The equation and the condition at the size zero fix the whole story, also its beginning. At the big crunch the matter is the mirror image of what it was at the big bang, so only such stories occur. For one wave of the field there are just two of them for given $M$ and $\nu$. A universe whose matter is empty at the big bang is in general not among them.
 - **The condition at the size zero is a choice.** It does not follow from general relativity. Lemos lists a whole family of conditions that are allowed for a universe with radiation. DeWitt asked for a state that is zero at the size zero, and Hartle and Hawking proposed a different rule for the state. The choice here is nearest to the mirrored universe of Boyle, Finn and Turok.
@@ -525,6 +580,36 @@ After the largest size the same values come back in the opposite order.
 - **The question is chosen.** Nothing in the universe puts the question for these marks. If one asks for the level of the size, no law of motion joins the answers.
 
 That the size of the universe can serve as the clock for the matter in it is an old idea of DeWitt and Banks. Halliwell and Hawking worked it out for weak waves, and D'Eath and Halliwell for spin one half. There the state of the size is a wave that varies slowly in its strength, and the equation for the matter is the first step of an approximation. Kiefer and Singh computed the next step in 1991. It is smaller by the square of the Planck length over the size, which is also how the error falls here. Added here are marks that exclude each other, a bound for the error that holds for every solution with the matter acting back on the size, that the matter changes, that there are such solutions for every largest size, and the proof in Lean.
+
+### The size of the universe as the clock for everything in it
+
+In the last section the matter had finitely many levels, the radiation was a number that had to fit, and the level of the size was nearly sharp. None of this is needed.
+
+Let the universe be closed, with the same size $a$ everywhere. Let its content be anything that has a law $h$ of its own in conformal time: light in infinitely many waves, matter with any number of levels, and both acting on each other. The radiation is a part of the content and no longer a number. The masses act by $\mu\,a\,d$ with a bounded quantity $d$. The equation is
+
+$$\Bigl[-\tfrac12(p^2+a^2)+h+\mu\,a\,d\Bigr]\Phi=0$$
+
+The state may contain universes of very different largest sizes. The levels of the size are cut into blocks as for a wave. Each block stands for its own largest size $A$. The question is for the block and for the conformal time $\eta$ since the big bang.
+
+> **The size tells everything in the universe the time.** Take *any* solution of this equation with a finite mean square of the size. Then the blocks can be cut so that each of them has *one* story of the whole content. It is a solution of Schrödinger's equation in a universe of the size $A\sin\eta$, from the big bang at $\eta=0$ to the big crunch at $\eta=\pi$. If the size shows the time $\eta$, the content is left in the state that the story has at $\eta$. The squares of all errors add up to at most
+>
+> $$64\,\pi^2\,\lVert d\rVert^2\,(G+l)\,l,\qquad l=\mu/\sqrt2$$
+>
+> where $G$ is a bound for about half the largest size in Compton wavelengths, in the mean. This goes to zero if the mass is small compared with the mass of Planck. And the content changes at least by as much as the mean energy of the masses, in the sense of the section on a single wave ([Anyuniverse](Anyuniverse.lean) `every_universe`).
+
+> **With matter and all its light.** Let the content be any matter and infinitely many waves of light that act on it with their true strength. Then in every solution the matter and all waves follow one Schrödinger equation in the time that the size shows. It contains the energy of the light and of the matter, their full interaction, and the masses at the size of the moment ([Wholeworld](Wholeworld.lean) `world_time`).
+
+> **The size and the light agree.** Single out one wave of the light and ask it together with the size. Let the size go on as it does in a closed universe, and let the wave go on with its frequency. Then everything else follows Schrödinger's equation with both. The chances to find the two at places that have gone on together stay the same, up to an error that goes to zero with the mass and with the strength of single quanta ([Sizewave](Sizewave.lean) `common_life`).
+
+So in such a universe there is not a time of the size and another one of the light. All of it is in one state that never changes, and the whole energy is zero.
+
+**What this does not show.**
+
+- **The equation is that of a simple universe.** Gravity is only the size of space. The order of $a$ and $p$ is the simplest one, and the mass acts by a bounded quantity. For a field with infinitely many massive waves it is not bounded.
+- **States.** That there are solutions is proved for matter with finitely many levels and without light that acts on it ([Wholeworld](Wholeworld.lean) `there_are`). For a general content the theorems say what is true in every solution and not that there is one.
+- **One life.** The second half of the round belongs to negative sizes. If the state is fixed by its part with positive sizes, it shows the mirror image of the first half ([Anyuniverse](Anyuniverse.lean) `one_life`).
+- **Many universes in one state.** Each block has its own story with its own largest size. Nothing in the state picks one of them.
+- **No direction, and the question is chosen,** as before.
 
 ### The state itself shows that matter and light belong together
 
@@ -749,7 +834,7 @@ The condition on $\gamma$ is hard. It is the one from the section on clocks that
 - **A field in a box.** Its waves can be counted. A closed universe is such a box. In infinite space the frequencies of a field lie dense, and in thermal equilibrium there no exact clock of this kind is to be expected. This case is not treated.
 - **Where the hands have the strength one.** The hand of a wave takes out one quantum with the strength one. Real light takes it out with a strength that grows like the root of the number of quanta. The counts (`Truecounts`) and the force on the matter (`true_limit`) are proved for the true strength. The values of the field in `any_room`, the amount of movement in `happens`, `moves` and `typical`, and most of the section on the division are proved for the strength one. The true strength is counted up to a largest number of quanta, except in `light_time`.
 - **Asking for the position changes the numbers.** The mixture shows what the unchanging state shows for everything that leaves the hands alone, and for what counters find. Whoever measures the number of quanta in a wave can tell the state from the mixture.
-- **Finitely many waves, and a bounded force.** The matter exchanges quanta with finitely many waves, one at a time. Other waves can be there, as a part of what is called matter. The error for matter grows with the time. With the true strength the number of quanta has to be larger if the time is longer.
+- **Finitely many waves, and a bounded force.** This is about the question for amplitude and phase. For the exclusive marks of a wave and for the size there can be infinitely many waves (`field_time`, `world_time`). The matter exchanges quanta with finitely many waves, one at a time. Other waves can be there, as a part of what is called matter. The error for matter grows with the time. With the true strength the number of quanta has to be larger if the time is longer.
 - **The strength is held fixed while the number of quanta grows.** The strength $G$ in these theorems is the one at $N$ quanta. One quantum acts with $g_1=G/\sqrt N$. So if $N$ goes up and $G$ stays, the atom gets weaker, as in the usual step from quantum light to a classical wave. For one given atom $g_1$ is fixed and $G$ grows with $\sqrt N$. Then the bounds are useful only for times that are short compared with $1/g_1$, however many quanta there are. In `enough` this can be read off: its condition holds if $N\ge(80\,m^2)^2$ and $T\le1/(80\,m^2g_1)$.
 - **An atom that goes up takes a quantum, and one that goes down gives one back.** The terms in which atom and wave gain together or lose together are left out in the examples `atom`, `swings`, `all_together` and `light_moves`. Leaving them out is the usual approximation for weak light nearly in tune with the atom, and the states of these examples are exact only for this law. In `light_moves` the approximation is good only if the frequency of the second wave is large compared with that of the third. The theorem does not ask for this, and the numbers of the script do not fulfil it. The terms are kept in `goes_up`, `always` and `there_is`.
 - **What must move is the answer of the matter to the light.** `moves` speaks about the quantity in the interaction, for an atom its dipole. It does not say that the atom goes up and down, and the change can be a mere turning of the dipole at the frequency of the wave. In `swings` and `light_moves` the atom goes up and down, but these states are made by hand, and the frequencies in them are chosen to fit. With the full interaction it goes up and down in every state with enough quanta (`goes_up`). For other matter something changes, but the theorems do not say what: it need not be the energy.
@@ -1012,6 +1097,19 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Blockforce](Blockforce.lean) | How much light differs from a classical wave on a block, and where to cut so that little is lost. Fifteen machine-checked statements |
 | [Anyrest](Anyrest.lean) | One wave shows a time to any rest of the world, in every state with one exact energy. Nine machine-checked statements |
 | [Restmoves](Restmoves.lean) | The rest changes in this time if there is energy between it and the wave. Eight machine-checked statements |
+| [Commonhands](Commonhands.lean) | Two waves and any rest of the world along the common course of both hands. Twenty-four machine-checked statements |
+| [Clocksagree](Clocksagree.lean) | Two waves show one common time, and clocks that agree once agree from then on. Ten machine-checked statements |
+| [Openlaw](Openlaw.lean) | Solutions with an additional energy that has no bound. Thirty-four machine-checked statements |
+| [Openpaths](Openpaths.lean) | They form exactly one law. Sixteen machine-checked statements |
+| [Openfield](Openfield.lean) | Infinitely many waves act on matter with their true strength. Twenty-six machine-checked statements |
+| [Openlight](Openlight.lean) | Exactly one law for matter and infinitely many waves. Fourteen machine-checked statements |
+| [Openclock](Openclock.lean) | One wave of the field is singled out, and the rest keeps a law. Fourteen machine-checked statements |
+| [Opentime](Opentime.lean) | The time that one wave shows to the matter and all other waves. Eight machine-checked statements |
+| [Opencoat](Opencoat.lean) | States in which infinitely many waves act on the matter. Fourteen machine-checked statements |
+| [Openstates](Openstates.lean) | There are states with one exact energy for the field. Five machine-checked statements |
+| [Anyuniverse](Anyuniverse.lean) | The size of a closed universe is a clock for any content. Twenty-four machine-checked statements |
+| [Wholeworld](Wholeworld.lean) | The same for matter and infinitely many waves of light, and examples. Four machine-checked statements |
+| [Sizewave](Sizewave.lean) | The size and a wave of light show one common time. Five machine-checked statements |
 | [Steadypart](Steadypart.lean) | A projection made of overtones that follows Schrödinger's equation does not move. Eight machine-checked statements |
 | [Wavesums](Wavesums.lean) | Finite sums of overtones, and that they are zero if they are zero for a short time. Sixteen machine-checked statements |
 | [Norelation](Norelation.lean) | Relations between the numbers that describe a solution. Ten machine-checked statements |
