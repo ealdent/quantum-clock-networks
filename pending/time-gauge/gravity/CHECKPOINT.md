@@ -158,9 +158,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Radiation and volume entangle](GowdyVolumeStories.md) along one full spatial and field refinement, uniformly on compact time windows away from launch and independently of scalar cuts. On a common subsequence the clock histories of a pure superposition become a classical mixture of two distinct calibrated motions.
 
+[Polarized continuum](GowdyVolumeUVSum.md) constructs an exactly composable unitary radiation tower at each nonzero signed scale momentum. Removing the instantaneous vacuum energy leaves a harmonic phase. Subtracting this phase produces a strong limit on the sector with equal occupations at opposite momenta for every harmonic.
+
 ## Where to resume
 
-Work at fixed signed momentum in a polarized sector. Does the phase of the exact oscillator implementer converge after zero-point subtraction, and can a clock detect a remaining divergence?
+Superpose signed momenta. Decide which volume translations give proper limiting distributions and whether an increasing clock survives.
 
 ## Other results saved at `c963265a`
 
@@ -170,4 +172,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,549 registered Lean modules and 9,188 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,599 registered Lean modules and 9,585 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. Later modules have incremental checks. Independent physics review is pending.
