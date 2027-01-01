@@ -68,10 +68,12 @@ a single exact history costs $2\pi$ in these units.
 We determine the full limiting error below threshold and give
 a construction using two doublets whose translation charges cancel.
 On a fixed grid of $m$ readings of a single history the threshold
-becomes $(4\pi/\sqrt3)\sqrt{1-m^{-2}}$. If the state is unknown,
-the field vacuum alone limits what one can guarantee.
-The result concerns the observability of a reduced gravitational
-time and depends on the available canonical pair.
+becomes $(4\pi/\sqrt3)\sqrt{1-m^{-2}}$. For growing lists the optimal cost equals four times the quadratic
+Wasserstein distance from uniformity of the phase law determined
+by the transported overlaps. Prescribing only neighboring coherence
+gives a linear cost up to $1/2$ and strict convexity above it.
+These are preparation optima in a reduced gravitational time.
+The vacuum limits what one can guarantee for unknown states.
 \par\endgroup
 
 \section{Two ways to make a record of time}
@@ -257,7 +259,11 @@ possible at scaled cost $\limsup E_H/\Lambda\le e$ if and only if
 The grid result uses the entire list. Pairing consecutive marks
 would give only $2\pi$ for every $m$. The right hand side of
 \eqref{eq:grid} tends to $4\pi/\sqrt3$ as $m\to\infty$.
-We prove Theorems~\ref{th:binary} and~\ref{th:grid} below.
+Theorem~\ref{th:circle} below proves that this limiting cost
+suffices even for $m$ increasing with $w$ on a bounded log-area
+window. It also gives the price for correlations at all fixed
+separations. Corollary~\ref{cor:half} treats a requirement on
+neighboring coherences alone.
 
 \paragraph{A different question for an unknown history.}
 Suppose the preparation can be adversarial and the reader has
@@ -930,6 +936,9 @@ then force $Z^2=XY$ and the centered grid of phases conditionally.
 These are restrictions on the preparation, even allowing arbitrary
 initial correlations among the harmonics.
 
+\input{history-grid}
+\input{history-phase}
+
 \section{Physical interpretation and scope}
 
 A reader can reliably distinguish two very close areas either by
@@ -1011,6 +1020,11 @@ representations. \arx{q-alg/9607010}.
 \arx{1109.4994}.
 \bibitem{Count} N. Margolus. Counting distinct states in physical dynamics.
 \arx{2111.00297}.
+\bibitem{Graham} C. Graham. Irregularity of distribution in
+Wasserstein distance. \emph{J. Fourier Anal. Appl.}
+\textbf{26}, 75 (2020). \arx{1910.14181}.
+\bibitem{Walks} B. Borda. Random walks and quadratic number fields.
+\arx{2512.03884}.
 \bibitem{ML} N. Margolus and L. B. Levitin.
 The maximum speed of dynamical evolution. \arx{quant-ph/9710043}.
 \bibitem{WA} S. S. Wani and S. Al-Kuwari.

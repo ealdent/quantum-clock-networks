@@ -1,0 +1,210 @@
+\section{A long sequence of readings}\label{sec:long}
+
+For a long clock it matters how correlations persist across
+several steps. In fact the full sequence of averaged transported
+overlaps has a sharp, computable cost. We allow $m=m_w\to\infty$,
+$mh$ bounded and $h\sqrt w$ bounded. The list has equal probabilities
+and a common spacing $h$ in log area. Use normalized conditional
+vectors $\psi_j$ transported to the first mark. In this section
+$j$ indexes readings unless a harmonic is specified. Define
+\begin{equation}\label{eq:lags}
+ e_w=\frac1{m\Lambda}\sum_{j=0}^{m-1}E_H(\psi_j),\qquad
+ c_{w,k}=\frac1m\sum_{j=0}^{m-1-k}
+                   \langle\psi_j,\psi_{j+k}\rangle
+     \quad(0\le k<m).
+\end{equation}
+The phases of the clock basis are fixed when prescribing these
+complex numbers. We also give a phase-independent result for
+the mean modulus between neighbors.
+
+\begin{theorem}[Cost of correlations at all separations]\label{th:circle}
+Suppose $c_{w,k}\to c_k$ for each fixed $k$. The limits
+are the Fourier coefficients $c_k=\int e^{-ik\alpha}d\nu(\alpha)$
+of a probability law on the circle. With geodesic distance in
+radians and $H$ uniform on the circle, define
+\begin{equation}\label{eq:diaphony}
+   \mathcal C(\nu)=4 W_2(H,\nu)
+       =4\left(2\sum_{k\ge1}\frac{|c_k|^2}{k^2}\right)^{1/2}.
+\end{equation}
+Vanishing mean error at the worst gains implies
+$\liminf e_w\ge\mathcal C(\nu)$. Conversely every $\nu$ can be
+realized with $e_w\to\mathcal C(\nu)$ and vanishing maximum error
+over marks and gains. The construction uses only the first two
+doublets for the record and has the prescribed limiting
+correlations at each fixed delay uniformly in the starting mark.
+For $\nu$ the point mass at zero one exact history at each $w$
+suffices, at cost $4\pi/\sqrt3+o(1)$.
+\end{theorem}
+
+Here $W_2$ is the least root mean squared distance over joint
+laws with the two specified marginals. The second equality in
+\eqref{eq:diaphony} is the circle identity of Graham
+\cite[Prop.~2]{Graham} at exponent two, followed by Parseval,
+or directly \cite[Eq.~(4)]{Walks} after converting turns to
+radians. It makes $W_2(H,\cdot)$ convex under mixing by the
+triangle inequality for a weighted sequence norm. The new step
+in the field problem is to show why a transport \emph{from the
+uniform law} is forced, and to attain its price on a single
+measurement with arbitrary gains.
+
+\subsection{Why a uniform law appears}
+
+First consider $n$ consecutive readings with $n$ fixed. By passing
+to a subsequence we can assume that the first mark, $h\sqrt w$,
+the Gram matrix and the mean scaled cost have limits. For a
+bounded cost and vanishing mean error, repeat
+Section~\ref{sec:fibers} with $n$ vectors. The limiting matrix
+$G$ has trace $n$ relative to its average diagonal $\mu$.
+The same tightness argument works for every entry. Let $v_j$
+be its Gram vectors and
+\[
+                      f_j=e^{-ij\vartheta}v_j,\qquad
+                      \vartheta=Z/2 .
+\]
+Since the two normal laws in every pair overlap, vanishing
+error implies
+$\mathbb E(\langle f_i,f_j\rangle\mid X)=0$ for $i\ne j$.
+Indeed if a conditional diagonal vanishes both corresponding
+cross terms vanish, and otherwise the weighted two-vector
+error is strictly positive for nonzero overlap. This argument
+uses the conditional error before symmetrization and applies
+to arbitrary nonnegative conditional norms.
+
+Given $X$, adjoin a phase $\phi$ by weighting the conditional
+measure times $d\phi/(2\pi)$ by
+\begin{equation}\label{eq:phaseweight}
+         \frac1n\left\|\sum_{j=0}^{n-1}e^{ij\phi}f_j\right\|^2 .
+\end{equation}
+Integration in $\phi$ leaves the original measure unchanged
+because $\sum\|f_j\|^2=n$. Integration over the original
+variables makes $\phi$ uniform by conditional orthogonality.
+In this coupling take $\alpha=\phi-\vartheta$ modulo $2\pi$.
+Its law $\nu_X$ satisfies
+\begin{equation}\label{eq:lagconditional}
+       \widehat\nu_X(k)
+       =\frac1n\sum_{j=0}^{n-1-k}\mathbb E(G_{j,j+k}\mid X),
+       \qquad 0\le k<n ,
+\end{equation}
+with zero higher coefficients. The displacement from $\phi$
+has squared length at most $\vartheta^2$. The first inequality
+of \eqref{eq:angle} therefore gives
+\[
+           4W_2(H,\nu_X)\le4\sqrt{\mathbb E(\vartheta^2\mid X)}
+                              \le X+\mathbb E(Y\mid X).
+\]
+Average and use convexity. We have bounded the limiting cost of
+the block below by $\mathcal C$ of the law whose coefficients
+are its limiting overlaps in \eqref{eq:lags}. For any finite
+block such a probability law exists, since its density relative
+to $H$ is $n^{-1}\|\sum e^{ij\alpha}\psi_j\|^2$.
+The same argument and compactness give existence of $\nu$ on
+the growing grid, with uniqueness by trigonometric approximation.
+
+Now divide the list into disjoint blocks of length $n$. Their
+starting locations stay in a compact set. Averaged over full
+blocks, the error for the given measurement tends to zero.
+To justify this statement at varying worst gains, first average
+the measurement over the gains on the entire list. On each block
+one can merge all extraneous outputs into one allowed answer.
+The cost is unchanged by transporting the inputs to the start of
+a block. On blocks with errors at most a common threshold tending
+slowly to zero, the preceding cost bound has a uniform $o(1)$
+slack by subsequence compactness. Costs greater than $4\pi$
+already dominate every block bound. The fraction of other blocks
+tends to zero by Markov's inequality.
+
+Convexity now bounds the total cost below, up to $o(1)$, by
+$\mathcal C$ of the average block law. For fixed $k<n$ its
+coefficient differs from $c_{w,k}$ by at most $k/n+O(n/m)$,
+from omitted boundary pairs and the incomplete block. First
+retain finitely many terms of \eqref{eq:diaphony}, let $w$ and
+then $n$ tend to infinity, and then restore all terms. This
+proves the converse without a rate restriction on the growth
+of the list beyond the stated window assumptions.
+
+\subsection{Only the coherence of neighbors is prescribed}
+
+Let $\bar r_w$ be the average of
+$|\langle\psi_j,\psi_{j+1}\rangle|$ over the $m-1$ consecutive
+pairs. We can rephase successively so these inner products are
+nonnegative without changing any field probability or cost.
+
+\begin{corollary}[A change of behavior at one half]\label{cor:half}
+If $\liminf\bar r_w\ge r$ and the mean error vanishes, the
+sharp lower bound on $\liminf e_w$ is
+\begin{equation}\label{eq:half}
+ \mathcal P(r)=4\sqrt{V(r)},\qquad
+ V(r)=2r^2\quad(0\le r\le1/2),\qquad V(1)=\pi^2/3 .
+\end{equation}
+For $1/2<r<1$ use the unique $0<b<\pi$ and $K>1$ determined
+by
+\begin{align}
+  K&=(\pi-b)/\sin b,\qquad
+  r=\frac{\sin b+(K/2)(b+\sin b\cos b)}{\pi},\nonumber\\
+  V(r)&=\frac{K^2}{\pi}
+       \left(\frac{b-\sin b\cos b}{2}+\frac{K\sin^3 b}{3}\right).
+       \label{eq:halflaw}
+\end{align}
+The cost $\mathcal P$ is linear up to one half and strictly
+convex above it. It is attainable with every neighboring overlap
+tending uniformly to $r$ and vanishing maximum error.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{th:circle} reduces the problem to minimizing squared
+displacement from a uniform $\phi$ subject to
+$\mathbb E\cos\alpha\ge r$. The minimizing law below has zero
+mean sine. For $K\ge0$ minimize pointwise
+$\tfrac12\operatorname{dist}(\phi,\alpha)^2-K\cos\alpha$.
+By reflection take $0\le\phi\le\pi$ and $0\le\alpha\le\phi$.
+The minimizing $\alpha$ solves
+\[
+                    \phi=\alpha+K\sin\alpha .
+\]
+For $K\le1$ the right side increases to $\pi$ on $[0,\pi]$.
+For $K>1$ it first reaches $\pi$ at $b<\pi$, then stays
+above $\pi$ until the endpoint. Its increasing branch gives
+the unique minimum except possibly at the null endpoint.
+Reflect for negative $\phi$. The resulting density relative
+to $d\alpha/(2\pi)$ is
+\[
+           (1+K\cos\alpha)\,\mathbf1_{\{|\alpha|\le b\}},
+       \qquad b=\pi\quad\text{for }K\le1 .
+\]
+As $K$ increases the angle at each $0<\phi<\pi$ decreases
+strictly to zero, so the mean cosine rises continuously from
+zero to one. Comparing the pointwise objectives proves optimality
+at each attained mean. Integrating $\cos\alpha$ and
+$K^2\sin^2\alpha$ gives \eqref{eq:halflaw}, or $r=K/2$ and
+$V=K^2/2$ for $K\le1$. The latter case also follows by keeping
+only the first Fourier coefficient in \eqref{eq:diaphony}.
+The single-cosine density ceases to be nonnegative for $r>1/2$.
+
+Comparison at two multipliers gives $V'(r)=2K$ in the open
+interval. Hence $\mathcal P'=4K/\sqrt V$. On the second branch
+$d(V/K^2)/db=2(1+K\cos b)\sin^2 b/(3\pi)>0$ and $b$ decreases
+with $K$. This gives strict convexity. At $r=1$ uniform
+displacement to a point costs $\pi^2/3$ in mean square.
+\end{proof}
+
+\paragraph{Two clocks with the same neighboring overlaps.}
+Take $c_1=1/2$. The minimum is attained by density $1+\cos\alpha$
+relative to $H$, which gives $c_k=0$ for all $k\ge2$.
+Instead take equal mass at $\pm\pi/3$. Then $c_k=\cos(k\pi/3)$
+and the cost rises from $2\sqrt2$ to $4\pi/3$. Indeed the nearest
+of the two atoms receives a uniform semicircle of mass $1/2$,
+giving mean squared displacement
+$\int_0^\pi(\phi-\pi/3)^2d\phi/\pi=\pi^2/9$.
+Thus agreement at one step can hide a substantial extra cost of
+retaining correlations across a long sequence.
+
+\begin{figure}[htbp]
+\centering
+\input{clock-curves}
+\caption{Leading cost in units of $\log(w)/h$ for vanishing error.
+Panel A compares the minimum at a specified neighboring coherence.
+The two symbols at $r=1/2$ locate the examples in panel B, which
+shows their first six real overlaps. The open circle lies above
+the minimum because longer correlations are prescribed.}
+\label{fig:clock}
+\end{figure}

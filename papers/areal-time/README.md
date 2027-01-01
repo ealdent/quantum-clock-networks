@@ -4,6 +4,8 @@
 
 **Start with the [short paper on clock coherence](paper/history-reader.pdf) ([source](paper/history-reader.tex)).** At two nearby readings $e^a/w$ and $e^{a+h}/w$ with $h\sqrt w$ bounded, a reader can distinguish the areas with vanishing error at a sharp leading cost of $4\arcsin(r)\log(w)/h$. Here $r$ is the conditional overlap after transport to the same area, and the cost is twice the frequency-weighted Hankel occupation of the preparation. For a common orbit $r=1$. The threshold for a fixed grid of $m$ readings of the same history is $(4\pi/\sqrt3)\sqrt{1-m^{-2}}$ in units of $\log(w)/h$. The reader gets one field with the original momentum and an unknown reciprocal gain in every harmonic. The hypotheses include a known preparation, a list of alternatives and access through $N/w\to\infty$. The first [numerical check](checks/known_history.py) treats the binary curve and the angular construction.
 
+For a growing grid in a bounded log-area window, Theorem 8 in the short paper gives the sharp cost $4(2\sum_{k\ge1}|c_k|^2/k^2)^{1/2}$ for prescribed limits $c_k$ of the mean complex transported overlaps $k$ steps apart. The phase convention matters. Theorem 8 also covers a single exact history, with cost $4\pi/\sqrt3$. If only the mean modulus $r$ at one step is prescribed, Corollary 9 gives $4\sqrt2\,r$ up to $r=1/2$, followed by a strictly convex increase. At $r=1/2$ two clocks can cost $2\sqrt2$ and $4\pi/3$ depending on their longer correlations. The [grid check](checks/long_grid.py) compares the transport cost with the Fourier series and tests the angular phases using the classical Bessel flow. It checks terms in the semiclassical argument. The full propagation estimate is analytic. The [figure check](checks/clock_curves.py) regenerates the two plots in memory and compares them to the LaTeX source.
+
 The long draft studies what remains possible for **unknown** preparations and for different physical restrictions. A mean cost ceiling allows the vacuum, so it cannot by itself guarantee the accuracy of a deliberately engineered record. Both manuscripts are local working drafts for human review.
 
 ## Technical companion
@@ -132,7 +134,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response vacuum_readout known_history
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response vacuum_readout known_history long_grid clock_curves
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

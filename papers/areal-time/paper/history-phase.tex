@@ -1,0 +1,268 @@
+\section{One preparation for an entire list}\label{sec:longattain}
+
+This section proves attainment in Theorem~\ref{th:circle}.
+The free approximation for each fixed step in
+Section~\ref{sec:attain} need not be accurate over the entire
+list. We use the measured dilations themselves to select an
+angular measurement. The estimate below controls the variation
+of the phase \emph{between} angular indices even if the total
+phase correction grows without bound.
+
+\subsection{Discretizing the required transport}
+
+First take a real smooth function $\theta$ on $[-\pi,\pi]$.
+No periodic matching at the endpoints is required. Write
+\[
+      \alpha(\phi)=\phi-\theta(\phi),\qquad
+      V=\int_{-\pi}^{\pi}\theta(\phi)^2\,\frac{d\phi}{2\pi}.
+\]
+We construct the law of $\alpha$ modulo $2\pi$ for uniform
+$\phi$, at scaled cost $A+4V/A+o(1)$ for any fixed $A>0$.
+Using $A=2\sqrt V$ for $V>0$, or taking $A$ down to zero after
+the limit when $V=0$, gives the required cost for an optimal
+displacement.
+
+Such smooth displacements suffice by approximation. Take a coupling
+with uniform first marginal and mean squared distance arbitrarily
+close to $W_2(H,\nu)^2$. Partition both circles into short arcs.
+Split each source arc into intervals of lengths proportional to
+its cell masses and send each to the center of its target arc.
+The resulting second marginal and cost converge by uniform
+continuity of continuous tests and of squared circle distance.
+Use the shortest signed displacement on each interval. Smooth
+these bounded functions in $L^2$ on $[-\pi,\pi]$. The laws and
+second moments still converge. A diagonal choice gives every fixed
+Fourier coefficient and the asserted cost. At a point mass at
+zero take $\theta(\phi)=\phi$ exactly.
+
+Let $M'=2m$ and let $\phi_l$ be the midpoints of the $M'$
+equal subintervals of $[-\pi,\pi]$, $0\le l<M'$.
+Abbreviate $\theta_l=\theta(\phi_l)$ and
+$\alpha_l=\phi_l-\theta_l$. Give the two doublets angular
+indices $(2l,-l)$. With a common family of normalized packets
+$P_l$ in those sectors, the conditional vectors before evolution
+are
+\begin{equation}\label{eq:longinput}
+      \psi_j=\frac1{\sqrt{M'}}\sum_{l=0}^{M'-1}
+                           e^{-ij\alpha_l}P_l,\qquad 0\le j<m .
+\end{equation}
+All remaining doublets are in the transported vacuum. Every
+fixed-delay overlap is the Riemann average of $e^{-ik\alpha_l}$,
+independently of the starting mark. For $\theta(\phi)=\phi$ the
+initial vector is identical at every mark.
+
+\subsection{The packets and their cost}
+
+In this subsection and the next use $q=1,2$ as a harmonic
+index only. In each doublet write $b_q,\chi_q$ for the initial
+parameters in \eqref{eq:axes}. Put
+\[
+ \epsilon=\Lambda^{-1},\quad B=\sqrt L,\quad
+ \sigma=B/\Lambda,\quad a_1=b_1 A,\quad a_2=L^{-1/2},\quad
+ d_q^0=a_q\chi_q/b_q .
+\]
+Use the log radius $\tau=\log(|p|/\sqrt{\Lambda a_q})$ with
+Jacobian absorbed. The radial factor of $P_l$ in each doublet is
+\begin{align}
+  &\sigma^{-1/2}F((\tau-\tau_{ql})/\sigma)
+                \exp(i\Lambda d_q^0\tau),\nonumber\\
+  &\tau_{1l}=\tfrac12\log(1+2\theta_l/(L a_1)),\qquad
+       \tau_{2l}=0 .
+   \label{eq:longpacket}
+\end{align}
+Use the same fixed smooth compactly supported unit vector $F$
+in each factor. The exact logarithm is important. For the kinetic
+part of the raw generator it produces the linear phase in $j$
+without an accumulated Taylor error.
+
+The maximum angular index is $O(1/h)=O(\Lambda/L)$.
+In the calculation \eqref{eq:centers}, the scaled derivative
+and angular errors are now
+$O((B^{-1}+L^{-1})/\sqrt{a_q})=o(1)$.
+The width contributes $O(L\sigma\sqrt{a_q})=o(1)$ to the carrier
+term since $\Lambda\gtrsim\sqrt w L$. Thus in doublet one the
+occupation price divided by $\Lambda$ is
+$A+4\theta_l^2/A+o(1)$, and in doublet two it is $o(1)$, uniformly
+in $l$. Equation~\eqref{eq:longinput} has the claimed mean price.
+The angular register needed to distinguish the packets is part of
+the charged field.
+
+\subsection{A uniform phase estimate for the measured dilations}
+
+Measure $-D_q/\Lambda$ on each doublet, retaining all angular
+coherences. The simultaneous outcomes are called $d_1,d_2$.
+In log momentum the spectral transform of one radial factor is
+the Fourier transform with kernel
+$\sqrt{\Lambda/(2\pi)}e^{-i\Lambda d\tau}$.
+An unknown gain only multiplies it by a phase common to every
+angular component at given $d$. For $s=jh$ the following estimate
+is uniform in the whole bounded time interval and the angular
+sectors just specified. Write $\widehat F$ for the unitary Fourier
+transform and $n$ for the angular index in this doublet.
+
+\begin{lemma}[Radial propagation]\label{lem:radialprop}
+In $L^2(dd)$ the evolved radial factor of \eqref{eq:longpacket}
+in these spectral coordinates differs by $o(1)$ from
+\begin{equation}\label{eq:wkbread}
+ \sqrt B\,\widehat F\big(B(d+s a_q-d_q^0)\big)
+ \exp\left(i\Lambda\left[d_q^0\tau_{ql}
+       -S_q(s,\tau_{ql},d,n/\Lambda)\right]\right)
+ \mathbf1_{\{|d|\le C L\}} .
+\end{equation}
+Here $C$ is sufficiently large, and on $|\tau|\le1$, $|d|\le CL$,
+$|\zeta|\le1$,
+\begin{equation}\label{eq:wkbphase}
+ S_q(s,\tau,d,\zeta)=d\tau+s a_q e^{2\tau}/2+
+                  O_{C^3}(w^{-2} L^{C'}).
+\end{equation}
+The fixed exponent $C'$ may be enlarged. The derivative estimate
+includes derivatives in $s,\tau,d,\zeta$.
+\end{lemma}
+\begin{proof}
+Use the raw momentum representation with the radial Jacobian
+absorbed. At intermediate time $r\in[0,s]$, $x_q(r)=qe^{a_w+r}/w$,
+the equation is
+\begin{equation}\label{eq:radialeq}
+ i\epsilon\partial_r u=
+ \left(\frac{a_q e^{2\tau}}2+
+   \frac{x_q(r)^2 e^{-2\tau}}{2a_q}
+    \left[-\epsilon^2(\partial_\tau-1)^2+\zeta^2\right]\right)u ,
+ \qquad \zeta=n/\Lambda .
+\end{equation}
+We propagate a test wave backwards, so the increasingly narrow
+input does not need any uniform smoothness bound. Insert a fixed
+smooth cutoff $\omega$ in the output log radius equal to one
+on $[-2,2]$ and zero outside $[-3,3]$. This changes the output
+by $o(1)$ in norm. Indeed the raw momentum at time $s$ expressed
+at the first mark has the form $(1+O(w^{-2}))p+O(w^{-2})q_{\rm raw}$
+by \eqref{eq:raw}, uniformly on bounded intervals. Initially
+$|p|^2/(\Lambda a_q)$ differs from one in norm on the packet by
+$o(1)$. Any ordered quadratic in $p,q_{\rm raw}$ applied to the
+packet has norm at most $C\Lambda L^{C'}$, by differentiating
+twice, since $|n|,\sigma^{-1}\lesssim\Lambda$ and $|d_q^0|=O(L)$.
+The same concentration follows at time $s$ by expansion of the
+square, and gives the cutoff estimate.
+
+For the terminal test $\omega(\tau)e^{id\tau/\epsilon}$ solve
+backwards with phase $S$ and amplitude $b$. The equations are
+\begin{align}
+  \partial_r S+\tfrac12 a_q e^{2\tau}
+      +\tfrac12 c\big((\partial_\tau S)^2+\zeta^2\big)&=0,
+       & S(s,\tau)&=d\tau,\nonumber\\
+  \partial_r b+v\,\partial_\tau b+
+                          \tfrac12(\partial_\tau v)b&=0,
+       & b(s,\tau)&=\omega(\tau),
+       \label{eq:transportphase}
+\end{align}
+where $c=x_q(r)^2e^{-2\tau}/a_q$ and $v=c\partial_\tau S$.
+Define $S_q(s,\cdot,d,\zeta)$ to be $S$ evaluated at $r=0$.
+For detail on uniformity, the characteristic equations for
+position $y$ and phase derivative $p'$ are
+\[
+        \dot y=c p',\qquad
+        \dot p'=-a_q e^{2y}+c((p')^2+\zeta^2).
+\]
+On $|y|\le5$ all fixed derivatives of $c$ are $O(w^{-2}L^{1/2})$.
+Starting at $|y|\le4$, $p'=d$, integration gives
+$p'=d+O(1)$ and position change $O(w^{-2}L^{3/2})$, closing the
+bounds for large $w$. The first variation matrix of the vector
+field is bounded uniformly. Relative to the system with $c=0$,
+the field and every fixed derivative on this strip differ by
+$O(w^{-2}L^{C'})$. The integral equations and Gronwall's inequality
+give the same bound on the flow difference. Differentiating them
+successively gives it for any fixed number of derivatives, since
+the highest variation enters linearly with the same bounded matrix.
+One may rescale the interval to $[0,1]$ to include derivatives in $s$.
+The terminal-to-current position map has derivative $1+o(1)$
+and a smooth inverse. Integration of the phase along this flow
+gives \eqref{eq:wkbphase}. The transported amplitude stays
+compactly supported inside $[-4,4]$, has bounded derivatives
+through order two and is $1+O(w^{-2}L^{C'})$ on $|\tau|\le1$.
+The construction therefore extends by zero outside the strip.
+
+Substitution of $b e^{iS/\epsilon}$ into \eqref{eq:radialeq}
+leaves only the term with $c\epsilon^2(\partial_\tau-1)^2 b/2$
+up to its phase and sign. Unitarity bounds the backward error
+in norm by $O(\epsilon L^{C'})$. After taking the scalar product
+with the initial unit vector and including the Fourier normalization,
+the resulting spectral error on $|d|\le CL$ is at most
+$O(\Lambda^{-1/2}L^{C'+1/2})$ in norm.
+
+In the remaining integral put $\tau=\tau_{ql}+\sigma z$.
+Taylor expansion of the phase on the support of $F$ costs
+$O(\Lambda\sigma^2 L^{C'})=o(1)$ in the exponent. Moreover
+\[
+ B\,\partial_\tau S_q(s,\tau_{ql},d,n/\Lambda)
+       =B(d+s a_q)+O(B/L+B w^{-2}L^{C'})=B(d+s a_q)+o(1).
+\]
+Consequently on $|B(d+s a_q-d_q^0)|\le R$ with $R$ fixed the
+spectral factors agree with \eqref{eq:wkbread} up to $o(1)$ in
+norm. The candidate has limiting squared mass
+$\int_{-R}^R|\widehat F|^2$ there. The actual factor has norm one.
+Taking $R$ to infinity proves the full uniform claim.
+\end{proof}
+
+\subsection{The angular decision}
+
+At each measured $(d_1,d_2)$ in the two cutoffs, use the angular
+vectors $u_j$ of length one obtained by multiplying the coefficients
+of \eqref{eq:longinput} by the two unit phases in
+\eqref{eq:wkbread}. They are computed for all candidate times.
+The two envelope factors in that equation can depend on $j$
+but are common to the angular entries for that $j$.
+The norm error of the resulting joint vector is $o(1)$ uniformly
+in $j$. Indeed errors of different angular entries add in squared
+norm with weights $1/M'$.
+
+For $j,j+k$ in the list, $k>0$, their angular inner product takes
+the form
+\begin{equation}\label{eq:angsum}
+      \langle u_j,u_{j+k}\rangle
+       =\frac{e^{i\gamma}}{M'}\sum_{l=0}^{M'-1}
+           \exp[-ik(\phi_l+R_{jk}(\phi_l))],
+       \qquad \|R_{jk}\|_{C^2}\le C w^{-2}L^{C'} .
+\end{equation}
+In fact the terms independent of $s$ in the phases cancel.
+The kinetic part of the first doublet supplies
+$\Lambda k h a_1 e^{2\tau_{1l}}/2
+=k L a_1/2+k\theta_l$.
+Adding $k\alpha_l$ gives $k\phi_l$ up to a common constant,
+and the second kinetic term is constant across entries.
+Extend $l$ affinely as a function of $\phi_l$.
+The derivatives of $n/\Lambda$ are $O(m/\Lambda)=O(1/L)$
+and those of $\tau_{1l}$ are bounded. Subtract the remainder
+in \eqref{eq:wkbphase} at the two times before multiplying
+by $\Lambda$. The mean value bound supplies $kh$, giving
+\eqref{eq:angsum} since $\Lambda h=L$.
+
+For fixed $k$ the sum divided by $M'$ tends to zero uniformly
+by comparison with the geometric sum. For all $1\le k<m$ it
+is bounded by $C/k$. Indeed successive phase increments have
+magnitude between $c k/M'$ and $3\pi/2$ as $M'=2m$.
+Their successive differences are at most $C k/(M')^2$.
+Write each exponential as its forward difference divided by
+the corresponding ratio minus one, leaving the last term
+separate. The reciprocal divisors are bounded by $C M'/k$ and
+their total variation by $C M'/k$ by the difference bound.
+Summation by parts gives the estimate. It follows by summable
+domination that
+\[
+        \sup_{i,d_1,d_2}\sum_{j\ne i}
+                    |\langle u_i,u_j\rangle|^2=o(1) .
+\]
+
+For clarity, let $U$ have these angular columns and
+$G=U^*U$. The partial isometry in the polar decomposition
+of $U$ gives measurement vectors with total effect at most
+the identity. Assign any leftover effect arbitrarily.
+Success on column $i$ is at least $|(\sqrt G)_{ii}|^2$.
+Since $(\sqrt G-I)^2\le(G-I)^2$ by scalar functional calculus
+and $G_{ii}=1$, failure is at most $[(G-I)^2]_{ii}$.
+The measurement depends measurably on the dilation outcomes,
+for instance by regularizing the inverse square root. It
+commutes with gains and preserves total charge. Integrate over
+the two envelopes and use the uniform norm approximation.
+This proves vanishing maximum error, completing
+Theorem~\ref{th:circle}. The argument also applies when $h$
+is so small that multiplying a fixed-step free approximation
+error by $m$ would give no control.
