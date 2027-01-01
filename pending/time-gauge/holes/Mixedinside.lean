@@ -1,6 +1,6 @@
 import Mixedanswers
 
-/- **Inside of a black hole a state without time is a mixture of black holes, in each of which the content follows Schrödinger's equation.**
+/- **Inside of a black hole a state without time whose edges are a sum of quick waves is a mixture of black holes, in each of which the content follows Schrödinger's equation.**
 
 Here `Mixedanswers` is applied to any content that does not change the path of the black hole. Its energy `h s c` may depend on both sizes of space, `b = r - s` and `c = a ^ 2 * b > 0`, and its levels may pass into each other (`Within`).
 
@@ -8,7 +8,7 @@ Here `Mixedanswers` is applied to any content that does not change the path of t
 
 **What is proved** (`inside`). Each `ξ i` begins a story `φ i` that follows Schrödinger's equation along its black holes. Every state without time with these edges is the sum of the waves of these stories, with a mean square error of at most `C / κ ^ 2`. Ask any question `A` about the content, together with any ranges of the two sizes. The answer is the sum of the answers in the single stories, up to `C ‖A‖ / κ`. Such states exist for every `κ` (`there_are`).
 
-So the stories are not put into the question. They are fixed by the state (`Mixedanswers.only_these`). In one state there are as many times as units `q`: at the same sizes of space the content has another age in each story.
+So the stories are not put into the question. They are in the values of the state on its edges. `Askedyes` shows a mixture for every state, without quick waves on the edges. Questions that are as fine as `1 / κ` are treated in `Finely`. In one state there are as many times as units `q`: at the same sizes of space the content has another age in each story.
 
 What this does not show. What `Mixedanswers` and `Anyinside` list. -/
 namespace Mixedinside
@@ -64,7 +64,7 @@ theorem filling {h h₁ h₂ : ℝ → ℝ → W →L[ℂ] W} (w : Timeinside.Wi
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Inside of a black hole a state without time is a mixture of black holes, in each of which the content follows Schrödinger's equation.** The edges of the state are a sum of quick waves with the units `q i` and with the amplitudes `ξ i` that change slowly. Each `ξ i` begins a story `φ i`, which follows Schrödinger's equation along the black holes of the unit `q i` and keeps its length. Then the state is the sum of the waves of these stories on the whole rectangle, and every question about the content is answered as in a mixture of the stories. `C` depends neither on `κ` nor on the question nor on the ranges of sizes. -/
+/-- **Inside of a black hole a state without time whose edges are a sum of quick waves is a mixture of black holes, in each of which the content follows Schrödinger's equation.** The edges of the state are a sum of quick waves with the units `q i` and with the amplitudes `ξ i` that change slowly. Each `ξ i` begins a story `φ i`, which follows Schrödinger's equation along the black holes of the unit `q i` and keeps its length. Then the state is the sum of the waves of these stories on the whole rectangle, and every question about the content is answered as in a mixture of the stories. `C` depends neither on `κ` nor on the question nor on the ranges of sizes. -/
 theorem inside {h h₁ h₂ : ℝ → ℝ → W →L[ℂ] W} (w : Timeinside.Within h h₁ h₂) {T c₀ c₁ : ℝ} (T0 : 0 < T) (c0 : 0 < c₀) (c01 : c₀ ≤ c₁) {q : ι → ℝ} (q0 : ∀ i, q i ≠ 0) (diff : Function.Injective q)
     {ξ ξ₁ ξ₂ : ι → ℝ → W} (ξc : ∀ i, Continuous (ξ₂ i)) (dξ : ∀ i c, HasDerivAt (ξ i) (ξ₁ i c) c) (dξ₁ : ∀ i c, HasDerivAt (ξ₁ i) (ξ₂ i c) c) :
     ∃ φ : ι → ℝ → ℝ → W, (∀ i c, φ i 0 c = ξ i c) ∧

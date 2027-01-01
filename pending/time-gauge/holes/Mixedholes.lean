@@ -1,6 +1,6 @@
 import Heavystates
 
-/- **A state without time is a mixture of black holes, and in each of them the content follows Schrödinger's equation.**
+/- **A state without time whose edges are a sum of finitely many quick waves is the sum of the waves of its stories, and in each of them the content follows Schrödinger's equation.**
 
 `Everyinside` and `Heavyroad` ask whether a given story is in a state. Here the stories are read off from the state itself.
 
@@ -8,7 +8,7 @@ import Heavystates
 
 **What is proved.**
 * The state is the sum of the waves of the stories that begin with these amplitudes, on the whole rectangle, up to an error with the mean square `C (ε ^ 2 + 1 / κ ^ 2)` (`mixture`). In each story the content follows Schrödinger's equation along the paths of its own black holes.
-* `Mixedanswers` adds the questions. The answer to any question about the content, with any ranges of the two sizes of space, is the sum of the answers in the single stories (`answers`), and the state fixes the stories (`only_these`).
+* `Mixedanswers` adds the questions. The answer to any question about the content, with fixed ranges of the two sizes of space, is the sum of the answers in the single stories (`answers`). For given momenta the states fix the stories for large `κ` (`only_these`).
 
 What this does not show. There are finitely many waves. Their amplitudes stay the same while `κ` grows, and at each pair of sizes their momenta are different. The solutions `σ` of the equation of Hamilton and Jacobi are smooth on the rectangle. At the same sizes the content can have different ages in different stories. What the equation itself leaves out is listed in `Anyinside`. -/
 namespace Mixedholes
@@ -318,7 +318,7 @@ theorem there_is (T0 : 0 ≤ T) (c01 : c₀ ≤ c₁) (f : Filling e e' h h' T c
   · rw [w.second]
     exact Finset.sum_congr rfl fun i _ => waveC_held κ (left_mem_Icc.mpr T0) hc
 
-/-- **The state is the sum of its stories.** On the two near edges let the state be a sum of quick waves with amplitudes that change slowly, up to an error `ε`. Then on the whole rectangle it is the sum of the waves of the stories that begin there. The mean square of the error is at most `C (ε ^ 2 + 1 / κ ^ 2)`, and `C` depends neither on `κ` nor on `ε` nor on the state. -/
+/-- **The state is the sum of its stories.** On the two near edges let the state be a sum of quick waves with amplitudes that change slowly, up to an error `ε`. Then on the whole rectangle it is the sum of the waves of the stories that begin there. The mean square of the error is at most `C (ε ^ 2 + 1 / κ ^ 2)`, and `C` depends on the stories and on the energy, and not on `κ`, on `ε` or on the solution `Ψ`. -/
 theorem mixture (T0 : 0 < T) (c01 : c₀ ≤ c₁) (δ0 : 0 < δ) (f : Filling e e' h h' T c₀ c₁ δ) (o : ∀ i, Ride e h T c₀ c₁ (σ i) (σs i) (σc i) (σsc i) (χ i) (χs i) (χc i) (χsc i)) :
     ∃ C κ₀ : ℝ, 0 ≤ C ∧ 1 ≤ κ₀ ∧ ∀ κ, κ₀ ≤ κ → ∀ Ψ G : ℝ → ℝ → W, Timeless κ (total κ e h) T c₀ c₁ Ψ G → ∀ ε : ℝ,
       ∫ s in (0 : ℝ)..T, ‖Ψ s c₀ - ∑ i, wave κ (σ i) (χ i) s c₀‖ ^ 2 ≤ ε ^ 2 → ∫ c in c₀..c₁, ‖G 0 c - ∑ i, waveC κ (σ i) (σc i) (χ i) (χc i) 0 c‖ ^ 2 ≤ κ ^ 2 * ε ^ 2 →

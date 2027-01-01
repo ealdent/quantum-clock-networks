@@ -4,8 +4,8 @@ import Mixedholes
 
 `Mixedholes` shows that a state without time with quick waves on its edges is the sum of the waves of its stories. This file asks the state about the content.
 
-* Ask any question `A` about the content, together with any ranges of the two sizes of space. The answer is the sum of the answers in the single stories, up to `C ‖A‖ (ε + 1 / κ)` (`answers`). So the different black holes do not disturb each other, and nothing in the answers shows that they are in one sum.
-* The state fixes the stories (`only_these`). If two families with the same momenta are both close to the same states for large `κ`, they are equal.
+* Ask any question `A` about the content, together with any ranges of the two sizes of space. The answer is the sum of the answers in the single stories, up to `C ‖A‖ (ε + 1 / κ)` (`answers`). So for these questions the different black holes do not disturb each other. Questions that see the sizes as finely as `1 / κ`, for example many narrow strips of sizes, still show that the state is a sum (`Sumshows`), unless the content tells the black holes apart (`Finely`, `Clockapart`).
+* For given momenta the states fix the stories for large `κ` (`only_these`). If two families with the same momenta are both close to the same states for arbitrarily large `κ`, they are equal. At one fixed `κ` the splitting is not unique.
 
 The reason is that two waves with different momenta turn against each other, and this averages out over each range of sizes (`turning`, `apart`).
 
@@ -262,7 +262,7 @@ theorem no_mixing (T0 : 0 ≤ T) (c01 : c₀ ≤ c₁) (g : Family e h T c₀ c�
     _ ≤ T * (C i j * ‖A‖ / κ) := mul_le_mul_of_nonneg_right (by linarith) b0
     _ = _ := by ring
 
-/-- **Every question about the content is answered as in a mixture of black holes.** On the two near edges let the state be a sum of quick waves with different momenta and with amplitudes that change slowly, up to an error `ε ≤ 1`. Ask any question `A` about the content, together with any ranges `s₀ … s₁` and `u … v` of the two sizes of space. The answer is the sum of the answers in the single stories `χ i`, up to `C ‖A‖ (ε + 1 / κ)`. In each story the content follows Schrödinger's equation. `C` depends neither on `κ` nor on `ε`, the state, the question or the ranges. -/
+/-- **Every question about the content is answered as in a mixture of black holes.** On the two near edges let the state be a sum of quick waves with different momenta and with amplitudes that change slowly, up to an error `ε ≤ 1`. Ask any question `A` about the content, together with any ranges `s₀ … s₁` and `u … v` of the two sizes of space. The answer is the sum of the answers in the single stories `χ i`, up to `C ‖A‖ (ε + 1 / κ)`. In each story the content follows Schrödinger's equation. `C` depends on the stories and on the energy, and not on `κ`, `ε`, the solution `Ψ`, the question or the ranges. -/
 theorem answers (T0 : 0 < T) (c01 : c₀ ≤ c₁) (δ0 : 0 < δ) (f : Filling e e' h h' T c₀ c₁ δ) (g : Family e h T c₀ c₁ σ σs σc σsc σcc χ χs χc χsc) :
     ∃ C κ₀ : ℝ, 0 ≤ C ∧ 1 ≤ κ₀ ∧ ∀ κ, κ₀ ≤ κ → ∀ Ψ G : ℝ → ℝ → W, Timeless κ (total κ e h) T c₀ c₁ Ψ G → ∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 →
       ∫ s in (0 : ℝ)..T, ‖Ψ s c₀ - ∑ i, wave κ (σ i) (χ i) s c₀‖ ^ 2 ≤ ε ^ 2 → ∫ c in c₀..c₁, ‖G 0 c - ∑ i, waveC κ (σ i) (σc i) (χ i) (χc i) 0 c‖ ^ 2 ≤ κ ^ 2 * ε ^ 2 →
@@ -406,7 +406,7 @@ theorem Ride.sub {σ σs σc σsc : ℝ → ℝ → ℝ} {χ χs χc χsc η ηs
         module
 
 omit [CompleteSpace W] in
-/-- **The state fixes its stories.** Two families with the same momenta are given. For arbitrarily large `κ` there are states that are close to the sum of the waves of both families. Then the stories of the two families are the same. So a story cannot be put into a state from outside. -/
+/-- **For given momenta the states fix their stories, for large `κ`.** Two families with the same momenta are given. For arbitrarily large `κ` there are states that are close to the sum of the waves of both families. Then the stories of the two families are the same. So a story cannot be put into a state from outside. -/
 theorem only_these (T0 : 0 < T) (c01 : c₀ < c₁) {η ηs ηc ηsc : ι → ℝ → ℝ → W} (g : Family e h T c₀ c₁ σ σs σc σsc σcc χ χs χc χsc) (g' : Family e h T c₀ c₁ σ σs σc σsc σcc η ηs ηc ηsc)
     (both : ∀ ε, 0 < ε → ∀ K : ℝ, ∃ κ, K ≤ κ ∧ 0 < κ ∧ ∃ Ψ : ℝ → ℝ → W, (Continuous fun p : ℝ × ℝ => Ψ p.1 p.2) ∧
       ∫ s in (0 : ℝ)..T, ∫ c in c₀..c₁, ‖Ψ s c - ∑ i, wave κ (σ i) (χ i) s c‖ ^ 2 ≤ ε ∧ ∫ s in (0 : ℝ)..T, ∫ c in c₀..c₁, ‖Ψ s c - ∑ i, wave κ (σ i) (η i) s c‖ ^ 2 ≤ ε) :

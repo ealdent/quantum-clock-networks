@@ -932,6 +932,18 @@ EXPECTED = {
     "holes/Mixedanswers.lean": 15,
     "holes/Mixedinside.lean": 4,
     "holes/Mixeddust.lean": 5,
+    "holes/Alltones.lean": 6,
+    "holes/Askedsizes.lean": 24,
+    "holes/Askedall.lean": 11,
+    "holes/Askedevery.lean": 6,
+    "holes/Askedhole.lean": 7,
+    "holes/Askedyes.lean": 9,
+    "holes/Askedbody.lean": 7,
+    "holes/Finely.lean": 13,
+    "holes/Sumshows.lean": 4,
+    "holes/Clockages.lean": 8,
+    "holes/Clockbeside.lean": 30,
+    "holes/Clockapart.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1754,6 +1766,18 @@ IMPORTS = {
     "holes/Mixedanswers.lean": ("holes/Mixedholes.lean",),
     "holes/Mixedinside.lean": ("holes/Mixedanswers.lean",),
     "holes/Mixeddust.lean": ("holes/Mixedanswers.lean", "holes/Heavyinside.lean"),
+    "holes/Alltones.lean": ("polarized/Sifted.lean", "accord/OneTime.lean"),
+    "holes/Askedsizes.lean": ("holes/Heavystates.lean",),
+    "holes/Askedall.lean": ("holes/Askedsizes.lean", "holes/Alltones.lean"),
+    "holes/Askedevery.lean": ("holes/Askedall.lean",),
+    "holes/Askedhole.lean": ("holes/Askedevery.lean", "holes/Dustroad.lean"),
+    "holes/Askedyes.lean": ("holes/Askedhole.lean",),
+    "holes/Askedbody.lean": ("holes/Askedyes.lean",),
+    "holes/Finely.lean": ("holes/Mixedinside.lean",),
+    "holes/Sumshows.lean": ("holes/Finely.lean",),
+    "holes/Clockages.lean": ("holes/Askedbody.lean",),
+    "holes/Clockbeside.lean": ("light/Anyroom.lean",),
+    "holes/Clockapart.lean": ("holes/Finely.lean", "holes/Clockages.lean", "holes/Clockbeside.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1769,7 +1793,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
           "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py", "light/rounds.py", "light/anyrest.py", "light/manylevels.py", "light/twohands.py",
-          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py")
+          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

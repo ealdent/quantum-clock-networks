@@ -1,11 +1,11 @@
 import Dustroad
 import Heavystates
 
-/- **A black hole that is full of matter: in every state without time each wave carries a body at rest along the proper time of relativity.**
+/- **An inside that is filled with matter at rest: in every state without time each wave carries a body at rest along the proper time of relativity.**
 
 The inside of a black hole is filled evenly with matter at rest. Its energy is `κ μ / a` in the pace in which the sphere shrinks evenly, where `a` is the stretch along the tube (`dust`). `μ` can have any value that leaves room for the black hole, `μ ^ 2 r < c₀`. So the matter changes the path of the black hole. In the matter there is a body with the inner energy `H` (`rest`), for example an atom or a clock.
 
-`Dustroad` has the path of this black hole in the theory of relativity, in closed form, and the proper time along it. The state of the body at the sizes `s` and `c` is the one that it reaches by itself in the proper time since the horizon (`told`).
+`Dustroad` has the path of this black hole in the theory of relativity, in closed form, and the proper time along it. The state of the body at the sizes `s` and `c` is the one that it reaches by itself in the proper time since the sphere had its largest size (`told`). Without matter this moment is the horizon. With matter there is no horizon, and the space is the one of Kantowski and Sachs with dust.
 
 **What is proved.**
 * In every solution of the equation without time, with any values on the edges, the part that lies along one wave and this story is the same at every size of the sphere, up to an error that is small like `1 / κ` (`every_heavy`).
@@ -13,7 +13,7 @@ The inside of a black hole is filled evenly with matter at rest. Its energy is `
 
 So the proper time of relativity orders the states of the body also where the matter itself bends the space, and not only for a light body in a given space. `Mixeddust` has the same for every question about the body, if the state is a sum of quick waves.
 
-What this does not show. In `every_heavy` the wave and the story belong to the question. The energies `κ μ / a` and `H / a` are taken from the theory of relativity. The matter is at rest and even along the tube, without pressure. There are no waves of gravity and no rotation. The sphere stays larger than zero, and the sizes stay away from the horizon. The story must stay away from the edges. The body does not act on the matter except through the two sizes of space. -/
+What this does not show. In `every_heavy` the wave and the story belong to the question. The energies `κ μ / a` and `H / a` are taken from the theory of relativity. The matter is at rest and even along the tube, without pressure. There are no waves of gravity and no rotation. The sphere stays larger than zero, and the sizes stay away from the moment when the sphere is largest. The story must stay away from the edges. The body does not act on the matter except through the two sizes of space. -/
 namespace Heavyinside
 open scoped InnerProductSpace
 open MeasureTheory Set OneTime ContinuousLinearMap Anyinside Heavyroad Dustroad Topology
@@ -26,7 +26,7 @@ noncomputable def dust (μ r s c : ℝ) : ℝ := μ * √((r - s) / c)
 /-- The energy of a body at rest with the inner energy `H`, in the same pace. -/
 noncomputable def rest (r : ℝ) (H : W →L[ℂ] W) (s c : ℝ) : W →L[ℂ] W := √((r - s) / c) • H
 
-/-- **The story of the body.** At the sizes `s` and `c` the body is in the state that it reaches by itself, by the law `U`, in the proper time since the horizon. `ξ n` is its state at the horizon in the black hole of the mass `n`. The factor `thick` belongs to the spreading of the paths. -/
+/-- **The story of the body.** At the sizes `s` and `c` the body is in the state that it reaches by itself, by the law `U`, in the proper time since the sphere had its largest size. `ξ n` is its state at that moment, for the mass `n`. The factor `thick` belongs to the spreading of the paths. -/
 noncomputable def told (μ q r : ℝ) (U : ℝ → W →L[ℂ] W) (ξ : ℝ → W) (s c : ℝ) : W := thick μ q r s c • U (since μ q r s c) (ξ (mass μ q r s c))
 
 section sizes

@@ -15,18 +15,18 @@ Inside of a black hole space has two sizes: the sphere `b = r - s` and the stret
 **What is proved.**
 * `phase` is an exact solution of this equation, for every `μ ≥ 0` and every `q > 0`. It uses `fall`, the inverse of the explicit function `pull` (`fall_is`). The slopes are `phaseS` and `phaseC` (`phase_s`, `phase_c`, `phase_road`).
 * For every bounded energy `H` Schrödinger's equation has a solution `U` (`life_is`), and it keeps lengths if `H` is self-adjoint (`life_keeps`).
-* A body at rest with the energy `H` has a story along this solution: `U` at the proper time since the horizon, for each mass of the black hole (`ride`). The story obeys all lines of `Heavyroad.Ride` on a rectangle of sizes, with the energy `√(b / c) • H` of the body.
+* A body at rest with the energy `H` has a story along this solution: `U` at the proper time since the sphere had its largest size, for each mass (`ride`). The story obeys all lines of `Heavyroad.Ride` on a rectangle of sizes, with the energy `√(b / c) • H` of the body.
 * At each size of the sphere the mass grows with `c` (`mass_moves`).
 * The path is the one of relativity (`known`), and it is a path that belongs to `phase` (`on_path`).
 
-**What is not proved.** The file says nothing about the states that solve the equation without time. It only gives the phase and the story that theorems about such states need. The rectangle must satisfy `T < r` and `μ ^ 2 * r < c₀`, so the sphere stays larger than zero and the sizes stay away from the horizon, where the speed `t` is zero. `H` is bounded. The matter is at rest and even along the tube. Of the equations of Einstein, `known` states the two that have no second slopes, and does not derive them from a metric. -/
+**What is not proved.** The file says nothing about the states that solve the equation without time. It only gives the phase and the story that theorems about such states need. The rectangle must satisfy `T < r` and `μ ^ 2 * r < c₀`, so the sphere stays larger than zero and the sizes stay away from the moment when the sphere is largest, where the speed `t` is zero. Without matter this moment is the horizon. With matter there is no horizon: the stretch of the tube is then `μ > 0`, and the space goes on before this moment. So with matter the space is the inside of a black hole only in the limit `μ = 0`. It is the space of Kantowski and Sachs with dust. `H` is bounded. The matter is at rest and even along the tube. Of the equations of Einstein, `known` states the two that have no second slopes, and does not derive them from a metric. -/
 namespace Dustroad
 open scoped InnerProductSpace
 open Set ContinuousLinearMap Topology
 
 section scalars
 
-/-- The proper time since the horizon, in units of the mass, as a function of the speed `t` with which the sphere shrinks. -/
+/-- The proper time since the sphere had its largest size, in units of the mass, as a function of the speed `t` with which the sphere shrinks. -/
 noncomputable def age (t : ℝ) : ℝ := Real.arctan t + t / (1 + t ^ 2)
 
 /-- The stretch of the tube as a function of the speed `t` with which the sphere shrinks. The energy of the matter is `κ μ / a`, and `q` is a free constant of the solution. -/
@@ -157,7 +157,7 @@ noncomputable def phaseC (μ q r s c : ℝ) : ℝ := speed μ q r s c / stretch 
 /-- The mass of the black hole that passes through the sizes `s` and `c`. -/
 noncomputable def mass (μ q r s c : ℝ) : ℝ := (r - s) * (1 + speed μ q r s c ^ 2)
 
-/-- The proper time since the horizon at the sizes `s` and `c`, for a body at rest. -/
+/-- The proper time since the sphere had its largest size, at the sizes `s` and `c`, for a body at rest. -/
 noncomputable def since (μ q r s c : ℝ) : ℝ := mass μ q r s c * age (speed μ q r s c)
 
 /-- The factor in the amplitude that comes from the spreading of the paths. -/
@@ -589,7 +589,7 @@ theorem law_at (μ0 : 0 ≤ μ) (q0 : 0 < q) {s c : ℝ} (w : Within μ r s c) (
     module
   rw [split, k, m, mul_zero, zero_smul, zero_smul, zero_add, add_zero]
 
-/-- **The exact path of a black hole that is filled with matter at rest.** The energy of the matter is `κ μ / a`. The energy of the body at the sizes `s` and `c` is `√(b / c) • H` with `b = r - s`. `phase` is an exact solution of the equation of relativity for the sizes of space. The body goes through the story `U τ (ξ M)`: `τ` is the proper time since the horizon, `U` is Schrödinger's law with the energy `H`, and `M` is the mass of the black hole. `ξ` is any family of states that depends on the mass and has two continuous derivatives. Where `ξ` and its slope vanish, the slope of the story in `s` vanishes too. The last line says that the weight of the story, as a measure in `c`, is the weight of `ξ` as a measure over the masses. -/
+/-- **The exact path of a black hole that is filled with matter at rest.** The energy of the matter is `κ μ / a`. The energy of the body at the sizes `s` and `c` is `√(b / c) • H` with `b = r - s`. `phase` is an exact solution of the equation of relativity for the sizes of space. The body goes through the story `U τ (ξ M)`: `τ` is the proper time since the sphere had its largest size, `U` is Schrödinger's law with the energy `H`, and `M` is the mass of the black hole. `ξ` is any family of states that depends on the mass and has two continuous derivatives. Where `ξ` and its slope vanish, the slope of the story in `s` vanishes too. The last line says that the weight of the story, as a measure in `c`, is the weight of `ξ` as a measure over the masses. -/
 theorem ride {T c₀ c₁ : ℝ} (μ0 : 0 ≤ μ) (q0 : 0 < q) (c0 : 0 < c₀) (Tr : T < r) (small : μ ^ 2 * r < c₀) {H : W →L[ℂ] W} {U : ℝ → W →L[ℂ] W} (Ut : ∀ t, HasDerivAt U (-(Complex.I • (H ∘L U t))) t)
     {ξ ξ₁ ξ₂ : ℝ → W} (ξc : Continuous ξ₂) (d : ∀ n, HasDerivAt ξ (ξ₁ n) n) (d₁ : ∀ n, HasDerivAt ξ₁ (ξ₂ n) n) :
     ∃ (σsc : ℝ → ℝ → ℝ) (χs χc χsc : ℝ → ℝ → W),

@@ -1,14 +1,14 @@
-"""A black hole that is filled with matter at rest, and a body in it that is a clock.
+"""The space inside of a black hole, filled with matter at rest, and a body in it that is a clock.
 
 The matter has the energy k mu / a, where a is the stretch along the tube, b = r - s the size of the sphere and c = a^2 b.
 The body has the energy g / a.  The equation without time is
 
     d_s d_c Psi = - k (k - (k mu + g) sqrt(b / c)) Psi.
 
-The matter is so heavy that it changes the black hole.  By the theory of relativity the speed t at which the sphere shrinks
+The matter is so heavy that it changes the space.  With it there is no horizon: a = mu when the sphere is largest.  By the theory of relativity the speed t at which the sphere shrinks
 in proper time, the stretch a and the mass M obey
 
-    b (1 + t^2) = M,    a = mu (1 + t arctan t) + q t,    proper time since the horizon = M (arctan t + t / (1 + t^2)).
+    b (1 + t^2) = M,    a = mu (1 + t arctan t) + q t,    proper time since the largest sphere = M (arctan t + t / (1 + t^2)).
 
 The script first checks with difference quotients that this path solves Einstein's equations for matter at rest.  Then it
 solves the equation without time on a grid, for one level of the body and for edges
@@ -43,7 +43,7 @@ def speed(mu, q, a):
 
 
 def path(mu, q, s, c):
-    """Phase, its slope in c, spreading, mass and proper time since the horizon."""
+    """Phase, its slope in c, spreading, mass and proper time since the largest sphere."""
     b = R - s
     a = math.sqrt(c / b)
     t = speed(mu, q, a)

@@ -2,7 +2,7 @@
 
 30 December 2026 · Research notes · Unreviewed, with Lean checks
 
-**A black hole with two sides does. Its state does not change if time runs forwards on one side and backwards on the other, and it still contains a row of moments with a law. The state itself supplies the energy that drives them, and three natural demands leave no other. This own time is the time of the outside, multiplied by the temperature. The number of completely different moments is finite, and it is at most the exponential of the entropy. One side alone does not show this time. A black hole with one side, which is what a star leaves behind, contains a time together with its radiation, as long as it has more states than the radiation. After that the own time of the radiation runs backwards. An evaporating black hole is also a clock itself, for its whole life, if its quanta come out as the literature describes. What has come out shows the outside time, with an error that shrinks like one over the square root of the entropy. Inside a black hole the size of the sphere is a clock without any error, for every content whose energy depends only on this size. For every other content it is a clock with a small error, and a body at rest inside then shows the proper time of relativity. No clock made of matter or light can be without error.**
+**A black hole with two sides does. Its state does not change if time runs forwards on one side and backwards on the other, and it still contains a row of moments with a law. The state itself supplies the energy that drives them, and three natural demands leave no other. This own time is the time of the outside, multiplied by the temperature. The number of completely different moments is finite, and it is at most the exponential of the entropy. One side alone does not show this time. A black hole with one side, which is what a star leaves behind, contains a time together with its radiation, as long as it has more states than the radiation. After that the own time of the radiation runs backwards. An evaporating black hole is also a clock itself, for its whole life, if its quanta come out as the literature describes. What has come out shows the outside time, with an error that shrinks like one over the square root of the entropy. Inside a black hole the size of the sphere is a clock without any error, for every content whose energy depends only on this size. For every other content it is a clock with a small error, and a body at rest inside then shows the proper time of relativity. Every state without time answers questions about the content like a mixture of black holes, each with its own time. A clock inside is a record of the black hole it is in. With a good one no question about the sizes of space and the other contents shows that the state is a sum. No clock made of matter or light can be without error.**
 
 - **What is used for two sides.** That a black hole has a finite number of states with different energies, and that the two sides are joined in the state that belongs to its temperature. Both are widely held and not proved for real black holes.
 - **What is used for one side.** That hole and radiation have one state with one total energy, that the number of states of the hole is the exponential of its entropy, and that all states with the right energy have the same chance.
@@ -174,7 +174,7 @@ The error of the state is 0.059 for $\kappa=50$, 0.031 for 100, 0.016 for 200 an
 
 #### In every state, not only in chosen ones
 
-The states above were built from the stories. Their values on the edges were chosen with the solution in hand, so one can say that the time was put in. The next theorem answers a part of this. Here the state is *any* solution of the equation without time, and nothing is asked of its edges. What remains is that the story is a part of the question. The section after this one takes the stories from the state.
+The states above were built from the stories. Their values on the edges were chosen with the solution in hand, so one can say that the time was put in. The next theorem answers a part of this. Here the state is *any* solution of the equation without time, and nothing is asked of its edges. What remains is that the story is a part of the question. The sections after this one take the stories from the state.
 
 Take a known black hole in which the sphere shrinks, with the momentum $\kappa/q$ that belongs to $c$. The number $q$ is the unit of length along the tube. Let $\varphi$ be the story of the content in it. At each size $s$ of the sphere ask one question: are the sizes of space in the wave of this black hole, and is the content at the place of the story that belongs to $s$? The amplitude for yes is
 
@@ -184,7 +184,7 @@ $$A(s)=\int\bigl\langle e^{i\kappa(c/q+qs)}\varphi(s,c),\,\Psi(s,c)\bigr\rangle\
 
 So the part of the state that lies along the story is the same at every size of the sphere. What else the state contains at those sizes can change, because new waves can enter through the edge $c=c_0$. The state stays in the story only if its values on that edge are also those of the story (`Anyinside.shows`). At the same sizes of space, different $q$ show different times. The state fixes only how much of each it contains.
 
-For these contents the theorem does not prefer the sphere as the clock. It holds as well if $c$ labels the moments and the amplitude is taken over $s$ ([Otherclock](Otherclock.lean) `kept_other`).
+For these contents the theorem does not prefer the sphere as the clock. It holds as well if $c$ labels the moments and the amplitude is taken over $s$, for solutions that can also be written with the slope in $s$ first ([Otherclock](Otherclock.lean) `kept_other`).
 
 The script also solves the equation for one level of the body, with edges that contain waves with the three units $q$ asked for below, among others, and that do not fit each other. It gives the size of $A$ at four sizes of the sphere for $\kappa=200$. The last column asks for the story of a body with no energy, for comparison.
 
@@ -204,17 +204,17 @@ Let the values of the state on the two near edges be a sum of quick waves with f
 
 $$\Psi=\sum_i e^{i\kappa(c/q_i+q_is)}\,\xi_i(c-q_i^2s)\qquad\text{on the edges}$$
 
-The units and the states $\xi_i(n)$ of the content are free. The number $n$ tells which black hole it is, by $2m=r+n/q_i^2$. So one state contains a whole family of black holes with different masses for each $i$. Each $\xi_i(n)$ begins a story $\varphi_i$ that follows Schrödinger's equation inside its own black hole.
+The units and the states $\xi_i(n)$ of the content are free. The number $n$ tells which black hole it is, by $2m=r+n/q_i^2$. So one state contains a whole family of black holes with different masses for each $i$. Each $\xi_i$ begins a story $\varphi_i$ that follows Schrödinger's equation, in each black hole from the place where its path enters the rectangle of sizes.
 
-> **A state without time is a mixture of black holes.** In the whole rectangle of sizes the state is the sum of the waves of these stories, with a mean square error of at most $C/\kappa^2$. Ask any question $A$ about the content, together with any ranges $S$ of the two sizes of space. Then
+> **A state whose edges are a sum of quick waves is, for coarse questions, a mixture of black holes.** In the whole rectangle of sizes the state is the sum of the waves of these stories, with a mean square error of at most $C/\kappa^2$. Ask any question $A$ about the content, together with one range for each of the two sizes of space. Call both ranges together $S$. They stay the same while $\kappa$ grows. Then
 > $$\int_S\langle\Psi,A\Psi\rangle=\sum_i\int_S\langle\varphi_i,A\varphi_i\rangle+\text{error},\qquad|\text{error}|\le\frac{C\,\lVert A\rVert}\kappa$$
 > Such states exist for every $\kappa$ ([Mixedinside](Mixedinside.lean) `inside`).
 
-So every question about the content is answered as if there were one of these black holes, with a chance for each, and as if the content in it had gone on by Schrödinger's equation. The waves of different black holes turn against each other, and this averages out ([Mixedanswers](Mixedanswers.lean) `apart`). The state fixes the stories: two families of stories that are both close to the same states are equal (`only_these`). If the edges are such a sum only up to an error $\varepsilon$, the two errors become $C(\varepsilon^2+1/\kappa^2)$ and $C\lVert A\rVert(\varepsilon+1/\kappa)$ ([Mixedholes](Mixedholes.lean) `mixture`, `answers`). The chances for given ranges of the sizes follow (`given_sizes`).
+So these questions are answered as if there were one of these black holes, with a weight for each, and as if the content in it had gone on by Schrödinger's equation. The weight is the square of the amplitude over the two sizes. The waves of different black holes turn against each other, and this averages out ([Mixedanswers](Mixedanswers.lean) `apart`). It is an average and not more: the state is still a sum, and very fine questions about the sizes of space show it. The section on the clock as a record says when they do. For given units the states fix the stories for large $\kappa$: two families of stories that are both close to the same states for arbitrarily large $\kappa$ are equal (`only_these`). At one fixed $\kappa$ a wave can be written with another unit and another amplitude. If the edges are such a sum only up to an error $\varepsilon$, the two errors become $C(\varepsilon^2+1/\kappa^2)$ and $C\lVert A\rVert(\varepsilon+1/\kappa)$ ([Mixedholes](Mixedholes.lean) `mixture`, [Mixedanswers](Mixedanswers.lean) `answers`). The chances for given ranges of the sizes follow (`given_sizes`).
 
-For a body at rest each story is the proper time of its own black hole. This holds also if the black holes are full of matter at rest that bends the space:
+For a body at rest each story is the proper time of its own black hole. This holds also if the space is filled with matter at rest that bends it:
 
-> **Each black hole in the state has the time of relativity.** For every question about the body the answer is the sum over the waves $i$ and the masses $n$, in which the body is in the state that it reaches in the proper time since the horizon, in the black hole with the unit $q_i$ and the mass $n$ that goes through these sizes ([Mixeddust](Mixeddust.lean) `mixed_clocks`).
+> **Each space in the state has the time of relativity.** For every such question about the body the answer is the sum over the waves $i$ and the masses $n$, in which the body is in the state that it reaches in the proper time since the sphere had its largest size, in the space with the unit $q_i$ and the mass $n$ that goes through these sizes ([Mixeddust](Mixeddust.lean) `mixed_clocks`).
 
 The whole state has no single time. At the same sizes of space the body has another age in each of the waves.
 
@@ -229,7 +229,58 @@ The script [mixed.py](mixed.py) solves the equation for a body with two levels a
 
 The largest difference between the state and the mixture is 0.061 for $\kappa=25$, 0.0084 for 50, 0.0015 for 100 and 0.0007 for 200.
 
-What this leaves open: there are finitely many units, they and the $\xi_i$ stay the same while $\kappa$ grows, and so do the ranges of the sizes.
+What this leaves open: there are finitely many units, they and the $\xi_i$ stay the same while $\kappa$ grows, and so do the ranges of the sizes. An independent check named the two weak points. The edges were chosen as quick waves, so the black holes were put in. And only coarse questions are answered as in a mixture. The next two sections are about these two points.
+
+#### Every state, asked only for the sizes of space
+
+Now $\Psi$ is *any* solution of the equation without time. Nothing is asked of its edges, and no story is brought along. At one size of the sphere one asks only for the other size $c$ of space, and for the momentum that belongs to it. Quantum theory does not allow both to be sharp, so $c$ is seen through a window of a width $\delta$. The possible momenta are then $\kappa/q=\pi k/(2\delta)$ for the whole numbers $k$. These answers exclude each other, and their chances add up to what the window sees of the state ([Alltones](Alltones.lean) `all_tones`, [Askedall](Askedall.lean) `all_at_place`).
+
+The answer names one black hole. Place and unit $q$ fix the path $c=n+q^2s$ and the mass $2m=r+n/q^2$. And it leaves the content in one state $\chi_k(n,s)$.
+
+> **What is left follows Schrödinger's equation.** For every state without time and for each answer, the content that is left at the size $r-s$ of the sphere is the one that the same answer leaves at the first size, moved on by Schrödinger's equation in the black hole that the answer names. The errors of all answers with $|q|\le Q$ together, each with the weight of its answer, are at most
+> $$C\,N\Bigl(\delta^2+\frac1{(\kappa\delta^2)^2}\Bigr)$$
+> Here $N$ is the largest weight of the state at one size of the sphere. $C$ depends on the content, on $Q$ and on the ranges, and not on $\kappa$, $\delta$ or the state. For $\delta=\kappa^{-1/3}$ this falls like $\kappa^{-2/3}$ ([Askedsizes](Askedsizes.lean) `one`, [Askedevery](Askedevery.lean) `every_state`, [Askedhole](Askedhole.lean) `every_answer`).
+
+> **Every state without time is a mixture of black holes, for a question about the content and for sizes of space seen through a window.** The chance that the answer to a question $B$ about the content is yes is the sum over the black holes. In each of them the content begins with what the answer leaves at the first size and follows Schrödinger's equation. The error is at most $\lVert B\rVert^2$ times $C\,N\,(\delta+1/(\kappa\delta^2))$ plus the chance of the answers that are left out ([Askedyes](Askedyes.lean) `every_question`).
+
+> **In each of these black holes a body ages by the proper time of relativity** ([Askedbody](Askedbody.lean) `every_body`).
+
+So the black holes need not be put into the state. What is used is the equation without time, the energy of the content, and a question about the sizes of space that is not too sharp. The answers that are left out are those with $|q|>Q$. They are slow waves with a small momentum, and for them space does not behave like a known black hole.
+
+The script [asked.py](asked.py) takes a state that is made by hand without regard to any known black hole. Its first edge has a wave whose momentum changes from place to place, a second wave in the other direction and some slow waves, and the second edge does not fit the first one. It asks for the chance of the second level of a body that begins mostly in the first one. All answers with $|q|\le1.25$ are taken.
+
+| $\kappa$ | Width of the window | Error of all answers together | Chance of the answers left out | Second level, from the state without time | From the mixture | If the body did not age |
+|---|---|---|---|---|---|---|
+| 50 | 0.353 | 0.122 | 0.017 | 0.7516 | 0.7392 | 0.0701 |
+| 100 | 0.280 | 0.067 | 0.006 | 0.7513 | 0.7470 | 0.0710 |
+| 200 | 0.222 | 0.048 | 0.0002 | 0.7513 | 0.7516 | 0.0715 |
+| 400 | 0.176 | 0.030 | 0.0001 | 0.7512 | 0.7514 | 0.0716 |
+
+The third column falls by a factor of 4.1 while $\kappa$ grows by 8. The factor $8^{2/3}$ of the theorem is 4.
+
+#### A clock inside is a record of the black hole
+
+The state is a sum of black holes and not a list of them. Does this ever show? The state here is again a sum of finitely many quick waves, and the questions may now be as fine as one likes. Take at each pair of sizes the difference between the answer of the state and the one of the mixture, without its sign, and add it up over all sizes. This number bounds the difference for every question about the sizes of space together with a question $A$ about the content: for every range, every weight and every set, also for one made of very many narrow strips.
+
+> **The sum shows only as far as the contents have something in common.** This number is at most $C\lVert A\rVert/\kappa$ plus the sum of $\int|\langle\varphi_i,A\varphi_j\rangle|$ over each two different black holes ([Finely](Finely.lean) `finely`).
+
+> **And as far as they do, it shows.** For two black holes the number for the sizes of space alone is at least $\frac1G\int|\langle\varphi_0,\varphi_1\rangle|^2-C/\kappa$, where $G$ is the largest value of $|\langle\varphi_0,\varphi_1\rangle|$ ([Sumshows](Sumshows.lean) `sum_shows`). So without anything inside that tells the black holes apart, it does not go away, however large $\kappa$ is.
+
+A clock tells them apart. The same two sizes of space belong to one black hole for each unit $q$, and the proper time since the first size is different in each of them: it is longer for the smaller mass ([Clockages](Clockages.lean) `ages_differ`). A clock that is carried along therefore has different readings. States of a good clock with different readings are at right angles, up to a small rest ([Clockbeside](Clockbeside.lean) `good_clock`).
+
+> **With a good clock inside no such question shows the sum.** Let the content be a body with any energy $H$ and a clock beside it with $d$ evenly spaced levels, which does not act on the body. For every $\varepsilon>0$ there is a clock so good, and then a $\kappa_0$ so large, that for all $\kappa\ge\kappa_0$ the number is at most $\varepsilon$, for every question $B$ about the body with $\lVert B\rVert\le1$. In each black hole of the mixture the body has the age that relativity gives ([Clockapart](Clockapart.lean) `no_sum_shows`).
+
+So the black holes come apart because something in them keeps time. The script [record.py](record.py) solves the equation for two black holes in one state and asks only for the sizes of space. The strips in the last two columns are all the sizes at which both waves have the same sign.
+
+| Levels of the clock | $\kappa$ | Difference of state and mixture, as a part of the whole | Chance of the strips, state | Chance of the strips, mixture |
+|---|---|---|---|---|
+| no clock | 50 | 0.628 | 0.794 | 0.490 |
+| no clock | 200 | 0.632 | 0.816 | 0.500 |
+| 2 | 200 | 0.463 | 0.670 | 0.500 |
+| 4 | 200 | 0.177 | 0.502 | 0.500 |
+| 8 | 200 | 0.104 | 0.480 | 0.500 |
+
+Three limits belong to this. The clock must not be asked: a question to the clock and to the sizes together can still show the sum. Questions about the momenta of the sizes are not covered, because they compare the state at two different sizes. And the clock must be light against $\kappa$. The better the clock, the larger $\kappa$ has to be, because its energy must not change the black hole. That a clock on two ways at once is a record of its way is known for bodies in the field of the earth. Here it is proved for the black holes in one state without time.
 
 #### A moving clock falls behind
 
@@ -247,13 +298,13 @@ For $\kappa=400$, the masses 3.2 and 3.0 and $P=4$, the script finds from the eq
 
 So the states without time contain more than an order of events. A body at rest and a moving body in them show different times. The slowing itself is a property of the energy $\sqrt{M_j^2+P^2/a^2}$ that was put in. What the theorem adds is that the state follows the story of this energy.
 
-#### A black hole that is full of matter
+#### An inside that is filled with matter
 
-So far the matter was so light that the black hole did not notice it. Now let the tube be filled evenly with matter at rest. Its energy is $\kappa\mu/a$, and $\mu$ may be as large as the black hole allows, $\mu<a$. This matter bends the space. By the theory of relativity the sphere then still shrinks at the speed $t=\sqrt{2m/b-1}$ in proper time, but the tube is stretched differently (Kantowski and Sachs 1966):
+So far the matter was so light that the black hole did not notice it. Now let the tube be filled evenly with matter at rest. Its energy is $\kappa\mu/a$, and $\mu$ may be as large as $\mu<a$ allows. This matter bends the space. By the theory of relativity the sphere then still shrinks at the speed $t=\sqrt{2m/b-1}$ in proper time, but the tube is stretched differently (Kantowski and Sachs 1966):
 
 $$b\,(1+t^2)=2m,\qquad a=\mu\,(1+t\arctan t)+q\,t,\qquad \tau=2m\Bigl(\arctan t+\frac t{1+t^2}\Bigr)$$
 
-Here $\tau$ is the proper time since the horizon. Without matter this is the known inside. For this path the equation for the phase of the two sizes of space (Hamilton and Jacobi) has an exact solution for each momentum $\kappa/q$, $\sigma=b\,\bigl(a\,t-\frac{a-\mu}t\bigr)$ ([Dustroad](Dustroad.lean) `phase_road`, `known`, `on_path`). In this matter there is a body with the inner energy $H$, for example an atom.
+Here $\tau$ is the proper time since the sphere had its largest size $2m$. Without matter this moment is the horizon, and the space is the known inside. With matter there is no horizon: the stretch of the tube is $\mu$ at this moment, and the space goes on before it. So this is the space of Kantowski and Sachs with dust, and it is the inside of a black hole only without the dust. An earlier version of this page called it a black hole full of matter, which was wrong. For this path the equation for the phase of the two sizes of space (Hamilton and Jacobi) has an exact solution for each momentum $\kappa/q$, $\sigma=b\,\bigl(a\,t-\frac{a-\mu}t\bigr)$ ([Dustroad](Dustroad.lean) `phase_road`, `known`, `on_path`). In this matter there is a body with the inner energy $H$, for example an atom.
 
 > **The time of relativity comes out also where the matter bends the space.** Take *any* solution of the equation without time, with any values on the edges. The part of it that lies along one wave, with the body in the state that it reaches in the proper time $\tau$, is the same at every size of the sphere, up to $CB/\kappa$ ([Heavyinside](Heavyinside.lean) `every_heavy`). For every large $\kappa$ there are states that contain the whole story at every size, up to $D/\kappa$ (`full`).
 
@@ -275,11 +326,12 @@ $\kappa$ is the length of the tube divided by twice the square of the Planck len
 
 **What this does not show.**
 
-- **Every state, and every question, are two theorems.** For *every* state only the part along one given wave is followed (`every`). One asks there for a sharp unit $q$ and for a packet of masses that stays away from the edges. For *every* question about the content the state must be a sum of finitely many quick waves (`inside`).
+- **Each theorem has its own questions.** For *every* state there are two theorems. One follows the part along one given wave (`every`). The other one asks for the sizes of space through a window, and leaves out the slow waves (`every_question`). For questions about the sizes of space that are as fine as $1/\kappa$ the state must be a sum of finitely many quick waves, and it needs a clock inside (`no_sum_shows`).
+- **The weight of a black hole** is the square of the amplitude over the two sizes of space. Another natural weight, the flow through one size, differs by a factor. The theorems do not choose between them.
 - **The energy $H/a$ is taken from relativity.** The theorem shows that the state without time then contains the right time. It does not derive this energy.
 - **Everything is even along the tube.** A body is spread over the tube, and there are no waves of gravity and no rotation. Near the centre this is not expected to hold.
 - **The energy is bounded** for each pair of sizes. In `Within.time` it is also smaller than $\kappa$.
-- **Heavy matter is at rest and without pressure.** For other matter that changes the black hole the general theorem holds, but the phase must be found first. Near the horizon and at the size zero of the sphere the theorems for heavy matter say nothing.
+- **Heavy matter is at rest and without pressure.** For other matter that changes the black hole the general theorem holds, but the phase must be found first. Near the moment of the largest sphere, before it, and at the size zero of the sphere the theorems for heavy matter say nothing.
 - **There is no direction.** Nothing here says that the time runs towards the centre and not away from it.
 
 ## Numbers
@@ -340,6 +392,11 @@ For the question whether time emerges from black holes this means: from a black 
 | [Fragolino and Rastgoo 2026](https://consensus.app/papers/details/w:a416aa45-755c-4992-a19d-26d7e761fd10/?utm_source=claude_desktop) | The empty inside of a black hole contains an ideal clock. They read $c$ and follow the size of the sphere, and find that the area of the sphere has a smallest value. | The nearest work to `Insidehole`. Without a content the equation does not change if the two sizes are exchanged, so the size of the sphere as the clock is not new for the empty inside. New here is the content, which makes the size of the sphere the variable that must be the clock, and that every fading solution is treated. |
 | Vilenkin 1989, [Phys. Rev. D 39, 1116](https://doi.org/10.1103/PhysRevD.39.1116) | A state without time as a sum of quick waves, with a kept current, and Schrödinger's equation for the rest on each of them, if the waves do not disturb each other. | The idea behind `every` and `inside`. Known from its abstract and from later papers that describe it ([arXiv:2209.04403](https://arxiv.org/abs/2209.04403), [arXiv:2005.05337](https://arxiv.org/abs/2005.05337)). They give no bound. |
 | Massar and Parentani 1999, [arXiv:gr-qc/9812045](https://arxiv.org/abs/gr-qc/9812045) | Amplitudes for matter from the kept current, for general solutions of a universe with one size. The chances add up if growing and shrinking waves do not pass into each other. | The nearest work to `every`. |
+| Halliwell 1989, [Phys. Rev. D 39, 2912](https://doi.org/10.1103/PhysRevD.39.2912); Kiefer, [arXiv:gr-qc/9312015](https://arxiv.org/abs/gr-qc/9312015); Chataignier, Kiefer and Tyagi 2025, [arXiv:2503.10752](https://arxiv.org/abs/2503.10752) | A sum of quick waves stays a sum. It becomes a mixture only if other parts of the system keep a record of the wave and are not asked. | The idea behind `no_sum_shows`. There the record is kept by many small waves. Here it is kept by a clock, and the bound is proved. |
+| Embacher 1996, [arXiv:gr-qc/9605019](https://arxiv.org/abs/gr-qc/9605019) | Quick waves along exact families of paths, several of them at once, with the kept current as the weight. | Near `inside` and `Heavyroad`. |
+| Lax 1957 | A quick wave is carried along its paths, with an error like one over the large number. Cited from memory. | The mathematics of `mixture`. |
+| Zych and others 2011, [arXiv:1105.4531](https://arxiv.org/abs/1105.4531); Pikovski and others 2015, [arXiv:1311.1095](https://arxiv.org/abs/1311.1095) | A clock on two ways at once in the field of the earth keeps a record of its way, because the proper times differ. | The idea of `Clockapart`. There the field is given. Here the clock is in several black holes in one state without time. |
+| Foo and others 2022, [arXiv:2111.13315](https://arxiv.org/abs/2111.13315) | What a detector outside finds if a black hole has several masses at once. | A time is given there from outside. |
 | Kantowski and Sachs 1966, [J. Math. Phys. 7, 443](https://doi.org/10.1063/1.1704952) | Spaces with two sizes that are filled with matter at rest. | The path in `Dustroad`. |
 | Conradi 1995, [arXiv:gr-qc/9412049](https://arxiv.org/abs/gr-qc/9412049) | Exact solutions of the equation without time for the same space with matter at rest and with a cosmological constant, one for each mass of the hole. | The nearest work to `Dustroad`. The phase there belongs to a sharp mass, here to a sharp momentum. There is no body in the matter and no Schrödinger equation for one. |
 | D'Ambrosio and Rovelli 2018, [arXiv:1803.05015](https://arxiv.org/abs/1803.05015) | The energy of the inside in two variables in which nothing stops at the centre. | The variables of `Insidehole`. There is no content. |
@@ -393,13 +450,25 @@ The parts are known. No paper was found that puts them together as a statement o
 | [Movinginside.lean](Movinginside.lean) | A moving clock inside falls behind, as relativity says. Twenty. |
 | [Everyinside.lean](Everyinside.lean) | In every state without time each wave with a sharp unit carries the content along its own story. Twenty. |
 | [Otherclock.lean](Otherclock.lean) | The same with the other size of space as the label. Four. |
+| [Alltones.lean](Alltones.lean) | The squares of all tones of a window add up to the whole. Six. |
+| [Askedsizes.lean](Askedsizes.lean) | One answer about the sizes of space, and what it leaves of the content. Twenty-four. |
+| [Askedall.lean](Askedall.lean) | The chances of all answers add up. Eleven. |
+| [Askedevery.lean](Askedevery.lean) | The bound for all answers together, for every state. Six. |
+| [Askedhole.lean](Askedhole.lean) | This for every content inside of a black hole. Seven. |
+| [Askedyes.lean](Askedyes.lean) | Every state is a mixture of black holes for questions about the content. Nine. |
+| [Askedbody.lean](Askedbody.lean) | In every state a body ages by the proper time of relativity. Seven. |
+| [Finely.lean](Finely.lean) | How far very fine questions can show that the state is a sum. Thirteen. |
+| [Sumshows.lean](Sumshows.lean) | Without a record they do show it. Four. |
+| [Clockages.lean](Clockages.lean) | At the same sizes of space a clock has different ages in different black holes. Eight. |
+| [Clockbeside.lean](Clockbeside.lean) | A body with a clock beside it. Thirty. |
+| [Clockapart.lean](Clockapart.lean) | With a good clock inside no fine question shows the sum. Three. |
 | [Mixedholes.lean](Mixedholes.lean) | A state with quick waves on its edges is the sum of the waves of its stories. Twelve. |
-| [Mixedanswers.lean](Mixedanswers.lean) | Every question about the content is answered as in a mixture, and the state fixes the stories. Fifteen. |
+| [Mixedanswers.lean](Mixedanswers.lean) | Coarse questions about the content are answered as in a mixture. Fifteen. |
 | [Mixedinside.lean](Mixedinside.lean) | This for every content inside of a black hole. Four. |
-| [Mixeddust.lean](Mixeddust.lean) | This for a body in black holes that are full of matter, with the proper time of each. Five. |
+| [Mixeddust.lean](Mixeddust.lean) | This for a body in spaces that are filled with matter, with the proper time of each. Five. |
 | [Heavyroad.lean](Heavyroad.lean) | The same for matter that changes the black hole, if the phase of the sizes is known. Eighteen. |
 | [Heavystates.lean](Heavystates.lean) | States without time that carry such a story. Fourteen. |
-| [Dustroad.lean](Dustroad.lean) | The exact path of a black hole that is filled with matter at rest. Sixty-seven. |
-| [Heavyinside.lean](Heavyinside.lean) | In a black hole that is full of matter a body shows the proper time of relativity. Eleven. |
+| [Dustroad.lean](Dustroad.lean) | The exact path of the sizes of space with matter at rest. Sixty-seven. |
+| [Heavyinside.lean](Heavyinside.lean) | In a space that is filled with matter a body shows the proper time of relativity. Eleven. |
 | [Neverexact.lean](Neverexact.lean) | No clock whose energy has a lowest value is exact. Eight. |
-| [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py), [body.py](body.py), [heavy.py](heavy.py), [mixed.py](mixed.py) | Examples with fractions, the model with random energies, the hole as a clock, the inside, bodies inside: at rest, moving, and in any state, a black hole that is full of matter, and a state that contains two black holes. |
+| [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py), [body.py](body.py), [heavy.py](heavy.py), [mixed.py](mixed.py), [asked.py](asked.py), [record.py](record.py) | Examples with fractions, the model with random energies, the hole as a clock, the inside, bodies inside: at rest, moving, and in any state, a space that is filled with matter, a state that contains two black holes, any state asked for the sizes of space, and a clock as the record of the black hole. |

@@ -1,13 +1,13 @@
 import Mixedanswers
 import Heavyinside
 
-/- **A state without time is a mixture of black holes full of matter, and in each of them a body shows the proper time of relativity.**
+/- **A state without time whose edges are a sum of quick waves is a mixture of insides that are filled with matter at rest, and in each of them a body shows the proper time of relativity.**
 
 The inside of a black hole is filled evenly with matter at rest, as in `Heavyinside`. The matter changes the path of the black hole. In it there is a body at rest with the inner energy `H`, for example an atom or a clock. By itself it follows the law `U`.
 
 **The states.** Choose finitely many different numbers `q i > 0`, and for each of them any smooth family `ξ i n` of states of the body, one for each mass `n` of the black hole. Each pair gives a quick wave. The state without time is the sum of these waves on two edges of the rectangle of sizes.
 
-**What is proved** (`mixed_clocks`). Ask any question `A` about the body, together with any ranges of the two sizes of space. The answer is the sum over the waves `i`. In each of them the body is in the state `U τ (ξ i n)`. Here `τ` is the proper time of relativity since the horizon, in the black hole that belongs to the wave `i` and goes through these sizes, and `n` is its mass. The error is at most `C ‖A‖ / κ`. Such states exist for every `κ` (`there_are`).
+**What is proved** (`mixed_clocks`). Ask any question `A` about the body, together with any ranges of the two sizes of space. The answer is the sum over the waves `i`. In each of them the body is in the state `U τ (ξ i n)`. Here `τ` is the proper time of relativity since the sphere had its largest size, in the space that belongs to the wave `i` and goes through these sizes, and `n` is its mass. The error is at most `C ‖A‖ / κ`. Such states exist for every `κ` (`there_are`).
 
 So for these states the time of relativity comes out of the state and of the equation without time. It is not put into the question. At the same sizes of space the age of the body is another one in each of the waves, so the whole state has no single time.
 
@@ -58,7 +58,7 @@ theorem there_are (hH : adjoint H = H) (Ut : ∀ t, HasDerivAt U (-(Complex.I �
   choose σsc χs χc χsc o _ _ using fun i => ride (T := T) (c₁ := c₁) μ0 (q0 i) c0 Tr small Ut (ξc i) (d i) (d₁ i)
   exact Mixedanswers.there_are T0 c01 (dust_filling hH μ0 c0 Tr small c₁) o κ
 
-/-- **A state without time is a mixture of black holes full of matter, and in each of them a body shows the proper time of relativity.** The edges of the state are a sum of quick waves, with the numbers `q i` and the amplitudes `ξ i`. Ask any question `A` about the body, together with any ranges of the two sizes of space. The answer is the sum of the answers in the single waves. In the wave `i` the body is in the state `U τ (ξ i n)`, where `τ` is the proper time of relativity since the horizon at these sizes and `n` is the mass of the black hole. The factor `thick ^ 2` is the density of the paths. The error is at most `C ‖A‖ / κ`. -/
+/-- **A state without time whose edges are a sum of quick waves is a mixture of insides filled with matter, and in each of them a body shows the proper time of relativity.** The edges of the state are a sum of quick waves, with the numbers `q i` and the amplitudes `ξ i`. Ask any question `A` about the body, together with any ranges of the two sizes of space. The answer is the sum of the answers in the single waves. In the wave `i` the body is in the state `U τ (ξ i n)`, where `τ` is the proper time of relativity since the sphere had its largest size, at these sizes, and `n` is the mass. The factor `thick ^ 2` is the density of the paths. The error is at most `C ‖A‖ / κ`. -/
 theorem mixed_clocks (hH : adjoint H = H) (Ut : ∀ t, HasDerivAt U (-(Complex.I • (H ∘L U t))) t) (μ0 : 0 ≤ μ) (q0 : ∀ i, 0 < q i) (diff : Function.Injective q) (c0 : 0 < c₀) (c01 : c₀ ≤ c₁) (T0 : 0 < T) (Tr : T < r) (small : μ ^ 2 * r < c₀)
     (ξc : ∀ i, Continuous (ξ₂ i)) (d : ∀ i n, HasDerivAt (ξ i) (ξ₁ i n) n) (d₁ : ∀ i n, HasDerivAt (ξ₁ i) (ξ₂ i n) n) :
     ∃ C κ₀ : ℝ, 0 ≤ C ∧ 1 ≤ κ₀ ∧ ∀ κ, κ₀ ≤ κ → ∀ Ψ G : ℝ → ℝ → W, Timeless κ (total κ (dust μ r) (rest r H)) T c₀ c₁ Ψ G →
