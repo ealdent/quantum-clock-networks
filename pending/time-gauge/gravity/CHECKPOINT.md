@@ -204,9 +204,11 @@ A [binary record of the original field](GowdyVolumeUVField.md) recovers log area
 
 [The field history](GowdyVolumeUVCommutant.md) at any set of slices accumulating at a reference has bounded commutant precisely the functions of signed momentum. A bounded observable in the instantaneous position algebra at all those slices must be scalar. The proof uses all strengths in the balanced sector.
 
+[The forward prediction theorem](GowdyVolumeUVForecast.md) uses one field gate per harmonic and two binary interference settings. Agreement for all preparations on short future windows fixes the continuous calibration and dynamics up to endpoint phases depending on signed momentum.
+
 ## Where to resume
 
-Reduce the required tests to the single calibrated detector at each site. Determine which propagation laws this information fixes. Compare disturbance of direct and collective measurements, then include all neutral charge sectors and the homogeneous mode.
+Test whether a single additional volume probability fixes precisely the remaining physically observable phase freedom. Extend to global neutrality and the homogeneous mode. Compare direct and collective disturbance.
 
 ## Other results saved at `c963265a`
 
@@ -216,4 +218,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,903 registered Lean modules and 11,073 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,922 registered Lean modules and 11,143 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.
