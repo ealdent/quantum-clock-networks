@@ -13,7 +13,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "explainer/src/calculations.json"
-GAUGE = Path("pending/time-gauge")
+GAUGE = Path("studies/time-gauge")
 AREAL = Path("papers/areal-time/checks")
 STUDY = Path("studies/emergence-research/verification")
 
@@ -32,7 +32,7 @@ def digest(path):
 
 def comparable(path, output):
     # Ignore runtime annotations, retaining all physical delays and measurements.
-    if path.startswith("pending/time-gauge/cosmos/"):
+    if path.startswith(f"{GAUGE}/cosmos/"):
         output = re.sub(r"^   \[\d+ s\]\n", "", output, flags=re.M)
         output = re.sub(r" +\(\d+ s\)$", "", output)
     return output

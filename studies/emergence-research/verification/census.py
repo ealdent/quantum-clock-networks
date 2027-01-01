@@ -16,7 +16,7 @@ ROOT = HERE.parents[2]
 GAUGE = "0c71d66906becf76f88ad89c69a85f1a6df14b62"
 EMERGENCE = "studies/emergence-research/lean.tsv"
 AREAL = "papers/areal-time/checks/lean.tsv"
-GAUGE_DIR = "pending/time-gauge/"
+GAUGE_DIR = "studies/time-gauge/"
 TABLES = [
     "studies/lean-audit.tsv",
     "studies/frontiers/lean.tsv",

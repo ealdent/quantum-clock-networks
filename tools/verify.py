@@ -101,9 +101,12 @@ def reported_axioms(output):
         yield name, ",".join(sorted(deps.split(", ")))
 
 
-def compare_reports(fresh, compiled):
-    logs = [*ROOT.glob("papers/*/formal/*.txt"), *ROOT.glob("studies/*/lean.txt"),
-            *ROOT.glob("studies/*/verification.txt"), *ROOT.glob("studies/*/audit.log")]
+def compare_reports(fresh, compiled, sources):
+    # Studies with their own verifier (such as time-gauge) have separate logs.
+    study_dirs = {p.parent for p in sources if p.parent.parent == ROOT / "studies"}
+    logs = list(ROOT.glob("papers/*/formal/*.txt"))
+    logs.extend(d / name for d in sorted(study_dirs)
+                for name in ("lean.txt", "verification.txt", "audit.log") if (d / name).is_file())
     # The dimension archive also reports the definition finiteMass.
     # Check it from the fresh #print output without counting it as a theorem.
     definitions = dict(reported_axioms("\n".join(compiled)))
@@ -179,7 +182,7 @@ def audit(tmp, jobs, lean_file=None):
     rows = run([*cmd, "--trust=0", "Audit.lean"], tmp,
                dict(os.environ, LEAN_PATH=str(tmp) + os.pathsep + search))
     result, fresh = inventory(rows, modules)
-    compare_reports(fresh, compiled)
+    compare_reports(fresh, compiled, sources)
     if lean_file is not None:
         # The audited objects are normally removed when this function returns.
         # Run the caller's separate examples while those exact imports still exist.

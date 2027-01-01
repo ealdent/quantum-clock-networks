@@ -58,6 +58,8 @@ The last three commands compare generated inventories with the saved reports by 
 | Gravity dependency closure | `4642c45e8534ef6c0f799bedee2c5fdfa71a30d9` |
 | Later gravity comparison, documentation only | `693bfd51c1a619846ad63d6de4800afab5653a40` |
 
+The gravity and time-gauge replays and their location tables use `pending/time-gauge/` from the revisions above. The census and [current verifier](../time-gauge/verify.py) read `studies/time-gauge/` in this checkout.
+
 The later comparison includes the spectrum and finite-probe results described in [the metric note](METRIC.md). They are excluded from the pinned replay and are not attributed to this extension.
 
 ## Numerical checks
@@ -111,7 +113,7 @@ The program verifies the log-noise integrals by independent quadrature, varies t
 
 The standalone scan excludes paths containing a hidden directory. To include all 1,353 copies when the checkout itself is under a hidden directory, we ran the survey from the repository root with `census.ROOT = Path(".")`. The inventory totals agreed with the default run.
 
-**Time-gauge uses a different unit.** Its [current manifest](../../pending/time-gauge/verify.py) requests 52,844 `#print axioms` reports in 10,888 Lean files. Of these, 100 files with 927 requests are byte-identical to files under [processed/time-gauge](../../processed/time-gauge/), leaving 10,788 additional files with 51,917 requests. A request can inspect a helper or a definition. Adding requests to inventory locations or counting either as independent mathematical results would misstate the evidence.
+**Time-gauge uses a different unit.** Its [current manifest](../time-gauge/verify.py) requests 52,844 `#print axioms` reports in 10,888 Lean files. Of these, 100 files with 927 requests are byte-identical to files under [processed/time-gauge](../../processed/time-gauge/), leaving 10,788 additional files with 51,917 requests. A request can inspect a helper or a definition. Adding requests to inventory locations or counting either as independent mathematical results would misstate the evidence.
 
 ## Scientific review
 

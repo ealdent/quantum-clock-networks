@@ -13,9 +13,10 @@ from verify import reference
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "explainer"
 CENSUS = runpy.run_path(str(ROOT / "studies/emergence-research/verification/census.py"))
+GAUGE_DIR = CENSUS["GAUGE_DIR"]
 AREAS = {
-    "pending/time-gauge/gravity/": "Gravitational constraints",
-    "pending/time-gauge/": "Clock choice and spacetime",
+    GAUGE_DIR + "gravity/": "Gravitational constraints",
+    GAUGE_DIR: "Clock choice and spacetime",
     "studies/emergence-research/": "Emergence and inference",
     "papers/areal-time/": "Areal time",
     "studies/clock-flow/": "Clock flow",
@@ -89,7 +90,7 @@ def entries(data):
     else:
         tracked = [line.split("  ", 1)[1] for line in (ROOT / "SHA256SUMS").read_text().splitlines()]
     paths = [p for p in tracked
-             if p.startswith(("studies/", "papers/", "pending/time-gauge/", "processed/", "standalone/"))
+             if p.startswith(("studies/", "papers/", "processed/", "standalone/"))
              and p.endswith((".md", ".lean", ".lean.in", ".py", "explorer_test.js"))]
     for name in sorted(paths):
         path = ROOT / name
@@ -109,7 +110,7 @@ def entries(data):
             if name in names:
                 ids = list(names.pop(name).values())
                 status = f"{len(ids)} indexed source locations"
-            elif name.startswith("pending/time-gauge/"):
+            elif name.startswith(GAUGE_DIR):
                 ids = re.findall(r"^#print axioms (\S+)", text, re.M)
                 status = f"{len(ids)} axiom report requests"
                 # These names are printed in local namespaces, unlike the inventories.
@@ -129,7 +130,7 @@ def entries(data):
             yield ["Lean", family, path.name, status, url, " ".join(ids)]
         elif name in outputs:
             output = outputs.pop(name)
-            title = (path.parent.name + " / " if name.startswith("pending/time-gauge/") else "") + path.name
+            title = (path.parent.name + " / " if name.startswith(GAUGE_DIR) else "") + path.name
             yield ["Recorded calculation", family, title, summary(output), url, output]
         elif name in paper_checks:
             output = reference(path)

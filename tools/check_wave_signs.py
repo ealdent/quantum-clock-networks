@@ -6,7 +6,7 @@ These are independent transcriptions of the equations, not a Lean replay.
 A negative entry on a named vector disproves positivity for that rule.
 Positive tests on finitely many vectors do not establish positivity.
 
-Sources: pending/time-gauge/polarized/Entries.lean (pass), check.py (rule),
+Sources: studies/time-gauge/polarized/Entries.lean (pass), check.py (rule),
 gr-qc/9705013 (15), Phys. Rev. Lett. 80, 14 (16), Nucl. Phys. B 527, 657 (5.27).
 """
 

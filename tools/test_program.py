@@ -1,6 +1,7 @@
 """Exercise the program index from a local checkout, offline in Chromium."""
 import argparse
 from pathlib import Path
+import re
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -38,18 +39,24 @@ def check(browser, width, screenshots):
         target = link.get_attribute("href").split("/")[1]
         expect(page.locator(f"#review [id='{target}']")).to_have_count(1)
     page.locator('nav a[href="#program"]').click()
-    page.locator('#program a[href*="pending%2Ftime-gauge"]').click()
+    page.locator('#program a[href*="studies%2Ftime-gauge"]').click()
     expect(page.locator("#count")).to_contain_text("85 matches")
+    expect(page.locator('#results a[href^="../studies/time-gauge/"]')).to_have_count(25)
     layout("time-gauge")
+    # Follow a saved search from before the move.
+    page.goto(page.url.replace("studies%2Ftime-gauge", "pending%2Ftime-gauge"))
+    expect(page).to_have_url(re.compile(r"[?&]query=studies%2Ftime-gauge(?:&|$)"))
+    expect(page.locator("#query")).to_have_value("studies/time-gauge")
+    expect(page.locator("#count")).to_contain_text("85 matches")
     page.locator('nav a[href="#inventory"]').click()
     expect(page.locator("#query")).to_be_visible()
     page.locator("#type").select_option("Lean")
-    for query, file in (("normal_no_limit", "SplitThreeWitness.lean"),
-                        ("Nearby.nonneg", "Nearby.lean"),
-                        ("scale_volume_gradient", "LatticeReducedScale.lean"),
-                        ("Lattice.sandwich", "FiniteLimit.lean")):
+    for query, source in (("normal_no_limit", "time-gauge/gravity/SplitThreeWitness.lean"),
+                          ("Nearby.nonneg", "time-gauge/polarized/Nearby.lean"),
+                          ("scale_volume_gradient", "time-gauge/gravity/LatticeReducedScale.lean"),
+                          ("Lattice.sandwich", "emergence-research/ModularTime/FiniteLimit.lean")):
         page.locator("#query").fill(query)
-        expect(page.locator("#results a", has_text=file).first).to_be_visible()
+        expect(page.locator(f'#results a[href="../studies/{source}"]')).to_be_visible()
     page.locator("#area").select_option("Emergence and inference")
     page.reload()
     expect(page.locator("#query")).to_have_value("Lattice.sandwich")

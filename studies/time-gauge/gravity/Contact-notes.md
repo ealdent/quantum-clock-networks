@@ -56,21 +56,17 @@ the intertwining and locality proofs.
 
 ## Reproduction
 
-The only project module imported directly is `PeriodicSpace`. The additional
-cached library import is `Mathlib.LinearAlgebra.Eigenspace.Minpoly`. The
-[manifest](manifest.json) gives the module path, hashes and audit counts.
-From the assigned scratch directory run
+The only project module imported directly is [PeriodicSpace](PeriodicSpace.lean).
+The additional library import is `Mathlib.LinearAlgebra.Eigenspace.Minpoly`.
+From the repository root, check the [manifest](../verify.py) for the imports
+and the 30 axiom requests in [Contact.lean](Contact.lean).
 
 ```sh
-source ../env.sh
-lean --trust=0 -DwarningAsError=true -o Contact.olean Contact.lean
-export LEAN_PATH="$PWD:$LEAN_PATH"
-lean --trust=0 -DwarningAsError=true --stdin < Contact-examples.lean.txt
-lean --trust=0 -DwarningAsError=true --stdin < ../gravity/DistinctPoints.lean
+python3 studies/time-gauge/verify.py --only manifest
 ```
 
-The seven [examples](Contact-examples.lean.txt) include finite tensor
-components, infinite and empty component sets, variable derivative order,
-and a derivative composed with multiplication and another derivative.
-The last command checks the existing downstream consumer using its cached
-dependencies. It writes no object into the consumer's directory.
+The manifest check reads the sources without compiling them. For a full
+Lean build including [DistinctPoints](DistinctPoints.lean), which imports
+`Contact`, follow the [setup instructions](../README.md#verification) and
+run `python3 studies/time-gauge/verify.py` from the repository root.
+The seven examples from the original scratch directory are outside this checkout.

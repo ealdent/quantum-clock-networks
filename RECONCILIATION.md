@@ -20,8 +20,8 @@ These are the local tips before integration. The last two rows are remote-only. 
 | t3/catalog-lean-open-proofs · 3476a4c2 | Identical to Paper IV at fb7a7663, tree 8675362e. No duplicate merge. |
 | paper/signal-information · e57dd167 | Identical to Paper V at b658ca5f, tree 8a387625. Later corrections on main supersede this draft. |
 | t3/review-emergence-research-advance · 874a9cc0, emergence-research-advance · 0bd16429, emergence-research · 74b0fa79 | Successive ancestors. Fast-forward to the last to retain the reviews, three areal-time drafts, studies and proof archives. |
-| t3/quantum-clock-time-emergence · 46e8b4a4 | Merged at 2e0e2225. Keep the later clock study at its existing import paths. |
-| research/quantum-gravity · 96306bd0 | Merged at 41a9dab2. Retain the gravity subtree and unite both manifests. Common source files, requested counts and imports agree. Keep the later shared clock notes and log. [Gravity checkpoint](pending/time-gauge/gravity/CHECKPOINT.md) records its separate evidence. |
+| t3/quantum-clock-time-emergence · 46e8b4a4 | Merged at 2e0e2225. The [extended study](studies/time-gauge/README.md) subsequently moved into `studies/time-gauge/` with its Lean module names unchanged. |
+| research/quantum-gravity · 96306bd0 | Merged at 41a9dab2. Retain the gravity subtree and unite both manifests. Common source files, requested counts and imports agree. Keep the later shared clock notes and log. [Gravity checkpoint](studies/time-gauge/gravity/CHECKPOINT.md) records its separate evidence. |
 | codex/clock-flow · 496c6793 | Merged at 7e286931. All 1,247 study files and its verifier were retained. Reconcile the two uses of number 26 in the guides. |
 | origin/paper-ii-ring-readout · 798f4baf | Same tree 03187c73 as [PR 3](https://github.com/ealdent/quantum-clock-networks/pull/3) at feb2ebdf. |
 | origin/review/independent-verification · 8835d396 | [Historical AI review and test harness](https://github.com/ealdent/quantum-clock-networks/tree/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review) of c8f572b0, before the directory move. Kept at its original revision so the relative paths and verdict stay tied to the reviewed draft. |
@@ -31,7 +31,7 @@ These are the local tips before integration. The last two rows are remote-only. 
 A working draft, a GitHub release and a peer-reviewed publication are different states. The [paper list](PROGRAM.md#manuscripts) distinguishes them. The original source material and earlier reports may use the branch names, problem numbering and novelty assessments current at the time.
 
 - Run `python3 studies/emergence-research/verification/census.py` for locations and overlap in the nine tables. It checks the separate time-gauge manifest too. This is a source check. Read the [audit limits](studies/emergence-research/VERIFICATION.md), [areal-time proof guide](papers/areal-time/README.md#checking-the-draft) and [clock-flow verifier](studies/clock-flow/README.md#verification) before interpreting the counts.
-- Run `python3 pending/time-gauge/verify.py --only manifest` for source files, imports, axiom requests and script coverage. Use `--only checks` to include the calculations, or omit that flag for the full Lean run. The combined manifest incorporates all 85 scripts, including the formerly separate radial sign check. The [saved log](pending/time-gauge/verification.txt) covers only the non-gravity branch's original 1,070 modules. Its 346 shared modules appear once in the union.
+- Run `python3 studies/time-gauge/verify.py --only manifest` for source files, imports, axiom requests and script coverage. Use `--only checks` to include the calculations, or omit that flag for the full Lean run. The combined manifest incorporates all 85 scripts, including the formerly separate radial sign check. The [saved log](studies/time-gauge/verification.txt) covers only the non-gravity branch's original 1,070 modules. Its 346 shared modules appear once in the union.
 - The clock-flow calculations use `python3 -B tools/verify_clock_flow.py --only checks`. See [emergence verification](studies/emergence-research/VERIFICATION.md#numerical-checks) and [areal-time checks](papers/areal-time/README.md#checking-the-draft) for the separate synthetic tests.
 - The [offline build](explainer/README.md#rebuild-and-check) checks distribution integrity, source mappings and the generated reader. The root manifest covers the tracked files except itself. It includes the later studies and [graph comparison](studies/frontiers/HOLEVO_PRIOR_ART.md).
 
@@ -53,13 +53,13 @@ The paper directories contain separate standalone checks and historical kernel r
 
 ### Targeted Lean compilation
 
-A fresh temporary build used the imports in [the combined manifest](pending/time-gauge/verify.py) for eight targets and all of their local dependencies. All **824 modules** compiled under Lean 4.24.0 with `--trust=0 -DwarningAsError=true`. All **4,315 requested axiom reports** passed the verifier's counts, distinctness checks and allowlist of `propext`, `Classical.choice` and `Quot.sound`. The nine external dependencies matched Paper I's pinned revisions. Their compiled libraries were reused. This check covers the statements and their Lean dependencies, including both highlighted gravity examples. The comparison with published conventions is a separate written argument.
+A fresh temporary build used the imports in [the combined manifest](studies/time-gauge/verify.py) for eight targets and all of their local dependencies. All **824 modules** compiled under Lean 4.24.0 with `--trust=0 -DwarningAsError=true`. All **4,315 requested axiom reports** passed the verifier's counts, distinctness checks and allowlist of `propext`, `Classical.choice` and `Quot.sound`. The nine external dependencies matched Paper I's pinned revisions. Their compiled libraries were reused. This check covers the statements and their Lean dependencies, including both highlighted gravity examples. The comparison with published conventions is a separate written argument.
 
-| Target files under `pending/time-gauge/` | Scope |
+| Target files under `studies/time-gauge/` | Scope |
 | --- | --- |
-| [Monodromy](pending/time-gauge/gauge/Monodromy.lean) and [Emerge](pending/time-gauge/order/Emerge.lean) | Clock frames and order |
-| [Orders](pending/time-gauge/late/Orders.lean) and [ElectricFields](pending/time-gauge/gravity/ElectricFields.lean) | Asymptotic coefficients and field identities |
-| [Nearby](pending/time-gauge/polarized/Nearby.lean) and [Glide](pending/time-gauge/polarized/Glide.lean) | Word positivity and the Hilbert space construction |
-| [SplitGravity](pending/time-gauge/gravity/SplitGravity.lean) and [SplitThreeWitness](pending/time-gauge/gravity/SplitThreeWitness.lean) | Constraint pair limits and divergent iteration |
+| [Monodromy](studies/time-gauge/gauge/Monodromy.lean) and [Emerge](studies/time-gauge/order/Emerge.lean) | Clock frames and order |
+| [Orders](studies/time-gauge/late/Orders.lean) and [ElectricFields](studies/time-gauge/gravity/ElectricFields.lean) | Asymptotic coefficients and field identities |
+| [Nearby](studies/time-gauge/polarized/Nearby.lean) and [Glide](studies/time-gauge/polarized/Glide.lean) | Word positivity and the Hilbert space construction |
+| [SplitGravity](studies/time-gauge/gravity/SplitGravity.lean) and [SplitThreeWitness](studies/time-gauge/gravity/SplitThreeWitness.lean) | Constraint pair limits and divergent iteration |
 
 The integration preserved every file from the three areal-time drafts, clock flow and the gravity subtree byte for byte. The clock and emergence study changes are limited to documentation, the census, the combined verifier and clarification of a calculation's source convention. All original Lean sources are unchanged.

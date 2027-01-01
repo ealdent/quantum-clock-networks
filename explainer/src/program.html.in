@@ -135,7 +135,11 @@ function show(){
   if(index){
     const params=new URLSearchParams(query);
     for(const el of controls)el.value=params.get(el.id)||"";
-    search();
+    // Bookmarks saved before the extended study moved into studies/.
+    const q=$("query");
+    const current=q.value.replace(/^pending\/time-gauge(?=\/|$)/,"studies/time-gauge");
+    if(current!==q.value){q.value=current;update();}
+    else search();
   }else{
     const contents=$("contents");
     contents.querySelectorAll("a").forEach(a=>a.remove());
