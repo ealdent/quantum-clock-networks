@@ -211,6 +211,25 @@ def grid_laws():
         with mp.workdps(25):
             remainder = sum(excess(float(x)) for x in wrapped)/m
         assert abs(float(remainder)-np.mean(wrapped**2)+sigma**2) < 3e-13
+        # Eq. (7.5). Mix translated grids, add full turns, vary the
+        # two quadratures and put part of Y across the P direction.
+        phase = np.stack((angles, angles+.34, angles+2.1))
+        phase[1, ::2] += 2*pi
+        phase[2, 1::2] -= 2*pi
+        wrapped = (phase+pi) % (2*pi)-pi
+        weights = np.array([.3, .2, .5])[:, None]/m
+        mean = lambda x: float(np.sum(weights*x))
+        for k in range(1, m):
+            assert abs(np.sum(weights*np.exp(1j*k*phase))) < 5e-14
+        X = 1.5*sigma
+        Y = 4*phase**2/X + .4*np.cos(phase)**2
+        E = X+mean(Y)
+        discrepancy = mean(1+np.cos(m*(phase+pi)))
+        penalty = .5*(m**(-2)-(m+1)**(-2))*discrepancy
+        total = ((X-E/2)**2/4 + mean(X*Y/4-phase**2)
+                 + mean(phase**2-wrapped**2) + penalty)
+        margin = E**2/16-sigma**2-total
+        assert margin > 0 and abs(margin-mean(wrapped**2)+sigma**2+penalty) < 1e-12
         print(f"grid m={m}, threshold {4*sigma:.8f}, "
               f"rotated remainder {float(remainder):.9g}")
 

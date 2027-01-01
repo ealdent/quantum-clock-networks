@@ -884,42 +884,58 @@ minimization \cite[Fig.~8]{Count}. We give a proof for arbitrary
 probability laws with an explicit remainder.
 
 \begin{proof}
-Let $\theta\in[-\pi,\pi]$ be the wrapped angle.
-For $c=\cos\theta$ we have
-\begin{equation}\label{eq:kernel}
- \theta^2=2\int_0^\infty t\sinh t
-      \left(\frac1{\cosh t+c}-\frac1{\cosh t+1}\right)dt .
-\end{equation}
-Integrate by parts to get twice the integral of
-$\log[(\cosh t+1)/(\cosh t+c)]$. For $0<\theta<\pi$ the
-derivative is $2\sin\theta\int_0^\infty(\cosh t+c)^{-1}dt
-=2\theta$ by $y=\tanh(t/2)$. The boundary terms vanish
-and the endpoint follows by monotone convergence.
-
-Let $T_m$ be the Chebyshev polynomial and
-$F_m(c)=1+(-1)^m T_m(c)\ge0$ on $[-1,1]$. For $a=\cosh t>1$
-the polynomial
+Write $\theta\in[-\pi,\pi]$ for the wrapped value of $\vartheta$.
+For $0<r<1$ put
 \[
-       \frac{1-F_m(c)/F_m(-a)}{a+c}
+ D_r=1+2r\cos\theta+r^2,\qquad
+ K_r=\frac{2(1-r^2)}r\left(\frac1{D_r}-\frac1{(1+r)^2}\right).
 \]
-has degree at most $m-1$ and agrees with $(a+c)^{-1}$ at the
-centered grid of the lemma. Its expectation agrees with the
-uniform grid average by the moment conditions, since polynomials
-in $c$ of degree below $m$ are linear combinations of the first
-$m$ cosines including the constant. As $F_m(-a)=1+\cosh(mt)$,
-subtraction in \eqref{eq:kernel} gives the identity
-\begin{equation}\label{eq:excessgrid}
- \mathbb E\theta^2-\sigma_m^2
-  =\mathbb E\left[F_m(c)
-     \int_0^\infty\frac{2t\sinh t\,dt}
-                      {(\cosh t+c)(1+\cosh(mt))}\right].
+Then
+\begin{equation}\label{eq:kernel}
+ \theta^2=\int_0^1(-\log r)K_r\,dr .
 \end{equation}
-Here $\sigma_m^2$ is the sum of the centered squared angles divided
-by $m$. All kernel differences before subtraction are nonnegative
-and integrable in expectation by \eqref{eq:kernel}. The remainder
-is nonnegative, and $\vartheta^2\ge\theta^2$. Equality forces
-no wrapping and support on the stated roots. The vanishing
-moments then force equal weights.
+Indeed the integral of $K_s$ from $0$ to $r$ is
+$2\log[(1+r)^2/D_r]$. Divide this primitive by $r$ and
+integrate to $B<1$. The result is even, zero at zero, and has
+derivative in $\theta$ on $[0,\pi]$ given by
+\[
+  \int_0^B \frac{4\sin\theta}{D_r}\,dr
+       =4\arctan\frac{B\sin\theta}{1+B\cos\theta}.
+\]
+This is bounded by $2\pi$ and tends to $2\theta$ for
+$0\le\theta<\pi$. Integrate back in angle and let $B$ increase
+to one. Interchanging the two radial integrals of nonnegative
+functions gives \eqref{eq:kernel}, including at the endpoints.
+
+For $z=r e^{-i(\theta+\pi)}$, replace $1/D_r$ in $K_r$ by
+\[
+             \frac{|1+z+\cdots+z^{m-1}|^2}{(1+r^m)^2}.
+\]
+This replacement is exact at the centered grid, where $z^m=-r^m$.
+The modified kernel is a cosine polynomial of degree at most
+$m-1$, so its expectation agrees with the uniform grid average.
+The mean square on that grid is $\sigma_m^2$. Since
+$D_r=|1-z|^2$, the loss in the numerator is
+$(1+r^m)^2-|1-z^m|^2=2r^m F_m(\theta)$ with
+$F_m(\theta)=1+\cos(m(\theta+\pi))$. Hence
+\begin{align}
+ \mathbb E\theta^2-\sigma_m^2
+  &=\mathbb E\left[F_m(\theta)\int_0^1
+        \frac{4(-\log r)r^{m-1}(1-r^2)}
+             {(1+r^m)^2D_r}\,dr\right]\nonumber\\
+  &\ge d_m\,\mathbb E F_m(\theta),\qquad
+       d_m=\tfrac12\left(m^{-2}-(m+1)^{-2}\right).
+       \label{eq:excessgrid}
+\end{align}
+For the inequality use $D_r\le(1+r)^2$ and $1+r^m\le2$.
+All expectations can first be compared at a fixed $r$, and
+both original kernels have finite integrals by \eqref{eq:kernel}.
+Only the cosine equations were needed. Equality in
+\eqref{eq:sigma} requires $\vartheta^2=\theta^2$ and
+$F_m(\theta)=0$ almost surely. On this support the sum
+$\sum_{k=0}^{m-1}e^{-ik(\vartheta-\vartheta_l)}$ equals $m$
+at $\vartheta_l$ and zero elsewhere. Its expectation is one
+by the complex moment conditions, proving uniqueness.
 \end{proof}
 
 Apply the lemma to the conditional laws in \eqref{eq:zeros}.
@@ -929,12 +945,30 @@ Section~\ref{sec:attain} and set $A=2\sigma_m$. This gives cost
 $4\sigma_m+o(1)$, and the angular states at the marks are the
 columns of a Fourier matrix up to phases. A projective
 measurement distinguishes them with vanishing error. This proves
-Theorem~\ref{th:grid}. The same argument at equality shows
-$X=2\sigma_m$ almost surely in every limiting law that attains the
-threshold. Equations~\eqref{eq:angle} and \eqref{eq:excessgrid}
-then force $Z^2=XY$ and the centered grid of phases conditionally.
-These are restrictions on the preparation, even allowing arbitrary
-initial correlations among the harmonics.
+Theorem~\ref{th:grid}.
+
+\paragraph{What is forced near the threshold.}
+In a limiting law giving perfect discrimination, put
+$\langle\cdot\rangle_X=\mathbb E(\cdot\mid X)$. The same
+argument gives the conditional estimate
+\begin{align}
+ \frac{(X-E/2)^2}{4}
+  +\left\langle\frac{XY-Z^2}{4}\right\rangle_X
+  +\langle\vartheta^2-\theta^2\rangle_X
+  +d_m\langle F_m(\theta)\rangle_X
+   \le \frac{E^2}{16}-\sigma_m^2.
+   \label{eq:losses}
+\end{align}
+Indeed the first two terms sum to
+$E^2/16-\langle\vartheta^2\rangle_X$.
+The four terms control imbalance between the quadratures,
+failure of collinearity, extra revolutions and displacement
+from the grid. At the minimum $E=4\sigma_m$ almost surely.
+This forces $X=2\sigma_m$, $Z^2=XY$ and the centered uniform
+phase law conditionally. At mean cost at most $4\sigma_m+\eta$,
+one has $E\le4\sigma_m+s$ outside a set of probability at most
+$\eta/s$ for any $s>0$. Thus the conditional bound also has
+content under a mean budget, without assuming $E$ square integrable.
 
 \input{history-grid}
 \input{history-phase}
