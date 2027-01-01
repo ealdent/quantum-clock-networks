@@ -20,6 +20,8 @@ When the matrix depends only on delay, Corollary 16 gives the leading threshold 
 
 Theorem 23 and Appendix C give the exact large-$C$ excess $S^2/(4C^2)+o(C^{-2})$ after taking the field limit. The integral $S$ measures the change of the optimal positive radius weighted by the curvature of the allocation cost. A switch from vacuum does not enter this coefficient. The [rate check](checks/drift_rate.py) uses finite-width packets with and without a switch and evaluates the error by nonnegative exact differences.
 
+Theorem 24 and Appendix D give the opposite limit. At small $C$ the gain is linear with separate contributions from changing the component weights and the spread of frequencies. The [response check](checks/drift_response.py) compares the derivative formula to the actual risk and the full Hellinger distance of nearby normal laws.
+
 The long draft studies what remains possible for **unknown** preparations and for different physical restrictions. A mean cost ceiling allows the vacuum, so it cannot by itself guarantee the accuracy of a deliberately engineered record. Both manuscripts are local working drafts for human review.
 
 ## Technical companion
@@ -156,7 +158,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response vacuum_readout known_history long_grid clock_curves history_success prescribed_clock continuous_clock squared_error window_action drift_rate
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response vacuum_readout known_history long_grid clock_curves history_success prescribed_clock continuous_clock squared_error window_action drift_rate drift_response
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

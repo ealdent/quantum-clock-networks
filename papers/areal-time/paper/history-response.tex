@@ -1,0 +1,254 @@
+\section{First variation at a single history}\label{app:firstchange}
+
+We prove Theorem~\ref{th:firstchange}. The main issue is that
+small Hellinger distance does not by itself control a change of
+second moments. We will take the variation through the measured
+error, using the second moment only for a reference law.
+
+\subsection{Equality in the normal-prior bound}
+
+For a frequency law of second moment $r^2$ put
+$\ell=(d^2+4r^2)^{-1}$. Let $U$ be the isometry representing
+a test with bounded answer operator $Y$. For the normal prior
+density $p_d(v)$ define
+\[
+ \phi(v)=\sqrt{p_d(v)}\,U e^{-iv\theta},\qquad E(v)=Y-v .
+\]
+Use the real part of the Hilbert inner product throughout
+the variational calculation. For risk $R$,
+\begin{equation}\label{eq:projgap}
+           \int\|E\phi-2\ell\phi'\|^2\,dv=R-\ell .
+\end{equation}
+This follows by expanding the square as in \eqref{eq:wavebound}.
+
+Equality in \eqref{eq:wavebound} forces the law to be the
+centered normal of variance $r^2$. To see this take bounded tests
+approaching equality. Write $w(v)=U e^{-iv\theta}$, suppressing
+the test index. On every compact interval,
+\[
+    Yw(v)-(1-d^2\ell)v w(v)-2\ell w'(v)\longrightarrow0
+                                      \quad\text{in }L^2(dv).
+\]
+Use self-adjointness between $w(s)$ and $w(v)$, now taking the
+full complex inner product. The inner products of the $w$'s are
+independent of the test and equal the characteristic function
+$\varphi(v-s)=\int e^{-i(v-s)\theta}\,d\zeta$.
+Taking the limit on each compact square gives
+$4\ell\varphi'(z)+(1-d^2\ell)z\varphi(z)=0$ at $z=v-s$,
+first almost everywhere and then everywhere by continuity.
+Thus $\varphi(z)=\exp(-r^2 z^2/2)$, as claimed.
+
+It follows that the unique optimal constant law is
+\begin{equation}\label{eq:constantopt}
+ \nu^0=(1-\rho)\delta_{(0,0)}
+             +\rho\,\delta_{2r_0}\otimes N(0,r_0^2).
+\end{equation}
+Indeed the scalar supporting line of
+Section~\ref{sec:singlewindow} has strictly negative slope
+$-\beta=F'(r_0)$. The only contacts are $r_0$ and, if $r_0=r_*$,
+zero. Equality in the conditional price gives $A=2r$,
+and the mean price fixes the weights. Equality in the integrated
+normal bound requires equality at almost every position for the
+positive component. In particular the preceding argument applies.
+
+\subsection{Reference law and reference tests}
+
+Let $C\downarrow0$ and use finite laws from Appendix~\ref{app:drift}
+with integrated price at most $e+C^3$, action at most $C^2$
+and objective at most $\mathcal V_C(e)+C^3$.
+Their average in time is $\xi=\int_0^1\nu_t\,dt$. Put
+\[
+ f_t=\sqrt{d\nu_t/d\xi}=1+C h_t .
+\]
+By the action bound and joint convexity of squared Hellinger
+distance,
+\begin{equation}\label{eq:smallh}
+ \begin{gathered}
+   \sup_t\|h_t\|_{L^2(\xi)}\le1,\qquad
+   \int_0^1\|\partial_t h_t\|_{L^2(\xi)}^2\,dt\le1,\\
+   \int h_t\,d\xi=-\tfrac C2\int h_t^2\,d\xi,\qquad
+   \int_0^1 h_t\,dt=-\tfrac C2\int_0^1 h_t^2\,dt .
+ \end{gathered}
+\end{equation}
+The final identity is pointwise $\xi$-almost everywhere.
+The first uses $H(\nu_t,\xi)^2\le\int H(\nu_t,\nu_s)^2\,ds$.
+In particular the root amplitudes approach one in mean square
+although the underlying finite support can change with $C$.
+
+At each $t$ and radius use an optimal test for the current law
+$\nu_t$ with prior $p_{d(t)}$. Use the support solution of
+\eqref{eq:personick}, extending the observable by zero to all
+coordinates in the corresponding block of $L^2(\xi)$. The
+measurement can be taken measurable in $t$, by the matrix formula
+with a positive regularization in the anticommutator inverse
+followed by a limit. Spectral outcomes are posterior means
+on outcomes of positive probability, by squared-error optimality.
+Clip them to $[-M,M]$ where $M=k\sqrt{\log(1/C)}$ for a sufficiently
+large fixed $k$. The risk increase is $O(C^3)$ uniformly, since
+a posterior mean has a uniformly bounded exponential moment of
+a sufficiently small positive multiple of its square by Jensen
+and the normal prior. This argument also gives uniformly bounded
+sixth moments of the clipped answers.
+
+Use the same test on $\xi$ at each $t$, and write $R_0$ for its
+integrated risk on this reference. The risk difference from using
+$\nu_t$ is $O(C M^2)$ by the root distance and
+$\|Y-v\|\le M+|v|$, integrating against the normal prior.
+The sixth moments on the reference law are bounded as well,
+since the difference costs at most $2CM^6$.
+Thus $R_0\le\mathcal V_0(e)+O(C M^2)$. On the other hand the
+supporting line gives $R_0\ge\mathcal V_0(e)-\beta C^3/4$.
+Uniform price bounds, lower semicontinuity of the objective and
+uniqueness in \eqref{eq:constantopt} now imply $\xi\Rightarrow\nu^0$.
+
+For each $A$ let $r_A^2$ be the conditional second moment of
+$\theta$ under $\xi$ and put $\ell=\ell(t,A)=(d(t)^2+4r_A^2)^{-1}$.
+The reference vector on this block is
+$\phi(v)=\sqrt{p_{d(t)}(v)}\,U e^{-iv\theta}$ in the conditional
+space as above. Integrate also over $dt\,d\xi_A$ when using a
+norm on the entire family. The preceding comparison implies
+\begin{equation}\label{eq:refgap}
+   \|E\phi-2\ell\phi'\|_2^2+
+       \frac{\beta}{4}\int\frac{(A-2r_A)^2}{A}\,d\xi_A
+                                      =O(C M^2).
+\end{equation}
+Use zero at radius zero. Indeed both terms are part of the
+nonnegative excess of $R_0$ plus $\beta/4$ times the reference
+price over $\mathcal V_0(e)+\beta e/4$. The remainder is the
+scalar supporting-line gap of $F$ averaged over $r_A$.
+
+\subsection{Taking the variation with no moment bound on the perturbation}
+
+For a real amplitude $b=b(t,A,\theta)$ write
+$\phi_b=\sqrt{p_{d(t)}(v)}\,U(b e^{-iv\theta})$ in the same
+reference spaces. All norms and inner products below integrate
+over $dt\,d\xi_A\,dv$, with real parts understood. The actual
+risk of the clipped tests on the varying laws is
+\[
+       \|E(\phi+C\phi_h)\|_2^2
+             \ge R_0+2C\langle E^2\phi,\phi_h\rangle .
+\]
+We evaluate the last inner product. Take a continuous cutoff
+$0\le\chi\le1$ compactly supported in the radius and frequency,
+one on $A\le R$, $|\theta|\le K_0$, zero for $A\ge2R$ or
+$|\theta|\ge2K_0$. Fix $R>2r_0+1$.
+At fixed cutoff put $b=\chi h$. Equation~\eqref{eq:refgap}
+first gives
+\[
+ \begin{aligned}
+ \langle E^2\phi,\phi_b\rangle
+  &=2\langle\ell\phi',E\phi_b\rangle+o(1)\\
+  &=2\langle\ell\phi,\phi_b\rangle-
+                    2\langle\ell E\phi,\phi_b'\rangle+o(1)\\
+  &=2\langle\ell\phi,\phi_b\rangle-
+                     4\langle\ell^2\phi',\phi_b'\rangle+o(1)\\
+  &=\iint b\,[2\ell-\ell^2(d(t)^2+4\theta^2)]\,d\xi\,dt+o(1).
+ \end{aligned}
+\]
+The first error is $O(\sqrt C M^2)$ since
+$\|E\phi_b\|_2=O(M)$ by \eqref{eq:smallh}. In the second line
+we integrated in $v$, so $\partial_v E=-1$ and the normal weights
+remove boundary terms. The norm of $\phi_b'$ is $O(1+K_0)$.
+The last equality follows by the isometry and the normal second
+moment. On bounded radii \eqref{eq:refgap} allows $\ell$ to be
+replaced in these coefficients by $l_A(t)=1/(d(t)^2+A^2)$.
+Indeed the change tends to zero in $L^2(dt\,d\xi_A)$ by the
+bounded derivative with respect to $r_A$ and the second term in
+\eqref{eq:refgap}.
+
+Here are details justifying removal of the cutoff on the
+\emph{left} of this calculation. The original functional on $b$
+has coefficient
+\[
+  G(t,A,\theta)=\operatorname{Re}\int
+         \sqrt{p_{d(t)}(v)}\,e^{iv\theta}
+                 [U^* E(v)^2\phi(v)](\theta)\,dv
+\]
+in $L^2(dt\,d\xi)$. For each $C$ the spaces are finite on the
+input side. Omitting the part with $|Y|>H$ costs $O(H^{-1})$
+in coefficient norm by the sixth moment bound on the reference
+test, the normal sixth moment and Cauchy--Schwarz. At fixed $H$
+the remaining coefficient on $A>R$ tends to zero in norm because
+$\xi_A(A>R)\to0$ and the answer is bounded by $H$ there.
+On $A\le R$, the frequency tail $|\theta|>K_0$ of the remaining
+coefficient has norm at most $C_{H,R}/K_0$ with a constant
+independent of the small parameter $C$. Indeed integrate by parts
+once against $e^{iv\theta}$. After differentiating the other
+factors, the integral of their $L^2(dt\,d\xi)$ norms is bounded
+by the normal moments, the answer cutoff and
+\[
+             \int_{A\le R}r_A^2\,d\xi_A
+                        \le R(e+C^3)/4 .
+\]
+Only the derivative of $Ue^{-iv\theta}$ needs this last estimate.
+This proves the tail bound by the triangle inequality in $L^2$.
+Thus replacing $h$ by $\chi h$ in the original functional has
+vanishing cost in the successive limits $C\downarrow0$,
+$K_0\to\infty$, $H\to\infty$. In particular we have not required
+a uniform bound on the second moment of $\theta h_t$.
+
+\subsection{The optimal direction}
+
+At fixed cutoff the coefficient in the last line of the variation
+is now the bounded continuous function
+\[
+       g_t(A,\theta)=\chi(A,\theta)
+            [2l_A(t)-l_A(t)^2(d(t)^2+4\theta^2)] .
+\]
+Subtract its mean in $\xi$ and its mean in time, adding back
+the joint mean. This changes the pairing with $h$ by $O(C)$
+at fixed cutoff by \eqref{eq:smallh}. The resulting function is
+the derivative of
+\[
+ \Psi_t=\mathcal P_0\left(g-\int g\,d\xi\right)(t),
+                      \qquad \Psi_0=\Psi_1=0 ,
+\]
+where the subscripts on the primitive denote endpoints.
+The pairing is at least $-\|\Psi\|_{L^2(dt\,d\xi)}$ by integration
+in $t$ and \eqref{eq:smallh}. At fixed cutoff this norm converges
+to the one for $\nu^0$, by weak convergence and bounded continuity.
+We may now remove the frequency cutoff in this limiting expression
+by the normal fourth moment. On $\nu^0$, the uncut coefficient
+is $L_0$ at the vacuum and
+$L-4L^2(\theta^2-r_0^2)$ on the positive component.
+Writing $J$ for the indicator of the latter component, the limiting
+primitive is
+\[
+    (\mathcal P_0(L-L_0))(J-\rho)
+        -4(\mathcal P_0(L^2))J(\theta^2-r_0^2).
+\]
+The factors $J-\rho$ and $J(\theta^2-r_0^2)$ are orthogonal
+with squared norms $\rho(1-\rho)$ and $2\rho r_0^4$.
+This gives precisely $T_*$ in \eqref{eq:firstcoef}. Since the
+actual clipped risk is at most $\mathcal V_C(e)+O(C^3)$,
+we have proved the lower bound of \eqref{eq:firstchange}.
+
+For attainment take smooth mean-zero functions $a,b$ of $t$
+with derivatives
+\[
+     a'=\mathcal P_0(L-L_0)/T_*,\qquad
+     b'=-4\mathcal P_0(L^2)/T_* .
+\]
+For small $\epsilon>0$ keep the two radii of \eqref{eq:constantopt},
+using positive-component mass and conditional normal variance
+\[
+   \rho_t=\rho+2\epsilon\rho(1-\rho)a(t),\qquad
+   q_t=r_0^2+4\epsilon r_0^4 b(t)+c_\epsilon .
+\]
+Choose $c_\epsilon=O(\epsilon^2)$ so that
+$\int\rho_t q_t\,dt=\rho r_0^2$. This keeps price exactly
+$e$. At $\rho=1$ omit the vacuum component. The square-root
+derivative with respect to $\epsilon$ at zero relative to $\nu^0$
+is $a(J-\rho)+bJ(\theta^2-r_0^2)$. The action is
+$\epsilon^2+O(\epsilon^3)$ by the displayed derivatives.
+Equivalently the squared speed is
+$\rho_t'^2/(4\rho_t(1-\rho_t))+\rho_t(q_t'/q_t)^2/8$ with the
+first term omitted for $\rho=1$. Direct differentiation of
+\[
+          \int_0^1\left[(1-\rho_t)L_0(t)
+                    +\frac{\rho_t}{d(t)^2+4q_t}\right]dt
+\]
+gives derivative
+$-2T_*$ at zero by integration by parts. Take
+$\epsilon=C(1-\sqrt C)$ so the action is admissible for small
+$C$. This gives the matching upper bound.

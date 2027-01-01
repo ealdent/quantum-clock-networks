@@ -124,3 +124,39 @@ first becomes favorable. That jump makes no leading contribution
 to \eqref{eq:rate}. Appendix~\ref{app:rate} proves this using a
 smooth transition occupying a much smaller part of the window
 than the width of the distributions used to follow the radius.
+
+\subsection{The first departure from a single history}
+
+At the other end there is a linear response. Define
+\[
+       (\mathcal P_0 f)(t)=\int_0^t
+                  \left[f(s)-\int_0^1 f(z)\,dz\right]ds .
+\]
+With $r_*$ from Section~\ref{sec:singlewindow} set
+\[
+ r_0=\max(e/4,r_*),\qquad \rho=\frac{e}{4r_0},\qquad
+   L(t)=\frac1{d(t)^2+4r_0^2},\qquad L_0(t)=\frac1{d(t)^2}.
+\]
+The best single history uses its positive component a fraction
+$\rho$ of the time in the sense of measurement probabilities.
+These probabilities are independent of the true position.
+
+\begin{theorem}[Small changes of the correlations]\label{th:firstchange}
+With $W,\delta,e>0$ as above, as $C\downarrow0$,
+\begin{align}
+ \mathcal V_C(e)&=\mathcal V_0(e)-2C\,T_*+o(C),\label{eq:firstchange}\\
+ T_*^2&=\rho(1-\rho)\|\mathcal P_0(L-L_0)\|_2^2
+                 +32\rho r_0^4\|\mathcal P_0(L^2)\|_2^2 .
+ \label{eq:firstcoef}
+\end{align}
+The norms use uniform measure on $[0,1]$.
+\end{theorem}
+
+The first term is available from varying the relative weights of
+two fixed preparations. The second comes from varying the width
+of the frequency law within the positive component, keeping its
+radius fixed. These changes are orthogonal in the metric of
+\eqref{eq:totaldeparture}. Only the second contributes above
+the single-history mixing threshold. It is strictly positive.
+The proof in Appendix~\ref{app:firstchange} allows arbitrary
+perturbations, including ones supported on very rare frequencies.
