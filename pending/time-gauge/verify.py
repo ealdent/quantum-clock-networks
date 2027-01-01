@@ -846,6 +846,13 @@ EXPECTED = {
     "light/Lawcourse.lean": 5,
     "light/Ownlaw.lean": 9,
     "light/Atomlaw.lean": 7,
+    "light/Nearnumber.lean": 9,
+    "light/Wavedial.lean": 12,
+    "light/Wavecourse.lean": 8,
+    "light/Mustturn.lean": 6,
+    "light/Onewave.lean": 2,
+    "light/Onehistory.lean": 7,
+    "light/Exactmarks.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1586,6 +1593,12 @@ IMPORTS = {
     "light/Lawcourse.lean": ("light/Onlylaw.lean", "light/Everyrate.lean"),
     "light/Ownlaw.lean": ("light/Lawcourse.lean",),
     "light/Atomlaw.lean": ("light/Ownlaw.lean", "light/Atomintime.lean", "light/Sizepaths.lean"),
+    "light/Wavedial.lean": ("light/Nearnumber.lean", "accord/OneTime.lean"),
+    "light/Wavecourse.lean": ("light/Wavedial.lean",),
+    "light/Mustturn.lean": ("light/Onedipole.lean",),
+    "light/Onewave.lean": ("light/Weaklight.lean", "light/Atomintime.lean", "light/Nearnumber.lean"),
+    "light/Onehistory.lean": ("light/Wavecourse.lean", "light/Mustturn.lean", "light/Coursetime.lean", "light/Lawmoves.lean"),
+    "light/Exactmarks.lean": ("light/Onehistory.lean", "light/Onewave.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
