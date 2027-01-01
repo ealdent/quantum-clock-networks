@@ -1,0 +1,415 @@
+\section{Precision including rare large errors}\label{sec:squaretime}
+
+Success within a tolerance does not bound the size of the
+remaining errors. Consider the same continuous task without side
+information and charge the squared error $(\widehat x-x)^2$,
+in step units. Assume
+\[
+         mh\to W,\qquad h\sqrt w\to\delta,\qquad
+         d(t)=\delta\sqrt{J_H}\,e^{-(a+Wt)/2}\quad(0\le t\le1).
+\]
+The argument $t=x/m$ here denotes position within the window.
+Use $1/0=+\infty$ in risk formulas. For a scalar vacuum separation
+$d$ and nonnegative $r,b$ let
+\begin{equation}\label{eq:rcomponent}
+             R(d,r,b)=\frac{1}{d^2+4(r+b)^2}.
+\end{equation}
+A component of the preparation spends scaled excitation $4r$ and
+has transported speed $b$.
+
+\begin{theorem}[Mean squared error]\label{th:squaretime}
+Under \eqref{eq:both} the sharp limiting worst-gain mean squared
+error is
+\begin{equation}\label{eq:rsquare}
+  \inf_\mu\int R(d(t),r,b)\,d\mu(t,r,b),\qquad
+        \int r\,d\mu\le e/4,\quad \int b^2\,d\mu\le B^2 .
+\end{equation}
+Here $\mu$ ranges over probability laws on $[0,1]\times[0,\infty)^2$
+with uniform first marginal. With the additional restriction of one
+exact history the value is given by $b=0$ and $r$ independent of $t$.
+In either formula the value bounds every limit inferior and is
+attainable in the limit.
+
+In particular at $h\sqrt w\to0$ the optimal root mean squared error
+is $1/(2B+e/2)$, reading this as $2/e$ on a single history.
+When $W=0$ and $d>0$ is constant, a single exact history gives
+\begin{equation}\label{eq:squareray}
+ \frac1{d^2}
+ \begin{cases}
+       1-\frac12 A,&0\le A\le1,\\
+       (1+A^2)^{-1},&A\ge1,
+ \end{cases}\qquad A=e/(2d)
+\end{equation}
+for the minimum \emph{squared} error.
+\end{theorem}
+
+For a constant $d$ the corresponding constructions work uniformly
+in the true reading, so the same optima hold for worst-position
+risk. To obtain the first explicit case, use Jensen on
+$1/(4(r+b)^2)$ and Cauchy--Schwarz on $b$. For the second, the
+line $1-y/2$ lies below $(1+y^2)^{-1}$ for $y\ge0$, with contact
+at zero and one. The gap is $y(y-1)^2/(2(1+y^2))$. The function
+is convex above one, giving \eqref{eq:squareray} by mixing.
+The apparent linear improvement at small power arises from a
+readable component label. No random variation in the actual time
+is being stipulated by that mixture.
+
+The distinction between the two admissible sets in
+\eqref{eq:rsquare} is physical. Even at $B=0$ in the limit, the
+conditional vector can vary slowly across a long interval in steps.
+An exact history cannot vary its transported preparation with the
+position in the interval.
+
+\subsection{A difference inequality for the conditional decision}
+
+Take the sampled blocks of Section~\ref{sec:continuous}. If the
+global risk is bounded, clipping and rounding as before changes
+the upper bound by $o(1)$ by the triangle inequality for root
+mean squared error. Average over gains. On the selected block
+further clip guesses to the interval of sampled points, which
+only improves the risk. Along any sequence of blocks of bounded
+$c$ at limiting location $t$ the limiting experiment of
+Section~\ref{sec:fibers} now includes a normal observation of
+spacing $d(t)/p$ and the same conditional vectors $u_i^X$ as
+before. To justify the lower bound on risk, at fixed block
+size round the clipped guesses to a fixed fine mesh in the block.
+For finite answers the posterior and effect argument of
+Section~\ref{sec:matrix} applies to every bounded loss, by
+weighting each limiting effect with that loss. More explicitly,
+for each posterior the comparison by orbit matrix elements allows
+all measurements on the conditional vectors at each $X$.
+The optimal weighted losses are uniformly Lipschitz on the
+posterior simplex with constant bounded by the maximum loss.
+Integrate against the limiting posterior, then send the rounding
+mesh to zero. The conditional optimizations can use measurable
+choices by finite measurement nets on the spans of the Gram
+vectors. The dependence on the prior is isolated by using
+subnormalized conditional Gram vectors with total squared mass $l$.
+
+At fixed $X$ incorporate the square root of each normal density
+as an amplitude, and apply the test isometry at that observed
+value, retaining its observation coordinate. Call the resulting
+vectors $w_i$ and let $Y$ multiply the answer coordinates by the
+guessed position measured from the first sampled point. Put
+$w_i=0$ outside the block. With $d=d(t)$, write
+\[
+     U^2=\frac1l\sum_i\|(Y-i/p)w_i\|^2,\qquad
+     D^2=\frac{p^2}l\sum_i\|w_{i+1}-w_i\|^2 .
+\]
+Here $U^2$ is conditional squared error. Summing differences
+of squared norms with the midpoint position factor gives
+\[
+ \frac lp=\sum_{i\in\mathbb Z}\operatorname{Re}
+  \langle w_{i+1}-w_i,(Y-(i+1/2)/p)(w_{i+1}+w_i)\rangle .
+\]
+The sum of squared norms of the second factors is at most
+$l(4U^2+p^{-2})$, by bounding the squared norm of a sum by
+twice the sum of squares and using both midpoints. Hence
+\begin{equation}\label{eq:discreteunc}
+        U^2+\frac1{4p^2}\ge\frac1{4D^2},\qquad
+ D^2=qD_X^2+2p^2(1-q)\le D_X^2+d^2/4,\quad
+                 q=e^{-d^2/(8p^2)} .
+\end{equation}
+The equality follows by preservation of the inner products
+multiplied by the neighbor affinity of the normals, including
+the two zero ends. There is no assumption of unbiasedness.
+This use of the normal amplitudes gives a lower bound even with
+the subsequent decision conditioned on the actual observation.
+
+Before integrating \eqref{eq:derivbudget}, its proof gives
+$D_X\le r_X+b_X+j_X$, where
+\[
+   r_X=p(X+\mathbb E(Y_{\rm quad}\mid X))/4,\qquad
+   b_X^2=\frac{p^2}l\sum_{i=0}^{l-2}\|v_{i+1}^X-v_i^X\|^2,\qquad
+   j_X^2=\frac{p^2}l(\|v_0^X\|^2+\|v_{l-1}^X\|^2).
+\]
+Here $Y_{\rm quad}$ denotes $Y$ from \eqref{eq:variables}.
+Their expectations satisfy
+$\int r_X\le\lim c/4$, $\int b_X^2=\lim b^2$ and
+$\int j_X\le\sqrt{2p/n}$. Equations~\eqref{eq:discreteunc}
+therefore give the conditional risk bound
+$R(d,r_X+j_X,b_X)-1/(4p^2)$.
+
+\subsection{Combining the blocks}
+
+For nonnegative multipliers $\alpha,\beta$ put
+\[
+        h_{\alpha,\beta}(d)
+          =\inf_{r,b\ge0}\{R(d,r,b)+\alpha r+\beta b^2\}.
+\]
+This function is bounded and continuous on bounded $d$ intervals.
+It is zero if either multiplier vanishes. Otherwise comparison
+with $r=1,b=0$ restricts minimizers to a common compact set
+away from $d^2+4(r+b)^2=0$.
+
+Add $\alpha c/4+\beta b^2$ to the block risk. The last subsection
+bounds the result below by
+\[
+ h_{\alpha,\beta}(d(t))-\alpha\sqrt{2p/n}-1/(4p^2)-o(1)
+\]
+uniformly on bounded-$c$ blocks, by subsequences. Discard
+the other blocks as in Section~\ref{sec:continuous} using the
+boundedness of $h_{\alpha,\beta}$. The block positions tend in
+distribution to the uniform law. Take the limits as there and
+then the supremum over $\alpha,\beta$ to obtain
+\[
+     \sup_{\alpha,\beta\ge0}\left[
+     \int_0^1 h_{\alpha,\beta}(d(t))\,dt-\alpha e/4-\beta B^2
+                           \right].
+\]
+This equals \eqref{eq:rsquare}. For detail, the set of upper
+bounds for the three expectations of $r,b^2,R$ with fixed
+first marginal is convex and closed in finite coordinates.
+Bounded first two coordinates ensure tightness, and each
+integrand is nonnegative and lower semicontinuous. A point
+strictly below the value is separated by a nonnegative linear
+functional with positive risk coefficient. Indeed the first two
+coordinates alone admit arbitrarily small positive values at
+finite risk. Normalize the risk coefficient to one and minimize
+pointwise in $t$, which can also be done to arbitrary tolerance
+over countably many strictly positive rational pairs. This
+proves equality including zero resource bounds.
+
+For an exact history the coherent matrix measure is a scalar
+law times the all-ones matrix after rephasing. Take a subsequence
+on which the law at the first mark converges at fixed $p$.
+Transport to any block start gives the same limiting law by the
+rotation estimate used in \eqref{eq:exactmeasure}. Thus $b_X=0$,
+$j_X=\sqrt{2p/n}$, and the distribution of $r_X$ is independent
+of block location. This distribution can be taken independent
+of $p$ as well. Take the weak limit first at scale $\Lambda$.
+Using scale $p\Lambda$ divides each of $X,Y_{\rm quad},Z$ by
+$p$ without changing the conditioning partition or $r_X$.
+For fixed $n,p$ the bound after integration in $X$ is continuous
+in $t$ since $j_X>0$. Apply it uniformly by subsequences,
+integrate over the blocks, let $n$ increase and use monotone
+convergence, then let $p$ increase. This proves the lower bound
+under the exact-history restriction.
+
+\subsection{Combining a field estimate with the vacuum}
+
+We use a strengthening of \eqref{eq:realwave}, proved in
+Appendix~\ref{app:tails}. For any fixed $\sigma>0$ and fraction
+$\lambda$ the low field can give a real estimate $x_0$ with
+uniformly integrable squared error and limiting centered normal
+error of variance $1/(4\sigma^2)$, uniformly in the true reading.
+We may clip $x_0$ to $[-m,2m]$ here. Use the realization with
+$\sigma=r+b$ and $\lambda=b/\sigma$ for the component in
+\eqref{eq:rcomponent}. The high modes are independent and in
+the vacuum.
+
+Given $x_0$ let $S(x_0)$ be the derivative in step units of
+the log likelihood on vacuum modes $j\ge3$ up to $N$, evaluated
+at $x_0$. Put $d_0^2=h^2w J_H e^{-a_w-hx_0}$. Return
+\begin{equation}\label{eq:onecorrection}
+                       x_0+\frac{S(x_0)}{d_0^2+4\sigma^2}.
+\end{equation}
+The score is the sum of
+$h\,\partial_u\theta_j(x_0)(Z_j-\chi_j(x_0))$ with the notation
+of \eqref{eq:meixner}, evaluating all mode functions at the
+indicated step. At the true $x$, for bounded $x-x_0$ its mean
+and variance are respectively
+$d_0^2(x-x_0)+o(1)$ and $d_0^2+o(1)$ uniformly. For the entire
+range the absolute mean is at most $C|x-x_0|$ and the variance
+at most $C$. Indeed $\partial_u\theta=-\eta/(1+\chi^2)$,
+$\partial_u\chi=-\eta$ and the variance of $Z_j$ is $1+\chi_j^2$.
+Use \eqref{eq:ends} on the bounded log window, including the enlarged
+ends, and the Riemann sums of Lemma~\ref{lem:band}. The first
+absolute bound uses integration of $\partial_u\chi$ from the
+proposed to the true location.
+
+Thus the squared risk converges uniformly to
+\[
+    \frac{(4\sigma^2)^2/(4\sigma^2)+d(x/m)^2}
+                   {(4\sigma^2+d(x/m)^2)^2}
+             = R(d(x/m),r,b).
+\]
+One can first restrict $|x-x_0|$ to a large constant and then
+use uniform integrability and the global two moment bounds.
+A component with $\sigma=0$ and positive limiting vacuum separation
+can be approached by $r\downarrow0$. Only $o(1)$ price slack
+is needed on a diagonal sequence.
+
+Approximate any finite-risk law in \eqref{eq:rsquare} by using
+finitely many pairs $(r,b)$ with positive $r+b$ and smooth
+mixing amplitudes $a_k(t)$ satisfying $\sum_k a_k^2=1$. This
+can be done with arbitrarily small slack in all three expectations.
+Indeed first replace the tails of $(r,b)$ and a small neighborhood
+of zero total speed by a fixed finite pair or a small positive
+pair as appropriate. At $\delta=0$ the zero-speed set has measure
+zero at finite risk. For $\delta>0$ the risk is bounded and
+continuous even at zero. On the remaining compact sets use
+finite meshes and average the probabilities over short $t$
+intervals. Smooth the resulting square roots across small
+transition intervals, normalizing their vector there. For the
+exact-history case keep the probabilities constant and $b=0$.
+
+Use mutually disjoint sets of angular sectors for these components,
+for instance replace $l$ in the pair of indices by $Kl+k$ for
+$0\le k<K$. This keeps zero charge. It does not affect the
+bounds of Appendix~\ref{app:tails} for fixed $K$. Superpose the
+normalized component inputs with amplitudes $a_k(x/m)$ and
+measure the sector class first. The energy is the weighted sum.
+The squared derivative cost is at most the weighted sum of
+the squared component speeds plus
+$\sum_k |a'_k(x/m)|^2/m^2$, since the derivative of a unit
+vector has zero real inner product with it. Exterior modes remain
+in the common vacuum. This proves attainment by a diagonal choice.
+For constant $d$ one may always take constant amplitudes.
+
+\subsection{One exact history across a finite window}\label{sec:singlewindow}
+
+Let $W,\delta>0$. For $b=0$ and fixed $r$ write
+\[
+  F(r)=\int_0^1 R(d(t),r,0)\,dt
+       =\frac1{4Wr^2}\log
+       \frac{d(0)^2+4r^2e^W}{d(0)^2+4r^2},
+ \qquad F(0)=\frac{e^W-1}{W d(0)^2},
+\]
+where the quotient with $r^2$ in the denominator is for $r>0$.
+There is a unique $r_*>0$ satisfying
+\[
+                 r_*F'(r_*)=F(r_*)-F(0).
+\]
+The answer for a single history at mean resource $a_*=e/4$
+is $F(a_*)$ above $r_*$, and the straight line from $F(0)$
+to $F(r_*)$ below it. Thus it suffices to mix a vacuum
+component and one positive component below $r_*$. At larger
+prices use one constant component.
+
+Indeed $F''$ has the sign of
+\[
+        \int_{z_0}^{e^Wz_0}\frac{z(3z-1)}{(1+z)^3}\,dz,
+                    \qquad z_0=4r^2/d(0)^2.
+\]
+This follows by differentiating and setting $z=4r^2/d(t)^2$.
+As the interval moves across $1/3$ the integral increases
+strictly from negative to positive, since it loses negative
+mass and gains positive mass. Outside that crossing region it
+has a fixed sign on each side. Thus $rF'(r)-F(r)+F(0)$
+decreases from zero and then increases to $F(0)>0$. The secant
+slope from zero has its minimum at $r_*$. This proves the
+claimed convex envelope and the construction spends the full
+mean resource.
+
+\subsection{A strict benefit from slowly changing correlations}\label{sec:strict}
+
+Take $W,\delta,e>0$ and allow $B_w\to0$. In \eqref{eq:rsquare}
+$b=0$ almost surely. There is a strict advantage in mean squared
+error over one exact history at every such finite price.
+
+To see this, put a price $\alpha>0$ on $r$. At location $t$,
+write $d=d(t)$. Minimizing $R(d,r,0)+\alpha r$ in $r$ gives
+\begin{equation}\label{eq:allocate}
+ \begin{cases}
+        r=0,&\alpha>d^{-3},\\
+        r>d/2,\quad 8r/(d^2+4r^2)^2=\alpha,&\alpha<d^{-3}.
+ \end{cases}
+\end{equation}
+At equality both zero and $d/2$ work. This follows by the
+line and contact calculation for \eqref{eq:squareray}.
+The threshold has at most one location of equality. The mean
+of the minimizer is continuous and strictly decreasing from
+infinity to zero for $0<\alpha\le d(1)^{-3}$, by pointwise
+monotonicity and dominated convergence on compact positive
+multiplier intervals. Choose it equal to $e/4$.
+Where positive, the minimizing $r$ increases strictly with $t$
+by the displayed equation. Any optimum must use this unique
+allocation almost everywhere. An independent $r$ cannot do so.
+An optimum among independent laws exists by tightness and lower
+semicontinuity. This proves strictness.
+
+In fact the unrestricted value can be approached with
+$B_w\le C/m$ for a sufficiently large fixed $C$ at each fixed
+accuracy, by the smooth mixing construction. Conversely if
+$m B_w\to0$, the exact-history value is forced. The parallel
+path is then uniformly within $m B_w$ in norm of a single
+sampled vector of scaled cost at most $e^{\rm int}_w+o(1)$,
+by Cauchy--Schwarz on the entire interval. On every fixed
+sampled block, after clipping guesses to that block, replacing
+the path by this vector changes risk by $o(1)$ at fixed $n,p$.
+Apply the exact-history lower bound blockwise as before.
+This argument avoids multiplying a small state error by the
+squared length of the full list.
+
+\subsection{The full trade at constant vacuum resolution}
+
+For $d>0$ constant, the two-resource optimum also has an explicit
+solution. Normalize the prices and variables by
+\[
+       A=e/(2d),\qquad D=2B/d,\qquad u=2r/d,\qquad v=2b/d.
+\]
+We minimize $\mathbb E f(u+v)$ for $f(s)=1/(1+s^2)$, subject to
+$\mathbb E u\le A$ and $\mathbb E v^2\le D^2$. Divide the result
+by $d^2$ for squared error. If $A=0$, Jensen in $v^2$ gives
+$f(D)$. If $D=0$, use \eqref{eq:squareray}.
+
+For $1/\sqrt3\le y\le1$ put $\kappa=(\sqrt5-1)/2$ and
+\begin{equation}\label{eq:contacts}
+  (c,x)=
+   \begin{cases}
+   \left(yt^2,\sqrt{(t^2+t-1)/(t+2)}\right),
+                \quad t=\sqrt{1+y^{-2}}-1,&y^2\le\kappa,\\
+   \big(y(1-y^2),0\big),&y^2\ge\kappa .
+   \end{cases}
+\end{equation}
+Here $x$ labels the smaller contact, unrelated to the true reading.
+Both coordinates decrease continuously from $1/\sqrt3$ to zero,
+$c$ strictly, $x$ until it reaches zero. Indeed on the first branch
+$y^2=1/(t(t+2))$, $c^2=t^3/(t+2)$ and
+$c^2-x^2=(1-t)^2(1+t)/(t+2)$.
+
+\begin{corollary}[At most two preparations]\label{cor:contacts}
+Let $A,D>0$. If $A\ge1$, take $(u,v)=(A,D)$.
+For $A<1$ let $y_0$ be the unique solution of $y-c(y)=A$.
+If $D\ge c(y_0)$ again take $(A,D)$. Otherwise there is
+a unique $y_0<y<1$ satisfying
+\begin{equation}\label{eq:weightmix}
+         \rho=\frac{A}{y-c},\qquad
+         D^2=(1-\rho)x^2+\rho c^2 .
+\end{equation}
+Use $(u,v)=(0,x)$ and $(y-c,c)$ with probabilities $1-\rho,\rho$.
+These prescriptions are optimal. The normalized minimum in the
+last case is $(1-\rho)f(x)+\rho f(y)$.
+\end{corollary}
+\begin{proof}
+The right hand side in \eqref{eq:weightmix} decreases continuously
+and strictly from $c(y_0)^2$ to zero, since $x\le c$ and $\rho$
+decreases. The proposed law spends both budgets.
+
+To prove optimality, set $\lambda=2y/(1+y^2)^2$ and
+$\mu=\lambda/(2c)$. Minimize $f(u+v)+\lambda u+\mu v^2$
+at fixed $s=u+v$. The best $v$ is $\min(c,s)$. On adding the
+constant $\lambda c/2$ the resulting objective becomes
+\[
+       H_c(s)=f(s)+\lambda s+\frac{\lambda}{2c}(c-s)_+^2.
+\]
+For $0\le s\le c$ this is $f(s)+\mu s^2+\lambda c/2$.
+It is convex in $s^2$ and minimized at $x$ since
+$\mu=(1+x^2)^{-2}$ on the first branch and $\mu\ge1$ on
+the second. Also $H_c(x)=H_c(y)$. On the first branch the
+equality reduces to $(1-t)^2[1-y^2t(t+2)]=0$, and on the
+second to $c=y(1-y^2)$. On $s\ge c$ use
+\begin{equation}\label{eq:ratgap}
+ f(s)-f(y)+\lambda(s-y)
+     =\frac{(s-y)^2(2sy+y^2-1)}{(1+s^2)(1+y^2)^2}.
+\end{equation}
+This is nonnegative first at $s=c$ by the low-interval comparison
+and hence everywhere above $c$, since $c<y$.
+Averaging proves the mixed case.
+
+For the deterministic prescription take $y=A+D$ and $c=D$.
+If $y\ge1$, \eqref{eq:ratgap} alone suffices. Otherwise $y\ge y_0$
+and $D\ge c(y)$. Increasing the penalty parameter from $c(y)$
+to $D$ in $H_c$ with $\lambda$ fixed raises its last term
+pointwise or leaves it unchanged. It leaves the value at $y$
+unchanged. Thus $y$ still minimizes the objective.
+\end{proof}
+
+For example, $A=1/4$ and $D=1/5$ give $\rho\simeq0.486$,
+$x=0$ and normalized squared error $0.810$, compared with
+$0.832$ if the same resources are assigned to every component.
+At $D=2/5$ and the same $A$ the lower component has $x\simeq0.360$
+and contributes timing information through the prepared
+correlation even at vanishing scaled excitation. The gain over
+a single allocation is then less than $0.0002$.

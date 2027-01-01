@@ -1,0 +1,318 @@
+\section{A field measurement with controlled error tails}\label{app:tails}
+
+For squared error it is essential to control mistakes by many
+steps. An $o(1)$ norm error in a wave packet on the whole list
+could cost $o(1)m^2$ in squared risk. Also $m$ may grow faster
+than any power of $w$. Here we construct the measurement directly,
+rather than multiply the bound for a single step by the number
+of steps.
+
+\begin{lemma}\label{lem:tails}
+For any unit amplitude $g\in C_c^\infty(\mathbb R)$ in frequency
+and $0\le\lambda\le1$, put
+$\sigma_*^2=\int \phi^2|g(\phi)|^2\,d\phi$.
+The first two doublets can realize \eqref{eq:realwave} with
+$f=\mathcal F^{-1}g$, $\sigma=\sigma_*$ and uniformly integrable
+squared errors in the limit. More precisely their error densities
+converge in $L^1((1+t^2)\,dt)$ uniformly in the true location and
+gains. At $\lambda=0$ the preparation is a single history.
+One may use any fixed residue class of angular indices as described
+after \eqref{eq:onecorrection}.
+\end{lemma}
+
+By smooth truncation in frequency this suffices also for the
+Gaussian used in Section~\ref{sec:squaretime}. In fact for
+$|g|^2$ normal of variance $\sigma^2$ take the positive square
+root and approximate in $H^1$ and in $L^2((1+\phi^2)d\phi)$.
+Plancherel controls the error amplitudes with the required
+position weight, and Cauchy--Schwarz gives weighted convergence
+of the densities. The approximation and, when needed, the
+small positive radius at $\lambda=1$ can be taken diagonally.
+
+\subsection{Modified radial envelopes}
+
+Use $s=h x$ within this proof, and fix $K_0>4(1+\sup mh)$.
+Set $P=K_0/h$, $\Delta=2\pi/P$, $\phi_l=l\Delta$,
+$l\in\mathbb Z$. The nonzero input coefficients are
+\[
+      c_h\sqrt\Delta\,g(\phi_l)e^{-\mathrm i\lambda x\phi_l},
+       \qquad c_h^{-2}=\Delta\sum_l |g(\phi_l)|^2\longrightarrow1 .
+\]
+Use the sectors $(2l,-l)$ or $(2(Kl+k),-(Kl+k))$.
+Take $\theta_l=(1-\lambda)\phi_l$ and use the parameters
+of \eqref{eq:longpacket}, with $A=2(1-\lambda)\sigma_*$ when
+$\lambda<1$, otherwise a fixed positive $A$ to be sent to zero.
+In this appendix denote the radial width parameter $\sqrt L$
+by $B_0$ and put $\sigma_0=B_0/\Lambda$.
+
+In place of the compact radial profile take a Schwartz unit
+vector $F$ with smooth compactly supported Fourier transform.
+Multiply the packet in log radius by a smooth cutoff
+$\omega_0(\tau-\tau_{ql})$ supported in $(-1/4,1/4)$ and equal
+to one on $[-1/8,1/8]$, then normalize. The normalizer is
+$1+O_M(\sigma_0^M)$ for every fixed $M$, independently of the
+packet center. The calculation of the price in
+Section~\ref{sec:longattain} still applies in norm. On this
+support all fixed exponential factors of the log radius are
+bounded, the root mean square width is $O(\sigma_0)$, and the
+derivative of the cutoff contributes a rapidly decreasing tail.
+The price and input derivative assertions now follow by Riemann
+summation and sector orthogonality.
+
+\subsection{Propagation to accuracy smaller than one inverse period}
+
+We record details upgrading Lemma~\ref{lem:radialprop}. All
+estimates below apply for a fixed compact frequency interval
+containing the support of $g$ in its interior, uniformly in
+the indicated times. Write $\varepsilon=1/\Lambda$. Fixed powers
+of $L$ multiplying a positive power of $\varepsilon$ tend to
+zero even for very small $h$. We keep the exact characteristic
+phase rather than expand the exponent in powers of $w^{-1}$.
+
+First, the evolved radial packet, up to error $o(h)$ in norm,
+is supported in $|\tau|\le2$ and its spectral mass in norm
+outside $|d|\le C L$ is $o(h)$. Here and below statements about
+position and dilation tails refer to the two separate projections.
+To justify the strength of the estimate, Fourier invert $F$ in
+the \emph{input}. This writes it as an integral of plane waves
+of initial frequency $d_q^0+z/B_0$ in semiclassical units, with
+the translated $\omega_0$ as amplitude and $z$ in a fixed compact
+set. The integral of absolute coefficient weights is
+$O(\sigma_0^{-1/2})=O(\sqrt\Lambda)$. Propagate each cutoff wave
+forward using the characteristic equations of
+\eqref{eq:transportphase} with initial instead of terminal data.
+The same strip estimates apply. For $s$ in any fixed bounded
+extension of the interval they give supports in $|\tau|\le2$,
+phase derivative bounded by $C_1 L$ and bounds by fixed powers
+of $L$ on any fixed number of derivatives.
+
+For clarity, with the notation $c,v$ there, substitution of
+$e^{\mathrm i S/\varepsilon}b$ into the evolution equation
+(left minus right) leaves, after cancelling the phase,
+\[
+    \mathrm i\varepsilon
+       (\partial_r+v\partial_\tau+\tfrac12\partial_\tau v)b
+              +\tfrac12 c\varepsilon^2(\partial_\tau-1)^2 b.
+\]
+Add $\varepsilon b_1+\varepsilon^2 b_2$ to the leading transport
+amplitude $b_0$, where the same transport operator applied to
+$b_j$ gives $\mathrm i c(\partial_\tau-1)^2 b_{j-1}/2$ with
+zero data at the initial end. Integration along the characteristics
+preserves the support bound and polynomial derivative bounds, also
+for fixed parameter derivatives. The residual is
+$O(\varepsilon^4 L^{C'})$ in norm, so the solution error on each
+plane wave is $O(\varepsilon^3 L^{C'})$ by unitarity. After
+superposition it is $O(\varepsilon^{5/2}L^{C'})=o(h)$.
+For $|d|>2C_1 L$ integrate by parts in the spectral transform
+of each approximate wave using
+$|\partial_\tau S-d|\ge|d|/2$. Any fixed number $J$ of
+integrations gives a bound
+$C_J\varepsilon^{J-1/2}L^{C_J}|d|^{-J}$ before superposition.
+Taking $J=4$ proves the spectral tail estimate.
+
+Inside the spectral cutoff propagate the terminal test backwards
+as in Lemma~\ref{lem:radialprop}. The position cutoff now costs
+$o(h)$ in the full spectral norm by the forward estimate. Use the
+same two amplitude corrections with zero terminal data. The
+backward wave error $O(\varepsilon^3L^{C'})$ contributes
+$O(\varepsilon^{5/2}L^{C'+1})=o(h)$ in spectral norm after the
+Fourier normalization and integration over $|d|\le CL$.
+We get the exact unit phase from \eqref{eq:wkbread}, multiplied
+by a smooth amplitude $a_q(s,\phi_l,d)$ and restricted to this
+cutoff. Here $a_q(s,\phi,d)$ denotes a function, distinguished by
+its arguments from the positive constant $a_q$ in the packet.
+For $j=0,1,2$ and each fixed $J$,
+\begin{equation}\label{eq:tailenvelope}
+    |\partial_\phi^j a_q(s,\phi,d)|
+      \le C_J\sqrt{B_0}
+         (1+B_0|d+s a_q-d_q^0|)^{-J}.
+\end{equation}
+Moreover the amplitude converges in $L^2(dd)$ to the common
+envelope in \eqref{eq:wkbread} in the sense of a vanishing
+difference, uniformly in $s,\phi$.
+
+To see this, interpolate the discrete variable by $l=\phi/\Delta$
+in the formulas for the index and center. Put
+$\tau=\tau_{ql}+\sigma_0 z$ in the scalar product. After extracting
+the indicated unit phase, the remaining integral, up to normalization,
+is $\sqrt{B_0/(2\pi)}$ times the Fourier integral against
+$e^{-\mathrm i B_0(d+s a_q-d_q^0)z}$. Its input is $F(z)$ times
+the cutoff, the conjugate transport amplitude and a factor
+$e^{-\mathrm i E(z)}$. Here
+\[
+ E(z)=\Lambda\{S_q(s,\tau_{ql}+\sigma_0 z,d,\zeta)
+       -S_q(s,\tau_{ql},d,\zeta)-\sigma_0 z(d+s a_q)\},
+          \qquad \zeta=n_q/\Lambda
+\]
+with $n_q$ the angular index. The derivatives in $\phi$ of
+$\zeta$ and of $\tau_{ql}$ of positive fixed order are $O(1/L)$.
+On the cutoff, Taylor's formula bounds $E$ and its first two
+$\phi$ derivatives by
+\[
+     C\big(B_0/L+B_0w^{-2}L^{C'}\big)|z|
+                   + C\Lambda\sigma_0^2 L^{C'} z^2 .
+\]
+This estimate uses the derivative bounds of \eqref{eq:wkbphase}
+on a slightly wider fixed strip. The same argument, or direct
+differentiation, bounds all needed $z$ derivatives by a polynomial
+in $|z|$ with uniform coefficients. On this strip the leading
+transport amplitude differs from one by $O(w^{-2}L^{C'})$
+also in fixed derivatives, by the characteristic estimates with
+the terminal cutoff constant. The corrected terms are uniformly
+small. Thus the amplitude inputs have uniformly bounded Schwartz
+seminorms, also after the two $\phi$ derivatives. Integration by
+parts gives \eqref{eq:tailenvelope}. On bounded $z$ intervals
+the extra factors converge uniformly to one. The envelope
+assertion follows by dominated convergence after scaling $d$,
+using \eqref{eq:tailenvelope} at the tails.
+
+\subsection{An isometric angular measurement}
+
+Multiply the two radial factors. Errors still have norm $o(h)$
+in the joint vector by sector orthogonality. Ignore dilation
+outcomes outside the two cutoffs by giving the answer zero there.
+At each retained pair of outcomes remove the computed unit phases
+at time zero. Up to a unit scalar common to the angular entries,
+the vector to be measured now has entries
+\begin{equation}\label{eq:tailinput}
+   \sqrt\Delta\,a(\phi_l)
+      e^{-\mathrm i(\phi_l x+r(hx,\phi_l)/h)},\qquad
+   a(\phi)=c_h g(\phi)\prod_{q=1}^2 a_q(hx,\phi,d_q).
+\end{equation}
+The dependence on the observed dilations is suppressed.
+The function $r$ is known to the reader on the whole time
+interval, independently of $x$. It is $L$ times the sum of
+the two remainders in \eqref{eq:wkbphase} after subtracting
+their values at zero. Indeed the kinetic part gives the missing
+$(1-\lambda)x\phi_l$ exactly, and $h\Lambda=L$.
+For every fixed derivative order $j$ we have
+$\|r\|_{C^j}\le C_j w^{-2}L^{C_j}=o(1)$ uniformly in the retained
+dilations. Extend it smoothly with the same bounds to the circle
+of circumference $K_0$ in the first variable and to the real
+frequency line. This uses the phase equations on a larger fixed
+strip of times and frequencies and fixed smooth cutoffs, zero
+near the time seam and outside a compact frequency interval.
+
+Use the angular sector space indexed by all $l\in\mathbb Z$.
+Unused dimensions can equivalently be supplied by an isometry.
+Define the synthesis operator $U$ into
+$L^2([-P/2,P/2],dy)$ by
+\[
+        (U e_l)(y)=P^{-1/2}
+                \exp\{\mathrm i(\phi_l y+r(hy,\phi_l)/h)\}.
+\]
+These columns generally fail to be orthogonal. We will use the
+isometry $U(U^*U)^{-1/2}$ followed by a position measurement.
+Both the smallness and the regularity of its correction are
+important for the tails.
+
+Let $E=U^*U-I$ on finitely supported sequences. The diagonal
+vanishes, and for $k\ne0$ its $(l,l+k)$ entry is $E_k(\phi_l)$ with
+\[
+ E_k(\phi)=\frac1{K_0}\int_{-K_0/2}^{K_0/2}
+     \exp\left(\frac{2\pi\mathrm i k}{K_0}
+       \left[z+\frac{r(z,\phi+k\Delta)-r(z,\phi)}{k\Delta}\right]
+         \right)\,dz .
+\]
+The bracket defines a circle diffeomorphism. Its difference from
+the identity tends to zero in every fixed derivative norm,
+uniformly in $k$, by integrating $\partial_\phi r$.
+Changing variables shows that $E_k$ is a nonzero Fourier coefficient
+of an inverse Jacobian differing from one by $o(1)$ in all fixed
+derivatives. This follows also for $\phi$ derivatives by implicit
+differentiation, since the derivative in $z$ stays above $1/2$.
+Hence for any fixed integer $M$ we have
+\begin{equation}\label{eq:decaymatrix}
+            \sum_k (1+|k|)^M\|E_k\|_{C^2}=o(1).
+\end{equation}
+Use $M+2$ integrations by parts on the circle.
+
+This bound gives a bounded operator of norm $o(1)$ by summing
+the shifted diagonal operators. Thus $U$ extends boundedly and
+$U^*U$ is invertible for large $w$. The correction
+$(U^*U)^{-1/2}-I$ has coefficient functions $C_k$ satisfying
+\eqref{eq:decaymatrix} as well. Indeed the weighted sum norm
+is submultiplicative with the equivalent $C^2$ norm summing
+derivative suprema divided by factorials. In a matrix product
+the coefficients at shift $k$ are
+$\sum_j E_j(\phi)F_{k-j}(\phi+j\Delta)$ for the two factors
+$E,F$. Translation preserves the norms and the weights are
+submultiplicative. Apply the absolutely convergent binomial
+series. All operations depend measurably on the observed dilations.
+
+Acting on \eqref{eq:tailinput}, the inverse square root preserves
+its form with $a$ replaced by
+\[
+ \widetilde a(\phi)=a(\phi)+\sum_k C_k(\phi)a(\phi+k\Delta)
+ e^{-\mathrm i[k\Delta x+(r(hx,\phi+k\Delta)-r(hx,\phi))/h]} .
+\]
+The first two derivatives of the phase in the correction are
+bounded by $C|k|$, since $\Delta/h$ is fixed. Consequently
+\[
+  \|\widetilde a-a\|_{W^{2,1}}\le o(1)\|a\|_{W^{2,1}},\qquad
+  \iint\|a\|_{W^{2,1}}^2\,dd_1\,dd_2\le C
+\]
+by \eqref{eq:decaymatrix} and \eqref{eq:tailenvelope}.
+These norms are on the real frequency line. The amplitude $a$
+has fixed compact support and the correction need not have it.
+
+\subsection{Uniform integrability}
+
+Put $v=y-x$. The synthesized amplitude on the indicated interval is
+\[
+ \frac{\Delta}{\sqrt{2\pi}}\sum_l \widetilde a(\phi_l)
+     \exp\big(\mathrm i v[\phi_l+H(\phi_l)]\big),\qquad
+ H(\phi)=\int_0^1 \partial_s r(hx+t h v,\phi)\,dt .
+\]
+The $C^3$ norm of $H$ is $o(1)$, and $|v|\le3P/4$.
+We claim a bound
+\begin{equation}\label{eq:taildecay}
+           C(1+|v|)^{-2}\|\widetilde a\|_{W^{2,1}}
+\end{equation}
+uniformly in all retained outcomes. For $|v|\le1$ use the
+sampling bound $\Delta\sum_l |f(\phi_l)|\le
+\|f\|_1+\Delta\|f'\|_1$. Otherwise the ratio of consecutive
+exponentials minus one has inverse
+\[
+        D(\phi)=
+        [\exp(\mathrm i v(\Delta+H(\phi+\Delta)-H(\phi)))-1]^{-1}.
+\]
+Its $C^2$ norm is at most $C/(|v|\Delta)$. Indeed the unsigned
+argument is comparable to $|v|\Delta$ and is bounded away from
+$2\pi$ on the upper side, while its first two derivatives are
+$O(|v|\Delta)$. Twice replace the exponential by its forward
+difference times $D$ and sum by parts. In absolute value the
+result is bounded, up to a constant, by
+\[
+ \frac{\Delta}{(|v|\Delta)^2}\left(
+   \sum_l|\nabla^2 f_l|+\Delta\sum_l|\nabla f_l|
+                          +\Delta^2\sum_l |f_l|\right),
+\]
+where $f_l=\widetilde a(\phi_l)$ and $\nabla$ is an unscaled
+first difference. This is just the product rule for differences,
+using the derivative bounds on $D$. The first sum is at most
+$\Delta\|\widetilde a''\|_1$ and the second unweighted sum at
+most $\|\widetilde a'\|_1$ by integrating derivatives. These
+bounds also justify summation by parts on the infinite line
+by absolute summability. This proves \eqref{eq:taildecay}.
+
+Squaring and integrating over dilations gives a uniform error
+density bound $C(1+|v|)^{-4}$ for the approximate output.
+On compact $v$ intervals the correction term vanishes in norm,
+the residual $H$ can be dropped on the support of $a$, and the
+two radial amplitudes can be replaced by their common envelopes.
+For the last assertion use the uniform $L^2$ estimate following
+\eqref{eq:tailenvelope} and sum the errors with weights
+$\Delta |g(\phi_l)|$. The remaining Riemann sum converges
+uniformly to the inverse Fourier integral. The envelopes
+have asymptotically unit joint norm. This gives convergence
+in the required weighted $L^1$ norm for the approximate densities.
+
+Finally the actual vector error is $o(h)$ in unweighted norm.
+The multiplier $(1+v^2)^{1/2}$ has norm $O(1/h)$ on the measured
+interval, so the weighted amplitude error tends to zero. The
+same argument applies to the two spectral tails given zero
+as answer. If a density is desired, use independent uniform
+output on $[0,1]$ there instead. Cauchy--Schwarz proves the
+weighted density assertion. This completes Lemma~\ref{lem:tails}
+and the proof of Theorem~\ref{th:squaretime}.

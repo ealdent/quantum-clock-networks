@@ -301,7 +301,11 @@ Section~\ref{sec:continuous} the reader has to estimate an
 unknown continuous time, and the relevant price is now integrated
 over that same interval. For one history, hiding the fractional
 part of a step raises the price of half-step precision by a
-factor $\sqrt3$.
+factor $\sqrt3$. Theorem~\ref{th:squaretime} then prices the
+size of the errors. When the vacuum resolution changes across
+the interval, slowly varying the transported correlations can
+strictly reduce mean squared error even if the speed per step
+tends to zero.
 
 \paragraph{A different question for an unknown history.}
 Suppose the preparation can be adversarial and the reader has
@@ -1014,6 +1018,7 @@ content under a mean budget, without assuming $E$ square integrable.
 \input{history-matrix}
 \input{history-motion}
 \input{history-continuous}
+\input{history-square}
 
 \section{Physical interpretation and scope}
 
@@ -1069,6 +1074,8 @@ analytic. The companion directory records exactly which subresults
 have been checked in Lean. Numerical quadrature is illustrative.
 No assertion of priority is made.
 
+\appendix
+\input{history-tails}
 \begingroup\small\raggedright
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}
