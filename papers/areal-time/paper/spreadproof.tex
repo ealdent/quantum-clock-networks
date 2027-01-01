@@ -1,0 +1,321 @@
+\section{Two readings on an early history}\label{sec:spreadproof}
+
+\subsection{The mode transfer in log area}
+
+Write $x=jt$, $\rho(x)=\sqrt{x^2+1/4}$ and normalize the instantaneous
+covariance to the identity by $Z=(\sqrt{r(x)}X,Y/\sqrt{r(x)})^{\top}$.
+By \eqref{eq:moment}, evolution in log area has generator
+\begin{equation}\label{eq:logflow}
+ \frac{dZ}{du}=G(x)Z,\qquad
+ G(x)=\begin{pmatrix} g(x)&\rho(x)\\-\rho(x)&-g(x)\end{pmatrix},
+ \quad g(x)=-\frac1{2(1+4x^2)} .
+\end{equation}
+Denote the transfer from $x$ to $xe^h$ by $T(x,h)$ and put
+$D(x,h)=D(I_2,T T^{\top})$. This is exactly the distance
+between the two instantaneous references pulled to a common slice.
+For any real matrix $T$ of determinant one,
+\[
+ D(I_2,T T^{\top})
+ =\|T\|_{\rm F}^2-2=(T_{11}-T_{22})^2+(T_{12}+T_{21})^2 .
+\]
+In particular $T(0,h)=I_2+hG(0)$ since $G(0)^2=0$, and $D(0,h)=h^2$.
+
+The following estimates hold for $x\ge0$, $0\le h\le U$:
+\begin{align}
+ D(x,h)&\lesssim
+   \min\{h^2(1+x)^{-4},(1+x)^{-6}\},\label{eq:Dbound}\\
+ D(x,h)&=\frac{h^2}{(1+4x^2)^2}\{1+O((1+x)h)\}
+                      &&((1+x)h\le1),\label{eq:Dlocal}\\
+ D(x,h)&=\frac{e^{-3h}}{16x^6}\sin^2(x(e^h-1))+O(x^{-6}h^2)
+                      &&(x\ge1).\label{eq:Dfar}
+\end{align}
+Indeed remove the rotation of angle $\int_0^h\rho(xe^b)\,db$.
+The remaining generator is an orthogonal conjugate of
+$g(xe^b)\operatorname{diag}(1,-1)$ of norm at most $|g(x)|$.
+Thus both the transfer and its inverse have uniformly bounded norm.
+The rotated transfer differs from the identity by $O(h|g(x)|)$,
+and from $I_2+h g(x)\operatorname{diag}(1,-1)$ by
+$O(h^2(1+x)|g(x)|)$. For the latter bound integrate the equation
+once, using $|\partial_{\log x}g|\le2|g|$ and bounding the change of
+angle by $O((1+x)h)$. Left rotations preserve the squared norm
+above. This proves the first bound with the first entry and gives
+\eqref{eq:Dlocal}. For \eqref{eq:Dfar} use \eqref{eq:phasemain}
+at the two times $1,e^h$, frequency $x$ and $(d,c)=(3,1/8)$.
+The expansion there is for the continuous mode argument and uses
+no integrality. This proves the second bound in \eqref{eq:Dbound}
+as well. Finally $D(x,h)/h^2$ extends continuously to $h=0$
+on compact $x$ intervals. It is uniformly bounded below near
+$x=0$ since it equals one at that end for every $h$.
+
+\subsection{A continuum expression and its local limit}
+
+For $y=j/w$ use either
+\[
+ (\nu,k(y,u))=(p,y^p)\quad\text{or}\quad
+ (\nu,k(y,u))=(1,\tfrac12 e^{-u}\rho(ye^u)).
+\]
+The weight is $w^\nu k(y,u)$. Define
+\[
+ \bar k(y)=\int k(y,u)\,d\lambda,\qquad
+ L(y)=\frac{\mathbb E[k(y,u)k(y,s)D(ye^a,h)]}{\bar k(y)^2},
+ \qquad b(y)=\sqrt{1+L(y)/2}.
+\]
+At $y=0$ use continuity from the right, cancelling common factors.
+In Theorem~\ref{thm:center} replace the law for each mode by
+$k(y,u)d\lambda/\bar k(y)$. This gives the exact formula and limit
+for either minimum $F$,
+\begin{equation}\label{eq:costintegral}
+ \frac{F}{w^{\nu+1}}=\frac1w\sum_{j\ge1} f(j/w)
+      =\int_0^\infty f(y)\,dy+o(1),\qquad
+ f(y)=\frac{\bar k(y)L(y)}{b(y)+1}.
+\end{equation}
+Unused allowance at any slice is now measured with weights
+$w^\nu\bar k(y)b(y)$ about the transported minimizer. The minimum
+is attained for each fixed $w$ by the same summable-overlap argument
+as in Theorem~\ref{thm:center}. The error in \eqref{eq:costintegral}
+is uniform in $\lambda$: on compact sets equicontinuity follows by
+integrating a uniformly continuous kernel, and on the tail
+$f(y)\lesssim y^{\nu-6}$. In particular for any fixed nontrivial
+law the positive leading coefficient of the energy is in general a
+functional of the whole law.
+
+For a relative estimate first write $d=e^a/w$ and consider
+\[
+ Q_p(d,h)=d\sum_{j\ge1}(jd)^p D(jd,h).
+\]
+As $d,h\downarrow0$ independently, $Q_p(d,h)/\omega_p(h)\to2c_p$.
+For $p<3$ use \eqref{eq:Dlocal} on compact sets and the integrable
+tail $x^{p-4}$ in \eqref{eq:Dbound} after division by $h^2$.
+At $p=3$ the interval $1\le x\le1/(2h)$ contributes
+$h^2\log(1/h)/16+O(h^2)$ by \eqref{eq:Dlocal} and comparison of
+the harmonic sum with the integral. Both ends contribute $O(h^2)$
+by \eqref{eq:Dbound}. For $3<p<5$ set $z=xh$. After division by
+$h^{5-p}$ the mesh is $dh$ and the integrand is
+$z^p D(z/h,h)/h^6$. It converges on compact subintervals of
+$(0,\infty)$ to $z^{p-6}\sin^2 z/16$ by \eqref{eq:Dfar}.
+The bounds $Cz^{p-4}$ below one and $Cz^{p-6}$ above one control
+both sums and integrals. These arguments give two-sided order
+estimates also for all $0<h\le U$ and small enough $d$: away
+from zero use the positive lower bound on an interval near $x=0$.
+
+Now $b$ is bounded and tends uniformly to one for shrinking support.
+Multiplication by $(we^{-a})^{p+1}$ and averaging proves
+\eqref{eq:movingcost} and \eqref{eq:localspread} for the powers.
+For the Hamiltonian, $k(y,u)\asymp1+y$ uniformly. On shrinking
+support $k(y,u)k(y,s)/\bar k(y)=k(y,a)(1+o(1))$ by the bounded
+logarithmic derivative. The same integrable-tail argument applies
+and gives
+\[
+ \frac12\int_0^\infty\frac{\rho(x)/2}{(1+4x^2)^2}\,dx
+ =\frac18\int_0^\infty(1+4x^2)^{-3/2}\,dx
+ =\frac1{16}=\frac12\int_0^\infty\frac{x}{(1+4x^2)^2}\,dx .
+\]
+Use $\mathbb E h^2=2\operatorname{Var}(u)$ for the order estimate.
+At $p\ge5$ apply Theorem~\ref{thm:window} at each fixed $w$.
+This proves Theorem~\ref{thm:movingcost}.
+
+\subsection{Comparing full states after the unknown gains}
+
+We prove Theorem~\ref{thm:oneadd}. In the normalized coordinates of
+\eqref{eq:logflow} the measured pair at a mark is, up to reciprocal
+scale,
+\[
+ S(A(x)) Z,\qquad
+ S(b)=\begin{pmatrix}1&0\\-b&1\end{pmatrix},
+ \qquad A(x)=(1+4x^2)^{-1/2}.
+\]
+Indeed the positive first scale is $g_j\sqrt{j/\rho(x)}$.
+For the moment set that scale to one at every mark to define
+normalized output states $\eta_u$ on the requested band.
+This step can be used for a minimax lower bound even when the
+unknown gains must be fixed over all marks. Draw their logarithms
+independently from a uniform law on $[-B,B]$, independently of the
+mark. Conditional on the mark, replacing the log scales by the
+unshifted uniform variables changes total variation by at most
+$\sum_{j\le N}\sup_u|\log\sqrt{j/\rho(x)}|/(2B)$.
+Let $B\to\infty$ at fixed $N,w$. Thus up to an arbitrarily small
+error the experiment under this prior is a single random rescaling,
+independent of the mark, of $\eta_u$. The worst gain risk is at
+least the average under this prior.
+
+At two marks in increasing order, undo the first shear on both.
+The conditional states in these coordinates are related on each
+mode by the symplectic matrix
+\[
+             P=S(A(xe^h)-A(x))T(x,h).
+\]
+The common unitary evolution outside the measured band disappears
+on taking the partial trace. On a finite band the transfer acts by
+the usual oscillator rotations and squeezes. Write its polar
+decomposition as an orthogonal rotation times a positive symmetric
+determinant-one matrix of eigenvalues $e^{\pm l_j}$. The rotation
+angle $\theta_j$, taken in $[-\pi,\pi]$, and $l_j\ge0$ satisfy
+\begin{equation}\label{eq:activepassive}
+ l_j\lesssim\frac h{1+j/w},\qquad
+ |\theta_j|\lesssim\min(1,(1+j/w)h).
+\end{equation}
+For the first estimate use
+$|A(xe^h)-A(x)|\lesssim h/(1+x)$ and
+$2\sinh l_j=\sqrt{D(I_2,PP^{\top})}$ with the sum of squares
+and \eqref{eq:Dbound}. For the second integrate the bounded-norm
+transfer against $G$ and use the first estimate.
+
+Let $E_u$ denote the instantaneous cost at the earlier mark.
+Work on a purification in its instantaneous coordinates. The
+rotation, after removal of a scalar phase, changes the vector by
+squared norm at most
+\[
+ C\sum_j|\theta_j| e_{I,j}
+ \ \lesssim\ E_u\big(h+(h/w)^{\min(1,p)}\big).
+\]
+Indeed use $|e^{iz}-1|^2\le 2|z|$ on the number spectrum.
+The positive factors are rotations of ordinary squeezes. Their
+generators are hence dilations in rotated coordinates, whose
+vacuum is unchanged. Apply \eqref{eq:weakmoment} there with
+$J=1$, $\chi_j=0$ and coefficients $l_j$. By
+$|e^{iz}-1|^2\le4\min(1,z^2)$ their joint action changes the
+purification by squared norm at most
+\[
+ C\left((1+E_u)\sum_j l_j^2+\sum_j l_j e_{I,j}\right)
+ \ \lesssim\ (1+E_u)wh^2+hE_u .
+\]
+The middle term of \eqref{eq:weakmoment} was bounded by
+Cauchy--Schwarz. Take the triangle inequality with each factor
+acting on the original vector, and use contraction of trace
+distance under discarding the purification.
+
+Finally average the resulting norm bounds over the two marks,
+using $\mathbb E E_{\min(u,s)}\le2 E_0$,
+$\mathbb E h^2=2\sigma_u^2$ and Cauchy--Schwarz. This gives the
+displayed bound in Theorem~\ref{thm:oneadd} for the mean pair
+trace distance. On replacing the conditional state by an independent
+draw, no rule improves on $R_0$ and the possible change of mean
+loss is at most this distance. Theorem~\ref{thm:movingcost} gives
+$\sigma_u^2\lesssim w^{-(p+1)}$, as required.
+
+\subsection{The response of the minimizing orbit}
+
+Let $x=je^a/w$, and denote by $\chi_{0j},\chi_{1j}$ the two
+negative cross moments of the minimizing orbit, in the measured
+pair. Uniformly in $j$, for both kinds of budget,
+\begin{equation}\label{eq:centerresponse}
+ \chi_{0j}=A(x)+O(h/(1+x)^2),\qquad
+ d_j:=\chi_{0j}-\chi_{1j}=h A(x)+O(h^2/(1+x)).
+\end{equation}
+To see this, express the initial covariance of the minimizer as
+the normalized weighted average of $I_2$ and
+$T^{-1}T^{-\top}$. It differs from $I_2$ by
+$O(h/(1+x)^2)$ by \eqref{eq:Dbound}, since the singular values
+of $T$ are bounded and reciprocal. The same estimate holds
+throughout the short orbit by boundedness of the transfer and
+the same argument at intermediate times. In the instantaneous
+frame let $P,Q,R$ now denote the entries of that evolving
+covariance. The cross signal at intermediate mode argument $z$ is
+$\chi=A(z)P-R$. By \eqref{eq:logflow},
+\[
+ \partial_u\chi=(\partial_u A+2g A)P+2\rho A R-\rho(Q-P),
+ \qquad \partial_u A+2g A=-A .
+\]
+Thus $\partial_u\chi=-A(x)+O(h/(1+x))$ along the whole orbit.
+In particular on low harmonics the signal can change even when the
+instantaneous vacuum value is almost constant.
+
+\paragraph{Optimal measurement at minimum cost.}
+Under saturation each number expectation about the center vanishes,
+so the state is supported on the tensor product of the corresponding
+vacuum lines. In a given harmonic the two possible center products
+over $m$ copies lie in the radial subspace of $L^2(\mathbb R^{2m})$.
+There a common change of gain translates $\log |X'|$ after the
+usual radial Jacobian is absorbed into the wave function. Compress
+a binary test to the tensor product of these radial subspaces.
+Average its conjugates over the cube $[-B,B]^N$ of log gains. Its
+mean error at unit gains is no larger than the original worst gain
+error. A weak-star limit point as $B\to\infty$ is still an effect
+and has this property since the two density operators are trace
+class. The relative volume of the symmetric difference with any
+fixed translate tends to zero, so this effect commutes with all
+translations. In Fourier variables it is a multiplier: the joint
+translation spectrum on $L^2(\mathbb R^N)$ has multiplicity one.
+Consequently the optimum is exactly the classical test of the
+total dilation at each harmonic. This test is itself invariant.
+
+By \eqref{eq:earlylaw} those totals are sufficient for the product
+of individual dilation readings, with natural parameters
+$\arctan\chi_{ij}$. The sum of squared standardized differences is
+\[
+ Q=m\sum_{j\le N}\frac{d_j^2}{1+\chi_{0j}^2}
+   \sim mwe^{-a}h^2\int_0^\infty\frac{dx}{2+4x^2}
+   =\frac{\pi mwe^{-a}h^2}{4\sqrt2}
+\]
+when $N/w\to\infty$, by \eqref{eq:centerresponse}. For a finite
+positive limit of $Q$, under mark zero the log likelihood ratio
+of one against zero has mean $-Q/2+o(1)$, variance $Q+o(1)$ and
+sum of third absolute centered moments $O(hQ)$. Taylor's formula
+for $-\log\cos$ on a fixed compact interval gives the first two,
+and \eqref{eq:earlylaw} has a uniform exponential moment there.
+The normal limit follows by Lyapunov's theorem, with the mean
+reversed under mark one. For $Q\to0$ the relative entropy tends to
+zero. For $Q\to\infty$ the means are $\mp(1+o(1))Q/2$ with
+variances $O(Q)$, so the error vanishes. This proves
+Theorem~\ref{thm:centerlaw}.
+
+\subsection{Proof of Theorem~\ref{thm:spare}}
+
+Write $\Delta=E-F$ and $W_j=w^\nu\bar k(j/w)b(j/w)$ as in
+\eqref{eq:costintegral}, using $p=1$ in the Hamiltonian case. At
+either mark the total center excess with these weights is at most
+$m\Delta$. On $j\ge w/2$, $W_j\asymp j^p$. Up to $w$ it is
+bounded by $Cw^p$. By \eqref{eq:centerresponse}, for $B\ge1$,
+\begin{equation}\label{eq:signalband}
+ H_B:=\sum_{w/2\le j\le Bw}W_j d_j^2
+ \ \asymp\ \sum_{j\le Bw}W_j d_j^2
+ \ \asymp\ h^2w^{p+1} S_p(B) .
+\end{equation}
+
+Under \eqref{eq:spare} choose $1\le B\le K$ with
+$\Delta/H_B\to0$ and $B^p/(M S_p(B))\to0$.
+Below $p=1$ take $B=1$. At $p=1$ take $B=\sqrt K$.
+For $p>1$ take $B=\max(1,K/b)$ with $b\to\infty$ sufficiently
+slowly that $b^{p-1}\Delta/H_K\to0$. This works since
+$S_p(B)\asymp B^{p-1}$ there and $K\le M$ eventually.
+Measure $-D_{\ell j}$ on all copies over the band in $H_B$,
+with coefficients $W_jd_j/(m H_B)$. The reference means of
+their weighted sum differ by one. Test against their midpoint.
+In \eqref{eq:weakmoment} with $J=1$ the three terms are bounded,
+up to constants, by
+\[
+ \frac{(Bw)^p}{mH_B},\qquad
+ \frac{\Delta}{H_B},\qquad
+ \frac{h\Delta}{H_B}
+\]
+respectively. Use the bound on the largest weight,
+Cauchy--Schwarz with the residual budget and
+$\max_j|d_j|\lesssim h$. All three tend to zero.
+
+Conversely if $M$ stays bounded on a subsequence, use the
+center experiment with bandwidth enlarged to at least $w^2$.
+Its error stays positive. If the second condition fails with
+$M\to\infty$, pass to a subsequence where
+$\Delta\gtrsim h^2w^{p+1}S_p(K)$. Consider two possible histories,
+one tested at mark zero and the other at mark one. In each
+choose the gains so the center at the tested mark has covariance
+$J(\chi_{ij})$ as in Section~\ref{sec:orbit}, with those gains
+fixed also at the other mark. With a common probability $r>0$
+replace the whole input across copies by a product whose
+covariances at the tested mark are the same midpoint for each
+$j\le Kw$, using \eqref{eq:orbit}. Elsewhere leave the center.
+Pull this vector back and use ordinary evolution at both marks.
+The cost of the replacement per copy, above $F$ and averaged over
+the two readings, is at most $C H_K$ by the center identity
+and \eqref{eq:signalband}. Thus one can take $r$ bounded below.
+
+On the replacement branch the measured states agree up to $Kw$.
+The remaining measured product has overlap modulus at least
+$\exp(-C m\sum_{Kw<j\le N}d_j^2)$ by the Gaussian formula in
+Appendix~\ref{sec:earlyproof}. The exponent in absolute value is
+bounded since either the tail is empty or $K=M$ and the sum with
+the factor $m$ is $O(M/K)$. Hence the sum of the two conditional
+testing errors on this branch stays bounded away from zero.
+The larger of the two full mean errors is at least $r/4$ times
+this sum. This proves necessity with mixtures alone, allowing
+even collective quantum measurements.

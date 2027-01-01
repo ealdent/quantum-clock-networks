@@ -53,6 +53,8 @@ Section 26 and Appendix N identify what the finite energy assumption buys near z
 
 The [energy check](checks/baseline.py) compares direct mode functions and an independent logarithmic integral. The [extremum check](checks/contrast.py) uses matrices, then two numerical grids and the small-product expansion for very early areas. Its first-mode test concerns the transition at $E=\log(1/t)/20$. The long logarithmic grids are numerical tests of the optimization.
 
+Section 27 and Appendix O price a distribution of readings on one history as the area tends to zero. At bounded mean instantaneous energy the allowed log-area standard deviation is of order at most $1/w$ where $t=e^u/w$. With arbitrary reciprocal gains, even knowing the input, one field adds vanishing decision value for every bounded loss. At bounded particle number the situation changes. Theorems 54–55 give the two-mark limit at minimum cost and the bandwidth and repetition test when the preparation is unknown. The [two-mark check](checks/spread.py) evaluates Bessel transfers directly. The statistical limits and the moving-window proof are analytic.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -108,7 +110,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

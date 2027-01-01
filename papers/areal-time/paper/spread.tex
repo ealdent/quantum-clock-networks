@@ -1,0 +1,174 @@
+\section{Can the field carry two different readings near zero area?}\label{sec:spread}
+
+The transported vacuum in Section~\ref{sec:early} gives us a
+readable field over a whole log-area interval. Its instantaneous
+excitation grows like $t^{-2}$. What if an experimental condition
+bounds that excitation instead? The law of the putative clock then
+becomes part of the problem. First we determine which laws are
+possible. Then we compare the information the field adds with what
+the preparation condition alone already tells us.
+
+Use $t=e^u/w$ with $0\le u\le U$ and $w\to\infty$ as in
+\eqref{eq:earlywindow}. Let $u,s$ be independent draws from the
+same probability law $\lambda$, which may vary with $w$.
+Write $h=|u-s|$ and $a=\min(u,s)$. Require one history as in
+\eqref{eq:onehistory}. In this section we use the instantaneous
+vacuum $I$ and two different costs per field,
+\[
+ F_p=\inf_\sigma\int\sum_{j\ge1} j^p e_{I,j}\,d\lambda,\qquad
+ F_{\rm en}=\inf_\sigma\int\mathcal E(t)\,d\lambda .
+\]
+Both allow preparation at a specified slice of the window, followed
+by ordinary evolution. The input may change with the window and
+its law. It is fixed across readings within that window. The
+infima are unchanged for entangled copies with a mean cost per field.
+Theorem~\ref{thm:baseline} forbids a bounded instantaneous energy
+as $w\to\infty$ on any one history fixed across all windows.
+
+\subsection{A shrinking range of feasible readings}
+
+For $0\le p<5$ define $\omega_p(0)=0$ and, for $h>0$,
+\[
+ \omega_p(h)=
+ \begin{cases}
+ h^2 & p<3,\\
+ h^2(1+\log_+(1/h)) & p=3,\\
+ h^{5-p} & 3<p<5 .
+ \end{cases}
+\]
+\begin{theorem}[Cost in a moving window]\label{thm:movingcost}
+Uniformly over all laws on the window,
+\begin{equation}\label{eq:movingcost}
+ F_p\asymp w^{p+1}\mathbb E\omega_p(h),\qquad
+ F_{\rm en}\asymp w^2\operatorname{Var}(u).
+\end{equation}
+If the support diameter tends to zero, the following estimates have
+uniform relative errors tending to zero, with both sides zero at a
+point law,
+\begin{align}
+ F_p &=(c_p+o(1))\, w^{p+1}\mathbb E
+                   [e^{-(p+1)a}\omega_p(h)],\label{eq:localspread}\\
+ c_p &=
+ \begin{cases}
+ \frac12\int_0^\infty \dfrac{x^p\,dx}{(1+4x^2)^2} & p<3,\\[4pt]
+ 1/32 & p=3,\\[2pt]
+ \frac1{32}\int_0^\infty z^{p-6}\sin^2 z\,dz & 3<p<5,
+ \end{cases}\nonumber\\
+ F_{\rm en} &=(1/16+o(1))\,w^2\mathbb E[e^{-2a}h^2].\label{eq:localen}
+\end{align}
+In particular $c_1=1/16$. Thus the two energy conventions agree
+to leading order on the cost of a narrow clock distribution.
+At $p\ge5$ only a point law has finite $F_p$.
+\end{theorem}
+
+For two equally probable readings $a,a+h$ the two energy minima
+are each asymptotic to $(we^{-a}h)^2/32$ as $h\to0$.
+Keeping the energy bounded therefore requires log-area separations
+of order at most $1/w$, or absolute area separations of order
+at most $1/w^2$. At $p=0$ the cost is instead asymptotic to
+$\pi we^{-a} h^2/32$. These are constraints on the clock law before
+any measurement. The equality of the energy coefficients comes from
+integrating different functions of frequency. It does not equate
+the two costs or their minimizing states. The full expression
+for a law of positive width is given in
+Appendix~\ref{sec:spreadproof}.
+
+\subsection{How much can one field add?}\label{sec:oneadd}
+
+Give the reader the law, the window and even the exact input state.
+The apparatus supplies the raw canonical pair with arbitrary
+reciprocal gains as in \eqref{eq:shifted}, $\mu=1/2$. There is one
+unknown gain per harmonic, fixed across all possible readings of
+this field. Only one reading is observed. The reader can make a
+joint quantum measurement of any finite band, with no bound on how
+fast its size grows. For any decision problem with measurable
+loss in $[0,1]$, let $R_0$ be the best mean loss using the law
+alone. Let $R_1$ be the infimum over measurement and decision rules
+of the worst over gains of the mean loss.
+
+\begin{theorem}[Disappearance of the additional information]\label{thm:oneadd}
+For one field on any one history with
+$\int\sum j^p e_{I,j}\,d\lambda\le E_0$ for a fixed $0<p<5$ and
+$E_0<\infty$, uniformly in the state, law, loss and band,
+\[
+ 0\le R_0-R_1\ \lesssim\
+ \sqrt{w}\,\sigma_u+\sqrt{\sigma_u}
+       +(\sigma_u/w)^{\min(1,p)/2}=o(1),
+ \qquad \sigma_u^2=\operatorname{Var}(u).
+\]
+This includes bounded mean $\mathcal E$ by taking $p=1$.
+\end{theorem}
+
+A bound on absolute error alone could give a misleading impression
+of a working clock. Here even the chance of answering a bounded
+question about the mark, such as which of two nearby readings
+occurred, improves by at most $o(1)$. The qualifier about gains is
+essential. A calibrated raw field permits access to a common scale
+change on arbitrarily many high harmonics \cite{Torre}. The qualifier
+about a single history is also essential. Independently assigned
+conditional states could carry an extra mark in one low mode.
+
+\subsection{The number budget and many copies}
+
+To see the endpoint $p=0$ and the role of repeated preparations,
+take two equally likely marks $a,a+h$, $h>0$, $h\to0$. First fix
+the mean allowance exactly at $F_p$. The only possible field state
+is the pure radial product of Theorem~\ref{thm:center}, transported
+to the chosen reading. Its copies are independent as their marginals
+are pure. Write $\Phi$ for the standard normal distribution function.
+Use all $j\le N$, with $N/w\to\infty$, and $m$ copies at the
+same hidden mark. Gains are shared across copies and fixed across
+possible readings.
+
+\begin{theorem}[The two-mark experiment at minimum cost]\label{thm:centerlaw}
+For any $0\le p<5$, if $mwe^{-a}h^2\to q\in[0,\infty]$, the
+minimax mean probability of choosing the wrong mark converges to
+\begin{equation}\label{eq:centerlaw}
+ \Phi\!\left(-\frac12\sqrt{\frac{\pi q}{4\sqrt2}}\right).
+\end{equation}
+It is attained asymptotically by measuring dilations. The lower
+bound allows all joint quantum measurements. For $p=0$ the expression
+under the square root is equivalently the limit of $4\sqrt2\,mF_0$.
+\end{theorem}
+
+This gives a nontrivial one-field experiment at bounded mean
+particle number. Theorem~\ref{thm:oneadd} rules this out for any
+strictly positive $p$. At the largest feasible separation with a
+fixed mean $p=1$ budget, consistency at minimum cost requires
+$m/w\to\infty$. The input here follows one evolution. Differentiating
+the family of instantaneous vacua would give the wrong likelihood.
+
+\subsection{The cost of an unknown common preparation}\label{sec:spare}
+
+Now allow an arbitrary common history of the $m$ systems under a
+mean occupation budget $E\ge F_p$ per field. It can include
+entanglement and mixtures with a choice shared by all copies.
+Take the worst mean testing error over gains and histories.
+Let $N\ge w$ and set
+\[
+ M=mwh^2,\qquad K=\max(1,\min(N/w,M)),\qquad
+ S_p(K)=1+\int_1^K z^{p-2}\,dz .
+\]
+\begin{theorem}[Exactly when two readings can be resolved]\label{thm:spare}
+For $0\le p<5$, the minimax mean error tends to zero if and only if
+\begin{equation}\label{eq:spare}
+ M\longrightarrow\infty,\qquad
+ \frac{E-F_p}{h^2 w^{p+1} S_p(K)}\longrightarrow0 .
+\end{equation}
+For a mean Hamiltonian allowance $E\ge F_{\rm en}$ the same result
+holds with $p=1$ and $F_{\rm en}$ in place of $F_1$.
+\end{theorem}
+
+The first condition is sampling precision even for a known state.
+The second compares the remaining allowance with the cost of
+masking the response over the useful band. The extra factor
+$S_p(K)$ stays bounded below $p=1$, grows like $\log K$ for
+$p=1$ and like $K^{p-1}$ for $p>1$ as $K$ increases.
+For example, if $h=c/w$, $c>0$, and the mean energy exceeds
+the minimum by a fixed positive amount, consistency requires
+and suffices that both $m/w$ and $N/w$ diverge. If the same
+allowance is used at $h=c/(w\log w)$, the logarithm of
+$\min(N/w,mwh^2)$ must grow faster than $\log^2 w$. Increasing
+only the number of observations with a fixed multiple of $w$
+harmonics cannot do this. These are statements about two
+specified candidates, with their prior probabilities fixed.
