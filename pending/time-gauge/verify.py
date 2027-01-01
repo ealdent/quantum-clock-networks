@@ -1022,7 +1022,7 @@ EXPECTED = {
     "cosmos/Fieldlocal.lean": 19,
     "cosmos/Fieldheld.lean": 20,
     "cosmos/Fieldwide.lean": 9,
-    "cosmos/Allthrough.lean": 8,
+    "cosmos/Allthrough.lean": 9,
     "cosmos/Likeours.lean": 6,
     "cosmos/Seriessize.lean": 41,
     "cosmos/Seriesstep.lean": 18,
@@ -1034,7 +1034,7 @@ EXPECTED = {
     "cosmos/Fieldwaves.lean": 66,
     "cosmos/Fieldtones.lean": 27,
     "cosmos/Fieldexists.lean": 40,
-    "cosmos/Anystart.lean": 6,
+    "cosmos/Anystart.lean": 7,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {

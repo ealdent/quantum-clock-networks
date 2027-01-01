@@ -3,15 +3,15 @@ import Fieldexists
 
 /- **Every smooth start of a universe like ours belongs to one state, and this state tells time.**
 
-The universe is the one of `Likeours`: one size `exp a`, the energy of empty space, light, matter at rest, curvature, and `n` fields that act on each other in any smooth way. A start is the state and its slope in the size at one size `a₀`, as functions of the fields: `exp (i K S) φ` and `i K exp (i K S) φ₁`. Here `S` is any real function and `φ`, `φ₁` are any functions with values in the other matter. With `S = 0` this is any start at all whose slope grows like `K`. Sums of such waves with different `S` are covered too, as long as they do not cancel almost everywhere (`sum_bounded`).
+The universe is the one of `Likeours`: one size `exp a`, the energy of empty space, light, matter at rest, curvature, and `n` fields that act on each other in any smooth way. A start is the state and its slope in the size at one size `a₀`, as functions of the fields: `exp (i K S) φ` and `i K exp (i K S) φ₁`. Here `S` is any real function and `φ`, `φ₁` are any functions with values in the other matter. With `S = 0` this is any start whose shape does not change with `K`. Sums of such waves with different `S` are covered too, as long as the sum keeps a fixed share of its parts below the field `R₀` for all large `K` (`sum_bounded`).
 
-**What is proved.** For each such start with `2 n + 2` orders of slopes that is not zero everywhere there are numbers `P` and `Θ`, the same for all `K ≥ 1`, with which it meets the condition `Fieldwide.Bounded` (`bounded_start`). Nothing is asked about large fields: the start need not be small there. So two theorems can be joined (`every_start_tells_time`). For each large `K` there is exactly one state with this start that obeys the equation at all sizes. And nearly all of what this state says between two sizes comes from starts of histories that tell the time of clocks at rest until the universe leaves a larger range of sizes. The error is measured against the weight of the start that is counted (`lives_weight`).
+**What is proved.** For each such start with `2 n + 2` orders of slopes that is not zero everywhere there are numbers `P` and `Θ`, the same for all `K ≥ 1`, with which it meets the condition `Fieldwide.Bounded` (`bounded_start`). Nothing is asked about large fields: the start need not be small there. So two theorems can be joined (`every_start_tells_time`). For each large `K` there is exactly one state with this start that obeys the equation at all sizes. And nearly all of what this state says between two sizes and below a field `r` comes from starts of histories that tell the time of clocks at rest until the universe leaves a larger range of sizes. The state is not zero in this region (`state_there`), and the good starts lie in the same region as the others that are counted. The error is measured against the weight of the start that is counted (`lives_weight`).
 
-**What this does not show.** All limits of `Likeours` and `Allthrough` stay: one size for all places, a finite number of fields, a bounded energy of the other matter, and a positive potential. How large `K` has to be depends on the start. The region of the fields in which the state is asked depends on the start through the radius `R₀`, which has to be large enough that the start is not zero below it. Nothing says which start is the one of our universe. Each history has its own time, and nothing chooses one of them. -/
+**What this does not show.** All limits of `Likeours` and `Allthrough` stay: one size for all places, a finite number of fields, a bounded energy of the other matter, and a positive potential. How large `K` has to be depends on the start. The region of the fields in which the state is asked depends on the start through the radius `R₀`, which has to be large enough that the start is not zero below it. Nothing says which start is the one of our universe. The number `t₀` depends on the start. Starts whose shape changes with `K` are covered by `Likeours.time_in_every_state` if they meet `Fieldwide.Bounded` with numbers that do not depend on `K`; starts whose momenta grow faster than `K`, or that grow with the field like `exp (K f)`, are not. Each history has its own time, and nothing chooses one of them. -/
 namespace Anystart
 open scoped InnerProductSpace
 open MeasureTheory Set Topology Function Strongweak Movingwave Historywave Anyevolution Anypart Manystarts Manytones Mostof Mostgood Everyfield Allthrough Likeours Fieldlocal Fieldexists Fieldwaves
-open Fieldenergy (join join_place)
+open Fieldenergy (join join_place join_cont)
 
 variable {n : ℕ} {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
 
@@ -149,7 +149,52 @@ theorem lives_weight {V : (Fin (n + 1) → ℝ) → ℝ} {h : ℝ → W →L[ℂ
   refine ⟨j, long.trans_lt lt, time, ?_⟩
   rw [e, begun_is (by rw [same 0 ⟨le_rfl, by positivity⟩, q0]) p0 m0 c0 a0, heft]
 
-/-- **Every smooth start of a universe like ours belongs to exactly one state, and this state tells time.** The universe is the one of `Likeours.time_in_every_state`. Take any real function `S` of the fields and any two functions `φ` and `φ₁` with values in the other matter, with `2 n + 2` orders of slopes. One of them is not zero at some place below the field `R₀`. Nothing else is asked; for large fields they can do anything. For every large `K` there is a state that obeys the equation without time at all sizes, is `exp (i K S) φ` at the size `a₀` and has the slope `i K exp (i K S) φ₁` there, and there is only one. Nearly all of what this state says between the sizes `α₂` and `β₂` comes from starts that tell the time of clocks at rest until the universe leaves the range from `α₁` to `β₁`, and this takes at least the time `t₀`. -/
+/-- **The state is not zero in the region where it is asked.** The potential is positive between the sizes `α` and `β` (`Fieldflow.Tame`). For all large `K`, a state that obeys the equation, meets `Fieldwide.Bounded` at the size `a₀`, and is not zero at some field below `R₀` there (itself or its slope in the size), has a positive integral of `‖Ψ‖²` over the sizes from `α'` to `β'` and the fields of at most `r`. So the lower bound for the good starts in `every_start_tells_time` is not zero. -/
+theorem state_there [CompleteSpace W] {V : (Fin (n + 1) → ℝ) → ℝ} {E : (Fin (n + 1) → ℝ) → W →L[ℂ] W} {α α' β' β v C a₀ R₀ R₁ r : ℝ} (P Θ : ℝ) (flat : Fieldflow.Tame α β v C V E) (h₀ : a₀ ∈ Icc α β) (lt : α < β) (hα : α ≤ α') (w : α' < β') (hβ : β' ≤ β) (R0 : 0 ≤ R₀) (hr : r = R₀ + (β - α) + 1) (hR : √n * (R₀ + 2 * (β - α) + 5) + (β - α) + 1 ≤ R₁) :
+    ∃ K₀, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ Ψ Ψ₁ Ψ₂, Solves univ K metric 0 0 0 0 V E Ψ Ψ₁ Ψ₂ → Fieldwide.Bounded K a₀ R₀ R₁ P Θ Ψ Ψ₁ Ψ₂ → (∃ f : Fin n → ℝ, ∑ x, f x ^ 2 < R₀ ^ 2 ∧ (Ψ (join a₀ f) ≠ 0 ∨ Ψ₁ 0 (join a₀ f) ≠ 0)) → 0 < ∫ q in box α' β' r, ‖Ψ q‖ ^ 2 := by
+  have d0 : 0 < β - α := by linarith
+  obtain ⟨L, Kₑ, L0, K1, near⟩ := Fieldwide.wide (P := P) (Θ := Θ) (r₂ := R₀ + 2 * (β - α) + 4) (R₁ := R₁) flat h₀ hα w hβ R0 (by linarith) (le_trans (le_of_eq (by ring)) hR)
+  rw [← hr] at near
+  refine ⟨Kₑ, K1, fun K hK Ψ Ψ₁ Ψ₂ so st ⟨f, hf, ne⟩ => ?_⟩
+  have K0 : (K : ℂ) ≠ 0 := by
+    have : (0 : ℝ) < K := by linarith
+    exact_mod_cast this.ne'
+  have le := near K hK Ψ Ψ₁ Ψ₂ so st
+  have cΨ : Continuous Ψ := continuousOn_univ.mp so.cont
+  have cΨ₁ : ∀ i, Continuous (Ψ₁ i) := fun i => continuousOn_univ.mp (so.cont₁ i)
+  obtain ⟨g, hg⟩ : ∃ g : (Fin (n + 1) → ℝ) → ℝ, g = fun q => ‖Ψ q‖ ^ 2 + ∑ i, ‖(K : ℂ)⁻¹ • Ψ₁ i q‖ ^ 2 := ⟨_, rfl⟩
+  have cg : Continuous g := by rw [hg]; fun_prop
+  have g0 : ∀ q, 0 ≤ g q := fun q => by rw [hg]; positivity
+  have at₀ : g (join a₀ f) ≠ 0 := by
+    have s0 : 0 ≤ ∑ i, ‖(K : ℂ)⁻¹ • Ψ₁ i (join a₀ f)‖ ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+    have one : ‖(K : ℂ)⁻¹ • Ψ₁ 0 (join a₀ f)‖ ^ 2 ≤ ∑ i, ‖(K : ℂ)⁻¹ • Ψ₁ i (join a₀ f)‖ ^ 2 := Finset.single_le_sum (f := fun i => ‖(K : ℂ)⁻¹ • Ψ₁ i (join a₀ f)‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ 0)
+    rw [hg]
+    rcases ne with ne | ne
+    · have := norm_pos_iff.mpr ne
+      positivity
+    · have := norm_pos_iff.mpr (smul_ne_zero (inv_ne_zero K0) ne)
+      have : 0 < ‖(K : ℂ)⁻¹ • Ψ₁ 0 (join a₀ f)‖ ^ 2 := by positivity
+      have := sq_nonneg ‖Ψ (join a₀ f)‖
+      exact (by linarith : 0 < ‖Ψ (join a₀ f)‖ ^ 2 + ∑ i, ‖(K : ℂ)⁻¹ • Ψ₁ i (join a₀ f)‖ ^ 2).ne'
+  obtain ⟨a, ha, haI⟩ : ∃ a, g (join a f) ≠ 0 ∧ a ∈ Ioo α β := by
+    have o : IsOpen {a : ℝ | g (join a f) ≠ 0} := isOpen_ne_fun (cg.comp (join_cont continuous_id continuous_const)) continuous_const
+    have cl : a₀ ∈ closure (Ioo α β) := by rw [closure_Ioo lt.ne]; exact h₀
+    exact mem_closure_iff.mp cl _ o at₀
+  have small : ∀ x, |f x| < R₀ + 2 * (β - α) + 4 := fun x => by
+    have : f x ^ 2 < R₀ ^ 2 := (Finset.single_le_sum (f := fun x => f x ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ x)).trans_lt hf
+    have := abs_lt_of_sq_lt_sq this R0
+    linarith
+  have pos : 0 < ∫ q in box α β (R₀ + 2 * (β - α) + 4), g q := by
+    rw [setIntegral_pos_iff_support_of_nonneg_ae (.of_forall g0) (cg.continuousOn.integrableOn_compact (box_compact _ _ _))]
+    have o : IsOpen ({q : Fin (n + 1) → ℝ | g q ≠ 0} ∩ Fieldway.room α β (R₀ + 2 * (β - α) + 4)) := (isOpen_ne_fun cg continuous_const).inter (Fieldway.room_open _ _ _)
+    exact (o.measure_pos volume ⟨join a f, ha, haI, fun x => small x⟩).trans_le (measure_mono fun q hq => ⟨hq.1, Fieldway.room_box _ _ _ hq.2⟩)
+  by_contra no
+  have z : ∫ q in box α' β' r, ‖Ψ q‖ ^ 2 = 0 := le_antisymm (not_lt.mp no) (integral_nonneg fun _ => sq_nonneg _)
+  have le' : ∫ q in box α β (R₀ + 2 * (β - α) + 4), g q ≤ L * ∫ q in box α' β' r, ‖Ψ q‖ ^ 2 := by rw [hg]; exact le
+  rw [z, mul_zero] at le'
+  linarith
+
+/-- **Every smooth start of a universe like ours belongs to exactly one state, and this state tells time.** The universe is the one of `Likeours.time_in_every_state`. Take any real function `S` of the fields and any two functions `φ` and `φ₁` with values in the other matter, with `2 n + 2` orders of slopes. One of them is not zero at some place below the field `R₀`. Nothing else is asked; for large fields they can do anything. For every large `K` there is a state that obeys the equation without time at all sizes, is `exp (i K S) φ` at the size `a₀` and has the slope `i K exp (i K S) φ₁` there, and there is only one. The state is not zero between the sizes `α₂` and `β₂` and below the field `r`. Nearly all of what it says there comes from starts that tell the time of clocks at rest until the universe leaves the range from `α₁` to `β₁`, and this takes at least the time `t₀`. These starts have places in the same region, with fields of at most `r + 1`, as the others that are counted. -/
 theorem every_start_tells_time [CompleteSpace W] {U Q : (Fin n → ℝ) → ℝ} (sU : ContDiff ℝ (2 * (n + 1) + 3 : ℕ) U) (sQ : ContDiff ℝ (2 * (n + 1) + 3 : ℕ) Q) {Λ D L k : ℝ} (U0 : ∀ f, Λ ≤ U f) (Q0 : ∀ f, 0 ≤ Q f) (D0 : 0 ≤ D) (L0 : 0 ≤ L) (Λ0 : 0 < Λ)
     {h : ℝ → W →L[ℂ] W} (sh : ContDiff ℝ (2 * (n + 1) + 1 : ℕ) h) (self : ∀ a u v, ⟪h a u, v⟫_ℂ = ⟪u, h a v⟫_ℂ)
     {α α₁ α₂ β₂ β₁ β a₀ R₀ r : ℝ} (bend : k < Real.exp (2 * α) * Λ) (a₁ : α < α₁) (a₂ : α₁ < α₂) (w : α₂ < β₂) (b₂ : β₂ < β₁) (b₁ : β₁ < β) (h₀ : a₀ ∈ Icc α β) (R0 : 0 ≤ R₀) (hr : r = R₀ + (β - α) + 1)
@@ -159,11 +204,15 @@ theorem every_start_tells_time [CompleteSpace W] {U Q : (Fin n → ℝ) → ℝ}
       ∃ Ψ Ψ₁ Ψ₂, Solves univ K metric 0 0 0 0 (ours U Q D L k) (content h) Ψ Ψ₁ Ψ₂ ∧
         (∀ f, Ψ (join a₀ f) = Complex.exp (Complex.I * (K * S f : ℝ)) • φ f ∧ Ψ₁ 0 (join a₀ f) = (Complex.I * K) • Complex.exp (Complex.I * (K * S f : ℝ)) • φ₁ f) ∧
         (∀ Ψ' Ψ₁' Ψ₂', Solves univ K metric 0 0 0 0 (ours U Q D L k) (content h) Ψ' Ψ₁' Ψ₂' → (∀ f, Ψ' (join a₀ f) = Ψ (join a₀ f) ∧ Ψ₁' 0 (join a₀ f) = Ψ₁ 0 (join a₀ f)) → Ψ' = Ψ) ∧
-        ∀ s₀ k₀ : Fin (n + 1) → ℝ, ∃ G : Finset ((Fin (n + 1) → ℤ) × (Fin (n + 1) → ℤ)), (∀ x ∈ G, Lives (ours U Q D L k) h α₁ β₁ t₀ M₀ δ τ R η q p M c A K Ψ (start K R s₀ k₀ x)) ∧ c₀ / (1 + ε) * ∫ q in box α₂ β₂ r, ‖Ψ q‖ ^ 2 ≤ ∑ x ∈ G, heft K R M₀ Ψ (start K R s₀ k₀ x) ∧
+        0 < ∫ q in box α₂ β₂ r, ‖Ψ q‖ ^ 2 ∧
+        ∀ s₀ k₀ : Fin (n + 1) → ℝ, ∃ G : Finset ((Fin (n + 1) → ℤ) × (Fin (n + 1) → ℤ)), (∀ x ∈ G, spot K s₀ x.1 ∈ box α₂ β₂ (r + 1) ∧ Lives (ours U Q D L k) h α₁ β₁ t₀ M₀ δ τ R η q p M c A K Ψ (start K R s₀ k₀ x)) ∧ c₀ / (1 + ε) * ∫ q in box α₂ β₂ r, ‖Ψ q‖ ^ 2 ≤ ∑ x ∈ G, heft K R M₀ Ψ (start K R s₀ k₀ x) ∧
           ∀ F : Finset ((Fin (n + 1) → ℤ) × (Fin (n + 1) → ℤ)), (∀ x ∈ F, spot K s₀ x.1 ∈ box α₂ β₂ (r + 1) ∧ ¬Lives (ours U Q D L k) h α₁ β₁ t₀ M₀ δ τ R η q p M c A K Ψ (start K R s₀ k₀ x)) → ∑ x ∈ F, heft K R M₀ Ψ (start K R s₀ k₀ x) ≤ ε * ∑ x ∈ G, heft K R M₀ Ψ (start K R s₀ k₀ x) := by
   have two : ((2 : ℕ) : WithTop ℕ∞) ≤ ((2 * n + 2 : ℕ) : WithTop ℕ∞) := by exact_mod_cast Nat.le_add_left 2 (2 * n)
   have one : ((1 : ℕ) : WithTop ℕ∞) ≤ ((2 * n + 2 : ℕ) : WithTop ℕ∞) := by exact_mod_cast (by omega : 1 ≤ 2 * n + 2)
   obtain ⟨P, Θ, good⟩ := bounded_start (R₀ := R₀) (sS.of_le two) (sφ.of_le two) (sφ₁.of_le one) some (√n * (R₀ + 2 * (β - α) + 5) + (β - α) + 1)
+  obtain ⟨v0, low, rate⟩ := ours_positive (β := β) (sU.of_le (by norm_cast; omega)) (sQ.of_le (by norm_cast; omega)) U0 Q0 D0 L0 Λ0 bend
+  obtain ⟨C, flat⟩ := content_flat ((ours_smooth sU sQ D L k).of_le (by norm_cast; omega)) (sh.of_le (by norm_cast; omega)) self v0 low rate
+  obtain ⟨K₁, -, there⟩ := state_there (r := r) P Θ flat h₀ (by linarith) (a₁.trans a₂).le w (b₂.trans b₁).le R0 hr le_rfl
   obtain ⟨R, c₀, R0', c0, H⟩ := time_in_every_state sU sQ U0 Q0 D0 L0 Λ0 sh self bend P Θ a₁ a₂ w b₂ b₁ h₀ R0 hr le_rfl even₀ wide
   refine ⟨R, c₀, R0', c0, fun δ ε δ0 few ε0 => ?_⟩
   obtain ⟨t₀, t0, H⟩ := H δ ε δ0 few ε0
@@ -171,17 +220,26 @@ theorem every_start_tells_time [CompleteSpace W] {U Q : (Fin n → ℝ) → ℝ}
   obtain ⟨q, p, M, c, A, H⟩ := H τ τ0
   refine ⟨q, p, M, c, A, fun η η0 => ?_⟩
   obtain ⟨K₀, K1, H⟩ := H η η0
-  refine ⟨K₀, K1, fun K hK => ?_⟩
+  refine ⟨max K₀ K₁, K1.trans (le_max_left _ _), fun K hK' => ?_⟩
+  have hK := (le_max_left _ _).trans hK'
   have K0 : K ≠ 0 := by linarith
   have sV : ContDiff ℝ (2 * n + 2 : ℕ) (ours U Q D L k) := ours_smooth (sU.of_le (by norm_cast; omega)) (sQ.of_le (by norm_cast; omega)) D L k
   have sE : ContDiff ℝ (2 * n + 2 : ℕ) (content (n := n) h) := content_smooth (sh.of_le (by norm_cast; omega))
   obtain ⟨Ψ, Ψ₁, Ψ₂, so, st⟩ := every_start K0 sV sE a₀ (fast_smooth K sS sφ) ((fast_smooth K sS sφ₁).const_smul (Complex.I * (K : ℂ)))
-  refine ⟨Ψ, Ψ₁, Ψ₂, so, st, fun Ψ' Ψ₁' Ψ₂' so' st' => (only_one K0 sV.continuous sE.continuous so' so st').1, H K hK Ψ Ψ₁ Ψ₂ so (good (K1.trans hK) ((same_equation K0).mp so).1 (fun f => (st f).1) fun f => (st f).2)⟩
+  have b := good (K1.trans hK) ((same_equation K0).mp so).1 (fun f => (st f).1) fun f => (st f).2
+  have ne : ∃ f : Fin n → ℝ, ∑ x, f x ^ 2 < R₀ ^ 2 ∧ (Ψ (join a₀ f) ≠ 0 ∨ Ψ₁ 0 (join a₀ f) ≠ 0) := by
+    obtain ⟨f, hf, h⟩ := some
+    have K' : Complex.I * (K : ℂ) ≠ 0 := mul_ne_zero Complex.I_ne_zero (by exact_mod_cast K0)
+    refine ⟨f, hf, h.imp (fun h => ?_) fun h => ?_⟩
+    · rw [(st f).1]; exact smul_ne_zero (Complex.exp_ne_zero _) h
+    · rw [(st f).2]; exact smul_ne_zero K' (smul_ne_zero (Complex.exp_ne_zero _) h)
+  exact ⟨Ψ, Ψ₁, Ψ₂, so, st, fun Ψ' Ψ₁' Ψ₂' so' st' => (only_one K0 sV.continuous sE.continuous so' so st').1, there K ((le_max_right _ _).trans hK') Ψ Ψ₁ Ψ₂ so b ne, H K hK Ψ Ψ₁ Ψ₂ so b⟩
 
 #print axioms rough₁_cont
 #print axioms first_slope
 #print axioms bounded_start
 #print axioms sum_bounded
 #print axioms lives_weight
+#print axioms state_there
 #print axioms every_start_tells_time
 end Anystart
