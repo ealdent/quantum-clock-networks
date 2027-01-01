@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Independent numerical and exact-rational verification for:
-Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity.
+Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing.
 
 Uses Python 3.10+ standard library only (no NumPy/SciPy dependency required).
 """

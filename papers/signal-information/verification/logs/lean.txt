@@ -1,172 +1,180 @@
-Checked 166 source files against SHA256SUMS.
+Checked 182 source files against SHA256SUMS.
 Fresh project object check passed.
 Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 Matched 9/9 pinned Git revisions.
-Filling partial cache in temporary directory: Mathlib.Analysis.InnerProductSpace.GramMatrix
-Filling partial cache in temporary directory: Mathlib.Analysis.InnerProductSpace.Positive
-Filling partial cache in temporary directory: Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
-Filling partial cache in temporary directory: Mathlib.Analysis.InnerProductSpace.StarOrder
-Filling partial cache in temporary directory: Mathlib.Analysis.Normed.Lp.lpSpace
-Filling partial cache in temporary directory: Mathlib.Analysis.InnerProductSpace.l2Space
-Filling partial cache in temporary directory: Mathlib.Analysis.Normed.Group.Tannery
-Filling partial cache in temporary directory: Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 Compiling the proof library with --trust=0 -DwarningAsError=true.
-  [1/152] SignalInfo.Imports OK
-  [2/152] SignalInfo.Domination OK
-  [3/152] SignalInfo.VonNeumann OK
-  [4/152] SignalInfo.FannesCounterexample OK
-  [5/152] SignalInfo.JozsaSchlienzCounterexamples OK
-  [6/152] SignalInfo.JozsaSchlienzOpt OK
-  [7/152] SignalInfo.Mixed.Rate OK
-  [8/152] SignalInfo.Mixed.Ensemble OK
-  [9/152] SignalInfo.Mixed.Probe OK
-  [10/152] SignalInfo.Mixed.Dual OK
-  [11/152] SignalInfo.Mixed.Extremes OK
-  [12/152] SignalInfo.Mixed.Quadratic OK
-  [13/152] SignalInfo.Mixed.Strict OK
-  [14/152] SignalInfo.Mixed.Measured OK
-  [15/152] SignalInfo.Mixed.Gain OK
-  [16/152] SignalInfo.Mixed.GibbsBound OK
-  [17/152] SignalInfo.Mixed.BlockHeat OK
-  [18/152] SignalInfo.Mixed.BlockBound OK
-  [19/152] SignalInfo.Mixed.Polar OK
-  [20/152] SignalInfo.Mixed.Signals OK
-  [21/152] SignalInfo.Mixed.Edges OK
-  [22/152] SignalInfo.Mixed.Rays OK
-  [23/152] SignalInfo.Mixed.Optimum OK
-  [24/152] SignalInfo.Mixed.Fidelity OK
-  [25/152] SignalInfo.Mixed.Replacement OK
-  [26/152] SignalInfo.GMT.Statements OK
-  [27/152] SignalInfo.GMT.Unitary OK
-  [28/152] SignalInfo.Mixed.PartialGraph OK
-  [29/152] SignalInfo.Mixed.Strong OK
-  [30/152] SignalInfo.GMT.Gibbs OK
-  [31/152] SignalInfo.GMT.Optimum OK
-  [32/152] SignalInfo.GMT.Perron OK
-  [33/152] SignalInfo.GMT.Weights OK
-  [34/152] SignalInfo.GMT.Blocks OK
-  [35/152] SignalInfo.Mixed.Loss OK
-  [36/152] SignalInfo.Extension.GoldenPowers OK
-  [37/152] SignalInfo.GMT.Forward OK
-  [38/152] SignalInfo.GMT.Logarithm OK
-  [39/152] SignalInfo.GMT.Normalize OK
-  [40/152] SignalInfo.GMT.Graph OK
-  [41/152] SignalInfo.GMT.Representation OK
-  [42/152] SignalInfo.Extension.GoldenProduct OK
-  [43/152] SignalInfo.GMT.Reverse OK
-  [44/152] SignalInfo.Extension.GoldenTrace OK
-  [45/152] SignalInfo.GMT.Equivalence OK
-  [46/152] SignalInfo.Extension.GoldenEquality OK
-  [47/152] SignalInfo.Extension.Countable OK
-  [48/152] SignalInfo.Extension.EntropyProduct OK
-  [49/152] SignalInfo.Extension.Paths OK
-  [50/152] SignalInfo.Extension.Tangent OK
-  [51/152] SignalInfo.Extension.Upper OK
-  [52/152] SignalInfo.Extension.Amplify OK
-  [53/152] SignalInfo.Extension.WalkEquality OK
-  [54/152] SignalInfo.Extension.GoldenContact OK
-  [55/152] SignalInfo.Extension.Squares OK
-  [56/152] SignalInfo.Extension.Embed OK
-  [57/152] SignalInfo.Extension.Transport OK
-  [58/152] SignalInfo.Extension.GibbsEquality OK
-  [59/152] SignalInfo.Extension.Separable OK
-  [60/152] SignalInfo.Extension.Gauge OK
-  [61/152] SignalInfo.Extension.Optimality OK
-  [62/152] SignalInfo.Extension.Copies OK
-  [63/152] SignalInfo.Extension.Classification OK
-  [64/152] SignalInfo.Extension.Tensor OK
-  [65/152] SignalInfo.Extension.Isometry OK
-  [66/152] SignalInfo.Extension.Components OK
-  [67/152] SignalInfo.Extension.Rigidity OK
-  [68/152] SignalInfo.Extension.Purification OK
-  [69/152] SignalInfo.Extension.Overlap OK
-  [70/152] SignalInfo.Extension.Relative OK
-  [71/152] SignalInfo.Extension.Flag OK
-  [72/152] SignalInfo.Extension.Integral OK
-  [73/152] SignalInfo.Extension.PureLift OK
-  [74/152] SignalInfo.Extension.Score OK
-  [75/152] SignalInfo.Extension.Spectral OK
-  [76/152] SignalInfo.Extension.Compression OK
-  [77/152] SignalInfo.Extension.Convergence OK
-  [78/152] SignalInfo.Extension.Limit OK
-  [79/152] SignalInfo.Extension.Extension OK
-  [80/152] SignalInfo.Extension.Remainder OK
-  [81/152] SignalInfo.Extension.SupportGap OK
-  [82/152] SignalInfo.Extension.Slack OK
-  [83/152] SignalInfo.Extension.Deficiency OK
-  [84/152] SignalInfo.Extension.GoldenSupport OK
-  [85/152] SignalInfo.Extension.OperatorPolar OK
-  [86/152] SignalInfo.Extension.Regularized OK
-  [87/152] SignalInfo.Extension.GoldenCompression OK
-  [88/152] SignalInfo.Extension.Trace OK
-  [89/152] SignalInfo.Extension.Lower OK
-  [90/152] SignalInfo.Extension.GoldenChain OK
-  [91/152] SignalInfo.Extension.States OK
-  [92/152] SignalInfo.Extension.Contraction OK
-  [93/152] SignalInfo.Extension.GoldenMask OK
-  [94/152] SignalInfo.Extension.TraceNorm OK
-  [95/152] SignalInfo.Extension.GoldenSignal OK
-  [96/152] SignalInfo.Extension.Sections OK
-  [97/152] SignalInfo.Extension.GoldenOptimal OK
-  [98/152] SignalInfo.Extension.Intrinsic OK
-  [99/152] SignalInfo.Extension.GoldenDeficiency OK
-  [100/152] SignalInfo.Extension.GoldenEdges OK
-  [101/152] SignalInfo.Extension.Lindblad OK
-  [102/152] SignalInfo.Extension.GoldenRank OK
-  [103/152] SignalInfo.Extension.PureOperator OK
-  [104/152] SignalInfo.Extension.GoldenWalk OK
-  [105/152] SignalInfo.Extension.OperatorOptimum OK
-  [106/152] SignalInfo.Extension.GoldenReturn OK
-  [107/152] SignalInfo.Extension.Lift OK
-  [108/152] SignalInfo.Extension.GoldenTransport OK
-  [109/152] SignalInfo.Extension.NormLimit OK
-  [110/152] SignalInfo.Extension.GoldenGauge OK
-  [111/152] SignalInfo.Extension.PairLimit OK
-  [112/152] SignalInfo.Extension.GoldenAlignment OK
-  [113/152] SignalInfo.Extension.CfcLift OK
-  [114/152] SignalInfo.Extension.GoldenNecessary OK
-  [115/152] SignalInfo.Extension.LogTail OK
-  [116/152] SignalInfo.Extension.GoldenRigidity OK
-  [117/152] SignalInfo.Extension.ErrorLimit OK
-  [118/152] SignalInfo.Extension.Shifted OK
-  [119/152] SignalInfo.Extension.ShiftSpectral OK
-  [120/152] SignalInfo.Extension.ShiftBound OK
-  [121/152] SignalInfo.Extension.ShiftCut OK
-  [122/152] SignalInfo.Extension.LogTrace OK
-  [123/152] SignalInfo.Extension.BasisTransfer OK
-  [124/152] SignalInfo.Extension.LogOptimum OK
-  [125/152] SignalInfo.Extension.ExactValue OK
-  [126/152] SignalInfo.Extension.Prescribed OK
-  [127/152] SignalInfo.Extension.Contact OK
-  [128/152] SignalInfo.Extension.PathOpt OK
-  [129/152] SignalInfo.Extension.RankPlan OK
-  [130/152] SignalInfo.Extension.DetOrder OK
-  [131/152] SignalInfo.Extension.Triple OK
-  [132/152] SignalInfo.Extension.Arc OK
-  [133/152] SignalInfo.Extension.RankGap OK
-  [134/152] SignalInfo.Extension.PathThree OK
-  [135/152] SignalInfo.Extension.Complete OK
-  [136/152] SignalInfo.Extension.CompleteOpt OK
-  [137/152] SignalInfo.Extension.Thermal OK
-  [138/152] SignalInfo.Extension.Symmetry OK
-  [139/152] SignalInfo.Extension.Response OK
-  [140/152] SignalInfo.Extension.Transitive OK
-  [141/152] SignalInfo.Extension.Four OK
-  [142/152] SignalInfo.Extension.CycleOptimal OK
-  [143/152] SignalInfo.Extension.Variation OK
-  [144/152] SignalInfo.Extension.Phases OK
-  [145/152] SignalInfo.Extension.Independent OK
-  [146/152] SignalInfo.Extension.Rephase OK
-  [147/152] SignalInfo.Extension.Signed OK
-  [148/152] SignalInfo.Extension.ThreeClass OK
-  [149/152] SignalInfo.Extension.PrescribedExamples OK
-  [150/152] SignalInfo.Extension.Examples OK
-  [151/152] SignalInfo.Extension.Capacity OK
-  [152/152] SignalInfo OK
+  [1/168] SignalInfo.Imports OK
+  [2/168] SignalInfo.Domination OK
+  [3/168] SignalInfo.VonNeumann OK
+  [4/168] SignalInfo.FannesCounterexample OK
+  [5/168] SignalInfo.JozsaSchlienzCounterexamples OK
+  [6/168] SignalInfo.JozsaSchlienzOpt OK
+  [7/168] SignalInfo.Mixed.Rate OK
+  [8/168] SignalInfo.Mixed.Ensemble OK
+  [9/168] SignalInfo.Mixed.Probe OK
+  [10/168] SignalInfo.Mixed.Dual OK
+  [11/168] SignalInfo.Mixed.Extremes OK
+  [12/168] SignalInfo.Mixed.Quadratic OK
+  [13/168] SignalInfo.Mixed.Strict OK
+  [14/168] SignalInfo.Mixed.Measured OK
+  [15/168] SignalInfo.Mixed.Gain OK
+  [16/168] SignalInfo.Mixed.GibbsBound OK
+  [17/168] SignalInfo.Mixed.BlockHeat OK
+  [18/168] SignalInfo.Mixed.BlockBound OK
+  [19/168] SignalInfo.Mixed.Polar OK
+  [20/168] SignalInfo.Mixed.Signals OK
+  [21/168] SignalInfo.Mixed.Edges OK
+  [22/168] SignalInfo.Mixed.Rays OK
+  [23/168] SignalInfo.Mixed.Optimum OK
+  [24/168] SignalInfo.Mixed.Fidelity OK
+  [25/168] SignalInfo.Mixed.Replacement OK
+  [26/168] SignalInfo.GMT.Statements OK
+  [27/168] SignalInfo.GMT.Unitary OK
+  [28/168] SignalInfo.Mixed.PartialGraph OK
+  [29/168] SignalInfo.Mixed.Strong OK
+  [30/168] SignalInfo.Sharp.VarGram OK
+  [31/168] SignalInfo.GMT.Gibbs OK
+  [32/168] SignalInfo.GMT.Optimum OK
+  [33/168] SignalInfo.GMT.Perron OK
+  [34/168] SignalInfo.GMT.Weights OK
+  [35/168] SignalInfo.GMT.Blocks OK
+  [36/168] SignalInfo.Mixed.Loss OK
+  [37/168] SignalInfo.Extension.GoldenPowers OK
+  [38/168] SignalInfo.GMT.Forward OK
+  [39/168] SignalInfo.GMT.Logarithm OK
+  [40/168] SignalInfo.GMT.Normalize OK
+  [41/168] SignalInfo.GMT.Graph OK
+  [42/168] SignalInfo.GMT.Representation OK
+  [43/168] SignalInfo.Sharp.Observable OK
+  [44/168] SignalInfo.Sharp.Variational OK
+  [45/168] SignalInfo.Extension.GoldenProduct OK
+  [46/168] SignalInfo.GMT.Reverse OK
+  [47/168] SignalInfo.Extension.GoldenTrace OK
+  [48/168] SignalInfo.GMT.Equivalence OK
+  [49/168] SignalInfo.Extension.GoldenEquality OK
+  [50/168] SignalInfo.Extension.Countable OK
+  [51/168] SignalInfo.Extension.EntropyProduct OK
+  [52/168] SignalInfo.Extension.Paths OK
+  [53/168] SignalInfo.Extension.Tangent OK
+  [54/168] SignalInfo.Extension.Upper OK
+  [55/168] SignalInfo.Extension.Amplify OK
+  [56/168] SignalInfo.Extension.WalkEquality OK
+  [57/168] SignalInfo.Extension.GoldenContact OK
+  [58/168] SignalInfo.Extension.Squares OK
+  [59/168] SignalInfo.Extension.Embed OK
+  [60/168] SignalInfo.Extension.Transport OK
+  [61/168] SignalInfo.Extension.GibbsEquality OK
+  [62/168] SignalInfo.Extension.Separable OK
+  [63/168] SignalInfo.Extension.Gauge OK
+  [64/168] SignalInfo.Sharp.BlockBasic OK
+  [65/168] SignalInfo.Extension.Optimality OK
+  [66/168] SignalInfo.Sharp.BlockPositive OK
+  [67/168] SignalInfo.Sharp.BlockRect OK
+  [68/168] SignalInfo.Extension.Copies OK
+  [69/168] SignalInfo.Extension.Classification OK
+  [70/168] SignalInfo.Extension.Tensor OK
+  [71/168] SignalInfo.Extension.Isometry OK
+  [72/168] SignalInfo.Extension.Components OK
+  [73/168] SignalInfo.Extension.Rigidity OK
+  [74/168] SignalInfo.Extension.Purification OK
+  [75/168] SignalInfo.Extension.Overlap OK
+  [76/168] SignalInfo.Extension.Relative OK
+  [77/168] SignalInfo.Extension.Flag OK
+  [78/168] SignalInfo.Extension.Integral OK
+  [79/168] SignalInfo.Extension.PureLift OK
+  [80/168] SignalInfo.Extension.Score OK
+  [81/168] SignalInfo.Extension.Spectral OK
+  [82/168] SignalInfo.Extension.Compression OK
+  [83/168] SignalInfo.Extension.Convergence OK
+  [84/168] SignalInfo.Extension.Limit OK
+  [85/168] SignalInfo.Extension.Extension OK
+  [86/168] SignalInfo.Extension.Remainder OK
+  [87/168] SignalInfo.Extension.SupportGap OK
+  [88/168] SignalInfo.Extension.Slack OK
+  [89/168] SignalInfo.Extension.Deficiency OK
+  [90/168] SignalInfo.Extension.GoldenSupport OK
+  [91/168] SignalInfo.Extension.OperatorPolar OK
+  [92/168] SignalInfo.Extension.Regularized OK
+  [93/168] SignalInfo.Extension.GoldenCompression OK
+  [94/168] SignalInfo.Extension.Trace OK
+  [95/168] SignalInfo.Extension.Lower OK
+  [96/168] SignalInfo.Extension.GoldenChain OK
+  [97/168] SignalInfo.Extension.States OK
+  [98/168] SignalInfo.Extension.Contraction OK
+  [99/168] SignalInfo.Extension.GoldenMask OK
+  [100/168] SignalInfo.Extension.TraceNorm OK
+  [101/168] SignalInfo.Extension.GoldenSignal OK
+  [102/168] SignalInfo.Extension.Sections OK
+  [103/168] SignalInfo.Extension.GoldenOptimal OK
+  [104/168] SignalInfo.Extension.Intrinsic OK
+  [105/168] SignalInfo.Extension.GoldenDeficiency OK
+  [106/168] SignalInfo.Extension.GoldenEdges OK
+  [107/168] SignalInfo.Extension.Lindblad OK
+  [108/168] SignalInfo.Extension.GoldenRank OK
+  [109/168] SignalInfo.Extension.PureOperator OK
+  [110/168] SignalInfo.Extension.GoldenWalk OK
+  [111/168] SignalInfo.Extension.OperatorOptimum OK
+  [112/168] SignalInfo.Extension.GoldenReturn OK
+  [113/168] SignalInfo.Extension.Lift OK
+  [114/168] SignalInfo.Extension.GoldenTransport OK
+  [115/168] SignalInfo.Extension.NormLimit OK
+  [116/168] SignalInfo.Extension.GoldenGauge OK
+  [117/168] SignalInfo.Extension.PairLimit OK
+  [118/168] SignalInfo.Extension.GoldenAlignment OK
+  [119/168] SignalInfo.Extension.CfcLift OK
+  [120/168] SignalInfo.Extension.GoldenNecessary OK
+  [121/168] SignalInfo.Extension.LogTail OK
+  [122/168] SignalInfo.Extension.GoldenRigidity OK
+  [123/168] SignalInfo.Extension.ErrorLimit OK
+  [124/168] SignalInfo.Extension.Shifted OK
+  [125/168] SignalInfo.Extension.ShiftSpectral OK
+  [126/168] SignalInfo.Extension.ShiftBound OK
+  [127/168] SignalInfo.Extension.ShiftCut OK
+  [128/168] SignalInfo.Extension.LogTrace OK
+  [129/168] SignalInfo.Extension.BasisTransfer OK
+  [130/168] SignalInfo.Extension.LogOptimum OK
+  [131/168] SignalInfo.Extension.ExactValue OK
+  [132/168] SignalInfo.Extension.Prescribed OK
+  [133/168] SignalInfo.Extension.Contact OK
+  [134/168] SignalInfo.Extension.PathOpt OK
+  [135/168] SignalInfo.Extension.RankPlan OK
+  [136/168] SignalInfo.Extension.DetOrder OK
+  [137/168] SignalInfo.Extension.Triple OK
+  [138/168] SignalInfo.Extension.Arc OK
+  [139/168] SignalInfo.Extension.RankGap OK
+  [140/168] SignalInfo.Extension.PathThree OK
+  [141/168] SignalInfo.Extension.Complete OK
+  [142/168] SignalInfo.Extension.CompleteOpt OK
+  [143/168] SignalInfo.Extension.Thermal OK
+  [144/168] SignalInfo.Sharp.Curve OK
+  [145/168] SignalInfo.Extension.Symmetry OK
+  [146/168] SignalInfo.Sharp.Moment OK
+  [147/168] SignalInfo.Sharp.Prior OK
+  [148/168] SignalInfo.Sharp.Test OK
+  [149/168] SignalInfo.Extension.Response OK
+  [150/168] SignalInfo.Sharp.BlockLimit OK
+  [151/168] SignalInfo.Sharp.Conditional OK
+  [152/168] SignalInfo.Extension.Transitive OK
+  [153/168] SignalInfo.Sharp.Blocks OK
+  [154/168] SignalInfo.Extension.Four OK
+  [155/168] SignalInfo.Sharp.Dephasing OK
+  [156/168] SignalInfo.Sharp.DirectData OK
+  [157/168] SignalInfo.Extension.CycleOptimal OK
+  [158/168] SignalInfo.Sharp.Direct OK
+  [159/168] SignalInfo.Extension.Variation OK
+  [160/168] SignalInfo.Extension.Phases OK
+  [161/168] SignalInfo.Extension.Independent OK
+  [162/168] SignalInfo.Extension.Rephase OK
+  [163/168] SignalInfo.Extension.Signed OK
+  [164/168] SignalInfo.Extension.ThreeClass OK
+  [165/168] SignalInfo.Extension.PrescribedExamples OK
+  [166/168] SignalInfo.Extension.Examples OK
+  [167/168] SignalInfo.Extension.Capacity OK
+  [168/168] SignalInfo OK
 Auditing transitive axiom use in the compiled modules.
-PASS  152 modules, 1633 local constants checked for forbidden axioms.
-PASS  744 named theorem locations, printed signatures and axiom sets agree.
-PASS: 61 Appendix A theorems, 744 including dependencies. All six reductions linked.
+PASS  168 modules, 1828 local constants checked for forbidden axioms.
+PASS  828 named theorem locations, printed signatures and axiom sets agree.
+PASS: 61 Appendix A theorems, 828 including dependencies. All six reductions linked.
 SignalRead.GMT.graphIffState Classical.choice,Quot.sound,propext
 SignalRead.GMT.stateIffEntropy Classical.choice,Quot.sound,propext
 SignalRead.GMT.entropyIffOptimum Classical.choice,Quot.sound,propext
@@ -217,10 +225,20 @@ SignalRead.Extension.cyclePurities Classical.choice,Quot.sound,propext
 SignalRead.Extension.capacities Classical.choice,Quot.sound,propext
 PASS: Golden--Thompson bound, deficiency and rigidity independent of the measured bound.
 PASS: 427 extension theorems. Operator, equality, classification, graph, rank and example proofs linked.
+SignalRead.Sharp.weightedVariational Classical.choice,Quot.sound,propext
+SignalRead.Sharp.conditionalMaximum Classical.choice,Quot.sound,propext
+SignalRead.Sharp.dephasingBound Classical.choice,Quot.sound,propext
+SignalRead.Sharp.dephasingWitness Classical.choice,Quot.sound,propext
+SignalRead.Sharp.directInformation Classical.choice,Quot.sound,propext
+SignalRead.Sharp.directDephasing Classical.choice,Quot.sound,propext
+PASS: 84 sharp theorems. Weighted optimum, both sharp curves and witnesses linked. Both polar proofs independent of the graph optimum.
 Replaying the compiled project modules through the Lean kernel.
 Replayed identical generated lemma SignalRead.GMT.Z.congr_simp from SignalInfo.GMT.Gibbs under a fresh name.
 Replayed identical generated lemma SignalLab.info.congr_simp from SignalInfo.Mixed.Extremes under a fresh name.
-PASS  152 modules, 1633 local constants accepted again by the Lean kernel.
+Replayed identical generated lemma SignalRead.root.congr_simp from SignalInfo.Sharp.Prior under a fresh name.
+Replayed identical generated lemma SignalLab.info.eq_1 from SignalInfo.Sharp.Variational under a fresh name.
+Replayed identical generated lemma SignalLab.Units.eq_1 from SignalInfo.Sharp.Variational under a fresh name.
+PASS  168 modules, 1828 local constants accepted again by the Lean kernel.
 'SignalInfo.scalar_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignalRead.Extension.scalarTangentIff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignalInfo.trace_exp_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -322,6 +340,26 @@ PASS  152 modules, 1633 local constants accepted again by the Lean kernel.
 'SignalRead.GMT.finiteGraphDuality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignalRead.GMT.finiteTraceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SignalRead.Extension.sharpDual' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS  101 paper links independently checked with #print axioms.
-Checked 166 source files against SHA256SUMS.
+'SignalRead.Sharp.programConvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.exactLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.weightedVariational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.curveInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.projectionEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.unequalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.informationBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.conditionalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.conditionalWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.conditionalMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.blockMassRect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.blockReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.dephasingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.dephasingWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.polarObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.expQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.momentExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.momentEntropyBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.directDephasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalRead.Sharp.directInformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  121 paper links independently checked with #print axioms.
+Checked 182 source files against SHA256SUMS.
 PASS  Signal information verification complete.

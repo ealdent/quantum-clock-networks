@@ -1,7 +1,7 @@
 Draft metadata for author review
 
 Title
-Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity
+Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing
 
 Authors
 Jason Adams
@@ -10,7 +10,7 @@ Suggested primary category
 quant-ph
 
 Comments
-20 pages, 1 figure. Standalone Lean 4.24.0 proofs linked on page 1. Section 8.2 describes AI use.
+26 pages, 1 figure. Standalone Lean 4.24.0 proofs linked on page 1. Section 9.2 describes AI use.
 
 License in the manuscript
 Creative Commons Attribution 4.0 International (CC BY 4.0)
@@ -19,4 +19,4 @@ MSC 2020
 81P45, 94A17, 15A45, 90C25
 
 Abstract
-We answer a question of Jozsa and Schlienz about maximizing ensemble entropy as pure signals become more parallel. Fix a positive prior $p$ on $n$ labels and lower bounds $c_{ij}\in[0,1]$ on pairwise root fidelities. The maximum Holevo information over all separable output spaces equals the maximum of $S(G)=-\mathrm{Tr}(G\log G)$ over real positive semidefinite matrices with diagonal $p$ and $G_{ij}\ge\sqrt{p_i p_j} c_{ij}$ on the specified pairs. Consequently, at a given prior, real unit vectors in $\mathbb{C}^n$ can replace any mixed ensemble without decreasing its Holevo information or any pairwise root fidelity. We prove that the optimization formula over arbitrary finite output dimensions is equivalent by Gibbs duality to the finite-graph case of a trace inequality of Gueneysu, Milatovic and Truc (2013 preprint). For thresholds below one the real lower-bound problem has a unique maximizer $G_*\succ0$. Join $i$ and $j$ when $(\log G_*)_{ij}>0$. Up to isometry, every finite-dimensional optimizer uses orthogonal subspaces for distinct components and tensors the optimal pure signals in each component with a common auxiliary state. We also determine when prescribing exact pure overlaps preserves the maximum. On a signed $4$-cycle, the weighted Gram matrix $H$ and its entrywise modulus $|H|$ are positive definite, yet $S(|H|)<S(H)<S(G_*)$ for the optimal $G_*$. We also give counterexamples to both directions of the Jozsa-Schlienz deformation conjecture and prove a capacity gain of $\frac{1}{4}\log(32/27)$ nats as all overlap magnitudes rise from $1/2$ to $5/8$. Lean verifies the optimization, comparison, equality and rank results under the definitions given here.
+How much information can signals carry if specified pairs must remain similar? Conversely, how similar can the signals be at a given information content? We answer two questions of Jozsa and Schlienz and extend the optimization to mixed signals. For a positive prior $p$ and pairwise lower bounds $c_{ij}$ on root fidelity, the maximum Holevo information over separable output spaces is the maximum entropy of a real positive semidefinite matrix $G$ with diagonal $p$ and $G_{ij}\ge\sqrt{p_i p_j}\,c_{ij}$ on the specified pairs. Real pure signals attain it. In finite dimensions we prove equivalence to a graph trace inequality of Gueneysu, Milatovic and Truc and classify the optimizers for thresholds below one. For the inverse problem in unrestricted finite dimension, we maximize any nonnegative weighted sum of root fidelities at exactly the prescribed Holevo information. For independent labels conditioned to differ, the maximum mean is the same for uniform and freely chosen priors. With $n$ labels and mean $A$, the sharp information ceiling is $h_n((1+(n-1)A)/n)$, where $h_n(a)$ is the entropy of one probability $a$ and $n-1$ equal remaining probabilities. Dephasing a state into $n$ blocks increases its entropy by at least $\log n-h_n((1+b)/n)$, where $b$ sums the trace norms of all off-diagonal blocks. A single family attains both bounds. We give a second proof by a polar observable and verify both routes in Lean. We also show that channel capacity can rise when every pairwise overlap increases and give a four-state counterexample to an entropy bound using the root-fidelity matrix.
