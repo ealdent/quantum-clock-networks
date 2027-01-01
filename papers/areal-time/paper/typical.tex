@@ -1,0 +1,95 @@
+\section{A reading drawn along one orbit}\label{sec:typical}
+
+So far, requiring accuracy at \emph{every} reading of a single
+history has given the same rates as dating a prescribed slice.
+What happens if the task is to read the field well on average?
+The distinction changes even the occupation exponent needed for
+consistency. In particular an upper bound on the expected
+\emph{number} of excitations suffices for the raw momentum
+experiment. No finite energy bound is needed for this conclusion.
+
+Use one orbit as in \eqref{eq:onehistory}, the transported
+reference and a fixed sampling law on a compact interval of positive
+areas. Assume a bounded probability density in $t$. A density in
+$\log t$ has the same boundedness property on this interval.
+One example is the ground envelope of Section~\ref{sec:normal}.
+The clock value is hidden throughout the field measurement.
+Integrate the squared estimation error over the sampling law
+before taking the supremum over the initial joint state and the
+calibrations. The same initial state must account for \emph{all}
+these conditional experiments. The measurement is made only once.
+In particular the observer cannot record a trajectory to fit its
+frequencies.
+
+Use the four rows of Section~\ref{sec:resources}, including the
+nondegenerate shift interval with $s_*>0$ in the fourth. The
+unknown shift is constant. The gain uncertainties there may be
+taken constant in the original raw variables across the clock
+window. The upper bounds even allow those gains to vary with
+area, preserving the common position gain where prescribed.
+Average heat over the sampling law when charged. Put
+\begin{align}
+ K_{\rm av}=\max\big\{1,\min\{&N,\,m^{1/(p+1)},\,T^{1/(p+2)},\nonumber\\
+          &(m\mathcal B)^{1/(p+2)},\,(R\mathcal B)^{1/(p+3)}\}\big\},
+ & H_n&=\sum_{j=1}^n j^{p/2-\nu}.
+ \label{eq:avscale}
+\end{align}
+As before omit the heat entries unless using balanced dilations.
+
+\begin{theorem}[Mean error on one orbit]\label{thm:typical}
+Let $p\ge0$ and $E>0$ be fixed. For $n=\lfloor K_{\rm av}\rfloor$
+the minimax root mean squared error is of order
+\[
+ H_n^{-1}\asymp
+ \begin{cases}
+  1,&p<2\nu-2,\\
+  (1+\log n)^{-1},&p=2\nu-2,\\
+  n^{-(p+2-2\nu)/2},&p>2\nu-2.
+ \end{cases}
+\]
+This holds both for independent identical systems and for arbitrary
+joint inputs under the aggregate occupation bound. The same order
+holds if heating must be controlled at each mark.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Data & Every reading & Mean over the orbit\\
+\midrule
+Raw momentum & $p\ge1$ & $p\ge0$\\
+Calibrated scaled data or relative position powers & $p\ge3$ & $p\ge2$\\
+Uncertain momentum shift and reciprocal gains & $p\ge5$ & $p\ge4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are thresholds for consistency as the corresponding effective
+bandwidths grow. For example, with finite excitation energy and raw
+momentum, unrestricted measurements with $T\ge mN$ and $m\ge N^2$
+give mean squared error of order $1/N$ over the clock distribution.
+The worst conditional error squared has order $1/\log N$. At $p=0$
+the worst conditional error stays bounded away from zero. These
+conclusions allow calibrations and initial states selected
+adversarially before the hidden mark is drawn.
+
+\paragraph{Why does the sampling law matter?}
+Pull the field back to its transported frame. The leading change
+in the reference reading is systematic across harmonics. An
+excitation interfering with the vacuum carries instead the
+rotating phase $2jt+O(j^{-1})$, up to a constant per mode.
+At a specified mark a preparation can align all those phases.
+For a bounded sampling density their summed square is controlled
+by orthogonality on full periods. No assumption on randomness of
+the initial phases enters this argument. Time averaging and the
+effect of repeated energy gaps are familiar in equilibration
+bounds \cite{SF}. Here frequencies can coincide exactly in the
+nonlinear score. The quantity estimated is the time label itself,
+as in the different single-qubit setting of \cite{Gop}.
+
+The converse uses a distribution of random squeezes at the initial
+slice, each state subsequently propagated exactly. After one
+measurement, even knowledge of all the resulting low-mode
+covariances need not reveal the mark accurately. Appendix~\ref{sec:typicalproof}
+proves both directions. In particular it treats the bounded
+measurement needed at $p=0$, where an argument assuming a finite
+variance for the dilation would be invalid.

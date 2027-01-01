@@ -37,6 +37,8 @@ Section 21 and Appendix I give the sharp limiting risk for all three experiments
 
 For a prescribed uniform clock law define $\epsilon=E/B_*$, $\kappa=\delta\sqrt E/B_*^{(1+a)/2}$ and $T=\kappa/\epsilon$, with the derivative cost of Section 17. If $\kappa\to0$, the sharp mean squared error is asymptotic to $D^2\epsilon U(T)$ where $U(0)=1$ and $U(T)=\min_{k>0}(T^2+k^2)/(k\tanh k)$ otherwise. If $\kappa$ tends to a positive limit, the normalized error reaches $1/4$ at $1-1/\sqrt2$ for $a=0$ and at $2^{-2-a}$ for fixed $a>0$. Theorem 39 gives the whole risk curve, including exponents tending to zero. The result still holds with unconstrained phases when only the evolution of the occupation probabilities is bounded.
 
+Section 22 and Appendix J ask for mean squared error under a fixed, bounded sampling density on one orbit. The reader observes one slice. The exponents needed for consistency fall to $0,2,4$, respectively, as the effective bandwidth in (22.1) grows. At the threshold the RMS error has order $1/\log n$. With finite energy, raw momentum and sufficient observations it has order $1/\sqrt N$. The proof exploits phase rotation across the unobserved mark and accounts for nonlinear frequency coincidences. The lower bound allows arbitrarily many copies of one draw of the initial preparation. These statements concern a continuous distribution and the transported reference.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -72,6 +74,9 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Evolution of measurement probabilities | AreaSpectralSplit, AreaSpectralPower, AreaSpectralMeasure, AreaSpectralSpeed | Integrated derivative cost for finitely many outputs from spectral decompositions, given the ordinary norm and first weighted bounds on finite superpositions. |
 | Attaining the probability bound | AreaClockChain, AreaClockChainRule, AreaFreeAction, AreaFreeIntegrated, AreaFreeOutcomes, AreaFreeInverse, AreaFreeBranch, AreaFreeSaturate | Chain rule with integrable velocity, integrated speed inequality for normalized bins and the attaining two-amplitude profile. |
 | Estimation under a moment bound | AreaMomentPowers, AreaMomentSlope, AreaMomentSupport, AreaMomentWidth, AreaMomentPair, AreaMomentDecision | Exact interval decision problem, compatible answers and matching two-observation obstruction at the specified parameter. The asymptotic realization by field alternatives remains in the text. |
+| Time averages | AreaOrbitCosine, AreaOrbitAverage, AreaOrbitSeries, AreaOrbitAngle, AreaOrbitCoefficients, AreaOrbitPartial, AreaOrbitBound | Period integrals of vector sums, angular Fourier series, all frequency coincidences and passage to the limiting score. |
+| Bounded dilation reading | AreaOrbitChange, AreaOrbitPerturb, AreaOrbitRemainder, AreaOrbitReadout, AreaOrbitSmooth, AreaOrbitKernel, AreaOrbitVariance | Integrated error with perturbed phases, kernel moments and conditional angular smoothing. The radial decomposition, covariance and Mellin calculation are in Appendix J. |
+| Preparation prior | AreaOrbitPrior, AreaOrbitOverlap | Exact allocation, product affinities and a testing inequality. The local density estimate, clock translation and extension to the adaptive experiment are in the text. |
 | Entangled systems | AreaOccupation, AreaCutoff, AreaShared, AreaRotation, AreaSharedRisk | Clipped bound given the ladder and spectral inputs, cyclic randomization, actual random schedule and risk given the conditional score bounds. |
 
 The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. For example, the passage from continuous meter outcomes to conditional sector integrals needs human mathematical review.
@@ -79,7 +84,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

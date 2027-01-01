@@ -1,0 +1,391 @@
+\section{Mean error for a hidden mark on a common history}\label{sec:typicalproof}
+
+\subsection{Averaging the interference terms}
+
+First let $p\ge2\nu-2$, $p>0$. We may take $n$ large since a
+constant estimate suffices otherwise. Set $H=H_n$ in this proof
+only, and $a_j=j^{p/2}$. Use the random permutation schedule and
+the measured scores of Appendix~\ref{sec:sharp}, with
+$M_0\asymp\min(m,T/n)$ systems per harmonic and coordinate.
+Split the systems in two groups for the unknown shift. The
+unnormalized score uses weight $\alpha_j$ on the average at
+harmonic $j$, with $|\alpha_j|\le C a_j$.
+The added meter variance when charged is bounded by
+\begin{equation}\label{eq:typnoise}
+ C\left(\frac{n^{p+1}}{M_0}
+   +\frac{n^{p+2}}{M_0\mathcal B}
+   +\frac{n^{p+3}}{R\mathcal B}\right) .
+\end{equation}
+Here one must take care with the middle term. The definition of
+$K_{\rm av}$ bounds $n^{p+2}/(m\mathcal B)$. If $M_0$ is limited
+by $T/n$, use $R\le T$ and the last term. Thus all terms are
+bounded. The first term also bounds the sum of squared address
+weights for an unrestricted measurement.
+
+Let $Z$ denote the centered score as in \eqref{eq:unit}.
+On any band where
+\begin{equation}\label{eq:rowsmall}
+               H \max_j |\alpha_j|/j^p \lesssim 1
+\end{equation}
+the estimate we need for every fixed $c>0$ is
+\begin{equation}\label{eq:typscore}
+               \int \mathbb E\min(cH,|Z|)^2\,d\lambda(t)
+                   \lesssim 1+E .
+\end{equation}
+Constants here can include those of a fixed pointer design.
+In the number cutoff proof of \eqref{eq:unit} take
+$J=cH$, address weights $q_i=\alpha_{j_i}/M_0$ and the cutoff
+$C_0\sum |q_i|N_i\le J$. In the moving frame this projection
+is independent of $t$ because the propagation is a phase rotation
+in each reference oscillator. The excited rows and removed tail
+give at most $C J \max_j|\alpha_j| j^{-p} E$ in mean square.
+This proves the required bound for that part.
+
+It remains to control transitions between vacuum and the circular
+pair $|1,1\rangle$. The input vector after projection is fixed in
+the moving frame. For either direction of transition at frequency
+$j$ let $v_j$ be the sum of the transition vectors including the
+$q_i$ there, before multiplying by the common phase and bounded
+coefficient. The argument for \eqref{eq:unit}, now within a single
+frequency, gives for either direction
+\[
+ \mathbb E_{\rm schedule}\|v_j\|^2\lesssim
+         \alpha_j^2 (1/M_0+\bar e_j),
+ \qquad
+ \sum_j j^p\bar e_j\le E ,
+\]
+where $\bar e_j$ is the original mean excess across systems at
+that harmonic. Indeed the squared sum of $\sqrt{e_i}$ terms is
+bounded by the number of terms times their sum of excesses.
+Thus $\mathbb E_{\rm schedule}\sum_j\|v_j\|^2\lesssim1+E$.
+
+By Appendix~\ref{sec:window} the remaining multiplier has the
+form $c_j e^{\pm 2ijt}+O(1/j)$ with uniformly bounded $c_j$.
+For positions the coefficient before rotation is constant.
+For the raw or shifted dilation it is a constant plus a multiple
+of $\chi_j=O(1/j)$. Choose the integration constant for the
+phase by integrating $\phi'_j=j+O(1/j)$ on the fixed interval.
+The sum of the remainders costs at most
+$C(\sum j^{-2})(\sum \|v_j\|^2)$ in squared norm. For the leading
+sum, extend the integration to full intervals of length $\pi$
+using the density bound. On each,
+\[
+     \int \Big\|\sum_j c_j e^{2ijt}v_j\Big\|^2\,dt
+           = \pi\sum_j |c_j|^2\|v_j\|^2 .
+\]
+The calculation includes an arbitrary spectator Hilbert space.
+This proves \eqref{eq:typscore}. It is crucial that only the
+integral of the squared norm is taken. We do not average the
+record over several measured times.
+
+\paragraph{Choosing the scores.}
+Above $p=2\nu-2$ take the top half of the band. At equality take
+$j\ge\lceil\log n\rceil$ for $\nu=2,3$. On either band
+$\sum a_j j^{-\nu}\asymp H$ and \eqref{eq:rowsmall} holds.
+For raw momentum take $\alpha_j=a_j$ and invert the reference
+score, whose derivative in $v$ is comparable to $H$.
+
+For positions take $\alpha_j=a_j$ when calibrated and otherwise
+\[
+    \alpha_j=a_j(1-b j^2),\qquad b=\sum a_j\Big/\sum a_j j^2 .
+\]
+Then $\sum\alpha_j j^{-2}\asymp H$ in both cases. To see the
+lower bound for the second choice, write the difference after
+multiplication by $\sum a_j j^2$ as
+$\tfrac12\sum_{i,j}a_i a_j(i/j-j/i)^2$.
+Use two separated subintervals of the top half above threshold.
+At equality the subtracted sum is bounded and the main term
+grows logarithmically. As in Appendix~\ref{sec:sharp}, the true
+score divided by the power gain is centered. The secant from
+the true parameter of the score divided by that gain is bounded
+below by $c_1H$ except on an event of probability $O(H^{-2})$
+averaged over marks. Indeed apply \eqref{eq:typscore} to
+$\alpha_j j^{-2}$ and $|\alpha_j|j^{-4}$ and use the uniform
+secant expansion there. The deterministic remainder is $o(H)$.
+This proves squared risk $O(H^{-2})$ by the same sign rule.
+
+For the unknown shift estimate the leading response with weights
+$a_j$ on the top half divided by $\sum a_j/j$ there. For the
+second use weights $-\alpha_j$ divided by $\sum\alpha_j j^{-3}$,
+\[
+   \alpha_j=a_j(1-b j^2),\qquad b=\sum a_j/j\Big/\sum a_j j .
+\]
+Now $\sum\alpha_j/j=0$ and $\sum\alpha_j j^{-3}\asymp H$ by the
+position calculation with $a_j/j$ in place of $a_j$. The first
+score's normalizing sum is at least a fixed multiple of $H$.
+Both therefore have clipped squared errors $O(H^{-2})$.
+Their exact reference responses converge in $C^1$ to $M$ and
+$C(v,M)$, respectively, using \eqref{eq:cross}. The inverse
+estimate from Appendix~\ref{sec:sharp} again applies. This
+completes the upper bounds for $p>0$.
+
+\subsection{Raw momentum with a bound only on particle number}
+
+Here $p=0$, $\nu=1$ and $H_n\asymp\log n$. The estimate for the
+excited rows in \eqref{eq:rowsmall} would lose a logarithm.
+We give the details of a bounded replacement. It uses only the
+total dilation of a batch at each harmonic.
+
+Take $k=\lfloor\sqrt n\rfloor$, a batch of
+$M=\min(m,\lfloor T/k\rfloor)\ge k^2$ systems at
+each frequency up to $k$, omitting a fixed low band. This fits
+the count limits. Use the scheduling permutation as before.
+Measure the sum $D_j$ of the batch's raw dilations, and form
+\[
+                   \sum_j \arctan\big(-D_j/(M-2)\big).
+\]
+If heating is charged, use the balanced pointer construction for
+each harmonic separately with allowance $\mathcal B/k$. For
+$D_j/(M-2)$ its added variance is at most
+\[
+ C\left(\frac1M+\frac{jk}{M\mathcal B}
+                       +\frac{jk}{R\mathcal B}\right)=O(k^{-2}).
+\]
+Indeed $m\mathcal B\ge n^2$ and
+$T\mathcal B\ge R\mathcal B\ge n^3$, so
+$M\mathcal B\gtrsim n^2$.
+The arctangent is Lipschitz, so even a sum of $k$ root mean square
+errors of order $1/k$ is harmless.
+
+\paragraph{A covariant measurement used to analyze the score.}
+In a batch decompose $L^2(\mathbb R^{2M})$ by spherical harmonic
+degree $l$. Each component has the form of a homogeneous harmonic
+polynomial of degree $l$ times a function of $u=|X|^2$.
+With $d=M+l$, its radial measure is proportional to $u^{d-1}du$.
+All operations below act as identity on the multiplicity space.
+Use the radial measurement of Appendix~\ref{sec:radial} with
+parameter $d$ on this radial factor. Denote its matrix outcome
+by $V=A(\rho,s)$ and put $b=(d-2)/(M-2)$.
+
+This measurement is covariant under simultaneous real linear
+canonical transformations of all the members of a batch. To
+verify this, the packets are proportional to the harmonic
+polynomial times $\exp(-(\rho-is)|X|^2/2)$. A dilation or a
+quadratic phase acts by the corresponding congruence on the
+parameter $V$. Fourier transformation sends $\rho-is$ to its
+reciprocal, retaining the same harmonic polynomial up to a scalar.
+Indeed differentiating the transformed Gaussian by the polynomial
+leaves just its leading term since the trace contractions vanish.
+These operations generate the transformations in question.
+Normalization leaves only scalar phases, and $d\rho\,ds/\rho^2$
+is invariant under all three maps. This also proves that $l$ is
+conserved. For related coherent states and radial realizations see
+\cite{BI,ROS}. Here covariance allows one draw of all initial
+matrices, including all correlations, to describe the family
+of \emph{one-time} laws after transport.
+
+In the initial Hankel coordinates write
+\[
+ V=\begin{pmatrix} a+R_1&R_2\\ R_2&a-R_1\end{pmatrix},
+ \qquad a^2=1+R_1^2+R_2^2,\quad a\ge1,\quad e=ba-1 .
+\]
+If $\mathcal N$ is the total reference particle number of
+the batch, then
+\begin{equation}\label{eq:radnumber}
+                \mathbb E e=\frac{2+\langle\mathcal N\rangle}{M-2}.
+\end{equation}
+In fact the kinetic energy in a fixed $l$ sector is the radial
+kinetic energy in dimension $2d$. Apply the Laplacian to the
+product with the harmonic polynomial to get
+$4u\partial_u^2+4d\partial_u$ on the radial part. Thus both
+moments in \eqref{eq:radjoint} are equalities in that radial
+space, and $(d-2)\mathbb E a$ in each sector equals the
+expectation there of $(|X|^2+|Y|^2)/2=M+\mathcal N$.
+Summing over sectors gives \eqref{eq:radnumber}. The identity
+extends by the same form approximation. After averaging schedules,
+$\sum_j\mathbb E e_j\lesssim 1+E$.
+
+\paragraph{The gain-invariant marginal.}
+The outcome $x=V_{12}=s/\rho$ in the measured coordinates is
+a noisy version of the spectral value $z$ of $D_j$. In the same
+sector, $D_j=-i(2u\partial_u+d)$. In the variable $\log u$ the
+unitary radial transformation multiplies the function by $u^{d/2}$
+and makes $D_j=-2i\partial_{\log u}$. At fixed $x$ integrate
+over $d\log\rho$ in the packet resolution. Plancherel in
+$\log\rho$ makes the marginal diagonal in $z$, with density
+proportional to
+\begin{equation}\label{eq:dilkern}
+                   (1+x^2)^{-d/2}\exp(z\arctan x).
+\end{equation}
+Indeed the Mellin integral on a plane wave is proportional to
+$\rho^{-iz/2}\Gamma((d+iz)/2)(1+ix)^{-(d+iz)/2}$, and the
+remaining prefactor is independent of $x$. This calculation
+can first be made for smooth compactly supported functions of
+$\log u$, then extended by normalization. Consequently the
+values $(l,z,x)$ admit a joint law at each frequency, also in
+the presence of correlations between batches.
+
+Put $q=z/(d-2)$. Integration by parts in \eqref{eq:dilkern}
+with multipliers $1+x^2$ and $x(1+x^2)$ gives
+\[
+       \mathbb E(x\mid l,z)=q,\qquad
+       \mathbb E((x-q)^2\mid l,z)=(1+q^2)/(d-3).
+\]
+For $b\ge1$,
+\[
+ (1+q^2)|\arctan(bx)-\arctan(bq)|^2\le65b^2(x-q)^2 .
+\]
+Use Lipschitz continuity and, after multiplication by $|bq|$,
+split at $|bq|=2|bx-bq|$. Above this cutoff the derivative along
+the segment is at most $1/|bq|$, and below it the difference
+of the angles is bounded by $\pi$. Thus substituting the
+analytical score $\arctan(-b x)$ for the actual score costs at
+most $65\mathbb E[b^2/(d-3)]=O(1/M)$ in mean square per harmonic,
+by \eqref{eq:radnumber}. The sum of the root mean squared costs
+is bounded. The apparatus has no need to measure $l$ or $x$.
+
+\paragraph{Averaging the bounded score.}
+Condition on the initial matrices and sector labels of the
+covariant measurement. By transport and \eqref{eq:shifted},
+the negative scaled cross entry $-b x$ at a given harmonic has
+the form
+\[
+ A_j\sin\eta_j+\chi_j(1+e_j+A_j\cos\eta_j),\qquad
+ A_j=b_j\sqrt{a_j^2-1},\quad
+ \eta_j=2jt+\theta_j+O(1/j) .
+\]
+Here $a_j,b_j$ are the parameters of the preceding paragraphs,
+and $\theta_j$ is some constant. This follows by rotating the two
+traceless components by $-2\phi_j$ and then applying the lower
+triangular frame of Appendix~\ref{sec:window}. In particular
+$A_j^2\le(1+e_j)^2-1$.
+
+After subtracting $\arctan\chi_j$, the difference between the
+analytical score and $\arctan(A_j\sin(2jt+\theta_j))$ has
+absolute value at most
+\[
+                 C\min\{1,(e_j+\sqrt{e_j})/j\}.
+\]
+Use $|\arctan(x+y)-\arctan x-\arctan y|\le|xy|$, obtained by
+integrating the difference of the first derivatives, and the
+Lipschitz and range bounds for the arctangent. With $Q=\sum e_j$
+the sum of these remainders is $O(\sqrt Q)$.
+For the terms $\sqrt{e_j}/j$ use Cauchy--Schwarz. For the others
+split at $j=\sqrt Q$, using the cap below and $e_j/j$ above.
+
+For $A\ge0$ put $r=A/(1+\sqrt{1+A^2})$. From the logarithms
+of $1\pm r\exp(iu)$,
+\[
+ \arctan(A\sin u)=\sum_{h\ge1} c_h\sin(hu),\qquad
+ c_h=\frac{r^h-(-r)^h}{h},\qquad
+ \sum_{h\ge1}h^2 c_h^2\le\frac{4r^2}{1-r^2}
+      =2(\sqrt{1+A^2}-1).
+\]
+At fixed $h$ the frequencies $hj$ are distinct. Integrate the
+squared sum over a period of length $\pi$ in $t$, using
+Cauchy--Schwarz across $h$ with $\sum h^{-2}$, then
+orthogonality across $j$ for each $h$. The result is at most
+$(\pi^2/6)(\pi/2)\sum_j 2e_j$. The bound covers all coincidences
+between different orders. Since the number of observed harmonics
+is finite, the series for each draw converge absolutely.
+Integrate over the draw using \eqref{eq:radnumber} and over the
+sampling law using its density bound. Adding back the smoothing
+and meter errors gives a bounded mean squared difference from
+$\sum_j\arctan\chi_j$. The derivative of this last response
+in $v$ is comparable to $\log k\asymp\log n$. Projection and
+inversion prove the upper bound at $p=0$.
+
+\subsection{Why the mean error cannot be smaller}
+
+\paragraph{A prior on one initial state.}
+We use the same initial randomization for all values of the hidden
+mark. Conditional on the random draw the preparations can be
+independent identical products. All the matrices below are radial
+pure Gaussian covariances. In the coordinates of Appendix~\ref{sec:window}
+write $z\in\mathbb C$, $w=\sqrt{1+|z|^2}$. In each initial Hankel
+frame independently for $j\le n$ draw $z_j$ with density
+\[
+    s_j^{-2} f(z_j/s_j)^2\,d^2z_j,\qquad
+    s_j^2=\frac{\tau^2 j^{-\nu-p/2}}{H_n} .
+\]
+Here $f$ is a fixed smooth nonnegative radial bump in the unit disk
+of squared integral one, and $\tau>0$ is small and fixed. Use
+the vacuum for $j>n$. Since $2(w-1)\le |z|^2$ and
+$\sum j^p s_j^2=\tau^2$, every draw satisfies the budget if
+$\tau^2\le E$. The distribution in the Hankel frame at the
+observation is unchanged by each mode rotation.
+
+Compare two areas with inverse areas $v$ and $v'=(1+\zeta)v$
+for small $\zeta>0$. In the unknown shift experiment use interior
+$\mu$ and $\mu'=\mu/(1+\zeta)$, keeping $\mu v$ fixed throughout.
+For the common position gain take $g'=g/\sqrt{1+\zeta}$ in the
+raw variables. The power factors $G$ then agree. In the two
+momentum experiments normalize each reference precision to one.
+Balanced dilations are independent of the gains. For unrestricted
+measurements with gains fixed across the window, this normalization
+can be used in a lower bound as follows. In each explanation also
+draw independent $\log g_j$ uniform on an interval of length
+$N^2/\zeta$. Coupling the required translated uniforms for the
+two marks leaves probability $O(\zeta^2/N)$ unmatched, since
+the relative translations are uniformly $O(\zeta)$. Conditional
+on the matched gains the same common symplectic rescaling can be
+removed from both observed inputs. These priors sample fixed
+calibrations before the mark. Only the subsequent comparison
+coupling depends on the two marks.
+
+In these coordinates the relative transformation of the reference
+frames, after dropping input rotations, is $I+O(\zeta j^{-\nu})$
+in every row. For the momentum rows the normalized frames are
+shears and this follows from \eqref{eq:cross}. For the position
+rows use the lower triangular frames, whose precision and shear
+changes are $O(\zeta j^{-2})$ and $O(\zeta j^{-3})$.
+For a position-only observation one may bound distances by first
+supplying the full corresponding Gaussian inputs.
+
+\paragraph{Comparing the low frequencies.}
+Congruence by a symplectic matrix $I+O(\eta)$ induces a smooth
+change $z\mapsto z+O(\eta)$ with derivative $I+O(\eta)$ on
+a fixed compact disk. This follows by substituting
+$w=\sqrt{1+|z|^2}$. The same holds for the inverse.
+The squared $L^2$ distance of the square roots of the two
+densities is at most $C\eta^2/s_j^2$. For $\eta\le s_j$ the
+amplitude difference, including the square root Jacobian,
+is $O(\eta/s_j^2)$ on a disk of area $O(s_j^2)$. For larger
+$\eta$ use the constant bound. The squared distances add as
+an upper bound for products by multiplication of the affinities.
+Thus their sum is bounded by
+\begin{equation}\label{eq:phaseprior}
+      C\zeta^2\sum_{j\le n} j^{-2\nu}/s_j^2
+                = C\zeta^2 H_n^2/\tau^2 .
+\end{equation}
+Choose $\zeta=c/H_n$ with $c>0$ sufficiently small. Total
+variation is at most a constant times the square root of this
+bound. We can therefore couple the two draws to agree on
+\emph{all observed covariances through $n$} except with a small
+probability. The cost of this comparison is independent of $m$.
+In particular it applies to a joint measurement on arbitrarily
+many copies of the same draw.
+
+\paragraph{The remaining harmonics and the law of the clock.}
+If $n<N$, conditional on matched low modes the high harmonics
+are ordinary reference products. Use the comparison of
+Appendix~\ref{sec:sharp} with displacement $O(\zeta)$ and
+cut at $n$. For the two count terms in \eqref{eq:fourcaps}
+this gives the small comparison parameter
+\[
+ C\zeta^2\min\{m n^{1-2\nu},\,T n^{-2\nu}\}.
+\]
+With balanced meters include also
+$m\mathcal B n^{-2\nu}$ and $R\mathcal B n^{-2\nu-1}$
+inside the minimum, up to a fixed multiplier on $\mathcal B$.
+Indeed the heat on a first product input is nonnegative at every
+step. Averaged over the first draw and the first mark it is at
+most $\mathcal B$. Discard the set where that heat exceeds a
+large fixed multiple of $\mathcal B$, whose total probability is
+small by Markov's inequality. Only the first input's heat is
+required. At the active resource bound the resulting parameter
+is $O(c^2)$ since $H_n^2\gtrsim n^{p+2-2\nu}$, also when a
+scale is clipped up to one. Therefore the record comparison
+has small total variation on the remaining paired draws.
+
+Finally pair the mark distribution of $\log v$ with its translate
+by $\log(1+\zeta)$ on their common mass. This mass is close to
+one for sufficiently small $c$, uniformly in $n$, by continuity
+of translation in $L^1$ for the extended density. The preceding
+estimates leave a fixed positive mass in common for the final
+records. On that mass the two targets are separated by at least
+a constant times $\zeta$. Averaging their squared errors gives
+the lower bound of order $H_n^{-2}$. Both marginals use valid
+initial states and calibrations sampled independently of the
+hidden mark. The argument is thus a lower bound for the stated
+minimax risk. This proves Theorem~\ref{thm:typical}.
