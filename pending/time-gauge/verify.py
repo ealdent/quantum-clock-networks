@@ -8482,6 +8482,20 @@ EXPECTED = {
     "gravity/SplitThreeCut.lean": 6,
     "gravity/SplitThreeCompare.lean": 5,
     "gravity/SplitThreeLow.lean": 5,
+    "gravity/SplitOddWord.lean": 6,
+    "gravity/SplitOddExact.lean": 3,
+    "gravity/SplitOdd.lean": 3,
+    "gravity/SplitCenterBase.lean": 3,
+    "gravity/SplitCenterStencil.lean": 5,
+    "gravity/SplitCenter.lean": 5,
+    "gravity/SplitRepairBase.lean": 11,
+    "gravity/SplitRepairLinear.lean": 11,
+    "gravity/SplitRepairMixed.lean": 3,
+    "gravity/SplitRepairExact.lean": 8,
+    "gravity/SplitRepairTree.lean": 13,
+    "gravity/SplitRepairCommute.lean": 5,
+    "gravity/SplitRepairTrace.lean": 5,
+    "gravity/SplitRepair.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -16831,6 +16845,20 @@ IMPORTS = {
     "gravity/SplitThreeCut.lean": ("gravity/SplitThreeWitness.lean", "gravity/SplitFinite.lean"),
     "gravity/SplitThreeCompare.lean": ("gravity/SplitThreeBeta.lean", "gravity/SplitThreeCut.lean"),
     "gravity/SplitThreeLow.lean": ("gravity/SplitThreeWitness.lean",),
+    "gravity/SplitOddWord.lean": ("gravity/SplitRepeat.lean", "gravity/SplitEnergyExact.lean"),
+    "gravity/SplitOddExact.lean": ("gravity/SplitOddWord.lean",),
+    "gravity/SplitOdd.lean": ("gravity/SplitOddExact.lean", "gravity/SplitEnergyVacuum.lean"),
+    "gravity/SplitCenterBase.lean": ("gravity/SplitOdd.lean", "gravity/SplitSpatialObstruction.lean", "gravity/SplitLimitReplace.lean"),
+    "gravity/SplitCenterStencil.lean": ("gravity/SplitCenterBase.lean",),
+    "gravity/SplitCenter.lean": ("gravity/SplitCenterStencil.lean",),
+    "gravity/SplitRepairBase.lean": ("gravity/SplitCenter.lean", "gravity/SplitGravity.lean"),
+    "gravity/SplitRepairLinear.lean": ("gravity/SplitRepairBase.lean",),
+    "gravity/SplitRepairMixed.lean": ("gravity/SplitRepairBase.lean",),
+    "gravity/SplitRepairExact.lean": ("gravity/SplitRepairLinear.lean", "gravity/SplitRepairMixed.lean"),
+    "gravity/SplitRepairTree.lean": ("gravity/SplitRepairExact.lean",),
+    "gravity/SplitRepairCommute.lean": ("gravity/SplitRepairExact.lean",),
+    "gravity/SplitRepairTrace.lean": ("gravity/SplitRepairTree.lean", "gravity/SplitRepairCommute.lean"),
+    "gravity/SplitRepair.lean": ("gravity/SplitRepairTrace.lean", "gravity/SplitSpatial.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
