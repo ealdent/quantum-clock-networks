@@ -411,9 +411,3 @@ theorem near_exp (j : ι) (c : ℝ) (q₀ : ι → ℝ) {ρ : ℝ} (hρ : 0 ≤ 
 #print axioms near_mul
 #print axioms near_exp
 end Beginnings
-
-#print axioms Beginnings.begins
-#print axioms Beginnings.begins_power
-#print axioms Beginnings.begins_const
-#print axioms Beginnings.not_zero
-#print axioms Beginnings.begins_wave

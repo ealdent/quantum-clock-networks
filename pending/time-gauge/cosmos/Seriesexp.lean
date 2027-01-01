@@ -143,5 +143,3 @@ end
 #print axioms val_wave
 #print axioms wave_series
 end Seriesexp
-
-#print axioms Seriesexp.wave_series

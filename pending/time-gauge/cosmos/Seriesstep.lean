@@ -319,5 +319,3 @@ theorem core [CompleteSpace W] (o : ι) {ρ : ℝ} (hρ : 0 < ρ) (A : Option ι
 #print axioms size_flat
 #print axioms core
 end Seriesstep
-
-#print axioms Seriesstep.core

@@ -74,7 +74,7 @@ where $\eta$ has the signs that relativity gives: the size counts with the other
 
 > **The time is the one of relativity.** For a universe with a size and any number of heavy fields, Friedmann's equation and the equation of Klein and Gordon hold along each such history, in the time of relativity, and a body at rest ages by this time ([Fieldtime](Fieldtime.lean) `friedmann`, `field`, `ages`).
 
-> **There are such states.** If the potential and the energy of the content depend on the size alone, there is a state for every finite sum of waves in the fields as a start ([Somestates](Somestates.lean) `many_states`). In general this is a known theorem about wave equations and is not proved here.
+> **There are such states.** If the potential and the energy of the content depend on the size alone, there is a state for every finite sum of waves in the fields as a start ([Somestates](Somestates.lean) `many_states`). For fields that act on each other in any way there is exactly one state for each smooth start ([Fieldexists](Fieldexists.lean) `every_start`).
 
 ## Any metric, any lapse, one equation for each place
 
@@ -212,7 +212,7 @@ The numbers that are left in the second row at higher orders come from stopping 
 
 Here only the sum of the rules has to be zero. At a single place Hamilton's rule can have any value. If the lapse is one everywhere, this value is, up to the sign, the energy of matter without pressure that rests there. So this is relativity with dust, and the time is the one that clocks carried by the dust show. Husain and Pawlowski use this time. In Hořava's theory, where the lapse depends on the time only, Mukohyama found the same dust as a constant that can be chosen. Two things are different here: the amount of dust is not fixed and can also be negative, and the rules for the momentum need not be true one by one. That this is relativity with dust is a way to read the equation and not a theorem here.
 
-This one equation has many states. Near every point there is a state for each start that is given by a series of powers, and each wave `exp (i K k q)` is such a start ([Beginnings](Beginnings.lean) `begins`, `begins_wave`). The coefficients of the equation must be given by series of powers too. This is the theorem of Cauchy and Kovalevskaya from 1875, now checked in Lean for this equation. One thing is added: the region in which the state exists is the same for every `K`. In the usual proof it could get smaller when `K` grows. For two places of the model above everything that is asked is true ([Twoplaces](Twoplaces.lean) `states`, `waves`). So with two such places one equation for each place leaves no state, and one equation for both leaves a state for each start. For the lattice of relativity this step is not done in Lean: its coefficients have quotients and roots.
+This one equation has many states. Near every point there is a state for each start that is given by a series of powers, and each wave $e^{iKk\cdot q}$ is such a start ([Beginnings](Beginnings.lean) `begins`, `begins_wave`). The coefficients of the equation must be given by series of powers too. This is the theorem of Cauchy and Kovalevskaya from 1875, now checked in Lean for this equation. One thing is added: the region in which the state exists is the same for every $K$. In the usual proof it could get smaller when $K$ grows. For two places of the model above everything that is asked is true ([Twoplaces](Twoplaces.lean) `states`, `waves`). So with two such places one equation for each place leaves no state, and one equation for both leaves a state for each start. For the lattice of relativity this step is not done in Lean: its coefficients have quotients and roots.
 
 > **A state has one lapse only.** Let there be two places of the model above. If a state obeys the one equation for two fixed lapses that are not multiples of each other, it is zero ([Twolapses](Twolapses.lean) `one_lapse`).
 
@@ -237,6 +237,10 @@ For an ordinary field with the mass $\mu$ on a lattice, $U=\Lambda+\mu^2\sum_xf_
 > Here $d$ is how much Hamilton's rule is broken at the start. It acts like a small amount of matter at rest, and it never changes ([Likeours](Likeours.lean) `friedmann_ours`).
 
 So nothing is asked of the state at other sizes, no history is chosen, and the time is no longer limited by hand: each start is followed as long as its history lasts in the range. The same holds for any other positive potential whose slope in the size is at most a multiple of itself ([Allthrough](Allthrough.lean) `every_state`).
+
+> **There are such states, one for each start.** Choose the state and its slope in $a$ at one size $a_0$, as any two functions of the fields with $2n+2$ orders of slopes. For every $K>0$ exactly one state with this start obeys the equation at all sizes ([Fieldexists](Fieldexists.lean) `every_start`, `only_one`). If the start is zero for fields larger than $R_0$, the state is zero for fields larger than $R_0+|a-a_0|$ (`stays_inside`). Take a start $e^{iKS}A$ with the slope $iKe^{iKS}A_1$, where $S$ is real and $A$ and $A_1$ are zero for large fields. This is the usual form of a universe that grows, or that shrinks, or of both at once. Then the momenta at $a_0$ have a bound that is the same for all $K\ge1$, so the theorem above is about all of these states (`many_states`).
+
+That a linear wave equation has exactly one solution for each start is a theorem from textbooks. It was not in the library of Lean for an equation of this kind, so it is proved here: first as a sum of plane waves in a large box ([Fieldwaves](Fieldwaves.lean), [Fieldtones](Fieldtones.lean)), then for all fields, by the energy estimate.
 
 **Does time need a special state?** This is how it is usually told. Butterfield and Isham wrote in 1999 that "time should only emerge in the context of some special states that are approximate semiclassical solutions to the Wheeler-DeWitt equation". Anastopoulos wrote in September 2026 that "a generic solution of the Wheeler–DeWitt equation is instead a superposition", and that time "appears only for states with a well-defined WKB phase, and the formalism offers no explanation for why the physical state of the universe should belong to this class". For the universes of this section the theorem gives an answer. No state has to be special. A superposition of many branches is allowed, with any phases between them, and the branches need not be separated by decoherence. Nearly all of what such a state says is said along histories with time.
 
@@ -415,7 +419,7 @@ That time comes out of this equation in some limit is old. What was not found in
 | Butterfield and Isham 1999, [arXiv:gr-qc/9901024](https://arxiv.org/abs/gr-qc/9901024) | Time emerges only in special states, as a part of an approximation. Section 5.4 was read. | `time_in_every_state` shows that no special state is needed in a universe with one size and positive energy. |
 | Anastopoulos 2026, [arXiv:2609.22890](https://arxiv.org/abs/2609.22890) | Lecture notes on the problem of time. A generic state is a superposition of branches, and then no time is singled out. Section 6.2.2 was read. | The same. Each branch keeps a time of its own, and none is chosen. |
 | Dias and Figueira 1991, [Ann. Inst. H. Poincaré A 54, 17](https://www.numdam.org/item/AIHPA_1991__54_1_17_0/) | The equation for a closed universe with one size and one field, with the field in the place of the time: for given data there is exactly one solution. Abstract and theorems read. | There the field is the variable along which the state is followed, here the size. |
-| Bär, Ginoux and Pfäffle 2007, [arXiv:0806.1036](https://arxiv.org/abs/0806.1036) | Linear wave equations on curved spacetimes: for smooth data there is exactly one solution, and nothing runs faster than light. Textbook. Abstract. | The reason why there are states with any smooth data at one size. |
+| Bär, Ginoux and Pfäffle 2007, [arXiv:0806.1036](https://arxiv.org/abs/0806.1036) | Linear wave equations on curved spacetimes: for smooth data there is exactly one solution, and nothing runs faster than light. Textbook. Abstract. | The general theorem. For the equation of this section it is proved in [Fieldexists](Fieldexists.lean). |
 | Moncrief and Teitelboim 1972, [Phys. Rev. D 6, 966](https://doi.org/10.1103/PhysRevD.6.966) | If Hamilton's rule holds at every place and for every choice of the slices, the rules for the momentum follow. Abstract. | The reason why nothing is lost in space without a smallest distance. |
 | Lang and Schander 2023, [arXiv:2305.10097](https://arxiv.org/abs/2305.10097) | The rules of relativity on a lattice, before quantum theory. They no longer fit together, and the misfit is proportional to the distance of the places. The result and the conclusion were read. | The same misfit. `Nojoint` shows what it does to the states in a simple model. |
 | Husain and Pawlowski 2011, [arXiv:1108.1145](https://arxiv.org/abs/1108.1145) | Relativity with dust, in the time of the dust: the energy is the sum of Hamilton's rule over all places. Abstract. | The reading of `Onelapse` for the lapse one. |
@@ -492,19 +496,22 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Fieldslopes.lean](Fieldslopes.lean) | The same for the slopes of the state, which bounds its momenta. Ten reports |
 | [Fieldbalance.lean](Fieldbalance.lean) | The state between two sizes bounds the state at all sizes. Seventeen reports |
 | [Fieldflow.lean](Fieldflow.lean) | The three together, for the equation without time. Eighteen reports |
+| [Fieldwaves.lean](Fieldwaves.lean) | A wave equation in a box, with any smooth source that depends on the state, solved by a sum of plane waves. Sixty-six reports |
+| [Fieldtones.lean](Fieldtones.lean) | From the box to a region of any size. Twenty-seven reports |
+| [Fieldexists.lean](Fieldexists.lean) | Each smooth start at one size belongs to exactly one state. Forty reports |
 | [Fieldhistories.lean](Fieldhistories.lean) | A history stops only at an end of the range of sizes, after a bounded time. Twenty-two reports |
 | [Wholeway.lean](Wholeway.lean) | Nearly all of a state is followed until just before each history leaves a region. Five reports |
 | [Fieldway.lean](Fieldway.lean) | The same for this universe, from the bound on the state. Three reports |
 | [Nojoint.lean](Nojoint.lean) | If neighbours act on each other with the factor of relativity, no state obeys the equations of both. Seventy-nine reports |
 | [Twolapses.lean](Twolapses.lean) | With two such places a state belongs to one lapse only. Six reports |
 | [Jointstates.lean](Jointstates.lean) | States of two places that act on each other without this factor. Thirteen reports |
-| [Seriessize.lean](Seriessize.lean) | Series of powers in several variables, and a size in which slopes and factors `K` count alike. Forty-one reports |
-| [Seriesstep.lean](Seriesstep.lean) | A series that solves an equation of second order, with a radius that does not depend on `K`. Nineteen reports |
+| [Seriessize.lean](Seriessize.lean) | Series of powers in several variables, and a size in which slopes and factors $K$ count alike. Forty-one reports |
+| [Seriesstep.lean](Seriesstep.lean) | A series that solves an equation of second order, with a radius that does not depend on $K$. Eighteen reports |
 | [Seriesvalue.lean](Seriesvalue.lean) | The function that a series gives, and its slopes. Thirty-eight reports |
 | [Seriesequation.lean](Seriesequation.lean) | From the equation for a series to the one for a function. Fourteen reports |
-| [Seriesexp.lean](Seriesexp.lean) | The series of exponentials and waves. Sixteen reports |
-| [Beginnings.lean](Beginnings.lean) | One equation for all places has a state for each start near every point, in a region that does not depend on `K`. Thirty-seven reports |
-| [Twoplaces.lean](Twoplaces.lean) | This for two places that act on each other. Ten reports |
+| [Seriesexp.lean](Seriesexp.lean) | The series of exponentials and waves. Fifteen reports |
+| [Beginnings.lean](Beginnings.lean) | One equation for all places has a state for each start near every point, in a region that does not depend on $K$. Thirty-two reports |
+| [Twoplaces.lean](Twoplaces.lean) | This for two places that act on each other. Five reports |
 | [Onelapse.lean](Onelapse.lean) | One equation for all places: every state of it tells time. Twelve reports |
 | [Crossings.lean](Crossings.lean) | The flow of a state through a surface is the flow of its histories, and few of them fail. Fifty reports |
 | [Onceeach.lean](Onceeach.lean) | The same with histories and packets that are made and not assumed. One report |

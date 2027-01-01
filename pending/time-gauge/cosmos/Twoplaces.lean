@@ -71,9 +71,3 @@ theorem plain {U : Set (Var → ℝ)} {K : ℝ} {E : Fin 2 → W →L[ℂ] W} {�
 #print axioms waves
 #print axioms plain
 end Twoplaces
-
-#print axioms Twoplaces.near_pot
-#print axioms Twoplaces.states
-#print axioms Twoplaces.not_zero
-#print axioms Twoplaces.waves
-#print axioms Twoplaces.plain

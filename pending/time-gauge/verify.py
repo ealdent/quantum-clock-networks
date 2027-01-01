@@ -1022,12 +1022,15 @@ EXPECTED = {
     "cosmos/Allthrough.lean": 6,
     "cosmos/Likeours.lean": 6,
     "cosmos/Seriessize.lean": 41,
-    "cosmos/Seriesstep.lean": 19,
+    "cosmos/Seriesstep.lean": 18,
     "cosmos/Seriesvalue.lean": 38,
     "cosmos/Seriesequation.lean": 14,
-    "cosmos/Seriesexp.lean": 16,
-    "cosmos/Beginnings.lean": 37,
-    "cosmos/Twoplaces.lean": 10,
+    "cosmos/Seriesexp.lean": 15,
+    "cosmos/Beginnings.lean": 32,
+    "cosmos/Twoplaces.lean": 5,
+    "cosmos/Fieldwaves.lean": 66,
+    "cosmos/Fieldtones.lean": 27,
+    "cosmos/Fieldexists.lean": 40,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1946,6 +1949,9 @@ IMPORTS = {
     "cosmos/Seriesexp.lean": ("cosmos/Seriesequation.lean",),
     "cosmos/Beginnings.lean": ("cosmos/Seriesexp.lean",),
     "cosmos/Twoplaces.lean": ("cosmos/Beginnings.lean",),
+    "cosmos/Fieldwaves.lean": ("cosmos/Fieldenergy.lean",),
+    "cosmos/Fieldtones.lean": ("cosmos/Fieldwaves.lean", "cosmos/Manytones.lean", "cosmos/Strongweak.lean"),
+    "cosmos/Fieldexists.lean": ("cosmos/Fieldtones.lean", "cosmos/Fieldflow.lean", "cosmos/Everyfield.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
