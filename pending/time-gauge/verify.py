@@ -1080,6 +1080,8 @@ EXPECTED = {
     "cosmos/Instancetwo.lean": 25,
     "cosmos/Universetwo.lean": 4,
     "holes/Instancehole.lean": 6,
+    "cosmos/Manyclocks.lean": 33,
+    "cosmos/Instanceclocks.lean": 11,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2049,6 +2051,7 @@ IMPORTS = {
     "cosmos/Instancetwo.lean": ("cosmos/Tworeadings.lean",),
     "cosmos/Universetwo.lean": ("cosmos/Instancetwo.lean", "cosmos/Instanceticks.lean"),
     "holes/Instancehole.lean": ("holes/Sharpinside.lean",),
+    "cosmos/Instanceclocks.lean": ("cosmos/Manyclocks.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
