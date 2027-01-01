@@ -40,6 +40,42 @@ theorem next_life {S : W →L[ℂ] W} {s : ℂ} {φ : ℕ → W} (turned : Turne
   congr 1
   ring
 
+/-- The mark that is half a round later has the same chance. So the two marks with the sizes `a` and `- a` are one question to a universe that has only positive sizes. -/
+theorem same_chance {S h d : W →L[ℂ] W} (mirror : Mirror S h d) {s : ℂ} (hs : s = 1 ∨ s = -1) {φ : ℕ → W} (turned : Turned S s φ) {J : ℕ} (J0 : J ≠ 0) (N : ℝ) (b : ℤ) : ‖seen N J φ (b + J)‖ = ‖seen N J φ b‖ := by
+  have k := congrArg norm (next_life turned J0 N b)
+  have one : ‖s‖ = 1 := by rcases hs with rfl | rfl <;> norm_num
+  rw [mirror.size, norm_smul, one, one_mul] at k
+  exact k.symm
+
+/-- **The mark also says whether the universe grows or shrinks.** In the mark `b` the momentum of the size is nearly `√(2 N) sin (b π / (2 K))`. It is negative before the largest size, when the universe grows, and positive after it, because the energy of the size is negative. A quarter of a round turns the size into the momentum, so this follows from `shows_size`. -/
+theorem shows_push {N : ℝ} {K : ℕ} (K0 : 0 < K) (le : ((2 * K : ℕ) : ℝ) ≤ N) (b : ℤ) (T : Finset ℕ) :
+    ∑ n ∈ T, ‖push (moment N (2 * K) b) n - ((√(2 * N) * Real.sin (b * (Real.pi / (2 * K : ℕ))) : ℝ) : ℂ) • moment N (2 * K) b n‖ ^ 2 ≤ 2 * N * (2 * ((2 * K : ℕ) + 1) ^ 2 / N ^ 2 + 4 / (2 * K : ℕ)) := by
+  have k : (K : ℝ) ≠ 0 := by exact_mod_cast K0.ne'
+  have quarter : ((b + K : ℤ) : ℝ) * (Real.pi / (2 * K : ℕ)) = b * (Real.pi / (2 * K : ℕ)) + Real.pi / 2 := by
+    push_cast
+    field_simp
+  have root : turn (Real.pi / 2) = Complex.I := by
+    rw [turn]
+    push_cast
+    exact Complex.exp_pi_div_two_mul_I
+  have m : ∀ n, moment N (2 * K) (b + K) n = Complex.I ^ n * moment N (2 * K) b n := fun n => by
+    rw [moment, moment]
+    split_ifs
+    · rw [quarter, mul_add, turn_add, ← turn_pow, root]
+      ring
+    · rw [mul_zero]
+  refine le_trans (le_of_eq (Finset.sum_congr rfl fun n _ => ?_)) (shows_size (by omega) le (b + K) T)
+  have e : size (moment N (2 * K) (b + K)) n - ((√(2 * N) * Real.cos (((b + K : ℤ) : ℝ) * (Real.pi / (2 * K : ℕ))) : ℝ) : ℂ) • moment N (2 * K) (b + K) n = (-Complex.I ^ n) * (push (moment N (2 * K) b) n - ((√(2 * N) * Real.sin (b * (Real.pi / (2 * K : ℕ))) : ℝ) : ℂ) • moment N (2 * K) b n) := by
+    rw [quarter, Real.cos_add_pi_div_two, size, push]
+    simp only [smul_eq_mul, m]
+    rcases n with _ | n
+    · simp
+      ring
+    · simp only [Nat.add_sub_cancel, pow_succ]
+      push_cast
+      linear_combination (((√2 : ℝ) : ℂ)⁻¹ * (√((n : ℝ) + 1) : ℂ) * Complex.I ^ n * moment N (2 * K) b n) * Complex.I_sq
+  rw [e, norm_mul, norm_neg, norm_pow, Complex.norm_I, one_pow, one_mul]
+
 section matter
 variable [CompleteSpace W]
 
@@ -348,6 +384,8 @@ end pair
 
 #print axioms turn_half
 #print axioms next_life
+#print axioms same_chance
+#print axioms shows_push
 #print axioms own_mirror
 #print axioms mirror_near
 #print axioms sign_one

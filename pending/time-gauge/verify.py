@@ -861,7 +861,7 @@ EXPECTED = {
     "light/Anystrength.lean": 10,
     "light/Sizedial.lean": 5,
     "light/Sizelife.lean": 12,
-    "light/Sizeclock.lean": 18,
+    "light/Sizeclock.lean": 20,
     "light/Zerosum.lean": 9,
     "light/Cells.lean": 13,
     "light/Cellrest.lean": 16,
