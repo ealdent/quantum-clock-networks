@@ -25,9 +25,16 @@ The [sharp lower bound](SplitMoment.md) applies to arbitrary inputs in any commo
 
 After division by \(s\), [every fixed moment](SplitTotal.md) of the normal converges on polynomial pairs to the centered Gaussian moment with variance proportional to the spatial average of the squared lapse.
 
+## Dynamics and weak limits
+
+* [Finite occupation cutoffs](SplitFinite.md) retain any fixed product exactly on every fixed polynomial input for sufficiently fine grids. They yield [actual unitary groups](SplitCap.md) on a common occupation Hilbert space. No uncompressed self-adjoint extension is needed for this construction.
+* [Mixed lapse products](SplitJoint.md) converge after rescaling to the moments of a commutative Gaussian field. The commutator goes to zero in norm on the tested words. The limit loses the metric-dependent gravitational bracket.
+* For a unit input and a nonzero lapse, the [return probability](SplitGaussianPulse.md) at time \(t/s_j\) tends to \(\exp(-V(f)t^2)\). On intervals whose lengths times \(s_j\) diverge, the [average transition probability](SplitGaussianWindow.md) to any fixed test goes to zero even for moving unit inputs. Exceptional times are possible.
+* [Approximate eigenstates](SplitEscape.md) with bounded norm and residual \(o(s_j)\) have vanishing overlap with every fixed vector. The center may drift arbitrarily. Width-scaled resolvents in the same regime tend strongly to zero on fixed inputs.
+
 ## Where to resume
 
-Test weakly convergent states, mixed lapse products and short time intervals. Check whether removing the even part of the translation stencil preserves the nested action. The physical inner product, positivity of the metric, the metric-dependent third normal bracket and the coupling to clocks remain distinct open questions.
+Test whether a normalized entangled clock can retain a finite probability of recovering a fixed geometry state. Check whether correcting the translation stencil preserves the nested action. The physical inner product, positivity of the metric and the metric-dependent third normal bracket remain open.
 
 ## Other results saved at `c963265a`
 
@@ -37,4 +44,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 120 registered Lean modules and 581 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 167 registered Lean modules and 821 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
