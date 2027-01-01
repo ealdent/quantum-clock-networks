@@ -1,0 +1,311 @@
+\section{Discrete alternatives for the phase}\label{sec:atoms}
+
+Suppose now that the phase error at preparation can take
+just a few values. What matters for vanishing error is
+which pairs of phase shifts must be handled by the same
+measurement. The width of the distribution alone can give
+a misleading answer.
+
+We return to one exact history and a growing list, with
+$h\sqrt w$ bounded. Use \eqref{eq:twist} and allow
+\emph{any} weak limit $\kappa$ on the real line. Put
+$D=\overline{\mathcal D_\kappa}$ in this section only.
+
+\subsection{The exact condition on phase differences}
+
+\begin{theorem}[A common phase test]\label{th:atomic}
+For $q$ consecutive marks accepted, the least scaled mean
+for vanishing error is
+\begin{equation}\label{eq:atomic}
+ \begin{aligned}
+   P_q(D)=\min\ &\mathbb E E,\\
+   0<A\le2\pi,\quad &E\ge p(A,\phi)=A+4\phi^2/A,\\
+   &\mathbb E e^{-ik\phi-itE}=0
+      \qquad (k\in\mathbb Z,\ |k|\ge q,\ t\in D).
+ \end{aligned}
+\end{equation}
+Here $A$ is a constant. The minimum is over joint laws
+of a circle angle $\phi$ and a nonnegative real $E$,
+as well as $A$. It can be attained with vanishing maximum
+error. In particular the probabilities of individual
+phase alternatives do not enter once their support is fixed.
+\end{theorem}
+\begin{proof}
+On a single history the matrix of measures in the comparison
+of Theorem~\ref{th:noise} reduces to one probability measure.
+Include $X$ in this measure. For any fixed $k\ge q$ choose
+a good pair of marks as in Lemma~\ref{lem:forced}. Apply to
+one alternative the additional bounded-coefficient gain
+of that proof, with common coefficient $z$. Before using
+any one-sided uniqueness, the argument now gives
+\[
+       \mathbb E e^{-ik\phi-itE-izX}=0
+        \qquad(t\in D,\ z\in\mathbb R).
+\]
+Indeed $Y_w$ and the coupled spectral variable of
+Lemma~\ref{lem:forced} differ in $L^1$ by $o(1)$.
+Conjugation and symmetry of $D$ give the negative lags.
+Fourier uniqueness in $z$, followed by passage from a
+countable dense subset of $D$ using continuity, gives the
+moment conditions conditional on $X$, simultaneously.
+At $t=0$ this requires a conditional law in $\mathcal H_q$.
+Thus $X>0$ almost surely. For each such conditional problem
+take $A=\min(X,2\pi)$ as in Theorem~\ref{th:spectraldistribution}.
+Averaging proves the lower bound.
+
+The choice $A=2\pi$, $E=4\pi$, $\phi$ uniform, is feasible.
+On a minimizing sequence the law of $\phi$ belongs to
+$\mathcal H_q$, so its second moment is bounded away from
+zero by \eqref{eq:energyticks}. This keeps $A$ away from
+zero. Bounded first moments give tightness for $E$. All
+moment equations are weakly closed and the price constraint
+is closed since the squared principal angle is continuous
+on the circle. Lower semicontinuity gives the minimum.
+
+For the reverse direction represent each possible output
+on the probability space in \eqref{eq:atomic} by
+\[
+               u_{j,\beta}=e^{-ij\phi-i\beta E}.
+\]
+For $j$'s separated by at least $q$, their entire closed
+spans over $\beta\in\operatorname{supp}\kappa$ are orthogonal.
+Project onto increments of the spans through successive
+indices, as in Section~\ref{sec:ticks}. A vector for $j$
+has components only at increments $j-q+1,\ldots,j$ within
+the list. Reporting the $q$ labels starting at each
+increment therefore succeeds for every possible phase.
+
+Here are the details of implementing this test when both
+the list and the support can grow. First truncate $E$ above
+a large $K\ge p(A,\pi)$ by replacing larger values by $K$.
+Each vector moves by at most $2\sqrt{\Pr(E>K)}$ uniformly
+in $j,\beta$, and we can compress the original test to
+the new span. Pick finitely many phases in
+$\operatorname{supp}\kappa$ whose open $\epsilon/K$ neighborhoods
+cover all but $\epsilon$ of the limiting probability.
+Their union has lower limiting $\kappa_w$ probability at
+least $1-\epsilon$. The truncated columns move in norm by
+at most $\epsilon$ within these neighborhoods from their
+chosen centers.
+
+On the compact truncated set use positive quadrature preserving
+the mean $E$ and the Gram matrix of all the columns at the
+centers for the entire list. For fixed accuracy this needs
+only $O(m)$ points, since the entries depend just on index
+and phase differences. Thus the compressed decision is
+available on these finite columns, with the same guarantees
+at the centers. Use a single radius $A$ and a distinct angular
+sector for every point. The construction in
+Theorem~\ref{th:spectraldistribution} fills that sector to
+its target $E$. Its spectral width can be arbitrarily small,
+so \eqref{eq:twist} introduces precisely the required scalar
+on that sector up to arbitrarily small norm error on the
+bounded phase neighborhoods.
+
+In the local measurement of Section~\ref{sec:matrix}, the
+common rephasing by the reference index commutes with the
+sector phases. Thus it suffices to round angles accurately
+on fixed windows, and the first estimate has the same
+accuracy as before up to the spectral errors. Send the
+truncation and accuracy parameters to their limits diagonally.
+This proves the upper bound.
+\end{proof}
+
+\subsection{An accumulation point and a finite set}
+
+For $q=1$ the zero-difference condition requires $\phi$
+uniform. The other equations in \eqref{eq:atomic} reduce to
+\begin{equation}\label{eq:commonphase}
+          \mathbb E(e^{itE}\mid\phi)=z_t
+                       \quad(t\in D)
+\end{equation}
+for constants $z_t$. This follows by Fourier uniqueness on
+the circle. When $D$ contains nonzero $t_n\to0$, divide the
+identity minus one by $it_n$. Dominated convergence in
+$L^1$, using just the finite mean, forces
+$\mathbb E(E\mid\phi)$ constant. It must majorize
+$p(A,\phi)$ almost everywhere, so is at least $p(A,\pi)$.
+Consequently
+\begin{equation}\label{eq:tinyshifts}
+      P_1(D)=4\pi\qquad
+      \text{if $0$ is a limit point of $D\setminus\{0\}$.}
+\end{equation}
+This includes every infinite bounded phase support.
+The argument needs only one derivative. It is specific to
+exact identification on one history.
+
+\begin{theorem}[Finitely many distinct preparation phases]\label{th:finitephase}
+For every fixed $q$, if $\operatorname{supp}\kappa$ is finite
+and contains at least two points, then
+\begin{equation}\label{eq:finitephase}
+               E_q<P_q(D)<4\pi,
+\end{equation}
+where $E_q$ is the price without phase uncertainty in
+\eqref{eq:energyticks}. For any $D$ containing a nonzero
+difference the lower inequality is strict.
+\end{theorem}
+\begin{proof}
+Equality with $E_q$ forces $E=p(A,\phi)$ and the density
+of $\phi$ to be a minimizing trigonometric polynomial $f$
+by \eqref{eq:atomic}. For $t\ne0$ in $D$ the product
+$f(\phi)e^{-itp(A,\phi)}$ would also have to be a
+trigonometric polynomial by the moment conditions.
+This is impossible. If $f$ has order of vanishing $n\ge0$
+at the cut, the one-sided derivatives of order $n+1$ of
+this product differ, since $p$ has opposite nonzero
+one-sided slopes there. The equality of continuous functions
+on the open interval would force these derivatives to match.
+
+To prove the upper inequality, set $C=4\pi$ and use
+$A=2\pi$ and uniform $\phi$. The price floor is
+$y=2\pi+2\phi^2/\pi$. We construct two finite distributions
+$L,H'$ of $E$, with the same required phase averages,
+satisfying, for small $\delta>0$,
+\[
+ \begin{array}{ll}
+ L:\quad E\ge C-\delta, & \mathbb E_L E\le C-\delta/2,\\
+ H':\quad E\ge C, & \mathbb E_{H'} E\le C+O_D(\delta).
+ \end{array}
+\]
+Use $L$ wherever $y\le C-\delta$ and $H'$ on the remaining
+set, of probability $O(\delta)$. This will give mean
+strictly below $C$ and satisfy \eqref{eq:commonphase},
+which suffices even at $q=1$.
+
+Write $F(x)=(e^{itx})_{t\in D}$ in a real vector space,
+$G(x)=F(x)-F(0)$. Select a basis $G(x_i)$ from $x_i>0$
+for the span of all $G(x)$, $x$ real. The positive half-line
+suffices because a linear functional vanishing there on $G$
+vanishes identically by analyticity. Basis coefficients are
+bounded by a fixed constant times the vector norm.
+
+For any prescribed $\epsilon>0$ choose fixed $s>0$ small
+and $T>0$ so that
+\[
+               \|G(T)/s+F'(0)\|<\epsilon .
+\]
+Indeed there are arbitrarily large $R$ with $F(R)$ as
+close to $F(0)$ as desired. Take two widely separated
+members of a convergent subsequence of $F(n)$ and use
+the difference of their integer arguments. Then use
+$T=R-s$ and the derivative at zero. Hence
+\[
+       G(-\delta)=(\delta/s)G(T)+\sum_i c_i G(x_i),
+       \qquad \sum_i |c_i|(1+x_i)
+                  \le C_D(\epsilon\delta+O_D(\delta^2)).
+\]
+Add an atom at zero so that the signed measure with weights
+$\delta/s,c_i$ at $T,x_i$ has total mass zero. Write it as
+$\sigma^+-\sigma^-$, with both masses $r=O_{D,s}(\delta)$.
+Its negative part has first moment at most $\delta/4$ by
+first fixing $\epsilon$ small enough, then $\delta$ small.
+The two laws of $E-C$ are
+\[
+       \frac{\delta_{-\delta}+\sigma^-}{1+r},
+         \qquad \frac{\delta_0+\sigma^+}{1+r}.
+\]
+They have the same $F$ averages and the asserted mean
+bounds. The constants may be large for a particular set
+of phases. This construction proves strictness, with no
+uniform gap over all finite sets.
+\end{proof}
+
+For nested sets of differences $D_n$ containing zero, the
+corresponding minima increase to the minimum for the closure
+of their union. Indeed minimizers have uniformly bounded
+mean and radii bounded away from zero. Any subsequential
+weak limit with convergent radii satisfies each of the
+moment equations in the union, hence also in its closure.
+This illustrates why each finite list of phases can allow
+a strict saving even if the limit allows none.
+
+\subsection{A regularly spaced set with no finite accumulation}
+
+A second case has a transition at a nonzero spacing.
+Suppose $D=\sigma\mathbb Z$ with $\sigma>0$, for instance
+if every nonnegative integer multiple of $\sigma$ has
+positive probability. Write $\lambda=1/\sigma$.
+
+\begin{theorem}[Phase lattice]\label{th:lattice}
+With one mark accepted,
+\begin{equation}\label{eq:lattice}
+ \frac{P_1(\sigma\mathbb Z)}{2\pi}=
+   \min_{\substack{x\ge1\\0\le r\le\lambda}}
+   \left\{\frac1x+r+
+       \lambda\sum_{k\ge0}
+       \left(1-\sqrt{(r+k\lambda)/x}\right)_+\right\}.
+\end{equation}
+In particular this price equals $4\pi$ if and only if
+$\sigma\le1/2$. For larger spacing it is strictly between
+$4\pi/\sqrt3$ and $4\pi$ and tends to the lower value as
+$\sigma\to\infty$.
+\end{theorem}
+\begin{proof}
+By uniqueness on the circle, \eqref{eq:commonphase} makes
+the residue of $E$ modulo $2\pi\lambda$ independent of
+$\phi$. Conditional on a residue, minimize $E$ by rounding
+the price floor upwards to that lattice. The best fixed
+residue therefore suffices. In units of $2\pi$ the floor is
+$1/x+xU^2$, with $x=2\pi/A\ge1$ and $U=|\phi|/\pi$ uniform
+on $[0,1]$. Write $1/x+r$ for the first lattice point at
+or above $1/x$ and sum the tail probabilities of the
+extra steps. This gives \eqref{eq:lattice}, including equal
+values at $r=0,\lambda$. The objective is continuous and
+at least $1/x+x/3$, so its minimum exists.
+
+This is a convex problem in $s=1/x$ and $r$. Each summand
+is a positive part of one minus a geometric mean, and the
+sum is locally finite at $s>0$. Denote the objective by
+$J_\lambda(s,r)$. If $\lambda\ge2$ then
+\[
+ J_\lambda(s,r)\ge s+r+2(1-\sqrt{sr})
+                  =2+(\sqrt s-\sqrt r)^2 .
+\]
+The constant shell $E=4\pi$ suffices. For $3/4\le\lambda<2$,
+use $s=r=3/4$. Only the first term contributes and the
+cost in these units is $3/2+\lambda/4<2$. For smaller
+$\lambda$ take $s=1/2$ and $r=0$. Rounding adds at most
+$\lambda$ to $1/2+2/3$. As $\lambda\to0$ we may instead
+use $s=1/\sqrt3$, with the same rounding bound, to get
+convergence to $2/\sqrt3$. This proves the remaining
+assertions together with Theorem~\ref{th:finitephase}.
+\end{proof}
+
+\paragraph{The corner at the transition.}
+At $\lambda=2$, equality requires $s=r$ and
+$s(s+2)\ge1$, hence $s\in[\sqrt2-1,1]$. Above two,
+only $s=r=1$ is optimal. Immediately below two the
+optimum approaches the other end of the interval.
+More precisely, with $a=\sqrt2-1$ and
+$\epsilon=2-\lambda\in[0,1]$,
+\begin{equation}\label{eq:latticecorner}
+ \left|\frac{P_1(\sigma\mathbb Z)}{2\pi}
+                  -[2-(1-a)\epsilon]\right|\le\epsilon^2 .
+\end{equation}
+For the upper bound use $s=r=a+\epsilon/2$.
+Then $s(s+\lambda)\ge1$, so the price exceeds the
+linear expression by just $\epsilon^2/2$.
+For the lower bound keep the first two summands. Put
+$z=\sqrt s-\sqrt r$. The first summand together with
+$s+r$ is at least
+\[
+      2-\epsilon+\epsilon(s+r)/2+z^2/2 .
+\]
+In the second summand keep weight $\epsilon/\sqrt2\le\lambda$
+and use the tangent inequality
+\[
+  1-\sqrt{s(r+\lambda)}
+       \ge 1-\{(a+2)s+a(r+\lambda)\}/2 ,
+\]
+from $a(a+2)=1$. Adding gives an excess over the linear
+expression at least $z^2/2-\epsilon(s-r)/(2\sqrt2)$.
+Since $|s-r|\le3|z|$, completing the square proves
+\eqref{eq:latticecorner}. Finally the first summand alone
+gives $J_\lambda\ge2-\epsilon+\epsilon(s+r)/2$.
+The upper bound and compactness force all limits of
+minimizers from below to have $s=r=a$.
+
+The lattice belongs to the \emph{possible phase errors}.
+The chosen residue constrains the limiting distribution of
+scaled occupation. It does not require the field to occupy
+just one eigenvalue of $\mathcal R$.
