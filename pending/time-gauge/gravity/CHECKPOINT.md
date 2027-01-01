@@ -32,9 +32,15 @@ After division by \(s\), [every fixed moment](SplitTotal.md) of the normal conve
 * For a unit input and a nonzero lapse, the [return probability](SplitGaussianPulse.md) at time \(t/s_j\) tends to \(\exp(-V(f)t^2)\). On intervals whose lengths times \(s_j\) diverge, the [average transition probability](SplitGaussianWindow.md) to any fixed test goes to zero even for moving unit inputs. Exceptional times are possible.
 * [Approximate eigenstates](SplitEscape.md) with bounded norm and residual \(o(s_j)\) have vanishing overlap with every fixed vector. The center may drift arbitrarily. Width-scaled resolvents in the same regime tend strongly to zero on fixed inputs.
 
+## What the clock can read
+
+[One additive clock constraint](SplitHistory.md) has an explicit positive solution space at every finite cutoff, for any one chosen lapse. Each active clock reading returns the corresponding gravitational orbit. For nonzero lapse no [normalizable clock](SplitClock.md) obeying this scaled equation retains positive marginal probability on a fixed target. Even a whole bounded window in rescaled time loses its weight.
+
+A [paired measurement](SplitHistoryComparison.lean) keeps all outcomes. With the common label retained, the success probability for telling the two branches apart at relative offset \(t/s_j\) tends to \(1-\exp(-V(f)t^2)/2\). With the label erased the branches have [identical gravity statistics](SplitHistoryErase.lean). The detector is calibrated to the state and the retained label.
+
 ## Where to resume
 
-Test whether a normalized entangled clock can retain a finite probability of recovering a fixed geometry state. Check whether correcting the translation stencil preserves the nested action. The physical inner product, positivity of the metric and the metric-dependent third normal bracket remain open.
+Test the metric-dependent third normal bracket and the corrected translation stencil. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -44,4 +50,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 167 registered Lean modules and 821 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 209 registered Lean modules and 1,020 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
