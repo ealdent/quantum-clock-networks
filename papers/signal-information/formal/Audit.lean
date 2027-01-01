@@ -76,3 +76,14 @@ run_cmd do
           let statement ← PrettyPrinter.ppSignature info.name
           return (statement.fmt.pretty 96).replace "\n" "\\n"
         IO.println s!"T\t{mod}\t{n}\t{r.selectionRange.pos.line}\t{r.range.endPos.line}\t{names}\t{sig}\t{info.name}"
+
+-- Appendix B has the same hypotheses and conclusions, including null blocks
+-- and priors with zero entries. Lean checks definitional equality of the types.
+example : @SignalRead.Sharp.directInformation = @SignalRead.Sharp.informationBound := rfl
+example : @SignalRead.Sharp.directDephasing = @SignalRead.Sharp.dephasingBound := rfl
+
+-- The independent reductions recover the same unrestricted, exact-level
+-- statements. The weighted specialization discharges the trace hypothesis.
+example : @SignalRead.Sharp.varianceInformation = @SignalRead.Sharp.informationBound := rfl
+example : @SignalRead.Sharp.varianceDephasing = @SignalRead.Sharp.dephasingBound := rfl
+example : @SignalRead.Sharp.weightedViaSeparation = @SignalRead.Sharp.weightedVariational := rfl

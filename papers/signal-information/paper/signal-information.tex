@@ -1,5 +1,5 @@
 % SPDX-License-Identifier: CC-BY-4.0
-% Jason Adams, Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity
+% Jason Adams, Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing
 % https://creativecommons.org/licenses/by/4.0/
 % Run pdfLaTeX with signal-figures.pdf in the same directory until references settle.
 \documentclass[a4paper,11pt]{article}
@@ -16,16 +16,16 @@
 
 \usepackage[unicode,colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
 \hypersetup{
-  pdftitle={Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity},
+  pdftitle={Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing},
   pdfauthor={Jason Adams},
-  pdfsubject={Holevo information under pairwise fidelity constraints (working draft)},
-  pdfkeywords={Holevo information, von Neumann entropy, quantum fidelity, Gram matrices, Gibbs manifolds, Lean 4, CC BY 4.0},
+  pdfsubject={Optimal ensembles and the entropy cost of block dephasing (working draft)},
+  pdfkeywords={Holevo information, von Neumann entropy, root fidelity, coherence, Gram matrices, Gibbs manifolds, Lean 4, CC BY 4.0},
   pdfdisplaydoctitle=true
 }
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\footnotesize\color{quiet}Graph Optimization of Holevo Information and Fidelity Monotonicity}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing}
 \fancyhead[R]{\sffamily\footnotesize\color{quiet}J. Adams}
 \fancyfoot[L]{\sffamily\footnotesize\color{quiet}Working draft \enspace$\cdot$\enspace Human review pending}
 \fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
@@ -78,27 +78,27 @@
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \newcommand{\leantag}[1]{{\footnotesize\sffamily\color{deep}[\begingroup\def\_{\textunderscore\allowbreak}\texttt{#1}\endgroup]}}
 % The hash identifies the ZIP independently of its download location.
-\newcommand{\leanrevision}{ada99d0d53dcf8def1cfea3e6085b90fef92d55f}
-\newcommand{\leandigest}{c74b6e45d8203a5e5e5988fddb191e38c6b711a099dc855d303de451e41b20df}
+\newcommand{\leanrevision}{1b201133b2ea1c442609e11425c670002b233670}
+\newcommand{\leandigest}{ba0a357dd2797664cbdd245a818848f3c0f585802bbba265a6d754c40b6c5377}
 
 \makeatletter
 \renewenvironment{thebibliography}[1]
  {\section*{References}\pdfbookmark[1]{References}{sec-refs}%
-  \footnotesize\list{\@biblabel{\@arabic\c@enumiv}}{%
+  \small\list{\@biblabel{\@arabic\c@enumiv}}{%
   \settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth
   \advance\leftmargin\labelsep\usecounter{enumiv}%
   \let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
-  \setlength{\itemsep}{3pt}\raggedright\clubpenalty4000\widowpenalty4000}
+  \setlength{\itemsep}{6pt}\raggedright\interlinepenalty10000}
  {\endlist}
 \makeatother
 
 \begin{document}
 \thispagestyle{opening}
-\pdfbookmark[0]{Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity}{start}
+\pdfbookmark[0]{Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing}{start}
 
 \noindent{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont
-Exact Graph Optimization of Holevo Information and\\
-Counterexamples to Pairwise Fidelity Monotonicity\par}
+Sharp Bounds for Holevo Information,\\
+Root Fidelity and Block Dephasing\par}
 \vspace{6pt}
 \noindent{\large Jason Adams}\hfill{\sffamily\footnotesize\color{quiet}Paper and figure \enspace$\cdot$\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\par
 \vspace{2pt}
@@ -107,21 +107,14 @@ Counterexamples to Pairwise Fidelity Monotonicity\par}
 
 \begin{quote}\small
 \textbf{Abstract.}
-We answer a question of Jozsa and Schlienz about maximizing ensemble entropy as pure signals become more parallel.
-Fix a positive prior $p$ on $n$ labels and lower bounds $c_{ij}\in[0,1]$ on pairwise root fidelities.
-The maximum Holevo information over all separable output spaces equals the maximum of $S(G)=-\Tr(G\log G)$ over real positive semidefinite matrices with diagonal $p$ and $G_{ij}\ge\sqrt{p_i p_j}\,c_{ij}$ on the specified pairs.
-Consequently, at a given prior, real unit vectors in $\C^n$ can replace any mixed ensemble without decreasing its Holevo information or any pairwise root fidelity.
+How much information can signals carry if specified pairs must remain similar? Conversely, how similar can the signals be at a given information content? We answer two questions of Jozsa and Schlienz and extend the optimization to mixed signals. For a positive prior $p$ and pairwise lower bounds $c_{ij}$ on root fidelity, the maximum Holevo information over separable output spaces is the maximum entropy of a real positive semidefinite matrix $G$ with diagonal $p$ and $G_{ij}\ge\sqrt{p_i p_j}\,c_{ij}$ on the specified pairs. Real pure signals attain it. In finite dimensions we prove equivalence to a graph trace inequality of G\"uneysu, Milatovic and Truc and classify the optimizers for thresholds below one.
 
-We prove that the optimization formula over arbitrary finite output dimensions is equivalent by Gibbs duality to the finite-graph case of a trace inequality of G\"uneysu, Milatovic and Truc (2013 preprint).
-For thresholds below one the real lower-bound problem has a unique maximizer $G_*\succ0$. Join $i$ and $j$ when $(\log G_*)_{ij}>0$. Up to isometry, every finite-dimensional optimizer uses orthogonal subspaces for distinct components and tensors the optimal pure signals in each component with a common auxiliary state.
-We also determine when prescribing exact pure overlaps preserves the maximum.
+For the inverse problem in unrestricted finite dimension, we maximize any nonnegative weighted sum of root fidelities at exactly the prescribed Holevo information. For independent labels conditioned to differ, the maximum mean is the same for uniform and freely chosen priors. With $n$ labels and mean $A$, the sharp information ceiling is $h_n((1+(n-1)A)/n)$, where $h_n(a)$ is the entropy of one probability $a$ and $n-1$ equal remaining probabilities. Dephasing a state into $n$ blocks increases its entropy by at least $\log n-h_n((1+b)/n)$, where $b$ sums the trace norms of all off-diagonal blocks. A single family attains both bounds. Lean verifies the graph proof, two polar tests and a proof by convex separation.
 
-On a signed $4$-cycle, the weighted Gram matrix $H$ and its entrywise modulus $\abs H$ are positive definite, yet $S(\abs H)<S(H)<S(G_*)$ for the optimal $G_*$.
-We also give counterexamples to both directions of the Jozsa--Schlienz deformation conjecture and prove a capacity gain of $\tfrac14\log(32/27)$ nats as all overlap magnitudes rise from $1/2$ to $5/8$.
-Lean verifies the optimization, comparison, equality and rank results under the definitions given here.
+We also show that channel capacity can rise when every pairwise overlap increases and give a four-state counterexample to an entropy bound using the root-fidelity matrix.
 
 \smallskip
-\noindent\textbf{Keywords:} Holevo information; von Neumann entropy; quantum fidelity; Gram matrices; Gibbs manifolds; semigroup domination; formal verification (Lean~4).\\
+\noindent\textbf{Keywords:} Holevo information; von Neumann entropy; root fidelity; block coherence; Gram matrices; Gibbs manifolds; semigroup domination; formal verification (Lean~4).\\
 \textbf{MSC 2020:} 81P45, 94A17, 15A45, 90C25.
 \end{quote}
 
@@ -141,11 +134,12 @@ Throughout this paper, all logarithms are natural (so entropy and capacity are m
 For pure signals $\rho_i = \ketbra{\psi_i}{\psi_i}$, we have $F(\rho_i,\rho_j) = \abs{\braket{\psi_i}{\psi_j}}$, and the average state $\bar{\rho}$ shares its nonzero spectrum and entropy with the $n \times n$ weighted Gram matrix $\Gamma_{ij} = \sqrt{p_i p_j}\,\braket{\psi_i}{\psi_j}$.
 
 Jozsa and Schlienz~\cite{js2000} showed that making every pair of pure signals less distinguishable can increase $S(\bar\rho)$.
-We address two of their questions~\cite[\S5, p.~11]{js2000}.
-The first asks how much entropy can be attained by making a given ensemble more parallel. We allow arbitrary symmetric thresholds in place of its initial overlap magnitudes and allow any finite output dimension.
+We address three questions motivated by their discussion~\cite[\S5, p.~11]{js2000}.
+We fix the number of labels, allow arbitrary finite output dimension, and specify the averaging convention for the inverse problem.
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
   \item[(Q1)] Given fixed priors $p_i > 0$ and pairwise overlap lower bounds $c_{ij} \in [0,1)$, what is the maximum von Neumann entropy attainable by a pure-state ensemble satisfying $\abs{\braket{\psi_i}{\psi_j}} \ge c_{ij}$ for all $i \ne j$?
-  \item[(Q2)] If one optimizes over all input probability distributions $p$, can strictly increasing every pairwise overlap still strictly increase the classical Holevo capacity $C(\{\ket{\psi_i}\}) = \max_p S(\sum_i p_i \ketbra{\psi_i}{\psi_i})$?
+  \item[(Q2)] At fixed prior and entropy $S_0$, how large can a nonnegative weighted sum of absolute overlaps be? For independent labels conditioned to differ, what is the maximum mean if we also choose the prior?
+  \item[(Q3)] If one optimizes over all input probability distributions $p$, can strictly increasing every pairwise overlap still strictly increase the classical Holevo capacity $C(\{\ket{\psi_i}\}) = \max_p S(\sum_i p_i \ketbra{\psi_i}{\psi_i})$?
 \end{enumerate}
 At fixed priors, call an increase in entropy with all overlap magnitudes weakly increased a \textbf{D1} deformation, and the reverse a \textbf{D2} deformation. For three linearly independent signals with nonzero overlaps, Jozsa and Schlienz~\cite[Theorem~2, p.~9]{js2000} proved that both deformations exist when the Bargmann product $\braket{\psi_1}{\psi_2}\braket{\psi_2}{\psi_3}\braket{\psi_3}{\psi_1}$ is nonreal. For a positive product they proved D2, and for a negative product D1. They conjectured both directions in the real cases~\cite[p.~10]{js2000}.
 
@@ -201,6 +195,9 @@ A zero threshold puts no restriction on the signal overlap magnitude. In the rea
 Requiring $\abs{\braket{\psi_i}{\psi_j}}>c_{ij}$ for $i\ne j$ leaves the supremum $S(G_*)$ unchanged. For $v_i=\sqrt{p_i}$ and $0<\varepsilon<1$, $(1-\varepsilon)G_*+\varepsilon v v^\top$ satisfies every off-diagonal bound strictly, and its entropy tends to $S(G_*)$ as $\varepsilon\downarrow0$.
 Theorem~\ref{thm:mixed-opt} extends the optimum to mixed signals on separable spaces and classifies the finite-dimensional optimizers for thresholds below one.
 
+\textbf{The inverse problem and dephasing.}
+Theorem~\ref{thm:weighted-inverse} answers the fixed-prior part of (Q2) by maximizing a linear function on the part of $\calF(p,0)$ where $S(G)\ge S_0$. A maximizer can always be chosen at equality. When the two labels are drawn independently and conditioned to differ, Theorem~\ref{thm:conditional-mean} gives the exact answer for uniform or freely chosen priors. The same matrices attain the minimum entropy cost of erasing the off-diagonal blocks of a state at fixed total block trace norm (Theorem~\ref{thm:block-coherence}). Section~\ref{sec:sharp} derives these bounds from the graph optimum. Appendices~\ref{app:short} and~\ref{app:alternatives} give proofs by polar tests and convex separation.
+
 Turning from upper bounds to lower bounds, we establish a general $n$-state companion inequality for real density matrices with nonpositive off-diagonal entries.
 
 \begin{theorem}[Negative-off-diagonal minimum-entropy theorem]\label{thm:neg-offdiag}
@@ -213,7 +210,7 @@ If $H_{ii} = G_{ii}$ for all $i$ and $\abs{H_{ij}} \le -G_{ij}$ for all $i \ne j
 without any full-rank assumption on $G$ or $H$.
 \end{theorem}
 
-The next result uses Theorems~\ref{thm:gibbs-dom} and~\ref{thm:neg-offdiag} to refute both directions of the conjecture~\cite[p.~10]{js2000}. Theorem~\ref{thm:capacity} then answers (Q2).
+The next result uses Theorems~\ref{thm:gibbs-dom} and~\ref{thm:neg-offdiag} to refute both directions of the conjecture~\cite[p.~10]{js2000}. Theorem~\ref{thm:capacity} then answers (Q3).
 
 \begin{theorem}[Refutation of the Jozsa--Schlienz deformation conjecture]\label{thm:js-d1-d2}
 Let $G^+, G^- \in \R^{3\times 3}$ be the uniform weighted Gram matrices of three equiprobable pure states with all pairwise inner products equal to $+1/4$ and $-1/4$, respectively:
@@ -358,6 +355,11 @@ Theorem~\ref{thm:fannes-c4} shows that the four-state extension fails on a signe
 G\"uneysu, Milatovic and Truc (GMT) proved heat-kernel domination and a trace bound for unitary connections on weighted graphs~\cite[Proposition~2.20 and Theorem~2.21(ii)]{gmt2014}.
 Their Eq.~(18) already implies the finite-dimensional value in Theorem~\ref{thm:mixed-opt}(a). We prove the converse for finite graphs in Proposition~\ref{prop:gmt}.
 We know of no earlier statement of this arbitrary-graph optimum, the pure-state replacement, or the classification in Theorem~\ref{thm:mixed-opt}(c). The trace inequality is due to GMT. Here we translate it into a signal design, exhibit an optimizer and classify all finite-dimensional optimizers for thresholds below one.
+
+\textbf{Average fidelity and coherence.}
+Jozsa and Schlienz~\cite[\S5]{js2000} leave the averaging rule open. For the uniform binary input, Hirche and Reeb~\cite[Theorem~V.3]{hr2018} give the inverse fidelity bound explicitly. Nasser and Renes~\cite[Proposition~1]{nasser2017} use the same uniform mean as Theorem~\ref{thm:conditional-mean} for arbitrary input alphabet size. For pure states the uniform and free-prior formula also follows from the entropy extremum at fixed purity~\cite{bs2003}, as explained in Section~\ref{sec:sharp}.
+
+Xu, Shao and Fei~\cite[Eq.~(16)]{xu2020} define the block trace-norm quantity used here. For one-dimensional blocks it is $\ell_1$ coherence. Rana et al.~\cite[Theorem~9]{rana2017} obtain the same lower curve at fixed robustness of coherence. These constraints can differ even in dimension three. For two blocks their qubit result suffices. We explain both distinctions after Theorem~\ref{thm:block-coherence}.
 
 \textbf{Gibbs manifolds and logarithmically sparse matrices.}
 The optimal matrix $G_* = e^{K_*}$ in Theorem~\ref{thm:pure-opt} has $(K_*)_{ij} = 0$ on every non-edge and every slack edge.
@@ -841,6 +843,205 @@ At $f(\beta)=c$ the dual test $K=\beta A$ in Theorem~\ref{thm:gibbs-dom}(c) give
 For~(c), Step~3 of Theorem~\ref{thm:pure-opt} makes $K_*$ tridiagonal, so the cut argument forces binding. The fixed-entry characterization then follows from Pavlov, Sturmfels and Telen~\cite[Thm.~5.1]{pst2024} and Pavlov~\cite[Thm.~7.1]{pavlov2024}. If $H=e^L$ with $L$ symmetric tridiagonal has the same diagonal and adjacent entries, then $\Tr((H-G_*)L)=\Tr((H-G_*)K_*)=0$. Hence $D(H\Vert G_*)+D(G_*\Vert H)=0$, forcing $H=G_*$.
 \end{proof}
 
+\section{Sharp bounds for average root fidelity and block dephasing}\label{sec:sharp}
+
+How large can the average overlap be at prescribed entropy~\cite[\S5]{js2000}?
+For mixed signals we fix $\chi$ and average the root fidelities
+$f_{ij}=F(\rho_i,\rho_j)$. This gives the absolute overlaps for pure signals.
+Throughout this section the output dimension is finite and unrestricted.
+Write $H(p)=-\sum_i p_i\log p_i$.
+
+\begin{theorem}[Weighted root fidelity at fixed information]\label{thm:weighted-inverse}
+\leantag{SignalRead.Sharp.weightedVariational}
+Fix a positive prior $p$ on $n\ge1$ labels, weights $w_{ij}\ge0$ for $i<j$,
+and $0\le S_0\le H(p)$. Then
+\begin{equation}\label{eq:weighted-inverse}
+ \max_{\chi=S_0}\sum_{i<j} w_{ij}f_{ij}
+ =\max_{\chi\ge S_0}\sum_{i<j} w_{ij}f_{ij}
+ =\max_{\substack{G\in\calF(p,0)\\ S(G)\ge S_0}}
+       \sum_{i<j} w_{ij}\frac{G_{ij}}{\sqrt{p_i p_j}} .
+\end{equation}
+The last maximum is over a compact convex set. A maximizer with $S(G)=S_0$
+gives real pure signals in $\C^n$ attaining both ensemble maxima.
+\end{theorem}
+
+\begin{proof}
+The matrices in $\calF(p,0)$ are real symmetric positive semidefinite with diagonal $p$
+and nonnegative entries. Their entries satisfy $G_{ij}\le\sqrt{p_i p_j}$ by the
+two-by-two principal minors. Compactness and convexity follow from continuity
+and concavity of entropy, and $\diag(p)$ is feasible.
+For any ensemble with $\chi\ge S_0$, apply Theorem~\ref{thm:mixed-opt}(a)
+with $c_{ij}=f_{ij}$, including values equal to one. It gives a feasible $G$
+with $S(G)\ge\chi$ and $G_{ij}\ge\sqrt{p_i p_j}\,f_{ij}$.
+
+Conversely, start at a maximizing $G$ and put $v_i=\sqrt{p_i}$.
+On the segment from $G$ to $vv^\top$ every entry is nondecreasing.
+Entropy varies continuously to zero, so some point on this segment has
+entropy $S_0$ and is still optimal, even when weights vanish
+\leantag{SignalRead.Sharp.exactLevel}.
+At this point divide column $i$ of the positive square root by $\sqrt{p_i}$.
+The resulting real unit vectors have the prescribed weighted Gram matrix
+and nonnegative inner products. They attain $\chi=S_0$.
+\end{proof}
+
+For example, take $w_{i,i+1}=1/(n-1)$ for $n\ge2$ and all other weights zero.
+This gives adjacent pairs equal importance even for unequal priors.
+Appendix~\ref{app:alternatives} proves the theorem by convex separation.
+
+\subsection{A common entropy bound}
+
+For the rest of this section fix $n\ge2$. Put
+\[
+ h_n(a)=-a\log a-(1-a)\log\frac{1-a}{n-1},\qquad 1/n\le a\le1 .
+\]
+This is the entropy of one probability $a$ and $n-1$ equal remaining
+probabilities. It decreases continuously and strictly from $\log n$ to zero,
+since $h_n'(a)=\log((1-a)/((n-1)a))<0$ in the interior.
+
+\begin{lemma}[Rank-one test]\label{lem:projection-test}
+\leantag{SignalRead.Sharp.projectionEntropy}
+Let $G$ be a real $n\times n$ density matrix, $Q$ a diagonal density matrix
+and $P$ a real rank-one orthogonal projector. If
+$\Tr(QP)=1/n\le a\le\Tr(GP)$, then $D(G\Vert Q)\ge\log n-h_n(a)$.
+\end{lemma}
+
+\begin{proof}
+For $Q\succ0$ and $t\ge0$, apply~\eqref{eq:gibbs-var} to $\log Q+tP$,
+then Golden--Thompson~\cite{golden1965,thompson1965}. Since
+$e^{tP}=I+(e^t-1)P$, this gives
+\[
+ D(G\Vert Q)\ge ta-\log\Tr(Qe^{tP})=ta-\log\frac{n-1+e^t}{n}.
+\]
+For singular $Q$, replace it by $(1-\varepsilon)Q+\varepsilon I/n$ and
+let $\varepsilon\downarrow0$. The expectation of $P$ stays fixed.
+The divergence converges on the support of $Q$ and is infinite if
+$\operatorname{supp}G\not\subseteq\operatorname{supp}Q$.
+Finally,
+\begin{equation}\label{eq:sharp-test}
+ \sup_{t\ge0}\left\{ta-\log\frac{n-1+e^t}{n}\right\}
+ =\log n-h_n(a),
+\end{equation}
+by taking $e^t=(n-1)a/(1-a)$ for $a<1$ and $t\to\infty$ for $a=1$.
+\end{proof}
+
+\subsection{Independent labels conditioned to differ}
+
+Now allow zero probabilities. Omit their terms in~\eqref{eq:holevo-def}, or equivalently use the finite-dimensional entropy difference. Two independent labels drawn from $p$ agree
+with probability $s=\sum_i p_i^2$. If $s<1$, their conditional mean root
+fidelity given distinct labels is
+\[
+ A=\frac{\sum_{i\ne j}p_i p_j f_{ij}}{1-s}.
+\]
+For a fixed prior, delete zero-probability labels and use
+$w_{ij}=2p_ip_j/(1-s)$ in Theorem~\ref{thm:weighted-inverse}.
+When the prior is uniform or can be chosen freely, the optimum has a closed form.
+
+\begin{theorem}[Maximum conditional mean]\label{thm:conditional-mean}
+\leantag{SignalRead.Sharp.conditionalMaximum}
+Let $0\le S_0\le\log n$ and let $\alpha\in[1/n,1]$ be the unique solution
+of $h_n(\alpha)=S_0$. Every ensemble with $s<1$ and $\chi\ge S_0$ satisfies
+\begin{equation}\label{eq:conditional-mean}
+ A\le\frac{\alpha-s}{1-s}\le\frac{n\alpha-1}{n-1}.
+\end{equation}
+The rightmost value is the maximum at $\chi=S_0$ both for the uniform prior
+and over all priors with $s<1$.
+\end{theorem}
+
+\begin{proof}
+First suppose $p_i>0$. With $v_i=\sqrt{p_i}$ and $G$ obtained at the
+actual fidelities as in Theorem~\ref{thm:weighted-inverse},
+\[
+ 1/n\le s\le a:=s+\sum_{i\ne j}p_i p_j f_{ij}\le v^\top Gv\le1.
+\]
+The first inequality is Cauchy--Schwarz. Taking $P=vv^\top$, $Q=I/n$ in
+Lemma~\ref{lem:projection-test} gives
+\begin{equation}\label{eq:sharp-forward}
+ \chi\le S(G)\le h_n(a).
+\end{equation}
+The inequality $\chi\le h_n(a)$ extends by continuity in $p$ to every prior,
+including point masses \leantag{SignalRead.Sharp.informationBound}.
+For $s<1$ and $\chi\ge S_0$ we obtain $s+(1-s)A=a\le\alpha$.
+Now $(\alpha-s)/(1-s)$ is nonincreasing in $s$, giving~\eqref{eq:conditional-mean}
+\leantag{SignalRead.Sharp.conditionalBound}.
+
+For attainment use the complete graph of Proposition~\ref{prop:closed-forms}(a),
+including its two limiting matrices. Write
+\begin{equation}\label{eq:sharp-family}
+ G_c=\frac{(1-c)I+c\mathbf{1}\mathbf{1}^\top}{n},\qquad 0\le c\le1 .
+\end{equation}
+For $c=(n\alpha-1)/(n-1)$ its eigenvalues are $\alpha$ and $n-1$ copies
+of $(1-\alpha)/(n-1)$. Real unit vectors with Gram matrix $nG_c$ and
+uniform prior have $\chi=S(G_c)=S_0$ and every off-diagonal fidelity
+equal to $c$ \leantag{SignalRead.Sharp.conditionalWitness}.
+The endpoints give identical or orthogonal signals.
+\end{proof}
+
+\textbf{Comparison with earlier bounds.}
+For pure signals, Cauchy--Schwarz gives
+\[
+ \Tr\bar\rho^2=s+\sum_{i\ne j}p_i p_j f_{ij}^2
+ \ge s+(1-s)A^2\ge\frac{1+(n-1)A^2}{n}.
+\]
+Since $\bar\rho$ has rank at most $n$, the largest entropy at the last purity is that of $G_A$ by~\cite[Theorem~1]{bs2003}, and this maximum decreases with purity. This recovers the universal bound for pure signals. The purity identity fails for general mixed signals.
+For a uniform ternary input with $A=1/2$, the attainable ceiling is
+$h_3(2/3)\simeq0.868$ nats. The upper estimates in~\cite[Proposition~1(ii)--(iii)]{nasser2017} give approximately $1.006$ and $1.174$ nats.
+
+\subsection{Entropy gained by block dephasing}
+
+\begin{theorem}[Sharp cost of block dephasing]\label{thm:block-coherence}
+\leantag{SignalRead.Sharp.dephasingBound}
+Let $X$ be a density matrix on $\bigoplus_{i=1}^n\calH_i$ with finite,
+possibly unequal block dimensions. Put $\Delta X=\bigoplus_i X_{ii}$
+and $b=\sum_{i\ne j}\norm{X_{ij}}_1$, counting both orientations.
+Then
+\begin{equation}\label{eq:block-coherence}
+ 0\le b\le n-1,\qquad
+ S(\Delta X)-S(X)\ge\log n-h_n\!\left(\frac{1+b}{n}\right).
+\end{equation}
+For every decomposition with all $\calH_i\ne0$ and every $b\in[0,n-1]$,
+some $X$ attains equality.
+\end{theorem}
+
+\begin{proof}
+Pad each block space with zeros to a common positive dimension.
+This preserves both entropies and the nonzero singular values of every
+rectangular block \leantag{SignalRead.Sharp.blockMassRect}.
+First take $p_i=\Tr X_{ii}>0$. Factor $X=B^*B$ with block columns $B_i$
+and set $\rho_i=B_iB_i^*/p_i$. The block identities~\eqref{eq:gmt-block},
+proved in Appendix~\ref{app:gmt}, give
+\[
+ \sqrt{p_i p_j}\,f_{ij}=\norm{X_{ij}}_1,\qquad
+ S(\Delta X)-S(X)=H(p)-\chi .
+\]
+Indeed $S(\Delta X)=H(p)+\sum_i p_i S(X_{ii}/p_i)$.
+Apply Theorem~\ref{thm:mixed-opt}(a) at these fidelities to get a real
+density matrix $G$ with diagonal $p$, $S(G)\ge\chi$ and
+$G_{ij}\ge\norm{X_{ij}}_1$. For $Q=\diag(p)$ and
+$P=\mathbf{1}\mathbf{1}^\top/n$,
+\[
+ \Tr(QP)=1/n,\qquad (1+b)/n\le\Tr(GP)\le1,\qquad
+ S(\Delta X)-S(X)\ge H(p)-S(G)=D(G\Vert Q).
+\]
+This proves the range and, by Lemma~\ref{lem:projection-test}, the entropy bound.
+If any block has zero mass, mix $X$ with a fraction $\varepsilon$ of the
+maximally mixed state on the padded space. All masses become positive and
+$b$ scales by $1-\varepsilon$. Continuity gives~\eqref{eq:block-coherence}
+as $\varepsilon\downarrow0$.
+
+For nonempty blocks let $V$ map each $e_i$ to a unit vector in block $i$.
+Set $c=b/(n-1)$ and $X=VG_cV^*$ using~\eqref{eq:sharp-family}.
+Then $\norm{X_{ij}}_1=c/n$ for $i\ne j$, $\Delta X=VV^*/n$ and
+$S(X)=h_n((1+b)/n)$ \leantag{SignalRead.Sharp.dephasingWitness}.
+\end{proof}
+
+\textbf{Why the constraint matters.}
+Consider the example of Piani et al.~\cite[Eq.~(49)]{piani2016} with $d=3$ and $p=1/2$. Put $u=(1,1,1)^\top/\sqrt3$ and $X=(I-uu^\top)/2$.
+For scalar blocks $b=1$. Robustness, the minimum of $\Tr D-1$ over diagonal $D\succeq X$, is $1/2$. Indeed $D=I/2$ works, and tracing against $I-uu^\top$ gives $(2/3)\Tr D\ge1$. The increasing lower bound at fixed robustness~\cite[Theorem~9]{rana2017} therefore cannot simply be evaluated at $b$.
+
+For two blocks one can pad to equal dimensions and choose bases making $X_{12}$ diagonal with nonnegative entries. Tracing out the internal coordinate then gives a qubit with off-diagonal entry $b/2$. This operation commutes with dephasing of the block label. Data processing for $D(X\Vert\Delta X)$ and the qubit bound~\cite[Proposition~1]{rana2017} give~\eqref{eq:block-coherence}. With three or more blocks, a common choice of bases need not align every pair.
+
+Thus the maximum information at uniform mean fidelity $c$ and the minimum dephasing cost at $b=(n-1)c$ sum to $\log n$. The same $G_c$ attains both. Appendix~\ref{app:short} proves the bounds directly.
+
 \section{Dimension restrictions and remaining questions}\label{sec:open}
 
 For pure signals with a dimension cap $d<n$, the correct problem is
@@ -868,7 +1069,7 @@ Thus $S(G)\le\log3-\tfrac23\log2<\log2$, with equality in the first bound for tw
 
 \subsection{Scope of the formal results}
 
-The verifier checks file hashes and the locations, signatures and axioms of 744 named theorems. Lean~4.24.0 replays all local constants in 152 modules. Proof tags identify supporting results.
+The verifier checks file hashes and the locations, signatures and axioms of 871 named theorems. Lean~4.24.0 replays all local constants in 177 modules. Proof tags identify supporting results.
 
 \begin{table}[ht]
   \centering
@@ -901,13 +1102,38 @@ In \nolinkurl{SignalInfo/Extension}, \texttt{logOptimum} and \texttt{logReplacem
 
 For (b) and (c), \texttt{goldenTraceIff} proves the Golden--Thompson equality criterion. On the support sum, \texttt{goldenDeficiency} gives~\eqref{eq:deficiency} and the commutator bound, and \texttt{goldenRigidity} uses commutation and closed walks. The proofs \texttt{deficiency} and \texttt{rigidity} use a basis measurement.
 
+\textbf{Sharp bounds.}
+In \nolinkurl{SignalInfo/Sharp}, \texttt{weightedVariational} ranges over all finite output dimensions.
+The polar proofs in Appendices~\ref{app:short} and~\ref{app:alternatives} establish the same information and dephasing inequalities. The inversion and attaining examples are common to all three proofs. Table~\ref{tab:sharp-map} gives the main steps.
+
+\begin{table}[ht]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Step & Signals & Block dephasing \\
+    \midrule
+    Graph reduction & \texttt{VarGram} dominates the actual pair fidelities at fixed prior. & \texttt{BlockPositive} and \texttt{BlockLimit} compare all block norms at once. \\
+    Scalar test & \texttt{Test} uses the direction $\sqrt p$ and reference $I/n$. & \texttt{Test} uses the uniform direction and reference $\diag(p)$. \\
+    Direct test & \texttt{Direct} uses the signal square roots and reference $\bigoplus_i\rho_i/n$. & \texttt{Direct} uses the original blocks and reference $\Delta X$. \\
+    Attainment & \texttt{Variational} reaches the exact entropy. \texttt{Conditional} realizes the uniform optimum. & \texttt{Dephasing} embeds the same $G_c$ along one unit vector per block. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{\small\color{quiet}Lean modules in \nolinkurl{SignalInfo/Sharp}. The two polar tests use \texttt{Moment} and \texttt{VarianceBounds}.}
+  \label{tab:sharp-map}
+\end{table}
+
+Lean checks that the alternative proofs give definitionally the same statements. The verifier excludes the graph optimum from both polar arguments and the exponential bound from the variance proof. It checks the separation argument both with the graph inequality as a hypothesis and with its proof supplied. Lean checks support in a reference eigenbasis and for the measured laws. Zero priors follow by continuity. Without support inclusion $D=+\infty$ and the bound is immediate.
+
 Lean also checks Propositions~\ref{prop:three-class} and~\ref{prop:closed-forms}, Corollary~\ref{cor:exact}, Example~\ref{ex:path-slack}, the rank obstruction, exact table entries and Theorem~\ref{thm:capacity} for arbitrary realizations of the stated overlaps. The capacity interpretation uses the coding theorem~\cite{sw1997,holevo1998}. Decimal estimates and historical claims lie outside Lean.
 
 \subsection{Author contributions and use of AI}
 
-Jason Adams directed the research through prompts and questions. He derived none of the proofs.
+Jason Adams directed the research through prompts, questions and suggestions. He derived none of the proofs.
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
-  \item \textbf{OpenAI ChatGPT and Codex} developed the graph, mixed-state, walk and negative-off-diagonal proofs, D1 and D2 examples, signed cycle, solver and literature review. Codex proved Corollary~\ref{cor:exact}, the rank example and Proposition~\ref{prop:gmt}, formalized the block results and both rigidity proofs, integrated the archive and revised the paper and checks.
+  \item \textbf{OpenAI ChatGPT and Codex} developed the graph, mixed-state, walk and negative-off-diagonal proofs, D1 and D2 examples, signed cycle, solver and literature review. Codex proved Corollary~\ref{cor:exact}, the rank example and Proposition~\ref{prop:gmt}, formalized the block results and both rigidity proofs, derived and formalized the inverse and dephasing results including the variance and separation proofs, integrated the archive and revised the paper and checks.
   \item \textbf{Google Antigravity (Gemini)} wrote the original core Lean modules, verifier and Python checks, checked references, drew Figure~\ref{fig:main} and drafted the paper and release.
   \item \textbf{Anthropic Claude} reviewed the mathematics and references, replaced Step~2 of Theorem~\ref{thm:pure-opt}'s proof and corrected two DOIs.
 \end{itemize}
@@ -1058,6 +1284,148 @@ $S(G)+\Tr(GK)=\log\Tr e^K$. At a prescribed prior the role of the real optimizat
 is to select a $K_*$ that also satisfies the diagonal and complementary slackness conditions.
 \end{remark}
 
+
+\section{A direct proof of the two sharp inequalities}\label{app:short}
+
+We replace the rank-one projector of Section~\ref{sec:sharp} by a Hermitian observable with one polar factor for each pair of blocks. It can have negative eigenvalues. Two moments suffice to control its exponential.
+
+\begin{lemma}[Polar observable]\label{lem:polar-entropy}
+Let $X,Y$ be states on a finite direct sum of $n\ge2$ finite-dimensional
+spaces, with $Y$ block diagonal. For a nonnegative real unit vector $v$ put
+\[
+ a=\sum_{i,j}v_i v_j\norm{X_{ij}}_1,\qquad
+ m=\sum_i v_i^2\Tr Y_{ii}.
+\]
+If $a\ge m=1/n$, then $a\le1$ and $D(X\Vert Y)\ge\log n-h_n(a)$.
+\end{lemma}
+
+\begin{proof}
+Pad unequal blocks with zeros to a common dimension and complete each polar factor to a unitary \leantag{SignalRead.Sharp.polarObservable}. Equivalently, on the original spaces choose contractions $U_{ij}=U_{ji}^*$ with
+$\Tr(U_{ij}^*X_{ij})=\norm{X_{ij}}_1$ and $U_{ii}=I$.
+The Hermitian matrix $T_{ij}=v_i v_jU_{ij}$ has means $a,m$ in $X,Y$.
+For every block vector $z$,
+\[
+ \langle z,Tz\rangle\le\Big(\sum_i v_i\norm{z_i}\Big)^2\le\norm{z}^2,
+ \qquad (T^2)_{ii}=v_i^2\sum_j v_j^2 U_{ij}U_{ij}^*\preceq v_i^2 I.
+\]
+Thus $T\preceq I$, $a\le1$ and $\Tr(YT^2)\le m$.
+For $t\ge0$, the scalar remainder
+$(e^{tx}-1-tx)/x^2=\int_0^t(t-u)e^{ux}\,du$ increases with $x$,
+with the continuous value at zero. Functional calculus therefore gives
+the deterministic estimate used by Tropp~\cite[proof of Lemma~6.7, arXiv p.~25]{tropp2012},
+\[
+ e^{tT}\preceq I+tT+(e^t-1-t)T^2,\qquad
+ \Tr(Ye^{tT})\le1-m+me^t.
+\]
+The variational formula for measured relative entropy with $\omega=e^{tT}$
+and data processing~\cite[Lemma~1, Eqs.~(4), (41)]{bft2017} give
+$D(X\Vert Y)\ge ta-\log\Tr(Ye^{tT})$ even for singular states.
+Now apply~\eqref{eq:sharp-test}. Lean checks the exponential estimate \leantag{SignalRead.Sharp.momentExp} and the supported entropy test \leantag{SignalRead.Sharp.momentEntropyBasis}.
+\end{proof}
+
+For~\eqref{eq:block-coherence}, take $Y=\Delta X$ and $v_i=1/\sqrt n$.
+Then $a=(1+b)/n$ and $D(X\Vert Y)=S(\Delta X)-S(X)$ \leantag{SignalRead.Sharp.directDephasing}.
+For the signal inequality take
+\[
+ X_{ij}=\sqrt{p_i p_j}\sqrt{\rho_i}\sqrt{\rho_j},\qquad
+ Y=\bigoplus_i(\rho_i/n),\qquad v_i=\sqrt{p_i}.
+\]
+Here $m=1/n$, $a=s+\sum_{i\ne j}p_i p_j f_{ij}\ge1/n$ and the row
+operator with columns $\sqrt{p_i}\sqrt{\rho_i}$ gives $S(X)=S(\bar\rho)$.
+Thus $D(X\Vert Y)=\log n-\chi$, giving $\chi\le h_n(a)$ \leantag{SignalRead.Sharp.directInformation}.
+This is the block identity of~\cite[Eq.~(49)]{hr2018} with the reference
+weights changed from $p_i$ to $1/n$. In both cases $\operatorname{supp}X
+\subseteq\operatorname{supp}Y$ since positivity forces $X$ to annihilate
+the kernel of each diagonal block within its block space.
+
+\textbf{Relation to variance bounds.} When $a=m$, nonnegativity suffices. For $a>m$ the lemma also follows from the sharp mean and variance bound
+of Nishiyama and Sason~\cite[Theorem~2(a), Eq.~(185)]{ns2020}
+after measuring $T$, or its quantum form~\cite[arXiv Eqs.~(14), (18)--(19)]{salazar2024}.
+Indeed $(T^2)_{ij}=v_i v_j\sum_k v_k^2U_{ik}U_{kj}$ is $v_i v_j$ times a
+contraction, so trace-norm duality gives $\Tr(XT^2)\le a$.
+Substituting the variance bounds $a(1-a)$ and $m(1-m)$ enlarges the
+denominator in their integral. With $u_t=(1-t)a+tm$ this yields, by direct integration,
+\[
+ D(X\Vert Y)\ge\int_0^1\frac{t(a-m)^2}{u_t(1-u_t)}\,dt
+ =a\log\frac{a}{m}+(1-a)\log\frac{1-a}{1-m}
+ =\log n-h_n(a).
+\]
+At $a=1$ the integrand tends to $1-m$ as $t\downarrow0$. Appendix~\ref{app:alternatives} derives the comparison.
+
+\clearpage
+\section{Variance and convex separation}\label{app:alternatives}
+
+\textbf{The variance comparison.}
+We derive the finite case of the integral bound in~\cite[Eq.~(185)]{ns2020}
+needed in Appendix~\ref{app:short}. Measure $T$ in an eigenbasis. Let $x_i$
+be the eigenvalues and $P,Q$ the outcome laws in $X,Y$. Under the support
+condition above, $P\ll Q$ and $D(X\Vert Y)\ge D(P\Vert Q)$
+\leantag{SignalRead.Sharp.varianceMeasure}. The means are $a,m$.
+Both second moments are at most their respective means
+\leantag{SignalRead.Sharp.polarVariance}.
+
+Put $R_t=(1-t)P+tQ$ and $u_t=(1-t)a+tm$. For $0<t<1$, differentiation gives
+\[
+ \frac{d}{dt}D(P\Vert R_t)=t\sum_{i:R_{t,i}>0}\frac{(P_i-Q_i)^2}{R_{t,i}} .
+\]
+Indeed, add $t(Q_i-P_i)$ to each summand before differentiating.
+The corrections sum to zero. When $P_i=0$, the corrected derivative is
+$Q_i$ even at $t=0$, so integration recovers $D(P\Vert Q)$ without a
+positivity assumption on $P$ \leantag{SignalRead.Sharp.slopeSumIntegral}.
+
+The second moment under $R_t$ is at most $u_t$, so its variance is at most
+$u_t(1-u_t)$. Completing the square against $k(x_i-u_t)$ in each summand
+gives, for every real $k$,
+\[
+ \frac{d}{dt}D(P\Vert R_t)
+ \ge t\big[2k(a-m)-k^2\operatorname{Var}_{R_t}(x)\big]
+ \ge t\big[2k(a-m)-k^2u_t(1-u_t)\big].
+\]
+Since $0<u_t<1$, take $k=(a-m)/[u_t(1-u_t)]$, even if the variance vanishes.
+The right side becomes $t(a-m)^2/[u_t(1-u_t)]$, exactly the derivative
+for the binary laws $(a,1-a)$ and $(m,1-m)$. Integrating proves the comparison
+\leantag{SignalRead.Sharp.varianceIntegral}, including $a=1$.
+The two substitutions in Appendix~\ref{app:short} now give the signal
+and block bounds \leantag{SignalRead.Sharp.varianceInformation}
+\leantag{SignalRead.Sharp.varianceDephasing}.
+
+\medskip
+\noindent\textbf{The weighted optimum by separation.}
+For Theorem~\ref{thm:weighted-inverse} we need only dominate the chosen
+score $u=\sum_{i<j}w_{ij}f_{ij}$. Set $C_{ij}=C_{ji}=w_{ij}/(2\sqrt{p_i p_j})$
+for $i<j$ and $C_{ii}=0$. For any $d\in\R^n$ and $t\ge0$ apply
+\eqref{eq:gmt-dual} to $K=\diag(d)+tC$. Writing $L(G)=\Tr(CG)$ gives
+\[
+ d\cdot p+tu+\chi\le\log\Tr e^K
+ =\max_G\big\{d\cdot\diag G+tL(G)+S(G)\big\}.
+\]
+Here $G$ ranges over entrywise nonnegative real density matrices with
+\emph{free diagonal}. The Gibbs state attains the maximum, since a scalar
+shift makes $K$ entrywise nonnegative \leantag{SignalRead.Sharp.supportMaximum}.
+
+The set of triples $(\diag G,y,z)$ with $y\le L(G)$ and $z\le S(G)$ is closed
+by compactness of the densities and convex by concavity of entropy.
+If $(p,u,\chi)$ lay outside, strict separation would give coefficients
+$(d,t,r)$ with
+\[
+ d\cdot p+tu+r\chi>\sup_{G,\,y\le L(G),\,z\le S(G)}
+       \big\{d\cdot\diag G+ty+rz\big\}.
+\]
+Since $y,z$ can decrease without bound, $t,r\ge0$. For $r>0$ divide by
+$r$ and apply the Gibbs formula above with $d/r,t/r$. For $r=0$ apply
+the same argument with coefficient $\varepsilon>0$ and let
+$\varepsilon\downarrow0$. The supremum changes by at most
+$\varepsilon\log n$ since it suffices to take $z=S(G)$.
+Both cases contradict strict separation
+\leantag{SignalRead.Sharp.weightedSeparation}.
+
+Thus one $G$ has diagonal $p$, $L(G)\ge u$ and $S(G)\ge\chi$.
+Interpolation and Gram realization finish as in Section~\ref{sec:sharp}.
+Lean derives the result from the graph trace inequality
+\leantag{SignalRead.Sharp.weightedViaGMT}. The unconditional proof
+\leantag{SignalRead.Sharp.weightedViaSeparation} supplies that inequality
+using the mixed optimum via Appendix~\ref{app:gmt}.
+
 \clearpage
 \begin{thebibliography}{99}
 
@@ -1197,6 +1565,54 @@ Y.~Wang and Y.~Guo.
 \emph{Sufficiency and limits of Bargmann-invariant tests for set imaginarity.}
 Preprint (2026).
 \href{https://arxiv.org/abs/2612.22054}{arXiv:2612.22054}.
+
+\bibitem{nasser2017}
+R.~Nasser and J.~M.~Renes.
+\emph{Polar codes for arbitrary classical-quantum channels and arbitrary cq-MACs.}
+\href{https://doi.org/10.1109/TIT.2018.2869460}{IEEE Trans.\ Inf.\ Theory \textbf{64}, 7424--7442 (2018)}.
+\href{https://arxiv.org/abs/1701.03397}{arXiv:1701.03397}.
+
+\bibitem{xu2020}
+J.~Xu, L.-H.~Shao, and S.-M.~Fei.
+\emph{Coherence measures with respect to general quantum measurements.}
+\href{https://doi.org/10.1103/PhysRevA.102.012411}{Phys.\ Rev.\ A \textbf{102}, 012411 (2020)}.
+\href{https://arxiv.org/abs/2007.09587}{arXiv:2007.09587}.
+
+\bibitem{rana2017}
+S.~Rana, P.~Parashar, A.~Winter, and M.~Lewenstein.
+\emph{Logarithmic coherence: Operational interpretation of $\ell_1$-norm coherence.}
+\href{https://doi.org/10.1103/PhysRevA.96.052336}{Phys.\ Rev.\ A \textbf{96}, 052336 (2017)}.
+\href{https://arxiv.org/abs/1612.09234}{arXiv:1612.09234}.
+
+\bibitem{piani2016}
+M.~Piani, M.~Cianciaruso, T.~R.~Bromley, C.~Napoli, N.~Johnston, and G.~Adesso.
+\emph{Robustness of asymmetry and coherence of quantum states.}
+\href{https://doi.org/10.1103/PhysRevA.93.042107}{Phys.\ Rev.\ A \textbf{93}, 042107 (2016)}.
+\href{https://arxiv.org/abs/1601.03782}{arXiv:1601.03782}.
+
+\bibitem{tropp2012}
+J.~A.~Tropp.
+\emph{User-friendly tail bounds for sums of random matrices.}
+\href{https://doi.org/10.1007/s10208-011-9099-z}{Found.\ Comput.\ Math.\ \textbf{12}, 389--434 (2012)}.
+\href{https://arxiv.org/abs/1004.4389}{arXiv:1004.4389}.
+
+\bibitem{bft2017}
+M.~Berta, O.~Fawzi, and M.~Tomamichel.
+\emph{On variational expressions for quantum relative entropies.}
+\href{https://doi.org/10.1007/s11005-017-0990-7}{Lett.\ Math.\ Phys.\ \textbf{107}, 2239--2265 (2017)}.
+\href{https://arxiv.org/abs/1512.02615}{arXiv:1512.02615}.
+
+\bibitem{ns2020}
+T.~Nishiyama and I.~Sason.
+\emph{On relations between the relative entropy and $\chi^2$-divergence, generalizations and applications.}
+\href{https://doi.org/10.3390/e22050563}{Entropy \textbf{22}, 563 (2020)}.
+\href{https://arxiv.org/abs/2004.11197}{arXiv:2004.11197}.
+
+\bibitem{salazar2024}
+D.~S.~P.~Salazar.
+\emph{Thermodynamic uncertainty relation for quantum entropy production.}
+\href{https://doi.org/10.1103/PhysRevE.110.014118}{Phys.\ Rev.\ E \textbf{110}, 014118 (2024)}.
+\href{https://arxiv.org/abs/2404.18163}{arXiv:2404.18163}.
 
 \end{thebibliography}
 

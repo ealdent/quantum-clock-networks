@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: >-
-  This expanded working draft includes all Paper V companion proofs.
+  This expanded working draft includes the Paper V sharp bounds and their alternative proofs.
   The base release was version 0.1.0. Please cite the manuscript for the
   mathematical results and identify this unreleased Lean package by its
   archive SHA-256 digest when using the formalization.
 type: software
-title: "Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity: Lean verification package"
+title: "Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing: Lean verification package"
 authors:
   - family-names: Adams
     given-names: Jason
@@ -24,17 +24,20 @@ abstract: >-
   separable operators, the finite deficiency identity and
   equality classification by measurement and by Golden-Thompson. They also
   cover exact overlaps, graph families, rank restrictions, three-state
-  deformations and exact examples.
+  deformations and exact examples. Sharp bounds cover weighted root fidelity
+  at fixed information and entropy gain under block dephasing. Two polar
+  proofs use exponential and variance estimates. Convex separation reduces
+  the weighted optimization to the finite graph trace bound.
   The project is in papers/signal-information/formal.
   The accompanying explanatory text is licensed under CC BY 4.0.
 preferred-citation:
   type: unpublished
-  title: "Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity"
+  title: "Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing"
   authors:
     - family-names: Adams
       given-names: Jason
   status: in-preparation
-  year: 2026
+  year: 2027
   notes: "Working draft. Paper V in Quantum clock networks."
   url: "https://github.com/ealdent/quantum-clock-networks"
   license: CC-BY-4.0

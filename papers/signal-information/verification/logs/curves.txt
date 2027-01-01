@@ -1,0 +1,2 @@
+Each bound passed 560 random cases and 105 saturation cases at tolerance 1e-10.
+Three uniform labels, A = 1/2. Ceiling 0.867563 nats. Nasser–Renes (ii) 1.005748, (iii) 1.174359 nats.

@@ -1,6 +1,6 @@
 # Which clock results answer questions in other fields?
 
-**The clearest matches are in quantum information.** Paper IV proves the programming exponent conjectured for binary projective measurements. An earlier preprint states the same exponents. Paper V answers two explicit questions about signal ensembles. Its formal results also imply answers to an inverse question about average overlap and to a problem about coherence between subspaces. Those last two arguments are written out below. They are candidates for independent review, outside the current Lean inventory.
+**The clearest matches are in quantum information.** Paper IV proves the programming exponent conjectured for binary projective measurements. An earlier preprint states the same exponents. Paper V answers two explicit questions about signal ensembles. It also answers an inverse question about average overlap and a question about coherence between subspaces. Both further results have [Lean proofs](papers/signal-information/verification/README.md#sharp-bounds-in-lean) and a [separate priority review](papers/signal-information/SHARP-PRIORITY.md).
 
 **The strongest gravity leads have narrower conclusions.** For cylindrical waves, a Lean proof constructs a positive inner product for one sign of the published algebra. In a separate Lorentzian grid model every pair of constraints can converge as expected while a nested commutator diverges. Both are worth independent review. Neither supplies an unrestricted quantum theory of gravity.
 
@@ -10,7 +10,7 @@ This comparison uses the hypotheses of the named declarations. A proof can settl
 
 | Priority | Why this matters | What would decide it |
 | --- | --- | --- |
-| 1 · [Average similarity and coherence](DISCOVERIES.md#two-further-consequences-of-paper-v) | Paper V gives a way to calculate how similar signals can be at a given information content. The same argument gives the least entropy produced by erasing whole blocks of a state. Both bounds can be attained. | Check the mixed-state and unequal-block deductions against the original optimization theorem, then look for earlier equivalent inequalities under different names. |
+| 1 · [Average similarity and coherence](DISCOVERIES.md#two-further-consequences-of-paper-v) | Paper V gives a way to calculate how similar signals can be at a given information content. The same argument gives the least entropy produced by erasing coherence between blocks of a state. Both bounds can be attained. | The binary cases and pure mean have precedents. Check the general weighted program and the many-block application against the [earlier trace inequalities](papers/signal-information/SHARP-PRIORITY.md). |
 | 2 · [Cylindrical gravitational waves](DISCOVERIES.md#which-two-polarization-representation-has-a-positive-inner-product) | A negative squared length makes the proposed space of states unusable. Lean proves positivity for arbitrary finite superpositions in one version of the model. | Check the sign, the allowed complex frequencies and the relations used to identify zero-length vectors against the intended physical representation. |
 | 3 · [Iterated gravitational constraints](DISCOVERIES.md#why-checking-every-pair-of-gravitational-constraints-can-miss-a-failure) | In one explicit grid model every pair gives the expected limit, yet using a pair inside a third operation can give an infinite answer. | Independently reproduce the normalization and the fixed-state witness. Check whether another regulator removes this specific failure. |
 | 4 · [Dating a memory](DISCOVERIES.md#clocks-and-records) | An arbitrarily good detector of elapsed time can be almost useless at telling how much time passed. | Check the construction against prior work on optimal discrimination in long sequences, including spectra without a density. |
@@ -42,36 +42,36 @@ A related [finite packing argument](studies/formal/RELATED_WORK.md#4-can-a-finit
 
 ## Two further consequences of Paper V
 
-These deductions use the [finite matrix theorem](papers/signal-information/formal/SignalInfo/Mixed/Optimum.lean#L82) and finite-dimensional identities. Neither deduction has a standalone Lean proof here. The [numerical check](tools/check_consequences.py) tests each sharp curve on 560 random cases and 105 equality cases. No priority claim follows from the searches.
+These deductions use the [finite matrix theorem](papers/signal-information/formal/SignalInfo/Mixed/Optimum.lean#L82) and finite-dimensional identities. [Section 7](papers/signal-information/release/signal-information.pdf#page=17) contains the results. The [Lean proofs](papers/signal-information/verification/README.md#sharp-bounds-in-lean) include both attaining constructions, the [direct proof in Appendix B](papers/signal-information/release/signal-information.pdf#page=24) and the [variance and convex separation arguments in Appendix C](papers/signal-information/release/signal-information.pdf#page=25). The [priority review](papers/signal-information/SHARP-PRIORITY.md) identifies earlier special cases and a short alternative proof of the curves. The [numerical check](tools/check_consequences.py) tests each sharp curve on 560 random cases and 105 equality cases. Priority remains open for the full formulations.
 
 ### How similar can the signals be at a given information content?
 
-This is the inverse question on [p. 11 of Jozsa and Schlienz](https://arxiv.org/pdf/quant-ph/9911009#page=11). Fix $n\ge2$ labels. Use root fidelity $f_{ij}=\|\sqrt{\rho_i}\sqrt{\rho_j}\|_1$, the absolute overlap for pure states. Set $\chi=S_0$, which for pure signals fixes the entropy of their average. Allow any finite output dimension.
+On [p. 11, Jozsa and Schlienz](https://arxiv.org/pdf/quant-ph/9911009#page=11) ask an inverse question for pure signals without specifying the averaging convention. Here are two precise versions and their mixed-state extensions. Fix $n\ge2$ labels. Use root fidelity $f_{ij}=\|\sqrt{\rho_i}\sqrt{\rho_j}\|_1$, the absolute overlap for pure states. Set $\chi=S_0$, which for pure signals fixes the entropy of their average. Allow any finite output dimension.
 
-**Fixed prior.** For any positive prior $p$ and nonnegative pair weights $w_{ij}$ summing to one over $i<j$, the maximum of $\sum_{i<j}w_{ij} f_{ij}$ for $0\le S_0\le H(p)$ is the convex optimization
+**Fixed prior.** For any positive prior $p$ and arbitrary nonnegative pair weights $w_{ij}$ for $i<j$, the maximum of $\sum_{i<j}w_{ij} f_{ij}$ for $0\le S_0\le H(p)$ is the value of the [convex optimization](papers/signal-information/formal/SignalInfo/Sharp/Variational.lean#L134)
 
 $$
 \max_G \sum_{i<j} w_{ij}\frac{G_{ij}}{\sqrt{p_i p_j}},
 \qquad G=G^\top\succeq0,\quad G_{ii}=p_i,\quad G_{ij}\ge0,\quad S(G)\ge S_0.
 $$
 
-Apply Paper V at the actual fidelities. It supplies such a $G$ without lowering the objective. Conversely, every feasible $G$ gives real pure signals by taking the columns of $\sqrt G$ divided by $\sqrt{p_i}$. If its entropy exceeds $S_0$, interpolate toward $vv^\top$ with $v_i=\sqrt{p_i}$. Every principal two-by-two minor of $G$ is nonnegative, so $G_{ij}\le v_i v_j$ and this interpolation never lowers an entry. Entropy continuously reaches zero, so it passes through $S_0$. Compactness gives attainment.
+Apply Paper V at the actual fidelities. It supplies such a $G$ without lowering the objective. Conversely, every feasible $G$ gives real pure signals by taking the columns of $\sqrt G$ divided by $\sqrt{p_i}$. If its entropy exceeds $S_0$, interpolate toward $vv^\top$ with $v_i=\sqrt{p_i}$. Every principal two-by-two minor of $G$ is nonnegative, so $G_{ij}\le v_i v_j$ and this interpolation never lowers an entry. Entropy continuously reaches zero, so it passes through $S_0$. Compactness gives attainment. [Lean checks the weighted optimum](papers/signal-information/formal/SignalInfo/Sharp/Variational.lean#L134) even without normalizing the nonnegative weights.
 
-**Sharp formula.** Draw two independent labels from $p$ and condition them to differ. Let $A$ be the resulting average root fidelity. Write $h_n(a)$ for the entropy of $n$ probabilities with first entry $a$ and the other $n-1$ entries equal. With uniform priors, or when the prior is free, the largest possible $A$ is
+**Sharp formula.** Draw two independent labels from $p$ and condition them to differ. This requires $s=\sum_i p_i^2<1$ and allows some zero probabilities. Let $A$ be the resulting average root fidelity. Write $h_n(a)$ for the entropy of $n$ probabilities with first entry $a$ and the other $n-1$ entries equal. With uniform priors, or when the prior is free, the largest possible $A$ is
 
 $$
 A_{\max}=\frac{n\alpha-1}{n-1},\qquad h_n(\alpha)=S_0,\qquad 1/n\le\alpha\le1.
 $$
 
-Indeed, put $s=\sum_i p_i^2\ge1/n$. For the matrix $G$ obtained from the actual fidelities by Paper V,
+First assume all $p_i>0$. Then $s\ge1/n$ by Cauchy–Schwarz. For the matrix $G$ obtained from the actual fidelities by Paper V,
 
 $$
 s+(1-s)A\le v^\top Gv\le\lambda_{\max}(G)\le\alpha .
 $$
 
-The last step uses $S_0\le S(G)\le h_n(\lambda_{\max}(G))$, since equalizing the remaining eigenvalues maximizes entropy, and $h_n$ decreases on this interval. Since $s\ge1/n$, this bounds $A$ by $(n\alpha-1)/(n-1)$. Uniform priors and a Gram matrix with unit diagonal and all other entries $A_{\max}$ attain equality after weighting by $1/n$.
+The last step uses $S_0\le S(G)\le h_n(\lambda_{\max}(G))$, since equalizing the remaining eigenvalues maximizes entropy, and $h_n$ decreases on this interval. Thus $A\le(\alpha-s)/(1-s)\le(n\alpha-1)/(n-1)$. The [Lean proof](papers/signal-information/formal/SignalInfo/Sharp/Conditional.lean#L99) gets the same conclusion by a Gibbs test on $vv^\top$ and extends it to zero priors by continuity. Uniform priors and a Gram matrix with unit diagonal and all other entries $A_{\max}$ attain equality after weighting by $1/n$.
 
-[Nasser and Renes, Proposition 1](https://arxiv.org/pdf/1701.03397#page=3) use this exact uniform average for classical–quantum channels. [Consensus, polar codes, 7](https://consensus.app/papers/details/w:b47f58e4-fe1a-48f2-a8c2-8dd22007a91a/) For three labels at $A=1/2$, their two upper estimates are about 1.006 and 1.174 nats. The attainable ceiling above is **0.868 nats**. For pure signals the symmetric bound also follows from the Berry–Sanders purity bound and Cauchy–Schwarz. The mixed-state statement and arbitrary pair weights are particularly worth checking.
+[Nasser and Renes, Proposition 1](https://arxiv.org/pdf/1701.03397#page=3) use this exact uniform average for classical–quantum channels. [Consensus, polar codes, 7](https://consensus.app/papers/details/w:b47f58e4-fe1a-48f2-a8c2-8dd22007a91a/) For three labels at $A=1/2$, their two upper estimates are about 1.006 and 1.174 nats. The attainable ceiling above is **0.868 nats**. For pure signals the symmetric bound also follows from the Berry–Sanders purity bound and Cauchy–Schwarz. For binary mixed signals the inverse is already explicit in [Hirche and Reeb, Theorem V.3](https://arxiv.org/pdf/1706.09752#page=8). The general weighted formulation is the clearest candidate for a distinct contribution.
 
 ### How much entropy does erasing coherence add?
 
@@ -83,7 +83,7 @@ $$
 
 For positive block masses $p_i$, [the block representation](papers/signal-information/formal/SignalInfo/GMT/Representation.lean#L82) gives $\chi=H(p)-[S(\Delta X)-S(X)]$ and $\sqrt{p_i p_j}f_{ij}=\|X_{ij}\|_1$. Pad unequal blocks with zeros. Paper V supplies a real $G$ with diagonal $p$, $G_{ij}\ge\|X_{ij}\|_1$ and $S(G)\ge\chi$. Thus the entropy increase is at least $H(p)-S(G)=D(G\Vert\operatorname{diag}p)$. Test the projector onto the uniform unit vector. Its probabilities are at least $(1+b)/n$ on $G$ and exactly $1/n$ on $\operatorname{diag}p$. [Data processing](https://arxiv.org/abs/1512.06117) and monotonicity of binary relative entropy above $1/n$ give the bound. Zero masses follow by continuity. Equality uses one vector per block and the uniform matrix from the preceding example with common overlap $b/(n-1)$.
 
-[Rana et al., Theorem 9](https://arxiv.org/pdf/1612.09234#page=4) give this functional form for **robustness** of coherence. [Consensus, coherence, 1](https://consensus.app/papers/details/w:f2f006cf-b859-40be-999c-0966686b8f14/) Here $b$ uses off-diagonal trace norms, reducing to entrywise $\ell_1$ coherence for one-dimensional blocks. [Nasreddine](https://arxiv.org/abs/2605.11024) studies two blocks with constraints on quadratic coherence and leakage. [Consensus, block coherence, 1](https://consensus.app/papers/details/w:816fe98b-8902-44a4-a409-6aa65915e015/) This lower bound leaves the separate upper-bound problem untouched.
+[Rana et al., Theorem 9](https://arxiv.org/pdf/1612.09234#page=4) give this functional form for **robustness** of coherence. [Consensus, coherence, 1](https://consensus.app/papers/details/w:f2f006cf-b859-40be-999c-0966686b8f14/) Here $b$ uses off-diagonal trace norms, reducing to entrywise $\ell_1$ coherence for one-dimensional blocks. [Nasreddine](https://arxiv.org/abs/2605.11024) studies two blocks with constraints on quadratic coherence and leakage. [Consensus, block coherence, 1](https://consensus.app/papers/details/w:816fe98b-8902-44a4-a409-6aa65915e015/) The [bound and witness](papers/signal-information/formal/SignalInfo/Sharp/Dephasing.lean#L38) include zero block masses. The two-block bound follows from the older qubit result by singular-value decomposition and partial trace. See the [comparison](papers/signal-information/SHARP-PRIORITY.md#2-entropy-gained-by-block-dephasing) for the many-block case and the separate upper bound.
 
 ## A counterexample to an estimate in phase estimation
 

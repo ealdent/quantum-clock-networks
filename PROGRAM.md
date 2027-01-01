@@ -30,7 +30,7 @@ The [16 follow-up collections](studies/frontiers/README.md) include a second exa
 
 At a fixed motion budget of $\pi/4$, a sender can encode a fair bit with 85.36% success. Reading only a stationary partner reaches 75% [when every trial counts](explainer/index.html#case/path-capacity/23). Keep 80% and a mixed qubit can beat 80% conditional accuracy where every calibrated pure orbit falls short. [Higher dimensions with losses](studies/frontiers/KEPT_READINGS.md) remain open. A separate [conservation law](explainer/index.html#time?lab=rank) ties reference size to the number of rationally independent gaps seen by a sharp binary question.
 
-These problems led to **Paper IV** on how much memory programs a detector and **Paper V** on how much information survives when signals must be similar. The [literature comparison](DISCOVERIES.md) identifies an earlier result covering IV's exponents and two further deductions from V. Neither a large information bound nor a large detector proves an observer can access the information in one run.
+These problems led to **Paper IV** on how much memory programs a detector and **Paper V** on how much information survives when signals must be similar. The [literature comparison](DISCOVERIES.md) identifies an earlier result covering IV's exponents and two sharp bounds in V. Neither a large information bound nor a large detector proves an observer can access the information in one run.
 
 ### 5. Can a gravitational wave serve as a clock?
 
@@ -40,7 +40,7 @@ In reduced polarized Gowdy gravity the area already labels slices. The question 
 
 ## How to read the proof record
 
-The [census](studies/emergence-research/VERIFICATION.md) checks **35,326 table rows at 35,121 distinct source locations** in nine inventories. Some locations are fields or helpers. Equal names across packages need not mean equal statements. The separate [time-gauge verifier](pending/time-gauge/verify.py) requests **52,844 axiom reports in 10,888 files**. A request is a line asking Lean for dependencies. Adding these two numbers would overcount the mathematics.
+The [census](studies/emergence-research/VERIFICATION.md) checks **35,453 table rows at 35,248 distinct source locations** in nine inventories. Some locations are fields or helpers. Equal names across packages need not mean equal statements. The separate [time-gauge verifier](pending/time-gauge/verify.py) requests **52,844 axiom reports in 10,888 files**. A request is a line asking Lean for dependencies. Adding these two numbers would overcount the mathematics.
 
 - The [original reader](explainer/index.html#library) embeds 14 manuscripts, 21,172 proof entries and [239 checks](explainer/program.html#inventory?type=Reader+check). Its [148 experiments](explainer/program.html#inventory?type=Experiment) link findings to limits, sources and outputs. Its 811 clock sections and 21 ring sections are derivations, sometimes multiple steps of one argument. Papers III–V also have [three separate calculations](explainer/program.html#inventory?type=Paper+check).
 - The [285 later calculations](explainer/program.html#inventory?type=Recorded+calculation) include [78 clock-flow experiments](explainer/program.html#inventory?type=Recorded+calculation&area=Clock+flow), [57 areal-time calculations](explainer/program.html#inventory?type=Recorded+calculation&area=Areal+time), [65 emergence calculations](explainer/program.html#inventory?type=Recorded+calculation&area=Emergence+and+inference) and 85 in the [extended time-gauge study](explainer/program.html#inventory?type=Recorded+calculation&query=pending%2Ftime-gauge). Expand a result for the actual output. A successful run tests the particular inputs it used.
@@ -59,9 +59,9 @@ Jason Adams set the research direction and supplied questions and suggestions. H
 | II · Entanglement cost on a ring | [Draft PDF](papers/ring-readout/paper/ring-readout.pdf) · [Proofs](papers/ring-readout/README.md) | Working draft |
 | III · Hiding the direction of time | [PDF](papers/direction-window/release/direction-window.pdf) · [Proofs](papers/direction-window/README.md) | [v0.1.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/direction-window-v0.1.0) |
 | IV · Programming measurements | [PDF](papers/programmable-measurements/release/programmable-measurements.pdf) · [Proofs](papers/programmable-measurements/README.md) · [Prior work update](DISCOVERIES.md#paper-iv-and-a-priority-correction) | [v0.1.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/programmable-measurements-v0.1.0) |
-| V · Graph optimization of Holevo information | [Revised PDF](papers/signal-information/release/signal-information.pdf) · [Proofs](papers/signal-information/README.md) | [Earlier v0.1.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.1.0) |
+| V · Sharp bounds for Holevo information, root fidelity and block dephasing | [Revised PDF](papers/signal-information/release/signal-information.pdf) · [Proofs](papers/signal-information/README.md) | [Earlier v0.1.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.1.0) |
 
-A GitHub release packages files at a fixed tag. It does not indicate journal acceptance. Paper V on main adds the graph trace comparison and expanded formal package. The [old direction study](studies/direction-window/direction-window.pdf) is the version embedded in the reader.
+A GitHub release packages files at a fixed tag. It does not indicate journal acceptance. The working draft of Paper V adds the graph trace comparison, the sharp bounds and an expanded formal package. The [old direction study](studies/direction-window/direction-window.pdf) is the version embedded in the reader.
 
 ### Areal-time working drafts
 

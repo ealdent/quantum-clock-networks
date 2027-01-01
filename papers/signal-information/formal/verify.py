@@ -236,7 +236,7 @@ def audit(log, expected, modules):
     print(f"PASS  {len(rows)} named theorem locations, printed signatures and axiom sets agree.")
     require("SignalRead.loss" in links["SignalRead.unique"] and
             "SignalRead.strong_entropy" in links["SignalRead.loss"], "Missing quantitative uniqueness proof")
-    check_links(links, {n: row["axioms"] for n, row in rows.items()})
+    check_links(links, {n: row["axioms"] for n, row in rows.items()}, sharp=True)
     return sizes
 
 

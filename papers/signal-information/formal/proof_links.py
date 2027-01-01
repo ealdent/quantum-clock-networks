@@ -5,7 +5,7 @@ NS = "SignalRead.GMT."
 EXT = "SignalRead.Extension."
 
 
-def check_links(links, proofs, extension=True):
+def check_links(links, proofs, extension=True, *, sharp=False):
     def dependencies(name, namespace=NS):
         todo, used = [namespace + name], set()
         while todo:
@@ -118,3 +118,66 @@ def check_links(links, proofs, extension=True):
         print("PASS: Golden--Thompson bound, deficiency and rigidity independent of the measured bound.")
         print(f"PASS: {sum(k.startswith(EXT) for k in proofs)} extension theorems. "
               "Operator, equality, classification, graph, rank and example proofs linked.")
+    if sharp:
+        prefix = "SignalRead.Sharp."
+        direct = ("polarObservable", "momentEntropyBasis", "expQuadratic",
+                  "momentExp", "blockEigenvalue")
+        variance = ("polarVariance", "varianceMeasure", "varianceEntropyBasis",
+                    "slopeSumIntegral", "binarySlopeFormula", "binaryIntegral", "mixtureVariance",
+                    "varianceTest", "varianceSlope", "varianceIntegral", "binaryCost")
+        forbidden = {"SignalRead.closed_bound", "SignalRead.optimum",
+                     "SignalRead.Ensemble.mixed_bound", NS + "finiteTraceBound"}
+        forbidden.update(prefix + name for name in (
+            "dominatingGram", "blockReduction", "informationBound", "dephasingBound",
+            "projectionEntropy"))
+        exponential = {"SignalRead.gibbs"} | {prefix + name for name in (
+            "momentEntropyBasis", "expQuadratic", "momentExp", "directInformation",
+            "directDephasing")}
+        if missing := (forbidden | exponential) - proofs.keys():
+            raise SystemExit(f"Unknown graph dependency: {sorted(missing)}")
+        for root, steps in {
+            "weightedVariational": ("exactLevel", "dominatingGram", "realizeNonnegative",
+                                    "programCompact"),
+            "conditionalMaximum": ("conditionalBound", "conditionalWitness", "curveInverse",
+                                   "priorLimit", "dominatingGram", "projectionEntropy",
+                                   "completeCurve"),
+            "dephasingBound": ("blockReduction", "limitBlocks", "padBlocks",
+                               "projectionEntropy", "positiveBlocks"),
+            "dephasingWitness": ("blockRealize", "completeCurve"),
+            "directInformation": (*direct, "signalTest", "priorLimit"),
+            "directDephasing": (*direct, "pinchedBasis", "padBlocks"),
+            "varianceInformation": (*variance, "signalTest", "priorLimit"),
+            "varianceDephasing": (*variance, "pinchedBasis", "padBlocks"),
+            "weightedViaGMT": ("weightedGramViaGMT", "weightedSeparation", "scoreRegionConvex",
+                               "scoreRegionClosed", "weightedHalfspace", "weightedLogBound",
+                               "supportMaximum", "supportTrace", "supportPrice", "programCompact",
+                               "exactLevel", "realizeNonnegative"),
+            "weightedViaSeparation": ("weightedViaGMT",),
+        }.items():
+            used = dependencies(root, prefix)
+            if missing := {prefix + name for name in steps} - used:
+                raise SystemExit(f"Missing steps for {root}: {sorted(missing)}")
+            if root.startswith("direct"):
+                if "SignalRead.gibbs" not in used:
+                    raise SystemExit(f"Missing Gibbs bound for {root}")
+                if shortcuts := forbidden & used:
+                    raise SystemExit(f"{root} used the graph route: {sorted(shortcuts)}")
+            if root.startswith("variance"):
+                if not {"SignalRead.measured", "SignalRead.support"} <= used:
+                    raise SystemExit(f"Missing measurement or support bound for {root}")
+                if shortcuts := (forbidden | exponential) & used:
+                    raise SystemExit(f"{root} used the graph or exponential route: {sorted(shortcuts)}")
+            if root == "weightedViaGMT":
+                required = {NS + n for n in ("toWeights", "graphToNormalized", "normalizedToEntropy")}
+                if missing := required - used:
+                    raise SystemExit(f"Missing graph reduction: {sorted(missing)}")
+                if shortcuts := (forbidden | {prefix + "weightedVariational", NS + "attained"}) & used:
+                    raise SystemExit(f"Conditional separation used an optimum: {sorted(shortcuts)}")
+            if root == "weightedViaSeparation":
+                if not {NS + "finiteTraceBound", "SignalRead.optimum"} <= used:
+                    raise SystemExit("Unconditional separation missing the local trace proof")
+            print(prefix + root, proofs[prefix + root])
+        print(f"PASS: {sum(k.startswith(prefix) for k in proofs)} sharp theorems. "
+              "Weighted optimum, both sharp curves and witnesses linked. "
+              "Exponential and variance proofs bypass the graph optimum. "
+              "Separation uses the optimum only to supply the graph trace bound.")
