@@ -210,9 +210,31 @@ For $\kappa=400$, the masses 3.2 and 3.0 and $P=4$, the script finds from the eq
 
 So the state without time contains more than an order of events. Each body in it shows the time that relativity gives for its own path.
 
+#### A black hole that is full of matter
+
+So far the matter was so light that the black hole did not notice it. Now let the tube be filled evenly with matter at rest. Its energy is $\kappa\mu/a$, and $\mu$ may be as large as the black hole allows, $\mu<a$. This matter bends the space. By the theory of relativity the sphere then still shrinks at the speed $t=\sqrt{2m/b-1}$ in proper time, but the tube is stretched differently (Kantowski and Sachs 1966):
+
+$$b\,(1+t^2)=2m,\qquad a=\mu\,(1+t\arctan t)+q\,t,\qquad \tau=2m\Bigl(\arctan t+\frac t{1+t^2}\Bigr)$$
+
+Here $\tau$ is the proper time since the horizon. Without matter this is the known inside. For this path the equation for the phase of the two sizes of space (Hamilton and Jacobi) has an exact solution in closed form, $\sigma=b\,\bigl(a\,t-\frac{a-\mu}t\bigr)$ ([Dustroad](Dustroad.lean) `phase_road`, `known`, `on_path`). In this matter there is a body with the inner energy $H$, for example an atom.
+
+> **The time of relativity comes out also where the matter bends the space.** In *every* state without time of this black hole, with any values on the edges, the amplitude to find the body in the state that it reaches in the proper time $\tau$ is the same at every size of the sphere, up to $CB/\kappa$ ([Heavyinside](Heavyinside.lean) `every_heavy`). For every large $\kappa$ there are states that contain the whole story at every size, up to $D/\kappa$ (`full`).
+
+The weight of the story is its weight over the masses of the black hole, and it does not depend on $\kappa$ or on the size of the sphere (`weight`). The general theorem behind this allows any mean energy of the matter for which the phase is known, and any content with a bounded energy ([Heavyroad](Heavyroad.lean) `stays`, [Heavystates](Heavystates.lean) `there_are`).
+
+The script [heavy.py](heavy.py) checks that the path solves Einstein's equations, and solves the equation without time for $\mu=0.6$, $q=0.8$ with edges that fit no story. The size of the amplitude:
+
+| $\kappa$ | $b=1$ | $0.85$ | $0.70$ | $0.55$ | Largest change | The same for a body that does not change |
+|---|---|---|---|---|---|---|
+| 50 | 0.1246 | 0.1225 | 0.1202 | 0.1231 | 0.0177 | 0.177 |
+| 100 | 0.1244 | 0.1240 | 0.1237 | 0.1233 | 0.0038 | 0.167 |
+| 200 | 0.1244 | 0.1242 | 0.1242 | 0.1243 | 0.0021 | 0.165 |
+
+If one asks for the path of a black hole without matter in this state, the amplitude is zero to four digits.
+
 #### How large the error is
 
-$\kappa$ is the length of the tube divided by twice the square of the Planck length. For one metre of tube it is about $1.9\cdot10^{69}$ per metre. For one hydrogen atom in each metre of a black hole with ten times the mass of the sun, while the sphere shrinks from 20 to 15 km, the error is about $5\cdot10^{-35}$. It grows with the square of the energy in the tube, and reaches one at about $2\cdot10^{-10}$ kg for each metre. For more matter its mean energy must first be put into the path of the black hole. That is not done here. These numbers were estimated by hand from the leading term of the bound.
+$\kappa$ is the length of the tube divided by twice the square of the Planck length. For one metre of tube it is about $1.9\cdot10^{69}$ per metre. For one hydrogen atom in each metre of a black hole with ten times the mass of the sun, while the sphere shrinks from 20 to 15 km, the error is about $5\cdot10^{-35}$. It grows with the square of the energy in the tube, and would reach one at about $2\cdot10^{-10}$ kg for each metre. For more matter its mean energy has to be put into the path of the black hole, as in the last section. There is then room for up to about $7\cdot10^{26}$ kg for each metre at $a=1$, and only the part of the energy that differs from the mean counts for the error. These numbers were estimated by hand from the leading term of the bound.
 
 **What this does not show.**
 
@@ -220,7 +242,7 @@ $\kappa$ is the length of the tube divided by twice the square of the Planck len
 - **The energy $H/a$ is taken from relativity.** The theorem shows that the state without time then contains the right time. It does not derive this energy.
 - **Everything is even along the tube.** A body is spread over the tube, and there are no waves of gravity and no rotation. Near the centre this is not expected to hold.
 - **The energy is bounded** for each pair of sizes. In `Within.time` it is also smaller than $\kappa$.
-- **The tube has little matter.** The matter does not change the path of the black hole. See the numbers above.
+- **Heavy matter is at rest and without pressure.** For other matter that changes the black hole the general theorem holds, but the phase must be found first. Near the horizon and at the size zero of the sphere the theorems for heavy matter say nothing.
 - **There is no direction.** Nothing here says that the time runs towards the centre and not away from it.
 
 ## Numbers
@@ -279,6 +301,7 @@ For the question whether time emerges from black holes this means: from a black 
 | Gambini, Porto and Pullin 2005, [arXiv:gr-qc/0501027](https://arxiv.org/abs/gr-qc/0501027) | The best possible clock is a black hole, read by its own oscillations. | Another hand, which is much finer. Here the hand is what comes out. |
 | [Coppo, Pranzini and Verrucchi 2026](https://consensus.app/papers/details/w:f84f5497-044b-4576-af5b-57c76db7a170/?utm_source=claude_desktop), [arXiv:2601.07437](https://arxiv.org/abs/2601.07437), preprint | A quantum model of a black hole in an unchanging state with a test particle. The hole has all properties of a perfect clock for the particle. | Near `Itself`. There the clock is perfect and time is what belongs to the energy of the hole. In the parts that were read, the quanta are not the hand and no error is computed. |
 | [Fragolino and Rastgoo 2026](https://consensus.app/papers/details/w:a416aa45-755c-4992-a19d-26d7e761fd10/?utm_source=claude_desktop) | The empty inside of a black hole contains an ideal clock. They read $c$ and follow the size of the sphere, and find that the area of the sphere has a smallest value. | The nearest work to `Insidehole`. Without a content the equation does not change if the two sizes are exchanged, so the size of the sphere as the clock is not new for the empty inside. New here is the content, which makes the size of the sphere the variable that must be the clock, and that every fading solution is treated. |
+| Kantowski and Sachs 1966, [J. Math. Phys. 7, 443](https://doi.org/10.1063/1.1704952) | Spaces with two sizes that are filled with matter at rest. | The path in `Dustroad`. |
 | D'Ambrosio and Rovelli 2018, [arXiv:1803.05015](https://arxiv.org/abs/1803.05015) | The energy of the inside in two variables in which nothing stops at the centre. | The variables of `Insidehole`. There is no content. |
 | [Hartnoll 2023](https://consensus.app/papers/details/w:55e15b3f-036e-4c31-a262-7d47268d9a80/?utm_source=claude_desktop) | Solutions of the equation without time for an inside with flat cross-sections, with a free choice of the clock. | The same kind of equation, without a content. |
 | [Chiba, Matsui and Murata 2026](https://consensus.app/papers/details/w:68bbf725-f1fe-4624-8e5a-9e434b229011/?utm_source=claude_desktop) | The equation in the same two variables, solved for wave packets, also with the energy of empty space. | The energy there depends only on the size of the sphere, as here. |
@@ -329,5 +352,9 @@ The parts are known. No paper was found that puts them together as a statement o
 | [Bodyinside.lean](Bodyinside.lean) | A body at rest shows the proper time of relativity. Nine. |
 | [Movinginside.lean](Movinginside.lean) | A moving clock inside falls behind, as relativity says. Twenty. |
 | [Everyinside.lean](Everyinside.lean) | In every state without time the content has the time of relativity. Twenty. |
+| [Heavyroad.lean](Heavyroad.lean) | The same for matter that changes the black hole, if the phase of the sizes is known. Eighteen. |
+| [Heavystates.lean](Heavystates.lean) | States without time that carry such a story. Fourteen. |
+| [Dustroad.lean](Dustroad.lean) | The exact path of a black hole that is filled with matter at rest. Sixty-seven. |
+| [Heavyinside.lean](Heavyinside.lean) | In a black hole that is full of matter a body shows the proper time of relativity. Eleven. |
 | [Neverexact.lean](Neverexact.lean) | No clock whose energy has a lowest value is exact. Eight. |
-| [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py), [body.py](body.py) | Examples with fractions, the model with random energies, the hole as a clock, the inside, and bodies inside: at rest, moving, and in any state. |
+| [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py), [body.py](body.py), [heavy.py](heavy.py) | Examples with fractions, the model with random energies, the hole as a clock, the inside, bodies inside: at rest, moving, and in any state, and a black hole that is full of matter. |
