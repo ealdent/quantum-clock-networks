@@ -1067,6 +1067,7 @@ EXPECTED = {
     "cosmos/Instanceticks.lean": 5,
     "cosmos/Tickslimits.lean": 8,
     "cosmos/Wholesum.lean": 8,
+    "holes/Sharpinside.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2023,6 +2024,7 @@ IMPORTS = {
     "cosmos/Instanceticks.lean": ("cosmos/Clockticks.lean",),
     "cosmos/Tickslimits.lean": ("cosmos/Clockticks.lean",),
     "cosmos/Wholesum.lean": ("cosmos/Clockticks.lean", "cosmos/Tickslimits.lean"),
+    "holes/Sharpinside.lean": ("cosmos/Sharptotal.lean", "holes/Heavyinside.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

@@ -336,6 +336,14 @@ The theorems above are about Schwarzschild's black hole. They say much about one
 
 So every state can be asked about the inside of every black hole. Where the answer is not small, it follows Schrödinger's equation in the time of that inside. How large the answer is depends on the state. If it is almost zero, the theorem says nothing about this history. The mass $M$ belongs to the history and not to what is inside: the content is so light that it does not change the history. Nothing is left out here for slow waves, and the matter need not fade. The price is a larger error than in the theorems above, $1/\sqrt\kappa$ and not $1/\kappa$, and that only one history is asked for at a time.
 
+### A clock inside a black hole, exactly
+
+The theorems above compare the content with the two sizes of space. One can also leave the sizes alone and compare a clock in the tube with everything else in it.
+
+> **If the energy of clock and rest together is sharp, the clock tells the time exactly.** A clock and a rest lie in the tube and do not act on each other. The values of the state on the two edges are given, with a sharp energy of both together. Then there is exactly one state with these values, and it has this sharp energy at all sizes of the tube. At every radius and every length the rest under the condition that the clock shows $b+u$ is the rest under the condition that it shows $b$, moved on by its own energy for the time $u$ ([Sharpinside](Sharpinside.lean) `stays_sharp`, `inside_exact`).
+
+Nothing is approximated here. The black hole need not be large, no history is chosen, and the energy may be so large that it bends the tube. The law does not get worse towards the centre, as far as this equation is right there. This is the argument of Page and Wootters, for the equation of the inside. That the energy is sharp is a condition on the edges. The time is one between the clock and the rest. Such a clock shows all its marks equally at every radius, so it does not say how far the sphere has shrunk.
+
 **What this does not show.**
 
 - **Each theorem has its own questions.** For *every* state there are two theorems. One follows the part along one given wave (`every`). The other one asks for the sizes of space through a window, and leaves out what is not a quick wave at the first size (`every_question`). For questions about the sizes of space that are as fine as $1/\kappa$ the state must be a sum of finitely many quick waves, and it needs a clock inside that was set at the first size (`no_sum_shows`).
@@ -486,4 +494,5 @@ The parts are known. No paper was found that puts them together as a statement o
 | [Heavyinside.lean](Heavyinside.lean) | In a space that is filled with matter a body shows the proper time of relativity. Eleven. |
 | [Neverexact.lean](Neverexact.lean) | No clock whose energy has a lowest value is exact. Eight. |
 | [Chargedhole.lean](Chargedhole.lean) | Time in every state inside every black hole that does not turn, with any charge. Twenty-two. |
+| [Sharpinside.lean](Sharpinside.lean) | With a sharp total energy a clock inside tells the time exactly. Four reports. |
 | [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py), [body.py](body.py), [heavy.py](heavy.py), [mixed.py](mixed.py), [asked.py](asked.py), [record.py](record.py) | Examples with fractions, the model with random energies, the hole as a clock, the inside, bodies inside: at rest, moving, and in any state, a space that is filled with matter, a state that contains two black holes, any state asked for the sizes of space, and a clock as the record of the black hole. |
