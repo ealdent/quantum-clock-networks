@@ -1059,6 +1059,10 @@ EXPECTED = {
     "cosmos/Longway.lean": 7,
     "cosmos/Longenough.lean": 5,
     "cosmos/Longclock.lean": 17,
+    "cosmos/Thinslab.lean": 4,
+    "cosmos/Fastnear.lean": 15,
+    "cosmos/Nearclock.lean": 13,
+    "cosmos/Clockticks.lean": 11,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2007,6 +2011,10 @@ IMPORTS = {
     "cosmos/Longway.lean": ("cosmos/Allthrough.lean",),
     "cosmos/Longenough.lean": ("cosmos/Longway.lean", "cosmos/Longwide.lean", "cosmos/Anystart.lean"),
     "cosmos/Longclock.lean": ("cosmos/Longenough.lean", "cosmos/Clockinside.lean"),
+    "cosmos/Thinslab.lean": ("cosmos/Nearstarts.lean", "cosmos/Longwide.lean"),
+    "cosmos/Fastnear.lean": ("cosmos/Nearstarts.lean", "cosmos/Longway.lean"),
+    "cosmos/Nearclock.lean": ("cosmos/Thinslab.lean", "cosmos/Fastnear.lean", "cosmos/Clockbothways.lean", "cosmos/Longclock.lean"),
+    "cosmos/Clockticks.lean": ("cosmos/Nearclock.lean", "cosmos/Zeromark.lean", "cosmos/Samemark.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
