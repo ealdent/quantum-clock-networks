@@ -1,0 +1,164 @@
+\subsection{Which clock correlations suffice?}
+
+\begin{theorem}[Cost with preparation phase uncertainty]\label{th:noiselaw}
+For a growing list under the assumptions of Theorem~\ref{th:noise}
+prescribe the limiting complex overlaps by the law $\nu$ as
+in Theorem~\ref{th:law}. The least scaled mean for vanishing
+error is
+\begin{equation}\label{eq:noiselaw}
+  4\min\left\{\mathbb E b_l:\quad
+      \mathbb E\nu_l=\nu,\quad \zeta_l\in\mathcal H_q,\quad
+      W_\infty(\nu_l,\zeta_l)\le b_l\le\pi\right\}.
+\end{equation}
+It can be attained as a maximum cost with vanishing maximum
+error. It permits each entire prescribed Toeplitz matrix at
+every $w$, given convergence on each fixed diagonal.
+For $q=1$ this price equals \eqref{eq:discrepancy}.
+For every $q\ge2$ there are laws for which it is strictly
+smaller than the least spectral ceiling \eqref{eq:boundedprice}.
+\end{theorem}
+\begin{proof}
+Keep the label $l$ when forming the block couplings
+\eqref{eq:blockcouple} from Theorem~\ref{th:noise}.
+Select the block uniformly and the label with probability
+its normalized trace in the block. Its coupling has
+displacement at most $b_l$. Keep this last number in the
+compact space of couplings and bounds when taking the
+successive limits of Section~\ref{sec:law}. The first
+marginal averages to $\nu$, and the mean of $4b_l$ is at
+most the price in \eqref{eq:noisecondition} in the limit.
+For each fixed $k\ge q$, the mean absolute $k$th moment
+of the second marginal is bounded by $D_k(f)$ up to the
+normalization for the omitted incomplete block. Indeed
+the moment is the sum of the $k$th diagonal of its output
+Gram matrix divided by the trace. Hence those moments vanish
+almost surely simultaneously, giving membership in
+$\mathcal H_q$ by Lemma~\ref{lem:forced}'s polynomial argument.
+All conditions in \eqref{eq:noiselaw} are closed on the
+joint compact space, so the minimum exists.
+
+Conversely use the stationary columns of Section~\ref{sec:law}
+with these couplings and bounds. The output columns are
+orthogonal for differences at least $q$ within each label.
+Finite mixtures and quadratures suffice by preserving the
+first $m-1$ input and output moments and mean cost as there,
+keeping the bound as a coordinate. For exact Toeplitz data
+first recouple the input to its representing law at $w$ as in
+Theorem~\ref{th:hardlaw}, separately using the same transition
+from an input angle in every component. On exceptional moves
+set the output to the new input. The sum of absolute overlaps
+at a forbidden delay increases by at most twice the total
+exceptional probability. One can preserve these absolute
+moments too when taking finite mixtures, since only finitely
+many delays occur at each $w$. Theorem~\ref{th:noise} applies.
+
+At $q=1$ the discrepancy in \eqref{eq:discrepancy} is convex
+in the input law. Thus one label suffices. For $q\ge2$, take
+\[
+   d\zeta=(1+\cos\phi)\,dH,\qquad
+       \nu=(1-\epsilon)\zeta+\epsilon\delta_\pi .
+\]
+Choosing the two displayed components separately costs at
+most $4\pi\epsilon$, since $\zeta\in\mathcal H_q$. Suppose
+a single bound $b$ transports $\nu$ to $\mu\in\mathcal H_q$.
+For $1\le k<q$ the moments of $\mu$ differ from those of
+$\zeta$ by at most $kb+2\epsilon$, by the Lipschitz bound
+on each character. Both densities are polynomials of degree
+less than $q$. Thus their uniform difference is at most
+$C_q(b+\epsilon)$. On the arc of radius $b$ about $\pi$
+the density of $\zeta$ is at most $b^2/2$. This arc must
+receive mass at least $\epsilon$, so
+\[
+       \epsilon\le(b/\pi)\{b^2/2+C_q(b+\epsilon)\}.
+\]
+It follows that $b\ge c_q\sqrt\epsilon$ for small $\epsilon$,
+which proves the strict separation.
+\end{proof}
+
+\paragraph{One history and two marks.}
+For one exact history on a growing list every component of
+the input law is a mass at zero. Every output polynomial has
+full support. Thus for each fixed $q$ the mean price is now
+$4\pi$, even when $\mathcal D_\kappa$ contains only a very
+short interval. For $m$ fixed and $q=1$ the price becomes
+$4\pi(1-1/m)$. Indeed the summands of the input matrix are
+proportional to the all-ones matrix. In a weak limit of
+the distribution of bounds and conditional angle laws, each
+of the first $m-1$ moments is zero almost surely, by
+\eqref{eq:noisecondition}. Apply \eqref{eq:hardfinite} in
+each component. The upper bound uses just one component.
+
+For two marks at any prescribed overlap modulus $r$, the
+price stays $4\arcsin r$. The noiseless lower bound applies
+because the reader could simulate the same randomized
+preparation in the design, retaining the random label as an
+inaccessible purification. The two-sector optimum with
+displacements $\pm\arcsin r$ fits one such bound.
+In particular the separation between two and many marks
+increases with this source of uncertainty.
+
+\subsection{Changing the state after transport}
+
+Suppose $m\to\infty$ and $q=1$. Require only that the limiting
+mean modulus of the overlaps of consecutive transported
+vectors be at least $r$. Alternatively impose a speed bound
+$B$ as in Theorem~\ref{th:departure} on the vectors before
+the random rotation, with $r=\cos(\min(B,\pi/2))$.
+For $\kappa$ as in Theorem~\ref{th:noise} the smallest
+scaled mean for reliable readings is
+\begin{equation}\label{eq:noiseneighbor}
+       e=4g^{-1}(r),\qquad
+       g(b)=\frac{b+\sin b}{\pi},\qquad 0\le b\le\pi .
+\end{equation}
+The same value is the smallest hard ceiling with or without
+this uncertainty. To see this, rephase successive columns to
+make each neighbor overlap real and nonnegative. Within each
+component of \eqref{eq:noiselaw} the output angle is uniform,
+so
+\[
+ \mathbb E_l\cos\alpha\le
+      \int\cos\big((|\phi|-b_l)_+\big)\,dH(\phi)
+       =g(b_l).
+\]
+The best input within distance $b_l$ of $\phi$ is the one
+closest to zero. The function $g$ is increasing and concave,
+so averaging gives $r\le g(\mathbb E b_l)$. Equality is attained
+with one bound and the input
+$\alpha=\operatorname{sgn}(\phi)(|\phi|-b)_+$.
+Symmetry makes the neighbor overlap real. Shorter arcs
+between consecutive columns give the required speed by
+Theorem~\ref{th:departure}. All columns can be put in the
+same narrow spectral interval by Theorem~\ref{th:hard},
+so the same ceiling holds throughout the interpolations.
+
+In particular, as $B\downarrow0$ the price in
+\eqref{eq:noiseneighbor} is
+\begin{equation}\label{eq:noisecusp}
+         4\pi-4(3\pi)^{1/3}B^{2/3}+O(B^{4/3}).
+\end{equation}
+Indeed $1-g(\pi-z)=(z-\sin z)/\pi$. The change is larger
+in order than the linear saving at the noiseless mean
+optimum. Under the new restriction the entire extra
+displacement is needed only close to the angular cut.
+
+\paragraph{Order of limits.}
+If $\kappa$ is a point mass instead, a known inverse rotation
+at preparation leaves a perturbation vanishing in probability
+in $\beta$. For a vector of scaled mean $c$ the squared norm
+of its change under a residual rotation by $\beta$ is at most
+$\min(4,2c|\beta|)$, by the spectral theorem. Average first at
+$|\beta|\le\epsilon$ and then on the complement. Thus with
+bounded average cost the mean performance is asymptotically
+the noiseless one, and similarly for maxima under a uniform
+cost bound. A fixed distribution with arbitrarily small
+interval support and a distribution collapsing to one point
+can consequently give different thresholds. In the unscaled
+angle conjugate to $\mathcal R$, the width in
+\eqref{eq:twist} is already of order $1/\Lambda$ for fixed
+nondegenerate $\kappa$.
+
+If the spectrum in the limit is bounded, the necessity proof
+also works for a difference set with any finite accumulation
+point, since the Fourier transforms used there are then
+entire. This observation alone does not justify the same
+argument for unbounded spectra or a finite difference set.

@@ -1,0 +1,246 @@
+\section{An unknown phase at preparation}\label{sec:noise}
+
+The optimum mean in Section~\ref{sec:forced} can require
+interference between occupations separated by order $\Lambda$.
+To test this dependence, let preparation be followed by
+\begin{equation}\label{eq:twist}
+     U_w(\beta)=\exp(-i\beta\mathcal E_w)
+                =\exp(-2i\beta\mathcal R/\Lambda),\qquad
+                  \beta\sim\kappa_w .
+\end{equation}
+Use the same rotation on every conditional vector, independently
+of the clock reading. It acts on the whole gravitational field,
+including any part used as a reference. No record of $\beta$
+is supplied. Equivalently the preparer supplies the mixture of
+these histories. The clock matrix after transport, the spectral
+distribution and the translation constraint are unchanged.
+Charge the original \emph{mean} occupation and average success
+over the unknown phase before taking the worst gains.
+
+This is uncertainty of phase in the transported number basis.
+It does not amount to shifting the true area or changing the
+raw gains. Number dephasing is familiar from optical phase
+diffusion \cite{Genoni} and from averaging an imperfectly timed
+unitary \cite{Xuereb}. The parameter being read here is generated
+by a different motion from \eqref{eq:twist}.
+
+Assume $\kappa_w\Rightarrow\kappa$, with $\kappa$ a probability
+on the line. Write
+\[
+     \mathcal D_\kappa=\{\beta-\gamma:
+         \beta,\gamma\in\operatorname{supp}\kappa\}.
+\]
+In this section suppose $\mathcal D_\kappa$ has positive Lebesgue
+measure. This holds for any limiting noise with an interval in
+its support, however short. There is no requirement of a smooth
+density, symmetry, finite variance, or bounded spectral support
+of the preparations.
+
+\subsection{A test for any prescribed transported clock}
+
+Use the matrices \eqref{eq:splitmatrix}, but instead of choosing
+a radius and paying for the average of the squared angles,
+choose a bound $b_\ell$ for each label. Set
+\begin{align}
+   &0\le b_\ell\le\pi,\qquad |\theta_{\ell s}|\le b_\ell,\qquad
+      c_j^{\,\kappa}=\sum_{\ell,s}4b_\ell(R_{\ell s})_{jj},
+      \label{eq:noisecost}\\
+   &f_{ij}=\sum_\ell|(F_\ell)_{ij}|,\qquad
+      D_k(f)=\frac1m\sum_{i=0}^{m-1-k} f_{i,i+k}.
+                                                   \label{eq:noisetest}
+\end{align}
+Zero-displacement components can still be used free of leading
+charge if kept in a separate label. As before an empty sum is zero.
+
+\begin{theorem}[Reliability without a precise phase]\label{th:noise}
+Let $m\ge2$ be fixed or growing as in Theorem~\ref{th:matrix}
+and let $q$ be fixed. With \eqref{eq:twist}, a prescribed
+$\Gamma$ and $\limsup e_w\le e<\infty$, vanishing worst-gain
+mean error for a $q$-mark answer is possible if and only if
+there are finite decompositions as above with
+\begin{equation}\label{eq:noisecondition}
+     \limsup\frac1m\sum_j c_j^{\,\kappa}\le e,\qquad
+       D_k(f)\longrightarrow0\quad\text{for every fixed }k\ge q.
+\end{equation}
+This holds also with maximum costs and errors, replacing
+$D_k$ by the maximum at delay $k$. The physical constructions
+preserve $\Gamma$ exactly.
+\end{theorem}
+
+Thus the new price is the maximum displacement inside each
+coherent component, averaged over the components.
+One cannot replace it by a single common maximum unless the
+task allows this further reduction. The limit law of the
+noise enters the theorem only through the assumption on its
+support. This assertion concerns vanishing error. It does
+not assert a uniform bound on the rate of convergence with
+respect to the noise width.
+
+\subsection{Resolving the occupation in the comparison}
+
+Use the coherent variables of Lemma~\ref{lem:forced} and let
+$T$ be the coherent isometry on the low modes, retaining
+all other modes as spectators. On its range space define
+the nonnegative multiplier
+\[
+       Y_w=S+\frac{2}{\Lambda}\sum_{j>M}jN_j .
+\]
+The second term acts spectrally on the spectators. For any
+unit vector with $E_H=O(\Lambda)$, uniformly on compact
+$\beta$ sets,
+\begin{equation}\label{eq:twistapprox}
+   \|T U_w(\beta)\psi-e^{-i\beta Y_w}T\psi\|=o(1).
+\end{equation}
+Indeed the high factor is identical. In the squared norm,
+integration over coherent arguments kills all off-diagonal
+low number terms because $S$ depends only on squared moduli.
+For low occupation numbers $n_j$ the contribution is therefore
+bounded by $\beta^2$ times the conditional second moment of
+$S-2\sum_{j\le M}jn_j/\Lambda$. By the calculation in
+Theorem~\ref{th:hard} this second moment averaged over the
+occupation vector is
+\[
+       O(M/\Lambda+M^3/\Lambda^2+M^4/\Lambda^2)=o(1).
+\]
+No second moment of the input occupation is required.
+
+We use the following standard uniqueness argument for a
+one-sided spectrum, related to the positive-energy argument
+in \cite{Hegerfeldt}. If $\sigma$ is a finite complex measure
+supported on $[0,\infty)$ and
+$\int e^{-it y}d\sigma(y)=0$ on a set of positive length,
+then $\sigma=0$. Indeed its transform is bounded and analytic
+in the lower half-plane, continuous up to the real axis.
+If nonzero there, map the disk conformally onto that half-plane
+with its center at an interior point of nonvanishing. The
+transformed function $g$ has zero radial limits on a boundary
+set of positive measure, by using a bounded positive-measure
+part of the original set. The mean on each circle of
+$\log(|g|^2+\epsilon)$ is at least its value at zero, since
+the Laplacian is $4\epsilon|g'|^2/(|g|^2+\epsilon)^2\ge0$.
+First take the radius to one at fixed $\epsilon$, then
+$\epsilon$ to zero. The means tend to minus infinity while
+the central values are bounded below, a contradiction.
+Fourier uniqueness completes the argument.
+
+\subsection{Proof of Theorem~\ref{th:noise}}
+
+\begin{proof}
+\textit{A common decomposition.}
+At the first mark form the positive matrix measure $dG_{ij}$
+of the vectors $T\psi_i$ on the joint variables
+$(y,\theta)=(Y_w,Z/2\bmod 2\pi)$. In particular
+\[
+   \int dG=\Gamma,\qquad 4|\theta|\le y,\qquad
+   \int y\,dG_{jj}=E_H(\psi_j)/\Lambda+O(M^2/\Lambda).
+\]
+All these statements hold simultaneously. The last one uses
+the mean of the low gamma variables with harmonic weights.
+The middle one is pointwise in the support.
+
+Consider any sequence of pairs $i,j=i+k$ of fixed separation
+$k\ge q$ with bounded scaled charges and both errors tending
+to zero. We use an invariant measurement, as justified by
+gain averaging. Extract a weak limit $dG^*$ for the two by
+two submatrix, using tightness from the mean bound. We claim
+\begin{equation}\label{eq:noisefiber}
+        \int f(y)e^{-ik\theta}\,dG^*_{ij}=0
+          \qquad\text{for every bounded continuous }f .
+\end{equation}
+The indices here refer to the two chosen columns in the limit.
+Transport to the start of this pair. The rotations of the low
+axes preserve $S$ exactly, and change $Z$ by a quantity vanishing
+in probability as after \eqref{eq:exactmeasure}. The high
+occupation is also transported unchanged. The same limit is
+therefore obtained at the new origin.
+
+Under the first alternative with phase $\gamma$ and the second
+with phase $\beta$ the two correct sets are disjoint.
+Use the same binary decision for all these phases. As in
+Lemma~\ref{lem:forced}, remove the upper vacuum observation
+by integrating against the common part of its distributions,
+and remove the middle motion. In the upper vacuum reduction the
+projection commutes with \eqref{eq:twist}. All norm errors for
+these reductions are uniform in the phases since the inputs
+have unchanged numbers. The common binary test has both errors
+vanishing on average in the respective phase variables. Thus
+the mean modulus of the overlap of the two remaining vectors
+under $\kappa_w(d\beta)\kappa_w(d\gamma)$ tends to zero.
+Indeed it is bounded by the sum of square roots of the two
+mean errors. Independent draws in this inequality just compare
+two members of the ensembles tested by the same effects.
+
+Apply \eqref{eq:twistapprox} and Lemma~\ref{lem:phase}.
+Up to a scalar of modulus one and $o(1)$ on compact phase
+sets, the overlap is
+\[
+          \int e^{-i(\beta-\gamma)y-ik\theta}\,dG_{ij}.
+\]
+One can use the full initial columns for this integral, since
+the upper projection only changed their norms by $o(1)$ in
+the sense of vector differences. The integrals converge locally
+uniformly as functions of $\beta-\gamma$ by the first moment
+bound. Tightness of $\kappa_w$ and weak convergence give zero
+limiting modulus on average, hence zero everywhere on the
+product of the supports by continuity. Apply one-sided
+uniqueness to the push-forward of $e^{-ik\theta}dG^*_{ij}$
+under $y$. This proves \eqref{eq:noisefiber}.
+
+\textit{Maintaining the entire clock matrix.}
+Use a continuous nonnegative partition of unity
+$\rho_\ell(y)$ at the capped variable $\min(y/4,\pi)$,
+with mesh $\lambda$. Use an angular partition $\beta_s$
+within distance $\lambda$ of angle $\theta_s$. Define
+\[
+         R_{\ell s}=\int\rho_\ell(y)\beta_s(\theta)\,dG .
+\]
+These matrices are positive with sum exactly $\Gamma$.
+Choose $b_\ell$ to be the upper edge of the support in the
+capped variable plus $\lambda$, capped again at $\pi$.
+Then $|\theta_s|\le b_\ell$ for every nonzero component and
+$4b_\ell\le y+O(\lambda)$ on its support.
+
+For any fixed mesh, the sum over $\ell$ of the moduli of
+$\int \rho_\ell(y)e^{-ik\theta}\,dG_{ij}$ tends to zero
+along every sequence of good pairs just considered. Replacing
+the angular factor in each cell by its node value adds at
+most $k\lambda$ to this sum, since the variation of $G_{ij}$
+is at most one. At bounded maximum cost and vanishing maximum
+error the comparison is uniform by subsequences. For the mean
+version first discard a fraction $o(1)$ of pairs with errors
+above a threshold tending to zero slowly. Discarding pairs
+with a cost above $C$ removes a fraction at most
+$2e_w/C$, and $f_{ij}\le1$. Send $C$ to infinity after
+the field limit. Choose a diagonal sequence of meshes tending
+to zero for all fixed delays. This proves necessity.
+
+\textit{Realization.}
+For the matrix problem choose $A_\ell=2b_\ell$.
+On every sector the price is at most $4b_\ell$.
+By the pair augmentation and interval measurement of
+Section~\ref{sec:ticks}, the overlap condition gives matrix
+decisions with the required vanishing errors. They can be
+computed on fixed neighborhoods selected by an independent
+first estimate. Round bounds upwards and angles locally as in
+Theorem~\ref{th:matrix}. One may merge labels assigned the
+same rounded bound, preserving the ability to project back
+onto the old summands before implementing a decision.
+An arbitrarily small upward slack handles $b_\ell=0$.
+
+Apply the narrow-band construction of Theorem~\ref{th:hard}
+at each rounded label with its own target $4b_\ell$, using
+disjoint angular sectors for different labels. The number of
+rounded labels is bounded at fixed accuracy. Thus the total
+count of sectors is still $O(1/h)$ at that accuracy.
+The additional first estimate is the same for every label.
+For bounded $\beta$, the action of $U_w(\beta)$ now differs
+in norm by $o(1)$, uniformly on the input columns, from
+multiplication by $e^{-4i\beta b_\ell}$ on each label.
+Indeed on a spectral interval of radius $\epsilon$ the
+difference of these factors is at most $|\beta|\epsilon$,
+and errors of distinct sectors add in squared norm.
+The label is read before testing the internal coherences,
+so its scalar phase is immaterial. Tightness handles the
+remaining phases. Removing the approximation parameters
+diagonally gives the asserted prices and successes.
+\end{proof}

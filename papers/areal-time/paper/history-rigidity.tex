@@ -241,3 +241,37 @@ minimum mean is $2D+2\pi^2/D$, which grows as $q$ increases
 to infinity. These statements are about the conserved
 occupation of the field. They do not convert it to a local
 stress or a bound on the change of geometry.
+
+\subsection{Stability near the boundary}\label{sec:stability}
+
+The concentrations have a quantitative version in the limiting
+problem. Let $M$ be an upper bound for the limiting mean, put
+$a=A_C$ and $\Delta=M-M_q(C)$. Then every joint limit above
+satisfies
+\begin{align}
+ \mathbb E\left[(X-a)^2/X+X_+\right]&\le\Delta,\label{eq:stabgap}\\
+ \mathbb E|X-a|,\quad\mathbb E|Z-Z_1|&\le\sqrt{M\Delta},
+       &\mathbb E|X_1-a|&\le\sqrt{M\Delta}+\Delta .
+                                                   \label{eq:stabfirst}
+\end{align}
+Indeed
+\[
+ p(X,D)-p(a,D)-(X-a)^2/X=(1-a/X)(a-4D^2/a)\ge0
+\]
+because $a=2D$ or $X\ge a\ge2D$. Take expectations in the
+proof of Theorem~\ref{th:joint} and use Cauchy--Schwarz with
+\eqref{eq:forcedineq}. Even without near-minimal mean, the same
+inequalities hold with $a=2\pi$, $M=C$ and $\Delta=C-4\pi$
+for a finite ceiling. Use $p(X,\pi)+X_+\le C$ directly.
+These estimates control weak limits. The argument gives no
+uniform rate in $w$.
+
+For $q=1$ at minimum mean without a ceiling, the limiting
+variance of the law in \eqref{eq:jointlaw} is $16\pi^2/15$,
+using $\operatorname{Var}(U_0^2)=4/45$. This is a sharp
+\emph{lower bound on the lower limit} of the actual variances
+of $\mathcal E_w$. Apply lower semicontinuity to the second
+moments and use convergence of the means. The construction
+with a bounded ceiling attains it. Convergence of the means
+alone would not rule out extra variance from a vanishing
+probability of very high excitation.
