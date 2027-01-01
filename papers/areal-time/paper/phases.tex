@@ -1,0 +1,93 @@
+\section{Which correlations preserve the gain from averaging?}\label{sec:phases}
+
+A clock can keep the entire particle count distribution fixed while
+changing the relative phases between different counts. We now ask
+whether such a clock still benefits from averaging over the hidden
+reading. Coherence and shared asymmetry already enter analyses
+of clocks with a compact time translation group \cite{CS}.
+Here the specified field data and the error in an unknown
+geometrical label determine the comparison. Use the two restrictions of Section~\ref{sec:defect},
+with the transported reference, fixed $E>0$ and $p\ge0$. Use the
+mean squared error over the clock law, the four experiments of
+Section~\ref{sec:resources} and the calibration assumptions of
+Section~\ref{sec:typical}. Charge any heating on average. Allow
+arbitrary joint preparations. Write
+\[
+ S_n=\sum_{j\le n}j^{p-2\nu},\qquad
+ L_n=H_n^2=\left(\sum_{j\le n}j^{p/2-\nu}\right)^2.
+\]
+Thus $1\le S_n\le L_n$. The two quantities measure the precision
+available at a prescribed reading and along an exact history,
+respectively, when the band can be measured accurately.
+
+\begin{theorem}[Fixed particle statistics]\label{thm:populations}
+With the uniform law in area, under the population condition of
+Section~\ref{sec:defect}, the minimax mean squared error has order
+\[
+ \begin{cases}
+ 1,&p<2\nu-1,\\
+ 1/S_{\lfloor K_*\rfloor},&p\ge2\nu-1 .
+ \end{cases}
+\]
+Here $K_*$ is the resource cutoff of Section~\ref{sec:resources}.
+The result is uniform in $\delta\ge0$. It still holds if, in the
+moving frame, the entire joint law of all the circular occupation
+numbers must be constant across the window.
+\end{theorem}
+
+The lower examples can be products of identical pure states at each
+reading. The phases can follow the mark closely enough to defeat the
+cancellation in Theorem~\ref{thm:typical}. In contrast the following
+result limits how quickly the whole state can change after one has
+removed the field evolution.
+
+\begin{theorem}[Speed of the conditional state]\label{thm:motions}
+Suppose $K_{\rm av}=N$ in \eqref{eq:avscale}. Under
+\eqref{eq:defect} with $0\le a\le1$, let $\gamma=(1-a)/2$ and
+\begin{equation}\label{eq:motion}
+ Y=\max\left\{S_N,\ \min\left(L_N,
+                  (L_N/\delta)^{1/(1+\gamma)}\right)\right\},
+ \qquad Y=L_N\quad\text{at }\delta=0 .
+\end{equation}
+Then the minimax mean squared error has order $1/Y$, uniformly
+in $\delta$. The same result holds in the unknown clock distribution
+model \eqref{eq:windowC}, taking $a=0$ and $\delta=\sqrt d$.
+In that model average over \emph{all} present readings with the
+state's own probabilities. No endpoint region is discarded.
+\end{theorem}
+
+For raw momentum the consequences in this resource regime are as
+follows. The middle column uses a fixed positive $\delta$ and
+charges the derivative in ordinary state norm.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Restriction on the field & Exact orbit & Bounded speed & Fixed counts only\\
+\midrule
+Mean number ($p=0$) & $(\log N)^{-2}$ & $(\log N)^{-4/3}$ & $1$\\
+Mean excitation energy ($p=1$) & $N^{-1}$ & $N^{-2/3}$ & $(\log N)^{-1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are orders of mean squared error. For a normalized clock,
+any positive excess $d$ permits a worst conditional error as large
+as that of a reader with no data near the ends of the window,
+as in Section~\ref{sec:normal}. The mean can nevertheless
+vanish at the rates in the middle column.
+
+More generally, for $2\nu-2\le p<2\nu-1$, consistency in
+Theorem~\ref{thm:motions} holds exactly when $\delta=o(L_N)$.
+Below this range even an exact orbit admits ambiguity on average.
+Above it, including $p=2\nu-1$, consistency survives arbitrary
+$\delta$. Throughout the range $L_N\to\infty$, retaining the
+exact-orbit \emph{order} of precision requires and suffices that
+$\delta L_N^\gamma=O(1)$, since $S_N/L_N\to0$.
+These are conditions on entire classes of conditional states.
+A particular clock can perform well under weaker restrictions.
+
+Appendix~\ref{sec:motionproof} gives the proofs. The preparations
+used for the speed lower bound have a small component which
+changes gradually from one fixed initial state to another.
+Within each component, correlations between neighboring harmonics
+allow it to hide the time label over an interval. The length of
+that interval is what links precision to speed.

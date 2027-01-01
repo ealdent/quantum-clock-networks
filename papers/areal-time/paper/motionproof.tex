@@ -1,0 +1,383 @@
+\section{Phases, speed and error averaged over marks}\label{sec:motionproof}
+
+\subsection{Matching every occupation probability}
+
+The upper bound in Theorem~\ref{thm:populations} uses only
+integrated occupation. Use a constant estimate below $p=2\nu-1$
+or if $K_*$ is bounded. Otherwise integrate \eqref{eq:losseffect}
+with $y=\max(1,E)$ and use \eqref{eq:chargedcut}. This argument also
+works with the unknown law in \eqref{eq:windowC}, since the
+measurement is chosen without the mark and its expected heating
+is controlled by the same integrated occupation bound.
+
+To see what can be hidden, first consider one doublet. For two
+reference matrices $A,B$ a pure covariance $V$ with
+$e_A(V)=e_B(V)=e$ exists exactly for $e\ge\pi(A,B)$.
+Necessity follows from Theorem~\ref{thm:ambiguity}. For sufficiency,
+put $M_0=(A+B)/\sqrt{4+D(A,B)}$. Choose a real symmetric $W$
+with $\det W=-1$ and $[A,W]=[B,W]=0$. For example in the order
+$(P,Q,R)$ take
+\[
+ (2(P_A R_B-R_A P_B),\ 2(R_A Q_B-Q_A R_B),\
+          P_A Q_B-Q_A P_B)
+\]
+and divide by $\sqrt{[A,B]^2-4}$. The unscaled determinant is
+$4-[A,B]^2$ by expansion. When $A=B$ take $(0,2R_A/P_A,1)$.
+Then
+\[
+ V=c M_0+\sqrt{c^2-1}\,W,\qquad c=(2+e)/\sqrt{4+D(A,B)}
+\]
+has determinant one and both required excesses. It is positive
+since $[A,V]>0$. These choices are measurable even at coincidence.
+
+A radial pure Gaussian of excess $e$ has the following distribution
+in the circular modes of its reference doublet,
+\begin{equation}\label{eq:circularcounts}
+          \Pr(n_+=n_-=h)=\frac4{4+e}\left(\frac e{4+e}\right)^h,
+          \qquad h=0,1,\ldots .
+\end{equation}
+Indeed a common Bogoliubov transformation of the two real
+annihilators has in circular coordinates annihilators proportional
+to $a_\pm-\beta a_\mp^\dagger$, $|\beta|<1$. Translation invariance
+of the doublet restricts its expansion to equal circular numbers.
+The annihilation equation gives consecutive coefficients in ratio
+$\beta$. The mean total occupation is $2|\beta|^2/(1-|\beta|^2)=e/2$.
+This gives \eqref{eq:circularcounts}, the usual two-mode squeezed
+vacuum law \cite[Eq.~(1)]{Perrier}. Rotation back to the initial
+slice changes only the phase of $\beta$.
+
+Take $n=N$ for $p<2\nu-1$ and $n=\lfloor K_*\rfloor$ otherwise.
+Pair $v$ and $(1+\zeta)v$ as in Appendix~\ref{sec:typicalproof},
+now with $\zeta=c_0/\sqrt{S_n}$. In the common measured
+coordinates there, $D(A_j,B_j)\le C\zeta^2 j^{-2\nu}$.
+Use the preceding construction through $n$ with
+$e_j=C\zeta^2 j^{-2\nu}$, increasing $C$ if necessary. Indeed
+$\pi(A,B)\le D(A,B)/4$. Choose $c_0$ small so
+$\sum j^p e_j\le E$. On the remaining harmonics take the reference
+vacuum. The pairing is one-to-one on the overlapping intervals.
+Complete each preparation on the unpaired readings with any
+radial Gaussian at the prescribed excesses. The common matrices
+are constructed before restoring the matched gain factors, so
+the preparations need no knowledge of the sampled gains.
+
+This gives two measurable families of product states, fixed
+before the reading, with the same constant joint number law by
+\eqref{eq:circularcounts}. Their measured low harmonics agree
+exactly at paired marks after the calibration coupling. For $n<N$
+the active resource term in \eqref{eq:fourcaps} gives a comparison
+parameter at most $C\zeta^2 n^{p+1-2\nu}\lesssim c_0^2$, including
+when the scale is clipped up to one. Use the first-input heat
+bound and the overlap of the mark laws as at the end of
+Appendix~\ref{sec:typicalproof}. The targets differ by order
+$\zeta$ on common mass bounded below. This proves the lower bound,
+since $S_N$ stays bounded below threshold.
+
+\subsection{A bound for a state that moves with the mark}
+
+Write $L=L_N$, $S=S_N$ in the proof of
+Theorem~\ref{thm:motions}. If $Y=S$, the preceding static
+upper bound suffices. For $p<2\nu-1$ it is just a constant.
+For $p\ge2\nu-1$ the resource assumption gives
+$K_*\asymp N$. Otherwise use the reader in
+Theorem~\ref{thm:typical}. With $A_x$ the square root of its
+bounded loss effect at mark $x$ in the moving frame, we have
+\begin{equation}\label{eq:testorbit}
+ \int_0^1\|A_x z\|^2\,dx\le (C/L)\|(1+K)^{1/2}z\|^2 .
+\end{equation}
+Here $x$ parametrizes either area or log area on the fixed
+window. For every \emph{fixed} vector the inequality follows
+from the upper proof in Appendix~\ref{sec:typicalproof},
+by homogeneity and mixing down to $E$ with vacuum if needed.
+The auxiliary space is unrestricted. For balanced meters the
+expected heating is charged on the actual distribution, with
+the same pointer widths up to fixed factors. Indeed permutation
+averaging bounds the load at each harmonic in terms of its
+integrated occupation, as in \eqref{eq:losseffect}. No heating
+bound on arbitrary test vectors in \eqref{eq:testorbit} is used.
+
+In the uniform model put $z(u)=\phi(u)$. For the normalized
+window first write $h(u)=e_1(u)\psi+z(u)$, projecting onto
+$e_1(u)=\sqrt2\sin(\pi u)$ in the clock variable. The integrated
+occupation and the squared norm split by orthogonality. Hence
+the ground component contributes at most $2C(1+E)/L$ by
+\eqref{eq:testorbit}. For the remainder,
+\[
+ d\ge\int_0^1\big(\|z'\|^2-\pi^2\|z\|^2\big)
+      \ge \tfrac34\int_0^1\|z'\|^2 ,
+\]
+by the second Dirichlet eigenvalue. This subtraction is needed
+even for a very narrow residual allowance. In both cases
+$\int\|(1+K)^{1/2}z\|^2\le1+E$ and
+$\int\|(1+K)^{a/2}z'\|^2\le 4\delta^2/3$.
+
+Let $P$ project on $K\le Y$. For the high component the
+integrated squared loss amplitude is at most $CE/Y$ by
+boundedness. For the low component set
+\[
+ F(x,u)=\Re\langle w_x,A_x Pz(u)\rangle,\qquad
+ w_x=\frac{A_x Pz(x)}{\|A_x Pz(x)\|},
+\]
+with $w_x=0$ for zero denominator. This is a measurable choice
+using the positive square root of the effect, obtained for instance
+by uniform polynomial approximation on its bounded spectrum.
+For fixed $x$ the function is absolutely continuous in $u$,
+with derivative $f$ given by replacing $z$ by $z'$.
+Equation~\eqref{eq:testorbit} gives
+\[
+ \iint F^2\le C/L,\qquad
+ \iint f^2\le C\delta^2 Y^{1-a}/L .
+\]
+For the latter use $1+j\le2Y^{1-a}(1+j)^a$ on spectral values
+$0\le j\le Y$. The free endpoint estimate of
+Section~\ref{sec:frontier}, or completing the square separately
+to the left and right of $x$, gives for any $r>0$
+\[
+ r\tanh(r)\int_0^1 F(x,x)^2\,dx
+ \le\iint f^2+r^2\iint F^2 .
+\]
+Indeed the two point costs divided by $r$ sum to
+$\tanh(rx)+\tanh(r(1-x))\ge\tanh r$. Fubini is used after
+this one-dimensional estimate.
+
+Put $k=\max(1,\delta Y^\gamma)$. Equivalently
+\begin{equation}\label{eq:motionbalance}
+                      Y=\max(S,L/k).
+\end{equation}
+This follows directly by splitting at the two cutoffs in
+\eqref{eq:motion}. Taking $r=k$ bounds the integrated loss
+of the low component by $Ck/L=C/Y$ when $Y>S$.
+Combining the components by the triangle inequality in $L^2$
+proves the upper bound, allowing coherence between them.
+
+\subsection{Correlated initial preparations on a short interval}
+
+We give the lower bound in detail, since a distribution of
+independent squeezes need not give the required dependence on
+$\delta$. Use the coordinates $z_j$ of Appendix~\ref{sec:window}
+in the initial Hankel frame. A draw of $z=(z_j)_{j\le N}$ defines
+a product of radial Gaussian states with these covariances in
+every system, and vacuum above $N$. Its mean weighted occupation
+is at most $\sum_{j\le N}j^p|z_j|^2$.
+
+Round $k$ in \eqref{eq:motionbalance} up to an integer $b$.
+For a fixed center $t_*$ and $|t-t_*|\le C_0/b$ we need a
+centered Gaussian $Z$ in $\mathbb C^N$ viewed as a real vector,
+with covariance $\Sigma$, satisfying
+\begin{align}
+ \mathbb E\sum_{j\le N} j^p|Z_j|^2&\lesssim Y,
+ &\Sigma&\ge\operatorname{diag}_j
+         \big((j^{-2\nu}+Yj^{-p-2})I_2\big),\nonumber\\
+ \|\Sigma^{-1/2}\alpha d(t)\|^2&\lesssim|\alpha|^2,
+ &d_j(t)&=j^{-\nu}e^{2ijt},\qquad \alpha\in\mathbb C .
+ \label{eq:blurblock}
+\end{align}
+The covariance may depend on the center but must work for the
+whole interval. Constants can depend on $C_0$.
+
+Partition $1,\ldots,N$ into blocks $B_l$ with
+$lb< j\le(l+1)b$, omitting empty blocks. Write
+\[
+ s_l=\sum_{j\in B_l}j^{p-2\nu},\qquad
+ A=\sum_l\sqrt{s_l},\qquad u_l=A/\sqrt{s_l}.
+\]
+The first and any partial last block contribute at most
+$2\sqrt S$ to $A$. On each other block the indices are comparable,
+so $\sqrt{s_l}\le C b^{-1/2}\sum_{j\in B_l}j^{p/2-\nu}$.
+Consequently
+\[
+ A^2\lesssim S+L/b\lesssim Y,\qquad
+ \sum_l u_l s_l=A^2,\qquad \sum_l 1/u_l=1 .
+\]
+
+Start with the diagonal covariance in \eqref{eq:blurblock}.
+For every block and $r=0,1,\ldots$ add the two real rank-one
+covariances generated by $v_{lr}$ and $i v_{lr}$, where
+\[
+ (v_{lr})_j=\sqrt{u_l 2^{-r}}\ j^{-\nu} e^{2ijt_*}
+             \left(\frac{j-lb}{b}\right)^r,\quad j\in B_l ,
+\]
+and zero elsewhere. The extra weighted trace is at most $4A^2$
+and the initial trace at most $2S+2Y\sum j^{-2}$. This proves
+convergence and the first line of \eqref{eq:blurblock}. For the
+second, expand $e^{2i(j-lb)(t-t_*)}$ in its Taylor series.
+The complex coefficient on $v_{lr}$ for $\alpha d(t)$ is
+\[
+  \frac{\alpha e^{2ilb(t-t_*)}}{\sqrt{u_l}}\,
+          \frac{(2\sqrt2\, i b(t-t_*))^r}{r!}.
+\]
+The squared norms of the coefficients sum to at most
+$|\alpha|^2 e^{4\sqrt2 C_0}\sum_l 1/u_l$. Their real and
+imaginary parts are the coefficients on the two real columns.
+Cauchy--Schwarz against any linear functional $w$ thus bounds
+$|w^\top(\alpha d(t))|^2$ by $C|\alpha|^2 w^\top\Sigma w$,
+as required.
+
+\subsection{Comparison of the laws of all measured covariances}
+
+Choose a small fixed area increment $s>0$. Keep both labels
+$t,t+s$ inside the physical interval. The first preparation uses
+the fixed distribution above and the second the same distribution
+rotated in its initial coordinates by $O(-js)$ at harmonic $j$.
+These are two fixed mixtures for the entire pair of short intervals.
+
+For the unknown shift draw $\mu$ uniformly on a fixed interior
+interval of positive length in each experiment. Couple the draws
+by $\mu'=(1+s/t)\mu$ on their common mass. The unmatched mass
+is $O(s)$ uniformly in $t$, by comparing uniform densities under
+this dilation. Thus $M=\mu/t$ agrees at the endpoints. The
+calibration in each experiment is sampled once, independently of
+the hidden mark. Only the coupling of the draws depends on the
+paired marks. This works also when $\mu_->0$. Couple the reciprocal
+gains as in Appendix~\ref{sec:typicalproof}, with log intervals of
+length $N^2/s$. For positions with a common raw gain, match
+$G=g_{\rm raw}^2/t$ using one such log interval. The total
+unmatched mass for gains is $O(s^2)$. All these priors are
+independent of the initial Gaussian variables.
+
+After these normalizations the triangular frame $B_j$ is $L_j$
+of Appendix~\ref{sec:window} for the position rows and
+$\left(\begin{smallmatrix}1&0\\-\chi_j&1\end{smallmatrix}\right)$
+for the momentum rows. For position data only, compare the full
+matrices before discarding the unmeasured entries. Interpolate
+the observed transformations for $0\le h\le s$ by
+\[
+ T_{j,h}=B_j(t+h)O\big(\phi_j(t+h)-jh\big).
+\]
+In the unknown shift row vary $\mu$ along this interpolation
+holding $M$ fixed. In the raw row keep $\mu=1/2$ fixed.
+This curve is used only to compare the two distributions. Each
+of its endpoints is the result of exact propagation of the
+corresponding initial draw.
+
+Congruence by the $T_{j,h}$ induces a smooth diffeomorphism
+$\Phi_h$ on the real $2N$ coordinates. Define its velocity in
+input coordinates by $V_h=(D\Phi_h)^{-1}\partial_h\Phi_h$.
+By composition of congruences its $j$th component is the action
+of the infinitesimal generator $C_j=T_{j,h}^{-1}\partial_h T_{j,h}$.
+For
+\[
+ C_j=\begin{pmatrix}r_j&d_j^*+\omega_j\\
+                      d_j^*-\omega_j&-r_j\end{pmatrix}
+\]
+direct expansion of $C_j A+A C_j^\top$ gives
+\begin{equation}\label{eq:generator}
+ (V_h)_j(z)=2(r_j+i d_j^*)\sqrt{1+|z_j|^2}-2i\omega_j z_j .
+\end{equation}
+Here $d_j^*$ denotes a real coefficient. The differentiated
+expansions of Sections~\ref{sec:vacua} and~\ref{sec:raw} give,
+uniformly in the paired parameters,
+\[
+  2(r_j+i d_j^*)=\alpha\,j^{-\nu}e^{2ijt}+O(j^{-\nu-1}),
+  \qquad |\alpha|\lesssim1,\qquad |\omega_j|\lesssim j^{-1}.
+\]
+To see this, $B_j^{-1}\partial_h B_j$ for positions has diagonal
+entries $\mp g'/(2g)$ and lower entry $b_g'/g$. Here $g'/(2g)$ is a
+common coefficient times $j^{-2}$ plus $O(j^{-4})$, and the
+lower entry is $O(j^{-3})$. For the shears
+use $-\partial_h\chi_j$ in \eqref{eq:cross}, with no term of
+order $1/j$ when $M$ is fixed. Conjugating by the inverse rotation
+multiplies the symmetric traceless coordinate by
+$e^{2i(\phi_j(t+h)-jh)}=e^{2ijt}(1+O(1/j))$, fixing the phase
+constants as in Appendix~\ref{sec:typicalproof}. The remaining
+rotation derivative is skew with coefficient $\phi'_j-j=O(1/j)$.
+
+Since $\sqrt{1+|z|^2}-1\le |z|$ and its gradient has norm at
+most one, \eqref{eq:generator} implies
+\[
+ |(V_h)_j(z)-\alpha d_j(t)|\lesssim j^{-\nu-1}+j^{-1}|z_j|,
+ \qquad \|(DV_h)_j\|\lesssim j^{-1},
+\]
+where the derivative is block diagonal. The two parts of the
+diagonal lower bound in \eqref{eq:blurblock} now give
+\[
+ \mathbb E\|\Sigma^{-1/2} V_h(Z)\|^2
+  \lesssim 1+\sum_{j\le N}j^{-2}
+        +Y^{-1}\sum_{j\le N} j^p\mathbb E|Z_j|^2\lesssim1 .
+\]
+
+For a smooth compactly supported test $f$, differentiate its
+expectation under $\Phi_h$ and integrate by parts in the
+Gaussian input. With $D_h=Z^\top\Sigma^{-1}V_h-\operatorname{div}V_h$,
+evaluated at $Z$, this gives
+\[
+ \frac{d}{dh}\mathbb E f(\Phi_h(Z))=\mathbb E[f(\Phi_h(Z))D_h].
+\]
+The second-order Stein identity \cite[Thm.~2.1]{BZ} yields
+\begin{equation}\label{eq:stein}
+ \mathbb E D_h^2=\mathbb E\|\Sigma^{-1/2}V_h\|^2+
+          \mathbb E\operatorname{tr}\big((DV_h)^2\big)\lesssim1 .
+\end{equation}
+Indeed in standard normal coordinates the vector field is
+$\Sigma^{-1/2}V_h(\Sigma^{1/2}\,\cdot\,)$. Its derivative is
+similar to $DV_h$, so the trace of its square is unchanged.
+This is essential since a norm bound after this change of
+coordinates could depend on the condition number. In the original
+coordinates the absolute trace is at most $C\sum j^{-2}$.
+All differentiations and integrations by parts are justified for
+each finite $N$ by smoothness and polynomial growth.
+
+Integrate from $0$ to $s$ with $|f|\le1$. Approximation by smooth
+tests for the two finite Borel measures gives a total variation
+bound $Cs$ for the laws of \emph{all} observed covariances, uniform
+in $N$. Each tuple determines a common product of the observed
+pure Gaussian states, or its position law. Any allowed measurement
+on any number of systems therefore has at most this discrepancy
+on matched calibrations. Averaging over those calibrations and
+adding back the unmatched probability still gives $O(s)$.
+The comparison uses only one-time laws and remains valid if
+meter heating is unrestricted.
+
+\subsection{Embedding the comparison in normalized histories}
+
+If $b=1$, use one center and a single constant amplitude one.
+Otherwise take a grid in physical area of spacing $1/b$. Between
+successive points use the two amplitudes $\cos(\pi x/2)$ and
+$\sin(\pi x/2)$ at the left and right centers, where $x$ is the
+fraction of the interval traversed. Other amplitudes vanish.
+Only finitely many centers are needed. These continuous functions
+$\eta_l(t)$ have squared sum one, supports within $C_0/b$ of the
+centers, and $\sum_l|\partial_u\eta_l(t(u))|^2\lesssim b^2$
+almost everywhere. Take $C_0$ large enough also for the case
+$b=1$. In the second experiment use the translated grid with
+amplitudes $\eta_l(t-s)$ and the rotated preparations just
+constructed. Extend the first grid far enough to cover both
+arguments. The derivatives of $t(u)$ are bounded on either window.
+
+Let $\psi_l$ be a fixed purification of the corresponding mixture
+at the initial slice. For example use the square integrable
+field of unit product vectors over the Gaussian probability space.
+Place the purifications in mutually orthogonal auxiliary sectors.
+Each satisfies
+\[
+ \langle K\rangle_{\psi_l}\lesssim Y,\qquad
+ \langle(1+K)^a\rangle_{\psi_l}\lesssim Y^a
+\]
+by \eqref{eq:blurblock} and concavity. The second set of
+purifications has the same bounds. Use the unit moving-frame path
+\[
+ \phi(u)=\sqrt{1-\epsilon}\,|0\rangle
+       \ \oplus\ \sqrt{\epsilon}\bigoplus_l\eta_l(t(u))\psi_l,
+             \qquad \epsilon=c/Y ,
+\]
+and its translated counterpart. The occupation is bounded
+pointwise by $Cc$. For $b=1$ the speed vanishes. Otherwise
+$b\le 2\delta Y^\gamma$ and the squared speed in
+\eqref{eq:defect} integrated over the interval is at most
+$C\epsilon b^2Y^a\le C' c\delta^2$. Thus small fixed $c>0$
+suffices. In the normalized window take $h=e_1\phi$ with $a=0$.
+The derivative cross term vanishes because $\phi$ has unit norm.
+The cost is at most $\pi^2+2\int\|\phi'\|^2$, so reducing $c$
+if needed suffices here too.
+
+At $t$ and $t+s$ the weights of the hidden sectors agree.
+Their records have total variation at most $Cs$ after normalization
+to that part. Both clock laws in the area variable are bounded
+below on a common interior interval of positive length after
+translation by any sufficiently small $s$. Choose $s$ fixed so
+the comparison leaves a fixed fraction in common. Since the
+targets on these pairs are separated by at least a constant
+times $s$, the sum of the two integrated risks is at least
+$C'\epsilon s^2$ with $C'>0$. The vacuum terms are nonnegative.
+All comparisons are between valid mixtures of histories and
+calibrations, and every allowed reader must work for both.
+This proves the lower bound of order $1/Y$.
