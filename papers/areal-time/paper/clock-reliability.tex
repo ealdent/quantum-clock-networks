@@ -1,0 +1,937 @@
+% Local working manuscript. Build with tectonic clock-reliability.tex in this directory.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,graphicx}
+\usepackage{xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{deep}{HTML}{006960}
+\definecolor{rust}{HTML}{9E411F}
+\definecolor{quiet}{HTML}{405C6D}
+\usepackage[unicode,colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={When can a gravitational field tell time at every clock reading?},
+ pdfsubject={Working draft for mathematical and physical review},pdfdisplaydoctitle=true}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Reading time in polarized Gowdy gravity}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}Mathematical physics}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Working draft \enspace$\cdot$\enspace Human review pending}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{1.75em}
+\linespread{1.045}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.0ex \@plus -0.6ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}{\large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.6ex \@plus -0.4ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}{\normalsize\sffamily\bfseries\color{deep}}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\makeatletter\@addtoreset{equation}{section}\makeatother
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\begin{document}
+\thispagestyle{opening}
+{\noindent\sffamily\small\bfseries\color{deep}QUANTUM COSMOLOGY\hfill RESEARCH DRAFT\par}
+\vspace{9pt}
+{\noindent\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}
+When can a gravitational field tell time\\at every clock reading?\par}
+\vspace{6pt}
+{\noindent\sffamily\small\color{quiet}Research direction by Jason Adams
+\hfill \hyperref[sec:review]{Contributions and review status}\par}
+\vspace{5pt}
+{\color{deep}\hrule height .6pt}
+\vspace{6pt}
+\newcommand{\ess}{\operatorname*{ess\,sup}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\pr}[1]{\ket{#1}\bra{#1}}
+\begingroup\small
+\noindent\textbf{Abstract.}
+A field can date a slice accurately on average while giving almost no
+information at some clock readings. We characterize this gap in reduced
+polarized vacuum $T^3$ Gowdy gravity. The preparation is unknown. We fix
+the clock state after undoing the gravitational evolution and bound
+the mean excitation cost over the clock law. We allow correlations among
+all fields supplied at the same reading and unknown reciprocal gains at
+each harmonic. Uniform accuracy is possible exactly when the conditional
+vectors have uniformly vanishing weight in sufficiently weakly occupied
+directions of their average state. We identify the sharp mean squared
+error when it vanishes. The upper bound uses one binary dilation
+measurement per sampled doublet. The converse allows adaptive acquisition
+and joint quantum measurements. Charging instantaneous energy changes
+the available budget by an explicit minimum cost for the prescribed
+clock. Two clocks with identical reading laws and identical spectra can
+give vanishing error and the full error of guessing, respectively.
+\par\endgroup
+
+\section{What can a field record certify?}
+
+Imagine withholding the clock and handing an observer a sample of the
+gravitational field. How accurately could the observer recover the
+reading? If some readings are very rare, a mean energy bound allows
+an expensive change of the field at precisely those readings. But a
+prescribed correlation with the clock can prevent that change. On
+a single history, for example, changing the initial field changes it
+at every reading. Our question is which weaker restrictions still suffice.
+
+We use the area $t$ of the symmetry orbits as the time coordinate and
+estimate $v=1/t$ on a fixed compact subinterval of $(0,\infty)$.
+This choice puts the leading signal in linear form. On this interval
+uniform consistency for $v$ is equivalent to uniform consistency for
+$t$. The constants given below are for $v$.
+
+\paragraph{Scope.}
+We study a record of time in a reduced gravitational theory. The
+reduction already selects an area clock. We neither derive the
+choice of clock nor assume a physical supply of identical universes.
+The number of systems is an experimental resource in a statistical
+model. We specify what can be inferred given that resource. Relational
+dynamics and the treatment of periodic clocks raise further questions
+about conditioning and observable algebras \cite{HSL,CHLM}.
+Here the observer has access only to field modes on the slice.
+\begin{center}
+\begingroup\setlength{\unitlength}{1bp}\footnotesize\sffamily\color{ink}
+\begin{picture}(440,91)
+\put(0,0){\special{pdf:content q
+.98 .89 .84 rg 148 16 44 48 re f
+.83 .93 .92 rg 250 16 176 12 re f
+.78 .83 .86 RG .45 w 16 64 m 192 64 l 250 64 m 426 64 l S
+.25 .36 .43 RG .7 w 16 64 m 16 16 l 192 16 l 250 64 m 250 16 l 426 16 l S
+.62 .25 .12 RG 1.8 w 16 16 m 148 16 l 148 64 l 192 64 l S
+0 .41 .38 RG 1.8 w 250 28 m 426 28 l S Q}}
+\put(16,79){\makebox(176,0){\bfseries Localized}}
+\put(250,79){\makebox(176,0){\bfseries Spread over all readings}}
+\put(4,64){\makebox(6,0)[r]{1}}
+\put(4,16){\makebox(6,0)[r]{0}}
+\put(238,64){\makebox(6,0)[r]{1}}
+\put(238,16){\makebox(6,0)[r]{0}}
+\put(16,5){\makebox(0,0){1}}
+\put(148,5){\makebox(0,0){1.75}}
+\put(192,5){\makebox(0,0){2}}
+\put(250,5){\makebox(0,0){1}}
+\put(426,5){\makebox(0,0){2}}
+\put(338,38){\makebox(0,0){\color{deep}0.25}}
+\put(76,5){\makebox(0,0){reading $v$}}
+\put(338,5){\makebox(0,0){reading $v$}}
+\end{picture}
+\endgroup
+\end{center}
+\vspace{-4pt}
+{\small\noindent\textbf{Same average, different conditional weights.}
+Both clocks put a quarter of their mass in the same group of weakly
+occupied directions. On the left that group carries the entire state
+at the last quarter of the readings. On the right it carries a quarter
+at every reading. Section~\ref{sec:two} gives the example for $r=1/2$
+and directions $n\ge2$.\par}
+\newpage
+
+\section{The criterion}
+
+Let $\mu$ be the law of $v$, possibly discrete, with closed convex
+hull of its support $I=[l,h]$ of diameter $D=h-l$ bounded below by
+a positive constant. Undo the known evolution of each conditional
+field back to a common frame. The clock data specify all overlaps
+in that frame. Choose measurable unit vectors $\xi_v$ with these
+overlaps, with essential span a separable Hilbert space $\HH$. Write
+\begin{equation}\label{eq:clock}
+ \Gamma(v,s)=\langle\xi_s,\xi_v\rangle,\qquad
+ \Sigma=\int\pr{\xi_v}\,\mu(dv).
+\end{equation}
+The inner product is linear in its second argument. The transported
+clock density has kernel $\Gamma$ on $L^2(\mu)$. For atoms its ordinary
+matrix entries include the factor $\sqrt{\mu_v\mu_s}$. Its nonzero
+eigenvalues are those of $\Sigma$, by the two reduced states of the
+unit vector $v\mapsto\xi_v$. All realizations of the same clock are
+isometries $W$ on $\HH$ into the common field frame with an inaccessible
+auxiliary space. Indeed the map between the two families preserves
+inner products of integrals against test functions and extends by
+density. This formulation includes mixed preparations by purification.
+
+At $v$ the joint state before discarding the auxiliary space is
+$U_v W\xi_v$, where $U_v$ evolves all $m$ systems to $t=1/v$ and acts
+trivially on the auxiliary space. A rank-one clock therefore imposes one
+transported history up to phase. Fixing $\Gamma$ is a preparation
+condition. The clock reduced state prior to undoing evolution generally
+has a different kernel. Conditional vectors need not solve an additional
+unreduced gravitational constraint.
+
+\paragraph{Access.}
+An address specifies a system and a harmonic $1\le j\le N$, containing
+both real members of the wave. At most $b$ distinct harmonics may be
+acquired per system, $1\le b\le N$. Addresses may be chosen by classical
+feedback. All acquired modes may be stored and processed jointly.
+The original wave coordinate and momentum enter as
+\[
+                 (g_j\sqrt j\,q,\ p_q/(g_j\sqrt j)),\qquad g_j>0.
+\]
+A gain is the same for the two members, all systems and all readings
+in one experiment. There is no calibration across harmonics. Discarded
+modes, the auxiliary space and the clock are unavailable. The reader
+knows the clock data and the restrictions, and has to work without
+knowing $v$, the gains or $W$.
+
+\paragraph{Cost and risk.}
+The budget $E$ bounds twice the weighted mean number of excitations
+per system, averaged over $\mu$. Section~\ref{sec:osc} defines the two
+reference choices. For transported Hankel occupation put $F=0$. For the
+instantaneous Hamiltonian, $F$ is the asymptotic minimum cost of realizing
+the clock, given by \eqref{eq:floor}. Define
+\begin{equation}\label{eq:risk}
+ \RR=\inf_{\text{readers}}\ \sup_{W,g}\ \ess_{v\sim\mu}
+                 \EE_{W,g,v}(\widehat v-v)^2 .
+\end{equation}
+Clipping the answer to $I$ cannot increase the loss. The essential supremum
+ignores readings of zero probability in the measure-theoretic sense.
+In particular, no guarantee depends on a version of a conditional state
+at an isolated null point.
+
+\subsection{How much can a rare component affect this reading?}
+
+For a positive contraction $T$ on $\HH$ regard $\tr(\Sigma T)$ as
+the average probability of an event. Define its largest possible
+conditional probability at $v$ by
+\begin{equation}\label{eq:eta}
+ \eta_v(a)=\sup_{0\le T\le\id,\ \tr(\Sigma T)\le a}
+                           \langle\xi_v,T\xi_v\rangle .
+\end{equation}
+This is the power of a binary test at a given size
+\cite{JOPS}. The observer never needs to perform the test. Its use
+comes from asking how much of a reading can be assigned to a
+misleading field preparation while preserving the entire clock.
+Set
+\begin{align}
+ K&=\min\{N,m,\sqrt{mb}\},\qquad L=\log K,\qquad
+ a_*=\frac{4(E-F)}{L}, \label{eq:scale}\\
+ d_v&=\max\{v-l,h-v\},\qquad q_v=\eta_v(a_*/d_v^2),\qquad
+ \WW=\ess_{v\sim\mu} d_v^2 q_v . \label{eq:W}
+\end{align}
+Here and below logarithms are natural. We let $K\to\infty$, with
+$E$ bounded and $E-F$ bounded away from zero. Clock data and access
+parameters may vary along the sequence.
+
+\begin{theorem}[Conditional reliability]\label{th:main}
+Under either cost convention,
+\begin{equation}\label{eq:bracket}
+ (1-o(1))\ess_{v\sim\mu}\frac{d_v^2 q_v}{(1+\sqrt{q_v})^2}
+ \ \le\ \RR\ \le\ \min\{D^2/4,\ (1+o(1))\WW\}.
+\end{equation}
+Consequently $\RR\to0$ exactly when, for every fixed $A>0$,
+\begin{equation}\label{eq:spectral}
+ \ess_{v\sim\mu}
+ \big\|\id_{[0,A/L]}(\Sigma)\xi_v\big\|^2\longrightarrow0.
+\end{equation}
+Whenever this holds, $\RR\sim\WW$. The reader giving the $\WW$
+bound also has mean squared error averaged over $\mu$ at most
+$(1+o(1))a_*$, whether or not \eqref{eq:spectral} holds.
+It uses one bit per acquired doublet and a schedule independent of
+the reading.
+\end{theorem}
+
+For one transported history $q_v=a_*/d_v^2$ eventually. Thus
+$\RR\sim a_*$ even for two fixed alternatives. A rare misleading
+preparation can be shared by all $m$ systems. Treating repetitions
+as independent would exclude this mechanism. With one address per
+system the effective bandwidth is $\min(N,\sqrt m)$. With access to
+the full band it is $\min(N,m)$. The logarithm measures the total
+usable squared signal per unit occupation cost.
+
+\section{Two clocks with identical spectra}\label{sec:two}
+
+First we evaluate the clock quantity independently of the field.
+This also gives examples where the distinction in the theorem is large.
+
+\begin{lemma}\label{lem:spectral}
+For $a>0$,
+\begin{equation}\label{eq:dual}
+ \eta_v(a)
+ =\sup_{\|u\|\le1,\ \langle u,\Sigma u\rangle\le a}
+       |\langle u,\xi_v\rangle|^2
+ =\inf_{z>0}(a+z)\langle\xi_v,(\Sigma+z\id)^{-1}\xi_v\rangle .
+\end{equation}
+In particular $\eta_v(a)$ lies between $H_v(a)$ and $2H_v(a)$, where
+$H_v(a)=a\langle\xi_v,(\Sigma+a\id)^{-1}\xi_v\rangle$.
+\end{lemma}
+\begin{proof}
+If $p=\langle\xi_v,T\xi_v\rangle>0$, then
+$u=T\xi_v/\sqrt p$ gives $\pr{u}\le T$ by Cauchy--Schwarz and
+preserves $p$. Conversely every feasible $u$ gives an effect.
+Weighted Cauchy--Schwarz now gives the upper bound for every $z$.
+
+In finite dimension diagonalize $\Sigma$ on its positive support.
+At an interior minimizing $z$, let $w=(\Sigma+z\id)^{-1}\xi_v$.
+Differentiation gives $\langle w,\Sigma w\rangle=a\|w\|^2$,
+so $w/\|w\|$ attains the bound. At $z=0$ a nonnegative right
+derivative gives $\langle w,\Sigma w\rangle\ge a\|w\|^2$.
+Scale $w$ to saturate its cost. A minimum at infinity gives
+$\langle\xi_v,\Sigma\xi_v\rangle\le a\|\xi_v\|^2$ by expanding
+in $1/z$, so the unit vector in the direction of $\xi_v$ works.
+These arguments also hold for nonunit projections of $\xi_v$,
+with the zero case immediate.
+
+Project onto increasing finite spectral prefixes. The dual functions
+increase pointwise on the compactified half-line $[0,\infty]$.
+Their minima converge to the minimum of their supremum, by taking
+a convergent subsequence of minimizers and comparing with every fixed
+prefix. At zero the full value is the one-sided limit by monotone
+convergence for the resolvent. This proves the formula since each
+prefix trial is feasible in the original space. Finally imposing
+$\langle u,(\Sigma+a\id)u\rangle\le a$ suffices for both constraints
+and gives $H_v(a)$. Taking $z=a$ gives the other inequality.
+\end{proof}
+
+The resolvent quadratic form is the regularized statistical leverage
+score for the feature map $v\mapsto\xi_v$ \cite{PBV}. Its occurrence
+here gives a useful way to check \eqref{eq:spectral}. Indeed the
+multiplier $a/(\lambda+a)$ at $a=1/L$ is at least $1/(1+A)$ below
+$A/L$ and at most that much above it. First fix $A$, then take $A$
+large. Also $\eta_v$ is increasing and concave with $\eta_v(0)=0$
+by faithfulness on the essential span. Multiplying $a$ by a fixed
+positive factor therefore preserves uniform convergence to zero.
+Since $D/2\le d_v\le D$, this proves the spectral consequence of
+\eqref{eq:bracket} and the asymptotic equivalence when $\WW\to0$.
+
+For a fixed clock, \eqref{eq:spectral} says that the essential range
+of the conditional vectors has compact closure in norm. Indeed this
+is uniform approximation by finite spectral prefixes, equivalent to
+total boundedness. Every norm-continuous family on a compact interval
+passes. For fixed finite rank $r$ we obtain the sharper conclusion
+\[
+ \frac{\RR}{a_*}\longrightarrow
+       \ess_v\langle\xi_v,\Sigma^{-1}\xi_v\rangle\ \ge r .
+\]
+At small $a$ the norm constraint in \eqref{eq:dual} is redundant and
+the average of the displayed form is $r$. In infinite rank the ratio
+diverges. Restricting the trial to any fixed $r$ eigenvectors gives
+the same lower bound $r$ on the ratio for $\WW$, and
+\eqref{eq:bracket} loses at most a factor of four.
+
+\subsection{Localization can destroy the guarantee}
+
+Take $\mu$ uniform on $[1,2]$ and $p_n=(1-r)r^n$ for $n\ge0$,
+$0<r<1$. With orthonormal vectors $e_n$, consider
+\begin{align*}
+ \xi^{\rm loc}_v&=e_n\quad\text{for }2-r^n\le v<2-r^{n+1},\\
+ \xi^{\rm spread}_v&=\sum_{n\ge0}\sqrt{p_n}\,
+                        e^{2\pi i n(v-1)} e_n .
+\end{align*}
+Each gives $\Sigma=\sum_n p_n\pr{e_n}$. All spectral entropies
+agree. In the first clock an entire rare interval can be selected by
+an event of probability $p_n$. In the second every vector has squared
+projection $p_n$ in that direction.
+
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& Localized & Spread over all readings\\
+\midrule
+Reading law & uniform & uniform\\
+Mass in directions $n\ge k$, averaged & $r^k$ & $r^k$\\
+Largest conditional mass there & $1$ & $r^k$\\
+Worst error, Hankel cost & $1/4$ & $\displaystyle\sim
+            a_*\log(1/a_*)/|\log r|$\\[2pt]
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the spread clock $\sum_n p_n/(p_n+z)=\log(1/z)/|\log r|+O(1)$
+as $z\downarrow0$, by splitting at $p_n=z$ and summing geometric
+errors on either side. In \eqref{eq:dual} take
+$z=a/\log(1/a)$ for the upper bound. For the lower bound take
+$z\le a\log^2(1/a)$ and use the value of the sum at the upper
+endpoint. Larger $z$ already give a larger order from $n=0$.
+This proves the table, uniformly for $a=a_*/d_v^2$.
+
+For the localized clock the error $1/4$ holds even at finite resources
+for any $E>0$ under Hankel cost. Compare the vacuum at a reading near
+$1$ to a preparation on interval $n$ near $2$ that reproduces its
+entire measured state up to $N$. Use the inverse flow at a point in
+that interval, leave the higher modes in vacuum and store $e_n$ in
+the auxiliary space. For fixed $m,N$ this costs a bounded amount on
+interval $n$ and zero elsewhere, so its average cost tends to zero.
+The conditional risks are continuous inside each interval. Thus
+identical data must serve two readings arbitrarily close to unit
+separation, with worst squared error at least $1/4$ in the limit.
+The midpoint attains it. The sharp small-error law and the full
+failure of a uniform guarantee are both compatible with the same
+average error bound.
+
+\section{The gravitational signal and its cost}\label{sec:osc}
+
+Use the unitary scaled quantization of the polarized model
+\cite{CCM,CMV,CCMV}. Only the nonzero real sine and cosine doublets
+are supplied. Spatial translation rotates each doublet. We impose
+the residual translation constraint on each system. All measurements
+constructed here commute with these rotations and all pure states
+used in the lower bounds are invariant. Even allowing the observer
+unrestricted operations on the acquired modes leaves the lower
+bounds valid. The zero mode and global degrees of freedom carry
+no supplied record.
+
+With $\hbar=1$ the original momentum is $p_q=t\,dq/dt$. For each
+member of harmonic $j$, put $x=jt=j/v$ and
+\[
+ X=\sqrt{x}\,q,\qquad Y=\frac{p_q}{\sqrt{x}}+\frac{X}{2x}.
+\]
+The equation for $y=\sqrt t\,q$ is
+$y''+(j^2+1/(4t^2))y=0$ with derivatives in $t$.
+Use twice the symmetrized second moments $V$ of one member,
+the same for both members by translation invariance. For a pure
+centered reference of covariance $A$ define
+\begin{align}
+ A(\rho,c)&=\begin{pmatrix}1/\rho&c/\rho\\
+                           c/\rho&\rho+c^2/\rho\end{pmatrix},
+              \quad \rho>0,\qquad
+ e_A(V)=\tr(A^{-1}V)-2, \label{eq:matrix}\\
+ e_{A(\rho,c)}(A(\rho',c'))&=
+           \frac{(\rho-\rho')^2+(c-c')^2}{\rho\rho'} .
+ \label{eq:distance}
+\end{align}
+In these axes the doublet wave function for $A(\rho,c)$ is
+$\sqrt{\rho/\pi}\exp[-(\rho-ic)|X|^2/2]$. For a general state
+$e_A(V)=2\langle N^A_j\rangle$, where $N^A_j$ counts excitations
+in both real members. This follows by transforming $A$ to the
+identity and adding the two oscillator Hamiltonians. The cost
+is $\sum_j w_j e_{A_j}(V_j)$, averaged over systems and then
+over readings. The two options are
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Convention & Reference in $(X,Y)$ & Weight\\
+\midrule
+Hankel & transported out vacuum $H_j$ & $j$\\
+Instantaneous & $A(r_j,0)$,\quad $r_j=\sqrt{1+1/(4x^2)}$ & $jr_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second charge is twice the scaled field energy above its
+instantaneous ground value. No bound is imposed on detector energy.
+
+\subsection{What survives unknown calibration?}
+
+Let $u(x)=\sqrt{\pi x/2}H_0^{(2)}(x)$, with primes now in $x$.
+The Wronskian gives $\Im(\bar u u')=-1$. Thus the transported
+covariance has entries $P=|u|^2$, $R=P'/2$ and $|u'|^2$, with
+determinant one. The known large-$x$ power expansion
+\cite[Eq.~(4.4)]{NSJ} follows as well from Nicholson's formula
+\cite[10.9.30, 10.43.19]{DLMF},
+\[
+ P=\frac{2}{\pi}\int_0^\infty
+       \frac{K_0(z)}{\sqrt{1+z^2/(4x^2)}}\,dz
+   =1-\frac{1}{8x^2}+O(x^{-4}).
+\]
+All polynomial moments of $K_0$ here are finite, so finite Taylor
+expansions and their derivatives in $1/x$ have bounded remainders.
+In the measured axes the cross moment of the Hankel vacuum is
+\begin{equation}\label{eq:cross}
+ -\chi_j(v)=R-P/(2x),\qquad
+ \chi_j(v)=v/(2j)+O(j^{-3}).
+\end{equation}
+Reciprocal gains cancel from this moment. For any one target $v$
+there are gains making the measured Hankel covariance exactly
+$A(1,-\chi_j(v))$, by setting the position variance in our
+convention to one. This rescaling is used only to compare
+alternatives. It is never required of the reader.
+
+Choose the common transported axes so that the Hankel covariance
+is the identity. Write $B_j(v)$ for the charged reference pulled
+back to these axes. In the instantaneous case
+$H_j=A(1/P,R/P)$, $1/P-r_j=O(j^{-4})$ and $R/P=O(j^{-3})$.
+Therefore $B_j(v)=\id+O(j^{-3})$ uniformly. Indeed the
+transformation taking $H_j$ to the identity is its inverse square
+root followed by a rotation. The Hankel representation is available
+in the scaled Fock space since its mixing with the massless
+reference is $O(j^{-2})$ in amplitude, square summable.
+
+Write $C_{H,>J}$ and $C_{I,>J}(v)$ for the two costs above $J$.
+Uniformly over input states, including mixtures with spectators,
+\begin{equation}\label{eq:compare}
+ C_{H,>J}\le (1+o_J(1))C_{I,>J}(v)+o_J(1)
+\end{equation}
+and conversely. To see this, a change of oscillator axes has
+annihilator coefficients of moduli $\sqrt{1+|\beta|^2},|\beta|$
+with $4|\beta|^2=e_{\id}(B_j(v))=O(j^{-6})$.
+Use $\|a^\dagger\psi\|^2=\|a\psi\|^2+\|\psi\|^2$ and the triangle
+inequality in the direct sum over modes, members and systems.
+The multiplicative error in the square root is $O(J^{-2})$
+including the weights, and the additive error is
+$O((\sum_{j>J}j^{-5})^{1/2})$. Squaring gives \eqref{eq:compare}.
+All bounds are uniform on the chosen compact area range.
+
+\section{The part of the budget fixed by the clock}\label{sec:floor}
+
+For a probability law $\nu$ of readings set
+\begin{equation}\label{eq:f}
+ f(\nu)=2\sum_{j\ge1}\left[
+   \sqrt{\det\int w_j(s)B_j(s)\,\nu(ds)}
+                    -\int w_j(s)\,\nu(ds)\right].
+\end{equation}
+Consider any positive operator valued measure $M(dz)$ on $\HH$
+with total $\id$ and standard Borel outcomes. Form the joint law
+$\mu(ds)\langle\xi_s,M(dz)\xi_s\rangle$, with marginal
+$\lambda(dz)=\tr(\Sigma M(dz))$ and posterior $\nu_z(ds)$.
+Define
+\begin{equation}\label{eq:floor}
+                  F=\inf_M\int f(\nu_z)\,\lambda(dz).
+\end{equation}
+This minimization uses only the prescribed clock and mode dynamics.
+One can restrict to finite outcomes. Indeed for any finite number of
+modes, bin the bounded posterior matrix entries and weights into cells
+of small diameter. Continuity gives convergence of the finite costs,
+and the following argument bounds the omitted tails uniformly.
+The minimization resembles that of a time-averaged oscillator energy
+\cite{Olb}, with the extra freedom to resolve different conditional
+clock laws subject to a fixed kernel.
+
+\begin{lemma}\label{lem:floor}
+With $J=\lceil L^6\rceil$, every admissible realization has
+mean transported Hankel cost above $J$ at most $E-F+o(1)$.
+There are isometries $W_0$ of mean cost $F+o(1)$ with the Hankel
+vacuum above $J$ and bounded cost at every reading on \emph{every}
+unit input of $\HH$, uniformly in the clock and resources.
+\end{lemma}
+\begin{proof}
+Let $A=\int w_j B_j\,d\nu$. Since $\det B_j=1$, the averaged
+cost at a common covariance $V$ is
+$\tr(\operatorname{adj}(A)V)-2\int w_j\,d\nu$. The uncertainty
+relation gives $\det V\ge1$, so the trace is at least
+$2\sqrt{\det A}$, with equality at $V=A/\sqrt{\det A}$.
+This explains \eqref{eq:f}. The minimizer is $\id+O(j^{-3})$
+uniformly at high modes and bounded with bounded inverse at all
+remaining modes. Its cost at any reading is bounded by a summable
+sequence, with tail $O(J^{-4})$, by \eqref{eq:distance}.
+The same tail bound holds for the Hankel vacuum.
+For finite $M$ close to the infimum prepare the product of
+these minimizing doublets through $J$, repeated on every system,
+and vacuum above. Call it $\phi_z$. The isometry
+\[
+            W_0 u=\bigoplus_z \phi_z\otimes \sqrt{M_z}\,u
+\]
+uses inaccessible orthogonal flags. It has the asserted uniform
+bound since the cost is diagonal in the flags. For Hankel charge
+$F=0$ and the lower bound on the cost below $J$ is immediate.
+
+For instantaneous charge apply the following auxiliary measurement
+in the common frame to all $m$ doublets at each $j\le J$. It produces
+a single determinant-one covariance $V_j$ per harmonic. For every
+reference $B$ its outcome satisfies
+\begin{equation}\label{eq:wave}
+ \EE[e_B(V_j)+2]\le\frac{m}{m-2}
+          \left(2+\frac1m\sum_{i=1}^m 2\langle N_{ij}^{B}\rangle\right).
+\end{equation}
+The proof below allows arbitrary correlations. Pull this joint
+measurement back by $W$ to obtain $M$ in \eqref{eq:floor}.
+Given the outcomes, minimizing over the reported matrices for
+the posterior gives the sum in \eqref{eq:f} through $J$ as a
+lower bound. Consequently the actual cost through $J$ is at least
+$F-O(J^{-4})-O((J^2+E)/m)$. Both errors vanish since $m\ge K$.
+Use \eqref{eq:compare} on the remaining modes. This argument is a
+bound on preparations and consumes no addresses from the reader.
+\end{proof}
+
+\paragraph{Verification of \eqref{eq:wave}.}
+In $2m$ position coordinates let $u=|X|^2$, $k=m-1$ and absorb
+angular normalization into the vector-valued radial wave function
+$\psi(u)$ in measure $u^k\,du$. The vectors retain the angular
+variables and spectators. Use the affine wave packets
+\cite{GM,HKPA}
+\[
+ f_{\rho,c}(u)=\frac{\rho^{m/2}}{\sqrt{\Gamma(m)}}
+                   e^{-(\rho-ic)u/2},\qquad
+ d\Lambda=\frac{k}{4\pi}\frac{d\rho\,dc}{\rho^2}.
+\]
+Take the squared norm of the radial inner product against these
+packets in measure $d\Lambda$ and return $A(\rho,c)$.
+Plancherel in $c/2$ leaves $u^k\,du$ times a gamma law in $\rho$
+of shape $k$ and rate $u$. This proves normalization and gives
+$\EE(1/\rho)=\langle |X|^2\rangle/(m-2)$.
+For $B=A(r,d)$ use $H=2\psi'-id\psi$. Multiplication by $c-d$
+corresponds to $-2i\partial_u-d$ applied to
+$u^k e^{-\rho u/2}\psi$. For the term $\rho+(c-d)^2/\rho$
+the gamma average of the integrand is
+\begin{align*}
+ &\EE_{\rho\mid u}
+ \big[\rho\|\psi\|^2+\rho^{-1}\|H+(2k/u-\rho)\psi\|^2\big]\\
+ &\qquad=\frac{u}{k-1}\|H\|^2+
+    \frac{2(k+1)}{k-1}\left[(\|\psi\|^2)'
+                                +\frac{k}{u}\|\psi\|^2\right].
+\end{align*}
+The bracket integrates to zero. The integral of $u\|H\|^2$ is
+bounded by the full kinetic form $\|(Y-dX)\psi\|^2$, which also
+includes the nonnegative angular term. Multiply the position bound
+by $r$ and this kinetic bound by $1/r$ to get \eqref{eq:wave}.
+Smooth functions supported away from zero form a core, since cutting
+off a ball of radius $\epsilon$ adds squared gradient cost
+$O(\epsilon^{2m-2})$ on smooth compactly supported functions.
+Extend by form approximation and truncation of the measured cost.
+
+\section{A reader using one bit per address}\label{sec:reader}
+
+\subsection{Which modes to sample}
+
+Let $J=\lceil L^6\rceil$, $n=\lfloor K/L^6\rfloor$ and
+$S=\sum_{J<j\le n}1/j\sim L$. For sufficiently large $K$ use
+\[
+       M=\min\{m,\lfloor mb/n\rfloor\}
+\]
+distinct systems per harmonic $J<j\le n$. Cycle through system
+indices in blocks of $M$, one block per harmonic, and apply a
+single uniformly random permutation of the system names after
+preparation. No system is used more than $b$ times. Every address
+in the band is selected with probability $M/m$, and
+$n/M=O(L^{-6})$ since $K\le m$ and $K^2\le mb$.
+
+On a chosen doublet let $D_j=(q\cdot p_q+p_q\cdot q)/2$.
+This generator is invariant under the unknown gain. With
+$\ell=1/L$ its unitary $U=\exp(i\ell D_j)$ acts by
+$\psi(q)\mapsto e^\ell\psi(e^\ell q)$ in two coordinates.
+Use the two operators $(\id\pm iU)/2$ and record the corresponding
+score $\pm c_\ell$, with $c_\ell=\cosh\ell/\tanh\ell$.
+The first moment operator is
+\[
+                 B=-c_\ell\sin(\ell D_j).
+\]
+Let $Z_i$ denote this random score at selected address $i$ and
+$j_i$ its harmonic. Return
+\begin{equation}\label{eq:reader}
+                 Y_*=\operatorname{clip}_I
+                          \left(\frac{2}{MS}\sum_i Z_i\right).
+\end{equation}
+This protocol uses the interval, sample resources and original
+canonical axes. It needs neither the clock kernel nor the vacuum
+convention for the charge.
+
+For comparison in the proof, write $\ket{0}$ for the Hankel
+doublet at the actual $v$. Integrating the Gaussian in the
+normalized measured axes gives
+\begin{align}
+ \langle U\rangle_0&=(\cosh\ell+i\chi_j(v)\sinh\ell)^{-1},\nonumber\\
+ b_j=\langle B\rangle_0&=\frac{\chi_j(v)}
+           {1+\chi_j(v)^2\tanh^2\ell}=\frac{v}{2j}+O(j^{-3}),
+ \label{eq:bit}\\
+ f_j=(B-b_j)\ket{0},\qquad
+ \|f_j\|^2&=\tfrac12 c_\ell^2(1-\Re\langle U^2\rangle_0)-b_j^2
+                       =1+o(1). \nonumber
+\end{align}
+The last equality follows by replacing $\ell$ by $2\ell$ in
+the first line and expanding uniformly in the band. The vector
+$f_j$ is orthogonal to vacuum and even under simultaneous reversal
+of both positions, hence supported on occupation at least two.
+This factor of two will matter in the error constant.
+
+\subsection{Controlling correlations without an energy variance bound}
+
+\begin{lemma}\label{lem:score}
+At any fixed reading and gains, suppose the supplied state has
+Hankel cost $C$ per system on average above $J$. The root mean
+squared error of \eqref{eq:reader} satisfies
+\begin{equation}\label{eq:estimate}
+ \|Y_*-v\|_2\le (2+o(1))\sqrt{C/S}+o(S^{-1/2}).
+\end{equation}
+The coefficients are independent of both the state and $C$.
+\end{lemma}
+\begin{proof}
+First replace the scores by the commuting observables $B_i$ on
+different addresses. Indeed their joint spectral measurements
+followed by conditionally independent bits with means the
+observed values reproduce the bit laws, since the two effects
+are $(\id\pm B_i/c_\ell)/2$. Before multiplying by $2/S$,
+the added noise in $M^{-1}\sum_i Z_i$ has variance at most
+$c_\ell^2 n/M=o(1)$. Clipping is a contraction. The vacuum
+calibration error after rescaling is $O(J^{-2}/S)$ by \eqref{eq:bit}.
+
+Use a purification $\psi$ and include the random schedule by
+taking mean squares over its choices in all the following norms.
+Write $N_i$ for the local Hankel number, $Q_i=\id-\pr{0}_i$ and
+$P$ for the projection onto $\sum_i Q_i\le MS$. The sampling rule
+gives
+\[
+ \EE_{\rm sched}\sum_i j_i\langle N_i\rangle\le MC/2,\qquad
+ \|(\id-P)\psi\|^2\le C/(2JS).
+\]
+The clipped error operator is bounded by $D$, so the discarded part
+contributes at most $D\sqrt{C/(2JS)}$ in norm. On $P\psi$ the
+clipped error norm is bounded by the unclipped one by spectral
+calculus. This step requires no commutation of $P$ with the score.
+
+Decompose
+\[
+ B_i-b_{j_i}=X_i+X_i^*+R_i,\quad
+ X_i=\ket{0}_i\bra{f_{j_i}},\quad R_i=Q_i(B_i-b_{j_i})Q_i,
+ \qquad A=M^{-1}\sum_i X_i .
+\]
+Since $X_i^*X_i\le(1+o(1))N_i/2$, weighted Cauchy--Schwarz yields
+\[
+ \|AP\psi\|^2\le
+ \frac{MS}{M^2}\,\EE_{\rm sched}\sum_i j_i\|X_iP\psi\|^2
+ \le (1+o(1))SC/4.
+\]
+Here $P$ commutes with $N_i$ at each fixed schedule. Since distinct
+addresses commute, $[A,A^*]\le O(n/M)\id$ and
+$\|A^*P\psi\|\le\|AP\psi\|+O(\sqrt{n/M})$.
+Finally $|R_i|\le O(L)Q_i$, and the remainders commute across
+addresses. On the cutoff, $(\sum Q_i)^2\le MS\sum Q_i$, giving
+\[
+ \left\|M^{-1}\sum_i R_iP\psi\right\|^2=O(L^2SC/J)=o(SC)
+\]
+with the bound interpreted as zero for $C=0$. Combine the three
+terms by the triangle inequality and multiply by $2/S$.
+\end{proof}
+
+\paragraph{From a mean guarantee to a conditional guarantee.}
+Integrating \eqref{eq:estimate} over the actual preparations and
+using Lemma~\ref{lem:floor} proves the claim about average error.
+The key extra step is to hold the evolution at one $v$ fixed and
+apply the reader to the \emph{average transported input}
+$W\Sigma W^*$. Its high Hankel cost is still at most $E-F+o(1)$,
+since Hankel number is conserved. If $M_g(dy)$ is the reader's
+measurement including gains and randomization, the operator
+\[
+ T_v=d_v^{-2}W^*U_v^*\left[\int (y-v)^2M_g(dy)\right]U_vW
+\]
+is a positive contraction. By \eqref{eq:estimate} its expectation
+under $\Sigma$ is at most $(1+o(1))a_*/d_v^2$. The actual conditional
+error is $d_v^2\langle\xi_v,T_v\xi_v\rangle$. Concavity in
+\eqref{eq:eta} proves the $\WW$ upper bound. The constant midpoint
+gives the other one.
+
+\section{The cost of imitating another reading}\label{sec:lower}
+
+We prove the converse in Theorem~\ref{th:main}. Fix a reader,
+clipped to $I$, and write $R$ for its worst conditional squared
+error. We may evaluate any admissible model on the support of the
+law of $(v,\xi_v)$ in $I$ times the unit sphere. For fixed $W,g$
+the risk is continuous on this space, by strong continuity of
+the evolution and bounded loss. Equivalently one can use the
+continuous finite-mode transformations at the acquired bandwidth.
+The support has full measure and is independent of the model.
+This avoids a possible dependence of exceptional null sets on
+the competing preparation.
+
+Choose a typical reading $v$ and a typical $s$ arbitrarily close to
+the farther endpoint of $I$, so $|v-s|=d_v-o(1)$ uniformly by
+choosing the endpoint tolerance to tend to zero. Write
+\[
+                    n_+=\min\{N,\lceil K L^6\rceil\}.
+\]
+Take as the comparison model $W_0$ from Lemma~\ref{lem:floor},
+with gains chosen so that at $s$ the Hankel covariance in each
+measured mode is $A(1,-\chi_j(s))$. In the competing model choose
+gains by the same rule at $v$. Both gain sequences are fixed across
+readings within their respective models.
+
+\subsection{Constructing a misleading component}
+
+There exists a fixed field vector $\phi$ with an auxiliary
+purification such that at $v$ its measured modes through $n_+$
+have the law of the comparison state at $s$, including all joint
+correlations. Above $n_+$ take the Hankel vacuum. The cost per
+system of this fixed transported vector at \emph{every} label is
+at most
+\begin{equation}\label{eq:fake}
+                         d_v^2 L/4+o(L).
+\end{equation}
+To construct it, copy the comparison state in measured axes at $s$
+and pull it back through the measured transformation at $v$ on
+the indicated finite band. The transformations act equally on the
+two members and preserve the residual constraint. The comparison
+state above $J$ is a product independent of the lower modes.
+For $J<j\le n_+$ the transported Hankel cost is exactly
+\[
+ \sum_{J<j\le n_+}j(\chi_j(v)-\chi_j(s))^2
+       =\tfrac14(v-s)^2\log K+o(L),
+\]
+by \eqref{eq:distance}, \eqref{eq:cross} and
+$\log n_+=L+O(\log L)$. Through $J$ the total is $O(1+\log J)$.
+Indeed the comparison input has uniformly bounded Hankel cost
+by the product construction. Changing the normalized cross term
+by $O(1/j)$ mixes creation into annihilation with amplitude
+$O(1/j)$, so the squared norm bound used for \eqref{eq:compare}
+adds at most a constant times $\sum_{j\le J}1/j$ and a constant
+multiple of the original cost. These are costs in the common frame.
+For instantaneous charge on the low band the same order follows
+from bounded mixing and $\sum j\,O(j^{-6})<\infty$. On the high
+band use \eqref{eq:compare}. This proves \eqref{eq:fake} even
+at labels far from the two selected readings.
+
+\paragraph{Modes beyond the imitation band.}
+If $n_+<N$, the two measured products remaining above $n_+$ have
+single-doublet overlap moduli $1-O(j^{-2})$, by integrating the
+normalized Gaussian waves with cross terms differing by $O(j^{-1})$.
+On each allowed address path the sum of these deficits is
+\[
+ O\left(\min\{m/n_+,\, mb/n_+^2\}\right)=o(1).
+\]
+Indeed in this case $K=m$ or $K=\sqrt{mb}$. To include adaptive
+readers, give the whole common measured part to the reader at
+the start, purify it identically, and keep orthogonal records
+of the classical addresses \cite{Ozawa}. Common isometries
+preserve squared distance. Appending two pure states of overlap
+modulus $r$ on a fresh request, with phases aligned, increases
+squared distance on that branch by at most
+$(1-r)(\|a\|^2+\|b\|^2)$, where $a,b$ are its unnormalized memory
+vectors. This follows by expanding the two squared norms.
+The phases are harmless because addresses are classical. Summing
+over requests gives the expected path bounds under the two laws.
+Thus the total variation distance between output laws is $o(1)$,
+uniformly in the reader. This comparison is conditional on the
+misleading component, so it needs no inverse factor involving
+its possibly small probability.
+
+\subsection{Preserving the entire clock}
+
+Choose an effect $T$ with
+\[
+ \tr(\Sigma T)\le (1-\epsilon_K)a_*/d_v^2,\qquad
+ p=\langle\xi_v,T\xi_v\rangle\ge(1-o(1))q_v.
+\]
+This is possible by scaling a near optimizer, for any slowly
+vanishing $\epsilon_K>0$. Let $W_1u=\phi\otimes u$, where the
+extra copy of the input is inaccessible. Use the isometry
+\begin{equation}\label{eq:split}
+        W u=W_0\sqrt{\id-T}\,u\ \oplus\ W_1\sqrt T\,u .
+\end{equation}
+The orthogonal flags belong to the auxiliary space. Since
+$W^*W=\id$, \emph{all} transported overlaps are preserved, including
+those between readings other than the two under comparison.
+
+For the first summand the increase of average cost is
+$O(\sqrt{\tr(\Sigma T)})$. In fact the cost form compressed by
+$W_0$ at each reading has uniformly bounded operator norm, and
+$\|(\id-\sqrt{\id-T})u\|^2\le\langle u,Tu\rangle$.
+Use Cauchy--Schwarz in the average. The second summand contributes
+at most $(1-\epsilon_K)(E-F)(1+o(1))$ by \eqref{eq:fake}.
+Choose $\epsilon_K\downarrow0$ slowly enough to cover these
+uniform errors and the approximation of $F$. The positive slack
+assumption then gives admissibility.
+
+At $s$ in the comparison model the output has distance from $s$
+at most $\sqrt R$ in root mean square. At $v$ in the second
+summand of \eqref{eq:split} it therefore has distance from $v$
+at least $(d_v-\sqrt R-o(1))_+$ in root mean square, by bounded
+loss and the triangle inequality. The flag is selected with
+probability $p$. Hence
+\[
+ \sqrt R\ge\sqrt p\,(d_v-\sqrt R-o(1))_+,\qquad
+ R\ge (1-o(1))\frac{d_v^2 q_v}{(1+\sqrt{q_v})^2}.
+\]
+Here $d_v$ is bounded below, so the error remains relative even for
+small $q_v$. Take the essential supremum and then the infimum over
+readers. This completes the proof of Theorem~\ref{th:main}.
+
+\section{Physical interpretation and limits}
+
+A mean charge bounds the probability with which high modes can give
+a misleading record. The clock restriction matters because it bounds
+the same event after conditioning on one reading. When that bound
+is small, an adversary can spend nearly all the remaining charge
+imitating a distant reading on a rare component. This explains
+why the leading error depends on a testing curve and on the distance
+to the farther endpoint. The entire high-band signal is accessible
+without first dating the slice or calibrating each meter.
+
+Changing the vacuum changes the charge already needed to prepare
+the clock. The leading high-frequency discrimination cost survives
+that change on a compact positive area interval. The proof does
+not cover a closing budget gap $E-F$, a window reaching the
+singularity, coherent superpositions of addresses, or a constraint
+on the energy added by the measuring apparatus. For intermediate
+nonvanishing errors \eqref{eq:bracket} gives bounds, with no general
+claim that either one is exact.
+
+The accompanying technical study treats additional choices of
+observable, cost and sampling. The separate clock-coherence study
+asks how accurately a \emph{known, deliberately prepared} history
+can be read near zero area. Its preparation costs answer a different
+question from the uniform guarantee here.
+
+\paragraph{Contributions and review status.}\label{sec:review}
+Jason Adams set the research direction through prompts, questions
+and suggestions and has stated that he did not derive the proofs.
+OpenAI ChatGPT and Codex developed the arguments and produced the
+drafts, Lean proofs, computational checks and literature comparisons.
+Consensus assisted with literature searches. The accompanying Lean
+inventory covers selected mathematical steps in the project.
+The conditional minimax theorem here is an analytic argument and
+has not been verified end to end in Lean. The numerical checks use
+synthetic examples. Human review of the physics, mathematics,
+prior literature and authorship remains pending. No claim of
+priority is made.
+
+\paragraph{What can be checked independently.}
+The companion archive includes the source of this paper and a
+numerical check of the binary observation, the test optimization
+and the two clock examples. For the radial bound, the Lean file
+\texttt{AreaRadial.lean} checks the scalar integrand expansion,
+gamma moment combination and cost inequalities, conditional on
+the analytic identities. For adaptive access,
+\texttt{AreaAdaptive.lean} checks the distance and count estimates
+given the purified protocol update. Those interfaces leave the
+oscillator analysis, the construction of the measurements and the
+uniform asymptotic passage in this paper to mathematical review.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{HSL} P. A. Höhn, A. R. H. Smith and M. P. E. Lock.
+Trinity of relational quantum dynamics.
+\emph{Phys. Rev. D} \textbf{104}, 066001 (2021). \arx{1912.00033}.
+\bibitem{CHLM} L. Chataignier, P. A. Höhn, M. P. E. Lock and F. M. Mele.
+Relational dynamics with periodic clocks. \arx{2409.06479}.
+\bibitem{JOPS} V. Jak\v{s}i\'c, Y. Ogata, C.-A. Pillet and R. Seiringer.
+Quantum hypothesis testing and non-equilibrium statistical mechanics.
+\arx{1109.3804}.
+\bibitem{PBV} E. Pauwels, F. Bach and J.-P. Vert.
+Relating leverage scores and density using regularized Christoffel
+functions. \arx{1805.07943}.
+\bibitem{CCM} A. Corichi, J. Cortez and G. A. Mena Marugán.
+Quantum Gowdy $T^3$ model: A unitary description.
+\emph{Phys. Rev. D} \textbf{73}, 084020 (2006). \arx{gr-qc/0603006}.
+\bibitem{CMV} J. Cortez, G. A. Mena Marugán and J. M. Velhinho.
+Uniqueness of the Fock quantization of the Gowdy $T^3$ model.
+\emph{Phys. Rev. D} \textbf{75}, 084027 (2007). \arx{gr-qc/0702117}.
+\bibitem{CCMV} A. Corichi, J. Cortez, G. A. Mena Marugán and J. M. Velhinho.
+Quantum Gowdy $T^3$ model: Schrödinger representation with unitary dynamics.
+\emph{Phys. Rev. D} \textbf{76}, 124031 (2007). \arx{0710.0277}.
+\bibitem{NSJ} M. Niedermaier and M. Sedighi Jafari.
+Asymptotic velocity domination in quantized polarized Gowdy cosmologies.
+\href{https://doi.org/10.1016/j.aop.2026.170492}{\emph{Ann. Phys.} \textbf{490}, 170492 (2026)}.
+\arx{2509.13162}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/5.4\#E13}{5.4.13},
+\href{https://dlmf.nist.gov/10.5\#E5}{10.5.5},
+\href{https://dlmf.nist.gov/10.9\#E30}{10.9.30},
+\href{https://dlmf.nist.gov/10.18\#E17}{10.18.17},
+\href{https://dlmf.nist.gov/10.25\#E1}{10.25.1},
+\href{https://dlmf.nist.gov/10.32\#E9}{10.32.9},
+\href{https://dlmf.nist.gov/10.43\#E19}{10.43.19}.
+\bibitem{Olb} H. Olbermann. States of low energy on Robertson--Walker
+spacetimes. \arx{0704.2986}.
+\bibitem{GM} J. P. Gazeau and R. Murenzi.
+Covariant affine integral quantization(s). \arx{1512.08274}.
+\bibitem{HKPA} N. Holighaus, G. Koliander, Z. Pr\r{u}\v{s}a and L. D. Abreu.
+Characterization of analytic wavelet transforms and a new phaseless
+reconstruction algorithm. \arx{1906.00738}.
+\bibitem{Ozawa} M. Ozawa. Quantum measurement, information, and completely
+positive maps. \arx{quant-ph/0107090}.
+\end{thebibliography}
+\endgroup
+\end{document}
