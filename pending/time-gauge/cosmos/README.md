@@ -262,9 +262,13 @@ So for such questions no history has to be chosen, and all histories agree on on
 
 The reason is the equation of the universe. A question about the other matter that finds nothing at the size $a_0$ finds at most the share $C\,d^2$ of the state within the distance $d$ of this size, and $C$ does not depend on $K$ ([Soonafter](Soonafter.lean) `hardly`).
 
+> **The same before and after, along whole histories.** Follow each of these histories in both directions, until the size comes to one end of the range and to the other. Together this is one solution of the equations of relativity. Space grows all the time in it or shrinks all the time. The clock shows the mark $s$ at each moment $s$ of it, at the moments before the size $a_0$ and at those after it ([Clockbothways](Clockbothways.lean) `clock_both`). Each size in the range belongs to exactly one moment, and Friedmann's equation says how the size changes with the moment (`across_size`). So along each history a mark of the clock and a size of space belong together.
+
+No history is longer than a time that depends only on the range and the potential (`across_time`). So a clock can be chosen that shows no mark twice along a history.
+
 > **One time for all of these histories.** Add up the answers at one mark over all moments of all these histories. The sum is what the rests at the starts answer, each moved on by its own energy for the time that the mark says ([Samemark](Samemark.lean) `same_mark`). This time is the same for all histories, and no moment of a history is named. The clock shows each of these marks with nearly the whole weight, so the sum is not small (`not_empty`).
 
-Only starts near the size $a_0$ are counted. Space can grow or shrink from there. First $d$ is chosen and then $K$. The shortest time of the histories is chosen after the clock. That this time is longer than one step of the clock is not proved here.
+This sum is over the moments after the start. Only starts near the size $a_0$ are counted. Each history that crosses the range has a place there. But it is not shown that a start at another size on the same history gives the same answers. First $d$ is chosen and then $K$. The shortest time of the histories is chosen after the clock. That this time is longer than one step of the clock is not proved here.
 
 **The reading in numbers.** [clockinside.py](clockinside.py) solves the equation for one size, one field, a clock with eight levels and a rest with two, and adds the answers over histories of 8 to 12 moments. The mark is moved by one step of the clock, $0.25$. Everything is a part of what is asked, for growing and shrinking histories together.
 
@@ -528,6 +532,12 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Mostexample.lean](Mostexample.lean) | States for which all hypotheses are met, and the good starts carry at least 99% of the weight that is told. Thirteen reports |
 | [Clockinside.lean](Clockinside.lean) | A clock in the other matter: for all good histories together the rest follows one law in the reading of the clock, up to what the clock shows at their ends. Twenty reports |
 | [Clockset.lean](Clockset.lean) | A clock that shows zero at one size of space tells how long ago space had this size, in nearly all of the state near this size. Thirteen reports |
+| [Clockbothways.lean](Clockbothways.lean) | The same along whole histories, before and after this size, and the size that belongs to each moment. Ten reports |
+| [Wholehistory.lean](Wholehistory.lean) | The two halves of a history are one solution of the equations of relativity, from one end of the range of sizes to the other. Twelve reports |
+| [Backwards.lean](Backwards.lean) | A history followed back in time, and what it means that a start tells time in this direction. Fourteen reports |
+| [Anydirection.lean](Anydirection.lean) | Nearly all of each state tells time in both directions, with the same starts and weights. Four reports |
+| [Anywindow.lean](Anywindow.lean) | The theorem on most starts, for each window that is small enough. Two reports |
+| [Clockback.lean](Clockback.lean) | What a clock that was set shows along a history that is followed back. Six reports |
 | [Samemark.lean](Samemark.lean) | At one mark of such a clock all histories together answer as their starts do, each moved on for the same time. Five reports |
 | [Soonafter.lean](Soonafter.lean) | What a question that finds nothing at one size can find near this size, for every size. Twelve reports |
 | [Nearsize.lean](Nearsize.lean) | The same for a thin range of sizes as a whole. Seven reports |
