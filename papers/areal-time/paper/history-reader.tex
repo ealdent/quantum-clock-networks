@@ -782,6 +782,66 @@ Thus $q_d$ is first strictly concave and then strictly convex.
 Differentiating the difference of the two sides of
 \eqref{eq:contact} gives $e q_d''(e)$ and proves the assertion.
 
+\subsection{At most two components, even at partial coherence}
+
+Here is a small optimization for \eqref{eq:surface} at any $r$.
+For $d>0$ set
+\[
+    F(v)=Q_d(\sin v),\qquad
+    v_*=\pi/2-e_*/4,\qquad 0\le v\le\pi/2 .
+\]
+The second derivative test just proved gives a single inflection
+$v_{\rm i}>v_*$, with strict convexity below $v_{\rm i}$ and
+strict concavity above it.
+
+\begin{corollary}\label{cor:mixture}
+If $\arcsin r-e/4\le v_*$, the optimum is $B_d(r,e)$.
+For any $r$ and $e$ one needs at most two components.
+If a mixture is necessary at $0<r<1$ and $0<e<4\arcsin r$,
+one component pays positive leading cost and the other zero.
+The paying component has the smaller transported coherence.
+\end{corollary}
+\begin{proof}
+A component has initial angle $t=\arcsin R$, residual angle
+$v\in[0,t]$, cost $4(t-v)$ and error $F(v)$. The lower convex
+envelope of $F$ follows $F$ to $v_*$ then its tangent through
+$(\pi/2,1/2)$. Applying Jensen to this increasing envelope
+and then to $\arcsin R$ gives the first conclusion.
+At $e=0$ use convexity of $Q_d$ in $r$, immediate from
+\eqref{eq:qd}. The other boundary cases follow from
+\eqref{eq:threshold} and \eqref{eq:contact}.
+
+At an interior point of positive value take a supporting affine
+minorant $A+\beta r-\lambda e/4$ of the envelope. Both slopes
+$\beta,\lambda$ are positive by comparison with the zero
+error at $r=0$ and at sufficiently large $e$. All components
+of an optimizer must minimize
+\[
+          F(v)-\lambda v+\lambda t-\beta\sin t,\qquad
+                      0\le v\le t\le\pi/2 .
+\]
+The budget is tight. If $\lambda\ge\beta$, every minimizer has
+$t=v$, impossible for $e>0$. Otherwise put
+$t_0=\arccos(\lambda/\beta)$, so $t=\max(t_0,v)$.
+For $v<t_0$ there can be at most one minimum, at the increasing
+part of $F'$ where $F'(v)=\lambda$. In fact $F'(0)=0$ and
+$F'$ increases strictly then decreases strictly.
+For $v\ge t_0$ the objective is strictly convex in $\sin v$,
+since $Q_d$ is strictly convex. If both minima occur, the
+latter has $v>t_0$. Indeed return to the earlier minimum value
+at $t_0$ would give strictly negative derivative there on both
+sides. This proves the result.
+\end{proof}
+
+For example take $d=1$. A supporting plane with the first minimum
+at $v=0.9$ gives two coherences about $0.97370$ and $0.98368$.
+An equal mixture has $r\simeq0.97869$, $e\simeq0.88190$, and
+error about $0.21376$ compared with $0.21635$ at a single
+component. One can reproduce the example by equating the two
+minimum values and enforcing $Q_d'(\sin v)=\beta$ at the
+second minimum. These comparisons use the mean budget. They
+would not justify charging every branch the same maximum cost.
+
 \section{More than two readings}\label{sec:many}
 
 For a single orbit the measure in Section~\ref{sec:fibers}

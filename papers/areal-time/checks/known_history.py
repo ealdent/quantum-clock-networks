@@ -123,7 +123,101 @@ def packets():
         assert errors[-1] < .004 and errors[-1] < .1*errors[0]
 
 
+def partial(d, s, n):
+    """Support the two-coordinate envelope at two distinct coherences."""
+    curve = normal(d, n)
+
+    def loss(t):
+        return curve(2*pi-4*t)[0]
+
+    def grad(t):
+        return -4*curve(2*pi-4*t)[1]
+
+    lam = grad(s)
+
+    def exposed(t):
+        beta = lam/cos(t)
+        # At the free contact the derivative in r=sin(v) is beta.
+        lo, hi = t, pi/2-1.e-9
+        for _ in range(57):
+            mid = (lo+hi)/2
+            if grad(mid)/cos(mid) < beta:
+                lo = mid
+            else:
+                hi = mid
+        u = (lo+hi)/2
+        a = loss(s)+lam*(t-s)-beta*sin(t)
+        b = loss(u)-beta*sin(u)
+        return b-a, u, beta, a
+
+    lo, hi = s+.01, 1.55
+    assert exposed(lo)[0] > 0 and exposed(hi)[0] < 0
+    for _ in range(59):
+        mid = (lo+hi)/2
+        if exposed(mid)[0] < 0:
+            hi = mid
+        else:
+            lo = mid
+    t = (lo+hi)/2
+    diff, u, beta, a = exposed(t)
+    assert abs(diff) < 1e-13 and 0 < s < t < u < pi/2-1e-6
+    assert abs(grad(u)/cos(u)-beta) < 1e-10
+    # For each residual angle v, optimize over initial angles >= v.
+    for v in np.linspace(0., pi/2, 1201):
+        w = max(t, v)
+        assert loss(v) >= a+beta*sin(w)-lam*(w-v)-1e-13
+    r = .5*(sin(t)+sin(u))
+    e = 2*(t-s)
+    mix = .5*(loss(s)+loss(u))
+    plain = loss(np.arcsin(r)-e/4)
+    assert mix < plain and abs(mix-(a+beta*r-lam*e/4)) < 1e-14
+    return np.array((sin(t), sin(u), r, e, plain, mix))
+
+
+def two_contacts():
+    for s in (.8, .9, 1.):
+        a = partial(1., s, 56)
+        b = partial(1., s, 92)
+        assert np.max(abs(a-b)) < 2e-9
+        print("coherences, mean r, e, plain, mixed:", np.round(b, 8))
+
+
+def grid_laws():
+    """Test the nonnegative remainder on rotated and mixed grids."""
+    for m in (2, 3, 4, 7, 12):
+        angles = (2*np.arange(m)-m+1)*pi/m
+        sigma = pi*sqrt((1.-m**(-2))/3)
+        assert abs(np.mean(angles**2)-sigma**2) < 2e-14
+        for rot in (0., .043, .83, 1.72):
+            wrapped = (angles+rot+pi) % (2*pi)-pi
+            z = np.exp(1j*np.outer(np.arange(m), wrapped))/sqrt(m)
+            assert np.max(abs(z@z.conj().T-np.eye(m))) < 1e-13
+            x = np.cos(wrapped)
+            # Cancellations of the rational interpolant, before integration.
+            for t in (.01, .11, .5, .8, 2.):
+                a = np.cosh(t)
+                p = (1+(-1)**m*np.cos(m*wrapped))/(1+np.cosh(m*t))
+                delta = np.mean((1-p)/(a+x))-np.mean(1/(a+np.cos(angles)))
+                assert abs(delta) < 2e-11
+            if rot != 0:
+                assert np.mean(wrapped**2) > sigma**2
+        # Direct quadrature of the remainder for a nontrivial translated grid.
+        def excess(x):
+            c = mp.cos(x)
+            def f(t):
+                return 2*t*mp.sinh(t)/((mp.cosh(t)+c)*(1+mp.cosh(m*t)))
+            return (1+(-1)**m*mp.cos(m*x))*mp.quad(f, [0, .4, 2, mp.inf])
+
+        with mp.workdps(25):
+            remainder = sum(excess(float(x)) for x in wrapped)/m
+        assert abs(float(remainder)-np.mean(wrapped**2)+sigma**2) < 3e-13
+        print(f"grid m={m}, threshold {4*sigma:.8f}, "
+              f"rotated remainder {float(remainder):.9g}")
+
+
 if __name__ == "__main__":
     mp.mp.dps = 55
     hull()
     packets()
+    two_contacts()
+    grid_laws()
