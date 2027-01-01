@@ -1068,6 +1068,14 @@ EXPECTED = {
     "cosmos/Tickslimits.lean": 8,
     "cosmos/Wholesum.lean": 8,
     "holes/Sharpinside.lean": 4,
+    "cosmos/Evenclock.lean": 15,
+    "cosmos/Clockacts.lean": 14,
+    "cosmos/Statecarried.lean": 13,
+    "cosmos/Twomemories.lean": 28,
+    "cosmos/Drivensteps.lean": 9,
+    "cosmos/Tworeadings.lean": 6,
+    "cosmos/Exactsteps.lean": 14,
+    "holes/Readingsinside.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2025,6 +2033,14 @@ IMPORTS = {
     "cosmos/Tickslimits.lean": ("cosmos/Clockticks.lean",),
     "cosmos/Wholesum.lean": ("cosmos/Clockticks.lean", "cosmos/Tickslimits.lean"),
     "holes/Sharpinside.lean": ("cosmos/Sharptotal.lean", "holes/Heavyinside.lean"),
+    "cosmos/Evenclock.lean": ("cosmos/Clockticks.lean",),
+    "cosmos/Clockacts.lean": ("cosmos/Evenclock.lean",),
+    "cosmos/Statecarried.lean": ("cosmos/Clockacts.lean",),
+    "cosmos/Twomemories.lean": ("cosmos/Clockacts.lean",),
+    "cosmos/Drivensteps.lean": ("cosmos/Statecarried.lean",),
+    "cosmos/Tworeadings.lean": ("cosmos/Drivensteps.lean", "cosmos/Twomemories.lean"),
+    "cosmos/Exactsteps.lean": ("cosmos/Sharptotal.lean", "cosmos/Statecarried.lean", "cosmos/Twomemories.lean"),
+    "holes/Readingsinside.lean": ("holes/Sharpinside.lean", "cosmos/Exactsteps.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

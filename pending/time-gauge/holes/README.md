@@ -344,6 +344,8 @@ The theorems above compare the content with the two sizes of space. One can also
 
 Nothing is approximated here. The black hole need not be large, no history is chosen, and the energy may be so large that it bends the tube. The law does not get worse towards the centre, as far as this equation is right there. This is the argument of Page and Wootters, for the equation of the inside. That the energy is sharp is a condition on the edges. The time is one between the clock and the rest. Such a clock shows all its marks equally at every radius, so it does not say how far the sphere has shrunk.
 
+The clock can also act on the matter. Any unitary steps can happen one after the other in this way, and two questions one after the other get the answers of quantum theory if the first answer is kept in a memory. This is exact too, if clock and matter together have the energy zero ([Readingsinside](Readingsinside.lean) `readings_inside`, and for the universe [Exactsteps](../cosmos/Exactsteps.lean)).
+
 **What this does not show.**
 
 - **Each theorem has its own questions.** For *every* state there are two theorems. One follows the part along one given wave (`every`). The other one asks for the sizes of space through a window, and leaves out what is not a quick wave at the first size (`every_question`). For questions about the sizes of space that are as fine as $1/\kappa$ the state must be a sum of finitely many quick waves, and it needs a clock inside that was set at the first size (`no_sum_shows`).
@@ -495,4 +497,5 @@ The parts are known. No paper was found that puts them together as a statement o
 | [Neverexact.lean](Neverexact.lean) | No clock whose energy has a lowest value is exact. Eight. |
 | [Chargedhole.lean](Chargedhole.lean) | Time in every state inside every black hole that does not turn, with any charge. Twenty-two. |
 | [Sharpinside.lean](Sharpinside.lean) | With a sharp total energy a clock inside tells the time exactly. Four reports. |
+| [Readingsinside.lean](Readingsinside.lean) | Two questions one after the other inside a black hole. Two reports. |
 | [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py), [body.py](body.py), [heavy.py](heavy.py), [mixed.py](mixed.py), [asked.py](asked.py), [record.py](record.py) | Examples with fractions, the model with random energies, the hole as a clock, the inside, bodies inside: at rest, moving, and in any state, a space that is filled with matter, a state that contains two black holes, any state asked for the sizes of space, and a clock as the record of the black hole. |
