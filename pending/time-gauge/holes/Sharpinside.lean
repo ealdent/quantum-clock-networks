@@ -3,13 +3,13 @@ import Heavyinside
 
 /- **Inside a black hole a clock tells the time exactly, if the energy of clock and rest together is sharp.**
 
-`Sharptotal` has this law for a universe with one size. Here it is shown for the inside of a black hole that does not turn. Space is a tube there, with a length and a radius. The radius is `r - s`, and `c` is the length squared times the radius. The equation without time is `∂_s ∂_c Ψ = - κ (κ - h) Ψ` (`Anyinside.Timeless`), where `h s c` is the energy of the content. A state is fixed by its values on two edges: at the first length number `c = c₀`, and at the first radius `s = 0` (`Twoedges`).
+`Sharptotal` has this law for a universe with one size. Here it is shown for the inside of a black hole that does not turn. Space is a tube there, with a length and a radius. The radius is `r - s`, and `c` is the length squared times the radius. The equation without time is `∂_s ∂_c Ψ = - κ (κ - h) Ψ` (`Anyinside.Timeless`), where `h s c` is the energy of the content. A state is fixed by two edges: its values at `c = c₀`, and its slope in `c` at the first radius `s = 0` (`Twoedges`).
 
 **What is proved.**
-1. `stays_sharp`: if the values on both edges have a sharp energy `E` of clock and rest together, then the state has it at all sizes of the tube. The energy `h s c` may be anything that does not mix different energies of clock and rest. A clock and a rest that both lie at rest in the tube are an example: there `h s c = √((r - s) / c) (clock + rest)`.
-2. `inside_exact`: for all such values on the edges there is exactly one state. In it the rest obeys Schrödinger's equation in the reading of the clock, at every radius `0 < r - s ≤ r` and every length, for every `κ`. All marks of the clock have the same weight at each pair of sizes.
+1. `stays_sharp`: if both edges have a sharp energy `E` of clock and rest together, then the state has it at all sizes of the tube. The energy `h s c` may be anything that does not mix different energies of clock and rest. A clock and a rest that both lie at rest in the tube are an example: there `h s c = √((r - s) / c) (clock + rest)`.
+2. `inside_exact`: for all such values on the edges there is exactly one state. In it the rest obeys Schrödinger's equation in the reading of the clock, at every radius `0 < r - s ≤ r` and every `c ≥ c₀`, for every `κ`. All marks of the clock have the same weight at each pair of sizes.
 
-Nothing is approximated. No history and no packet is used, the black hole need not be large, and the energy `E` may be so large that it bends the tube. The law holds as near to the centre as one likes, in this equation.
+Nothing is approximated. No history and no packet is used, and no bound on `E` or `κ` is assumed. The law holds as near to the centre as one likes, in this equation.
 
 **What this does not show.** That the energy is sharp on the edges is a condition. The time is one between clock and rest. It does not say how large the tube is, and so nothing about the age of the inside. The equation has only the two sizes, everything is even along the tube, and near the centre this equation is not expected to hold. Clock and rest do not act on each other. -/
 namespace Sharpinside
@@ -58,7 +58,7 @@ theorem rest_cont {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] (
   have q : Continuous fun p : ℝ × ℝ => √((r - p.1) / bend c₀ p.2) := Real.continuous_sqrt.comp ((continuous_const.sub continuous_fst).div b fun p => (bend_pos c0 p.2).ne')
   exact q.smul continuous_const
 
-/-- **Inside a black hole the clock tells the time exactly.** A clock and a rest lie at rest in the tube and do not act on each other. On the two edges the values are given, continuous and with a sharp energy `E` of clock and rest together. Then exactly one state has these values. At every radius `r - s` and every length, every question `B` about the rest gets at the mark `b + u` the answer that the rest at the mark `b` gives after it has moved by its own energy for the time `u`, and all marks have the same weight. -/
+/-- **Inside a black hole the clock tells the time exactly.** A clock and a rest lie at rest in the tube and do not act on each other. On the two edges the values `f` and the slope `v` are given, continuous and with a sharp energy `E` of clock and rest together. Then exactly one state has these edges. At every radius `r - s` and every `c ≥ c₀`, every question `B` about the rest gets at the mark `b + u` the answer that the rest at the mark `b` gives after it has moved by its own energy for the time `u`, and all marks have the same weight. -/
 theorem inside_exact (m0 : m ≠ 0) (ω0 : ω ≠ 0) (self : ∀ u v, ⟪g u, v⟫_ℂ = ⟪u, g v⟫_ℂ) (κ r : ℝ) {c₀ : ℝ} (c0 : 0 < c₀) {f v : ℝ → Both m Y} (cf : Continuous f) (cv : Continuous v) (sf : ∀ s, joint m g ω (f s) = (E : ℂ) • f s) (sv : ∀ c, joint m g ω (v c) = (E : ℂ) • v c) :
     ∃ Ψ G, (∀ T c₁, Timeless κ (rest r (joint m g ω)) T c₀ c₁ Ψ G) ∧ (∀ s, Ψ s c₀ = f s) ∧ (∀ c, G 0 c = v c) ∧
       (∀ T < r, ∀ c₁ Ψ' G', Timeless κ (rest r (joint m g ω)) T c₀ c₁ Ψ' G' → (∀ s ∈ Icc 0 T, Ψ' s c₀ = f s) → (∀ c ∈ Icc c₀ c₁, G' 0 c = v c) → ∀ s ∈ Icc 0 T, ∀ c ∈ Icc c₀ c₁, Ψ' s c = Ψ s c) ∧

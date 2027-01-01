@@ -10,7 +10,7 @@ In `Clockticks.ticks` the clock does not act on the rest, so nothing can happen 
 * `going`, `going_moves`: the movement that belongs to this energy. `one_step`: in the time `σ` it takes the clock from the mark `i σ` to the mark `(i + 1) σ`, and the rest from `J i` to `J (i + 1)`.
 * `done`: every sequence of steps `W i` can be had. `J = done W` does `W 1`, …, `W i` one after the other (`done_next`).
 
-The form of this energy is the one of Feynman's quantum computer with a clock (1985).
+The unitary is the one that belongs to Feynman's quantum computer with a clock (1985). The energy is not his: in his energy the clock goes from one mark to the next, and here the energy of the clock joins all marks.
 
 **What this does not show.** The energy is made for this purpose. It is not the energy of a known clock, and it can join parts of clock and rest in a way that no known force does. The clock is ideal: what it does to the rest does not disturb it. -/
 namespace Clockacts
