@@ -1,0 +1,179 @@
+\section{Proof of Theorem~\ref{thm:precision}}\label{sec:defproof}
+
+We use $E>0$ fixed. Constants here may depend on $E$, the compact
+area interval, the exponent and the chosen shift interval. They do
+not depend on $\delta$ or on the resources.
+
+\subsection{Conditional upper bounds}
+
+For every $y\ge1$ the schedule of Theorem~\ref{thm:heating}
+designed for $y$ gives a positive loss effect $Q_u$ in the
+interaction picture with
+\begin{equation}\label{eq:losseffect}
+ 0\le Q_u\le C I,\qquad
+ \operatorname{Tr}(Q_u\sigma)\le
+   \frac{C}{J(y)}\left(1+\frac{\operatorname{Tr}(K\sigma)}{y}\right).
+\end{equation}
+The measurement strategy itself is independent of the mark. The
+dependence of $Q_u$ on $u$ includes scoring against the true label.
+For states of mean occupation at most $y$ the second bound is
+exactly the uniform upper argument of Theorem~\ref{thm:rare},
+using $d_j=yj^{-p}$. In the uncharged case read the spectral sums
+directly. For higher costs mix with vacuum down to cost $y$ and
+use nonnegative loss. Only the actual history must satisfy the
+heating constraint. The schedule averaged over marks has expected
+load bounded in terms of $E$, by \eqref{eq:defect} and the cyclic
+permutation. This is sufficient for the pointer allocation,
+even if a hypothetical static test state in \eqref{eq:losseffect}
+would use more heat.
+
+Splitting a purification at $K=yJ(y)$, applying the second estimate
+to the low projection and the first to the high one, gives
+\begin{equation}\label{eq:cliploss}
+ \langle Q_u\rangle\le C'\left[J(y)^{-1}
+    +\left\langle\min\left(1,\frac{K}{yJ(y)}\right)\right\rangle\right].
+\end{equation}
+Indeed the squared norm after $Q_u^{1/2}$ is at most twice the
+sum for the two parts. This argument allows coherence across the
+cutoff. For any $L>0$ the spectral inequality
+\[
+ \min(1,k/L)\le
+   \max\{E/L,\delta\sqrt E/L^b\}\,G(k)
+\]
+follows by using $\min(1,x)\le x^b$ and
+$k^b\le\sqrt{k(1+k)^a}$. The interpretation for $\delta=0$
+is immediate. Apply Theorem~\ref{thm:trace}. With
+$y=1+\delta^{1/b}$ the upper bound tends to zero whenever
+$J(y)\to\infty$. With $y=1$ it gives the upper part of
+\eqref{eq:rough}. Indeed at the critical exponent
+$J(1)\asymp 1+\log(1+\min(N,A))$ for $A\ge1$ by
+\eqref{eq:chargedcut}, while for $A<1$ a constant suffices.
+
+\subsection{An alternative under the heat of one reference}
+
+Use the exact reference history, fixing any interior shift when
+needed. On a fixed interior subinterval of marks there is a
+$u_0$ at which the expected heating on that input is at most
+$\mathcal B$ divided by the subinterval length. Choose this mark
+as the first label. At fixed $u_0$ each new doublet is independent
+on this input, so every heating term is nonnegative. In the
+uncharged case any such $u_0$ will do.
+
+Apply the lower construction of Theorem~\ref{thm:heating} with
+excitation $y$ and this first label, taking the other label at
+a sufficiently small constant times
+$\min\{1,J(y)^{-1/2}\}$ in $v$. Keep $M=\mu v$ fixed when the
+shift is unknown. The interior choice leaves uniform room for
+the perturbation. The reciprocal gains can normalize each observed
+precision at the tested label. Balanced couplings and their heating
+are independent of those gains. The comparison of estimate laws
+uses only the heat at $u_0$. A fixed multiple of $\mathcal B$ here
+changes constants only, as is seen by dividing the effective counts
+by that multiple in \eqref{eq:effective}. We obtain a second
+\emph{static} product input of cost at most $y$. The sum of the two
+conditional squared risks on these products is bounded below by
+a constant times $\min\{1,J(y)^{-1}\}$.
+
+At $y=E$ the second input extends to a constant interaction-picture
+state. For any $y\ge1$ and $\delta>0$ it has mean $G$ at most
+$(1+y)^b/(\delta\sqrt E)$, by concavity. Mix it with vacuum if
+needed and apply Theorem~\ref{thm:trace} at the second mark.
+The resulting history contains the product there with probability
+at least a constant times $\min(1,\delta/y^b)$. Its other component
+can only add loss. Hence
+\begin{align}
+ \mathcal R &\gtrsim \min(1,1/J(E)),\nonumber\\
+ \mathcal R &\gtrsim \min(1,\delta/y^b)\min(1,1/J(y)),
+       \qquad y\ge1 .
+ \label{eq:altcost}
+\end{align}
+Taking $y=1+\delta^{1/b}$ for $\delta\ge1$ and using the first
+line otherwise proves necessity of \eqref{eq:consistency}.
+For the high-resource case take $y=S_N$ and note $J(S_N)\le1$.
+At the critical exponent take $y=S$ from the theorem. Then
+$J(S)=O(1)$ by \eqref{eq:chargedcut}, since
+$\log(1+\min(N,AS))=O(S)$. This proves \eqref{eq:rough}.
+
+\subsection{The leading constant}
+
+For a sharper upper bound, any cutoff $L>0$ gives
+\begin{equation}\label{eq:sharptrace}
+ \sup_u\langle\min(K,L)\rangle_u\le
+       E+2\sqrt E\,\delta L^{1-b}.
+\end{equation}
+The mean is at most $E$. To control the variation integrate the
+derivative of this quadratic form and use Cauchy--Schwarz, since
+$\min(k,L)\le L^{1-b}\sqrt{k(1+k)^a}$. Under \eqref{eq:small}
+choose $L/S_N\to\infty$ so slowly that the right side is $E+o(1)$.
+The probability above $L$ is then $o(1/S_N)$. The normalized low
+part has occupation at most $E+o(1)$ uniformly. Apply the strategy
+of Appendix~\ref{sec:sharp} to that part. By the triangle inequality
+after $Q_u^{1/2}$, the high part adds $o(S_N^{-1/2})$ to the
+root mean squared error. Average heating is enforced on the
+actual state as above. This proves sufficiency.
+
+For necessity first restrict to exact histories, which include
+the Hankel reference and every alternative of fixed occupation
+at most $E$ transported from its tested mark. The ordinary
+ambiguity lower bound applies. For the finite-resource penalty
+in Appendix~\ref{sec:sharp}, choose the base label at $u_0$ as
+above. Compare \emph{each} of the two possible observed inputs
+to that reference. They coincide with it up to $k$, and the
+remaining differences satisfy the same bound used there. Thus
+the one-sided comparison controls both distances to the base.
+The triangle inequality for total variation gives the required
+bound between the two laws, by reducing $\varepsilon$ if necessary.
+This proves necessity of the ordinary resource condition even
+under average heating.
+
+Finally suppose $\delta S_N^{1-b}\ge d_0>0$ along a subsequence.
+We show that the sharp raw constant fails even without a measurement
+restriction. Take two fixed interior centers $v_*\pm c$, $c>0$.
+Around each use a pair of targets at offsets $\pm h$, where
+\[
+ h^2=(4E-\gamma c^2/2)/S_N,\qquad r=\gamma/S_N .
+\]
+Here $\gamma>0$ is small and fixed. At each label choose gains
+to set the observed reference precision to one. For the ordinary
+component use a common measured product within each pair, taking
+the average of the two reference cross moments. The cost at either
+endpoint is $h^2 S_N/4+o(1)$ by \eqref{eq:localprice}. Hence
+it is at most $E-\gamma c^2/16$ for large $N$. As a second component
+choose a single observed product for \emph{all four} labels with
+precision one and cross moments zero. Its cost is at most $C S_N$
+since $|\chi_j|\le C'/j$. Use true references beyond the observed
+band.
+
+Pull both component vectors back from the tested mark $u_0$.
+Using orthogonal flags, choose the interaction-picture purification
+\[
+ \phi(u)=\sqrt{1-r f(u)^2}\,\psi_{\rm ordinary}
+          \ \oplus\ \sqrt r\,f(u)\psi_{\rm common},
+ \qquad f(u)=e^{-|u-u_0|/w}.
+\]
+Here $u_0$ is the mark of the candidate under consideration.
+The mean occupation is at most $E-\gamma c^2/16+C\gamma w$.
+The squared weighted speed integrated over the interval is at most
+$C'\gamma S_N^{a-1}/w$. Indeed $\int f^2\le w$,
+$\int|f'|^2\le1/w$, $r\le1/2$, and the mean of $(1+K)^a$
+in either component is bounded by the corresponding power of
+$1+\langle K\rangle$. Choose $w>0$ small and then $\gamma>0$
+small so both allowances hold, using
+$\delta^2\ge d_0^2 S_N^{a-1}$.
+
+With an equal prior on the four labels, even revealing the
+measured component leaves error $h^2$ in either ordinary pair and
+$h^2+c^2$ in the common component. Thus
+\[
+ \mathcal R\ge h^2+r c^2=(4E+\gamma c^2/2)/S_N .
+\]
+This proves necessity of \eqref{eq:small} and completes the proof.
+
+As a finite check take $p=1$, $N=65\,536$, $v_*=2$, $c=0.6$,
+$E=1/128$, $\gamma=0.02$, $w=0.005$, and $I=[1/3,1]$.
+The computed largest mean cost is $0.00630$ and the upper estimates
+for the integrated squared speed times $S_N^{1-a}$ are below $6.74$
+at $a=0,1/2,1$. The lower root mean squared error is about
+$1.056$ times $2\sqrt{E/S_N}$. This comparison uses an asymptotic
+benchmark. It does not assert a finite-sample ratio between two
+optimal readers.

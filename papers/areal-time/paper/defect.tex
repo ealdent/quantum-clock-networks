@@ -1,0 +1,165 @@
+\section{How accurately must the conditional states evolve?}\label{sec:defect}
+
+Suppose the conditional states depart slightly from a single orbit.
+A small change in state norm can move a small probability to very
+high excitation. We can ask how accurately the field must follow
+the prescribed dynamics to retain reliable time readings. We obtain
+different answers for consistency, for the error rate, and for the
+sharp constant.
+
+Use the exactly transported Hankel reference so that no part of the
+answer comes from a time-dependent occupation convention. Write
+$t=t_-+(t_+-t_-)u$, $0\le u\le1$, with $0<t_-<t_+<\infty$,
+and take a uniform clock law in $u$. At the initial slice let
+\[
+ K=\frac{2}{m}\sum_{\ell,j}j^p N_{\ell j}
+\]
+be the mean weighted doublet occupation operator in the reference
+basis. The normalization gives precisely $E_t$ after undoing the
+field evolution. Allow an unobserved auxiliary space. A normalized
+purification at $u$ has the form
+\[
+ \Psi(u)=\big(U(t)^{\otimes m}\otimes I\big)\phi(u),\qquad
+ \|\phi(u)\|=1 .
+\]
+As in Section~\ref{sec:histories}, this specifies a state with a
+clock register in $L^2([0,1])$. We require that some such
+purification be absolutely continuous with
+\begin{equation}\label{eq:defect}
+ \int_0^1\|K^{1/2}\phi(u)\|^2\,du\le E,\qquad
+ \int_0^1\|(1+K)^{a/2}\phi'(u)\|^2\,du\le\delta^2,
+ \qquad 0\le a\le1 .
+\end{equation}
+Here $K$ abbreviates $K\otimes I$ on the larger space.
+A constant $\phi$ gives
+one exact history. With $a=0$ the second cost measures departure
+from the field evolution in state norm. On differentiable vectors
+it is the integrated squared residual of the Schrödinger equation
+in $u$. With $a=1$ it charges the derivative also in the occupation
+norm. The definition in the frame undoing the evolution avoids an
+unbounded Hamiltonian derivative on general states. The clock law,
+its parametrization and the unobserved purification are part of this
+model. We use one-time conditioning throughout. Operational choices
+for measurement events relative to clocks are discussed in \cite{HSC}.
+
+\subsection{Which states can occur at one reading?}
+
+For $E,\delta>0$ define a spectral weight
+\begin{equation}\label{eq:weight}
+ G(k)=\min\left\{\frac{k}{E},
+            \frac{\sqrt{k(1+k)^a}}{\delta\sqrt E}\right\},
+ \qquad b=\frac{1+a}{2}.
+\end{equation}
+For $\delta=0$ use $G(k)=k/E$. This is a restriction on the entire
+conditional occupation distribution. In particular the large-$k$
+power for positive $\delta$ is $b$, which need not be one.
+
+\begin{theorem}[Conditional occupation test]\label{thm:trace}
+Every conditional state in \eqref{eq:defect}, pulled back to the
+initial slice, satisfies $\operatorname{Tr}G(K)\rho_u\le3$.
+Conversely, any state $\sigma$ with $\operatorname{Tr}G(K)\sigma\le1$
+can be included with probability $1/2$ at any prescribed $u_0$
+in a normalized history satisfying \eqref{eq:defect}. The rest of
+the conditional state at $u_0$ is the reference vacuum.
+
+Consequently, for any fixed field reader and bounded nonnegative
+loss, its worst conditional risk is between $1/2$ and $3$ times
+its worst risk for the single-slice class
+$\operatorname{Tr}G(K)\sigma\le1$. For this comparison evaluate
+the same reader on both classes. Its meter cost on the original
+class is a separate constraint.
+\end{theorem}
+
+\begin{proof}
+The point evaluation and extension are a form of the Hilbert space
+trace method \cite[Ch.~1]{LM}. We give the constants and a
+normalized realization. Take $\delta>0$. On each spectral component
+let $A=k/E$, $B=(1+k)^a/\delta^2$. Then $G=\min(A,\sqrt{AB})$.
+A scalar amplitude $z$ satisfies
+\[
+ |(G|z|^2)'|\le A|z|^2+B|z'|^2 .
+\]
+Integrate between an arbitrary point and the tested point, bound by
+the integral on the unit interval and average the starting point.
+Summing gives $1+1+1=3$. One may use finite spectral projections
+and pass by monotone convergence. In this Fock representation the
+occupation basis is countable. Real and imaginary components can be
+handled separately.
+
+For the converse purify $\sigma$ by a unit vector $\psi$. Set
+$\lambda(k)=\sqrt{A/B}$ and
+$z(u)=\exp(-\lambda(K)|u-u_0|)\psi$. For a single component the
+integral of the squared exponential is at most
+$\min(1,1/\lambda)$, with value one at $\lambda=0$.
+Since $B\lambda^2=A$, both integrated costs in units of their
+allowances are at most $\langle G\rangle_\psi\le1$. The bounds give
+the weak derivative in $L^2$ by spectral approximation, and the
+continuous representative has $z(u_0)=\psi$. With an orthogonal flag,
+put
+\[
+ \phi(u)=2^{-1/2}z(u)\ \oplus\
+     \sqrt{1-\|z(u)\|^2/2}\,|0\rangle .
+\]
+The second component has zero occupation. Its squared speed is
+at most $\|z'(u)\|^2/2$ by Cauchy--Schwarz and $\|z(u)\|\le1$.
+This proves the claim after tracing out the flag. Finite spectral
+truncations suffice if finite marginal moments at every single
+point are required. For states with such moments the construction
+itself preserves them. The statement at $\delta=0$ is immediate.
+
+For the risk lower bound keep just the component of weight $1/2$.
+For the upper bound mix a state of cost at most three with the
+vacuum in proportions $1:2$ and use nonnegativity and linearity of
+the risk. Neither direction requires the measurement to commute
+with $K$.
+\end{proof}
+
+\subsection{The precision law}
+
+Use the momentum experiments of Section~\ref{sec:resources},
+with $p\ge2\nu-1$, arbitrary reciprocal gains and $E>0$ fixed.
+Write $J(x)$ for \eqref{eq:heatdesign} at excitation budget $x$.
+For unrestricted measurements remove the heat constraint and put
+$h_j=1$. For balanced meters require expected heating averaged
+over $u$ at most $\mathcal B$ on each history. Write
+$\mathcal R$ for minimax \emph{mean squared} error in $v$, taking
+the worst reading after the common strategy has been chosen.
+
+\begin{theorem}[Departures from a common orbit]\label{thm:precision}
+Let $N\to\infty$ and let $\delta\ge0$ vary. For any fixed
+$a\in[0,1]$ the following statements hold.
+\begin{enumerate}
+\item Consistency is equivalent to
+\begin{equation}\label{eq:consistency}
+ J\big(1+\delta^{1/b}\big)\longrightarrow\infty .
+\end{equation}
+\item For $p=2\nu-1$, put
+$S=1+\log(1+\min(N,A))$ with $A$ as in \eqref{eq:chargedcut}.
+Then, uniformly in the resources,
+\begin{equation}\label{eq:rough}
+ \mathcal R\asymp\min\{1,\ S^{-1}+\delta S^{-b}\}.
+\end{equation}
+At any $p\ge2\nu-1$ when $J(1)\asymp S_N$ the same formula holds
+with $S=S_N=\sum_{j\le N} j^{p-2\nu}$.
+\item For raw momentum, $\sqrt{\mathcal R}/D_N^*\to1$ if and only
+if both the resource criterion in Theorem~\ref{thm:simultaneous}
+and the condition below hold.
+\begin{equation}\label{eq:small}
+ \delta S_N^{1-b}\longrightarrow0 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+At finite energy with raw momentum, sufficiently many copies and
+a fixed nonzero norm residual ($a=0$), the worst root mean squared
+error thus decays as $(\log N)^{-1/4}$. An occupation-weighted
+residual ($a=1$) of bounded size restores the exponent $-1/2$.
+For the exact leading constant the latter residual must tend to
+zero. With the unweighted residual it must be $o(1/\sqrt{\log N})$.
+These statements compare classes of possible correlations.
+An individual history can be easier to read.
+
+The proof in Appendix~\ref{sec:defproof} combines the conditional
+occupation test with a localized physical alternative. In the
+numerical example there, even revealing which measured Gaussian
+was drawn leaves a strict excess risk.
