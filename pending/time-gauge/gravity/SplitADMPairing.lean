@@ -41,7 +41,7 @@ private theorem tracks_op {F : ℝ → R} {a b : R} (u : Tracks F (a,b)) (o : Op
     Tracks (fun t => torusModel.act o (F t)) (torusModel.act o a, torusModel.act o b) := by
   cases o with
   | move _ => exact u
-  | diff i r b =>
+  | diff i _ b | edge i _ b =>
     cases b
     · exact u.d i
     · exact ⟨congrArg _ u.start, (u.rate.d i).neg⟩

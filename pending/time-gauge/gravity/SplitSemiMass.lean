@@ -19,7 +19,7 @@ def diffWeight : Form κ → ℕ
   | .add p q | .sub p q => max (diffWeight p) (diffWeight q)
   | .mul p q => diffWeight p + diffWeight q
   | .step (.move _) p => diffWeight p
-  | .step (.diff _ _ _) p => diffWeight p + 1
+  | .step (.diff _ _ _) p | .step (.edge _ _ _) p => diffWeight p + 1
 
 private theorem add_bound {a b C D t : ℝ} {u v : ℕ}
     (hC : 0 < C) (hD : 0 < D) (ht : 1 ≤ t) (ha : a ≤ C * t^u) (hb : b ≤ D * t^v) :
@@ -36,6 +36,11 @@ private theorem signed_diff (a : Radius) (i : Axis) (b : Bool) (n : ℕ) (s : Si
   have hh := a.h_pos n
   cases b <;> simp only [expand,spread,Bool.false_eq_true,↓reduceIte,mass_scale,mass_plus,
     abs_neg,abs_one,one_mul,abs_of_pos (show 0 < (2*a.h n)⁻¹ by positivity)]
+
+private theorem signed_edge (i : Axis) (b d : Bool) (n : ℕ) (s : Site n) (p : Form κ) :
+    mass (expand n (.step (.edge i b d) p) s) =
+    (mesh n)⁻¹ * (mass (expand n p (s + rot n (edgeStep n i b))) + mass (expand n p s)) := by
+  cases b <;> cases d <;> simp [expand,spread,mass_scale,mass_plus,abs_of_pos (mesh_pos n)]
 
 /-- Uniform in the grid and site, without an upper bound on the step count. -/
 theorem mass_expand_bound (e : Form κ) :
@@ -71,6 +76,13 @@ theorem mass_expand_bound (e : Form κ) :
       refine (mul_le_mul (difference_scale a n) (add_le_add (h n _) (h n _))
         (add_nonneg (mass_nonneg _) (mass_nonneg _)) (by positivity)).trans_eq ?_
       rw [pow_succ]
+      ring
+    | edge i b d =>
+      refine ⟨(2 * Real.pi)⁻¹ * (C+C), by positivity, fun n s => ?_⟩
+      rw [signed_edge,diffWeight]
+      refine (mul_le_mul_of_nonneg_left (add_le_add (h n _) (h n s))
+        (inv_nonneg.mpr (mesh_pos n).le)).trans_eq ?_
+      rw [pow_succ,mesh,inv_div]
       ring
 
 theorem mass_grid_all (e : Form κ) :

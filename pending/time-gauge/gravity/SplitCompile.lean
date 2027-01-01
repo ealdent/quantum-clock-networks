@@ -28,6 +28,9 @@ def spread (n : ℕ) (op : Op) (f : Site n → Chart n κ) (x : Site n) : Chart 
     let a := arm i r n
     let t := (2*r.h n)⁻¹
     ((f (x + rot n a)).plus ((f (x + rot n (-a))).scale (-1))).scale (if b then -t else t)
+  | .edge i b s =>
+    let t := (mesh n)⁻¹
+    ((f (x + rot n (edgeStep n i b))).plus ((f x).scale (-1))).scale (if b != s then -t else t)
 
 /-- Expand the finite stencil literally, including every coincident letter. -/
 def expand (n : ℕ) : Form κ → Site n → Chart n κ
@@ -48,6 +51,8 @@ theorem eval_spread (x : Config n κ) (o : Op) (f : Site n → Chart n κ) (s : 
   | diff i r b =>
     cases b <;> simp only [spread,Block.eval_scale,Block.eval_plus] <;>
       simp [gridModel,gridDiff,shift] <;> ring_nf <;> simp
+  | edge i b d =>
+    cases b <;> cases d <;> simp [spread,gridModel,gridEdge,shift] <;> ring_nf <;> simp
 
 theorem eval_expand (x : Config n κ) (e : Form κ) (s : Site n) :
     (expand n e s).eval x = e.value (gridModel n) (fields x) s := by
@@ -80,7 +85,7 @@ theorem degree_expand (n : ℕ) (e : Form κ) (s : Site n) :
   | step o p hp =>
     cases o with
     | move => exact hp _
-    | diff =>
+    | diff | edge =>
       rw [expand,degree,spread,← max_self (degree p)]
       exact ((hp _).plus ((hp _).scale _)).scale _
 

@@ -64,9 +64,15 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Arbitrary uniform squeezing](SplitSqueeze.md) improves this to ℏ N^(5/2) → 0 for the best choice of widths. A nonzero strong limit after scalar subtraction can only be the scalar subtraction itself acting on the vacuum. The instantaneous generator divided by ℏ has norm at least b N^(5/2) on this vacuum for all uniform squeezes.
 
+## Which gravitational waves does the grid admit?
+
+[The axial-wave test](SplitLaplace.md) finds two curvature prescriptions with identical continuum pair brackets. In the original prescription, some arbitrarily high axial frequencies have bounded quadratic energy. A nearest-neighbor pure second difference restores a lower bound proportional to the square of the frequency over the whole principal band. The result covers one transverse traceless sector of the classical constraint.
+
+[Conformal backgrounds](SplitConfQuantum.md) extend the original vacuum lower bound to any strictly positive smooth metric factor, arbitrary raw momentum and every nonzero smooth signed lapse. With common width d the detected component must satisfy d² N^(7/2) → 0 for strong convergence after scalar subtraction. This is a necessary condition on the displaced column.
+
 ## Where to resume
 
-Test finite-duration pulses, position-dependent data and different widths by wavelength. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
+Test finite-duration pulses, the quadratic constraints on tensor perturbations and widths that vary by wavelength. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -76,4 +82,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 415 registered Lean modules and 2,212 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 448 registered Lean modules and 2,459 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.

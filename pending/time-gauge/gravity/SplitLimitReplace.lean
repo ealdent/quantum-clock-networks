@@ -25,7 +25,7 @@ def Expr.erase : Expr ι → Expr ι
   | .sub p q => .sub p.erase q.erase
   | .mul p q => .mul p.erase q.erase
   | .step (.move _) p => p.erase
-  | .step (.diff i _ b) p => .step (.diff i (Radius.fixed 1 (by decide)) b) p.erase
+  | .step (.diff i _ b) p | .step (.edge i _ b) p => .step (.diff i (Radius.fixed 1 (by decide)) b) p.erase
 
 theorem Expr.value_erase (e : Expr ι) (x : ι → R) :
     e.erase.value torusModel x = e.value torusModel x := by
@@ -37,7 +37,7 @@ theorem Expr.value_erase (e : Expr ι) (x : ι → R) :
   | step o _ h =>
     cases o with
     | move _ => exact h
-    | diff _ _ _ => rw [erase, value, h]; rfl
+    | diff _ _ _ | edge _ _ _ => rw [erase, value, h]; rfl
 
 def Tree.erase : Tree κ → Tree κ
   | .leaf e => .leaf e.erase

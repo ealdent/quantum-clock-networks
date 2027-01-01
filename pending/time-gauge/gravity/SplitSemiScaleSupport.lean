@@ -45,6 +45,9 @@ private theorem step (o : SplitLimit.Op) (ha : FixedLength a m) :
     exact Block.On.scale _
       (Block.On.plus (ha k (x + rot k (arm i r k)))
         (Block.On.scale _ (ha k (x + rot k (-arm i r k)))))
+  | edge i b s =>
+    exact Block.On.scale _
+      (Block.On.plus (ha k (x + rot k (edgeStep k i b))) (Block.On.scale _ (ha k x)))
 
 private theorem total {e : I → E} (h : ∀ i, FixedLength (e i) m) :
     FixedLength (Expr.total e) m :=

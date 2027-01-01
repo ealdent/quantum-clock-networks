@@ -91,10 +91,13 @@ theorem Radius.h_pos (r : Radius) (n : ℕ) : 0 < r.h n :=
 inductive Op where
   | move (u : Near)
   | diff (i : Axis) (r : Radius) (neg : Bool := false)
+  /-- Signed one-step difference with positive continuum orientation before the sign flag. -/
+  | edge (i : Axis) (back : Bool) (neg : Bool := false)
 
 def Op.adj : Op → Op
   | .move u => .move u.back
   | .diff i r b => .diff i r (!b)
+  | .edge i b s => .edge i (!b) (!s)
 
 inductive Expr (ι : Type) where
   | coeff (f : R)

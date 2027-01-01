@@ -38,9 +38,19 @@ theorem diff_cov (i : Axis) (r : Radius) (f : Site n → ℝ) (s : Site n) :
   cases ρ.flip i <;> simp only [Bool.false_eq_true, if_true, if_false, neg_neg]
   ring
 
+theorem edge_cov (i : Axis) (b : Bool) (f : Site n → ℝ) (s : Site n) :
+    gridEdge n (ρ.perm i) (if ρ.flip i then !b else b) (fun u => f (ρ.read u)) s =
+      gridEdge n i b f (ρ.read s) := by
+  have he : ρ.read (edgeStep n (ρ.perm i) (if ρ.flip i then !b else b)) = edgeStep n i b := by
+    cases h : ρ.flip i <;> cases b <;> simp [edgeStep,read_arm,read_neg,h]
+  have hd (j : Axis) (d : Bool) (g : Site n → ℝ) (t : Site n) :
+      gridEdge n j d g t = (mesh n)⁻¹ * (shift n (edgeStep n j d) g t - g t) := rfl
+  rw [hd,shift_cov,he,hd]
+
 def op : Op → Op
   | .move u => .move (ρ.move u)
   | .diff i r b => .diff (ρ.perm i) r (if ρ.flip i then !b else b)
+  | .edge i b d => .edge (ρ.perm i) (if ρ.flip i then !b else b) (if ρ.flip i then !d else d)
 
 theorem act_cov (o : Op) (f : Site n → ℝ) (s : Site n) :
     (gridModel n).act (ρ.op o) (fun u => f (ρ.read u)) s =
@@ -54,6 +64,10 @@ theorem act_cov (o : Op) (f : Site n → ℝ) (s : Site n) :
     cases h : ρ.flip i <;> cases b <;>
       simp only [op, gridModel, h, Bool.not_false, Bool.not_true, Bool.false_eq_true, if_false,
         if_true, LinearMap.neg_apply, Pi.neg_apply, diff_cov, neg_neg]
+  | edge i b d =>
+    have he := ρ.edge_cov i b f s
+    cases h : ρ.flip i <;> cases b <;> cases d <;>
+      simp [op,gridModel,h] at he ⊢ <;> exact he
 
 def expr : Expr ι → Expr ι
   | .coeff f => .coeff (ρ.pull f)
@@ -95,6 +109,7 @@ theorem expr_cov (e : Expr (κ × Bool)) (x : Config n κ) :
 #print axioms read_neg
 #print axioms shift_cov
 #print axioms diff_cov
+#print axioms edge_cov
 #print axioms act_cov
 #print axioms config_restrict
 #print axioms value_cov
