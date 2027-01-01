@@ -164,9 +164,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Arbitrary phase choices still permit backward probability flow](GowdyVolumeUVReverse.md) in every momentum band and log-area window. A single unprojected step starting in the radiation vacuum can exceed any proposed bound on reverse probability per unit time at a preset threshold.
 
+[The pair observables fix the evolution up to endpoint phases](GowdyVolumeUVUnique.md) under composition and preservation of momentum support. All such implementations admit the reversals.
+
 ## Where to resume
 
-Derive the phase ambiguity from momentum conservation and the action on each mode. Test the other clock orientation with a single excited pair.
+Use a high harmonic to test the other orientation and whether momentum support conservation is independent.
 
 ## Other results saved at `c963265a`
 
@@ -176,4 +178,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,623 registered Lean modules and 9,724 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,632 registered Lean modules and 9,764 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.

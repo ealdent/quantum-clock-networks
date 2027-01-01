@@ -9843,6 +9843,15 @@ EXPECTED = {
     "gravity/GowdyVolumeUVReverseMesh.lean": 4,
     "gravity/GowdyVolumeUVReverseBand.lean": 4,
     "gravity/GowdyVolumeUVReverse.lean": 3,
+    "gravity/GowdyVolumeUVSchurBase.lean": 4,
+    "gravity/GowdyVolumeUVSchur.lean": 7,
+    "gravity/GowdyVolumeUVPhaseFieldLocal.lean": 2,
+    "gravity/GowdyVolumeUVPhaseField.lean": 4,
+    "gravity/GowdyVolumeUVCommBlock.lean": 4,
+    "gravity/GowdyVolumeUVComm.lean": 2,
+    "gravity/GowdyVolumeUVUniqueBase.lean": 7,
+    "gravity/GowdyVolumeUVUniqueComm.lean": 5,
+    "gravity/GowdyVolumeUVUnique.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -19545,6 +19554,15 @@ IMPORTS = {
     "gravity/GowdyVolumeUVReverseMesh.lean": ("gravity/GowdyVolumeUVReverseEndpoint.lean",),
     "gravity/GowdyVolumeUVReverseBand.lean": ("gravity/GowdyVolumeUVReverseMesh.lean",),
     "gravity/GowdyVolumeUVReverse.lean": ("gravity/GowdyVolumeUVReverseBand.lean",),
+    "gravity/GowdyVolumeUVSchurBase.lean": ("gravity/GowdyProductSlot.lean",),
+    "gravity/GowdyVolumeUVSchur.lean": ("gravity/GowdyVolumeUVSchurBase.lean",),
+    "gravity/GowdyVolumeUVPhaseFieldLocal.lean": ("gravity/GowdyVolumeUVZeno.lean",),
+    "gravity/GowdyVolumeUVPhaseField.lean": ("gravity/GowdyVolumeUVPhaseFieldLocal.lean", "gravity/GowdyWeylGaussian.lean"),
+    "gravity/GowdyVolumeUVCommBlock.lean": ("gravity/GowdyArealFourierBase.lean", "gravity/GowdyProductKernel.lean"),
+    "gravity/GowdyVolumeUVComm.lean": ("gravity/GowdyVolumeUVCommBlock.lean", "gravity/GowdyVolumeLocalClosed.lean"),
+    "gravity/GowdyVolumeUVUniqueBase.lean": ("gravity/GowdyVolumeUVReverse.lean", "gravity/GowdyVolumeUVSchur.lean", "gravity/GowdyVolumeUVPhaseField.lean", "gravity/GowdyVolumeUVComm.lean"),
+    "gravity/GowdyVolumeUVUniqueComm.lean": ("gravity/GowdyVolumeUVUniqueBase.lean",),
+    "gravity/GowdyVolumeUVUnique.lean": ("gravity/GowdyVolumeUVUniqueComm.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
