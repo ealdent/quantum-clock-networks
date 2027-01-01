@@ -5,7 +5,7 @@ NS = "SignalRead.GMT."
 EXT = "SignalRead.Extension."
 
 
-def check_links(links, proofs, extension=True):
+def check_links(links, proofs, extension=True, *, sharp=False):
     def dependencies(name, namespace=NS):
         todo, used = [namespace + name], set()
         while todo:
@@ -118,3 +118,38 @@ def check_links(links, proofs, extension=True):
         print("PASS: Golden--Thompson bound, deficiency and rigidity independent of the measured bound.")
         print(f"PASS: {sum(k.startswith(EXT) for k in proofs)} extension theorems. "
               "Operator, equality, classification, graph, rank and example proofs linked.")
+    if sharp:
+        prefix = "SignalRead.Sharp."
+        direct = ("polarObservable", "momentEntropyBasis", "expQuadratic",
+                  "momentExp", "blockEigenvalue")
+        forbidden = {"SignalRead.closed_bound", "SignalRead.optimum",
+                     "SignalRead.Ensemble.mixed_bound", NS + "finiteTraceBound"}
+        forbidden.update(prefix + name for name in (
+            "dominatingGram", "blockReduction", "informationBound", "dephasingBound",
+            "projectionEntropy"))
+        if missing := forbidden - proofs.keys():
+            raise SystemExit(f"Unknown graph dependency: {sorted(missing)}")
+        for root, steps in {
+            "weightedVariational": ("exactLevel", "dominatingGram", "realizeNonnegative",
+                                    "programCompact"),
+            "conditionalMaximum": ("conditionalBound", "conditionalWitness", "curveInverse",
+                                   "priorLimit", "dominatingGram", "projectionEntropy",
+                                   "completeCurve"),
+            "dephasingBound": ("blockReduction", "limitBlocks", "padBlocks",
+                               "projectionEntropy", "positiveBlocks"),
+            "dephasingWitness": ("blockRealize", "completeCurve"),
+            "directInformation": (*direct, "signalTest", "priorLimit"),
+            "directDephasing": (*direct, "pinchedBasis", "padBlocks"),
+        }.items():
+            used = dependencies(root, prefix)
+            if missing := {prefix + name for name in steps} - used:
+                raise SystemExit(f"Missing steps for {root}: {sorted(missing)}")
+            if root.startswith("direct"):
+                if "SignalRead.gibbs" not in used:
+                    raise SystemExit(f"Missing Gibbs bound for {root}")
+                if shortcuts := forbidden & used:
+                    raise SystemExit(f"{root} used the graph route: {sorted(shortcuts)}")
+            print(prefix + root, proofs[prefix + root])
+        print(f"PASS: {sum(k.startswith(prefix) for k in proofs)} sharp theorems. "
+              "Weighted optimum, both sharp curves and witnesses linked. "
+              "Both polar proofs independent of the graph optimum.")

@@ -1,6 +1,6 @@
-# Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity
+# Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing
 
-**Unreleased working draft.** The `signal-information-v0.1.0` tag contains the seven core modules. This archive adds all three companion collections. A single `import SignalInfo` loads all 152 modules. Verification needs no parent repository, manuscript, editor extension or prebuilt Paper V files.
+**Unreleased working draft.** The `signal-information-v0.1.0` tag contains the seven core modules. This archive adds three companion collections and the sharp bounds of Section 7 and Appendix B. A single `import SignalInfo` loads all 168 modules. Verification needs no parent repository, manuscript, editor extension or prebuilt Paper V files.
 
 Identify this draft by the SHA-256 digest of `signal-information-lean.zip`. From the directory containing the ZIP, run `shasum -a 256 signal-information-lean.zip` on macOS or `sha256sum signal-information-lean.zip` on Linux. Compare it with the hash on page 1 of the manuscript or the corresponding line in the draft manifest.
 
@@ -30,7 +30,7 @@ LEAN=/path/to/lean LEAN_PACKAGES=/path/to/.lake/packages python3 verify.py --off
 
 ## Finding a proof
 
-[theorems.tsv](theorems.tsv) maps results in the paper to 101 qualified Lean declarations. Look up a declaration in [inventory.tsv](inventory.tsv) for its module, line range, sorted axiom set and SHA-256 digest of the printed signature. For example, `SignalRead.Extension.goldenRigidity` lives in [SignalInfo/Extension/GoldenRigidity.lean](SignalInfo/Extension/GoldenRigidity.lean). Module paths and declaration namespaces differ.
+[theorems.tsv](theorems.tsv) maps results in the paper to 121 qualified Lean declarations. Look up a declaration in [inventory.tsv](inventory.tsv) for its module, line range, sorted axiom set and SHA-256 digest of the printed signature. For example, `SignalRead.Extension.goldenRigidity` lives in [SignalInfo/Extension/GoldenRigidity.lean](SignalInfo/Extension/GoldenRigidity.lean). Module paths and declaration namespaces differ.
 
 | Source group | Modules | Named theorems | Coverage |
 | --- | ---: | ---: | --- |
@@ -38,7 +38,8 @@ LEAN=/path/to/lean LEAN_PACKAGES=/path/to/.lake/packages python3 verify.py --off
 | [Mixed](SignalInfo/Mixed/) | 22 | 148 | Finite mixed optimization, replacement, graph constraints and quantitative uniqueness |
 | [GMT](SignalInfo/GMT/) | 14 | 61 | Appendix A, all six implications and the finite trace bound |
 | [Extension](SignalInfo/Extension/) | 109 | 427 | Operators, deficiency, both equality proofs, exact overlaps, graph families, dimension and examples |
-| **Total** | **152** | **744** | |
+| [Sharp](SignalInfo/Sharp/) | 16 | 84 | Weighted optimization, both sharp bounds, attaining families and direct polar proofs |
+| **Total** | **168** | **828** | |
 
 ### Core declarations
 
@@ -59,23 +60,27 @@ The [complex trace series](SignalInfo/VonNeumann.lean) is available as `complex_
 | Paper result | Selected entry points |
 | --- | --- |
 | Finite mixed states, including unit thresholds | [SignalRead.optimum](SignalInfo/Mixed/Optimum.lean), [real_signals and replace_noise](SignalInfo/Mixed/Replacement.lean), [graph](SignalInfo/Mixed/PartialGraph.lean), [loss and unique](SignalInfo/Mixed/Loss.lean) |
-| Appendix A, equation (17) | [SignalRead.GMT.representFactor and represent](SignalInfo/GMT/Representation.lean), [crossNormAny](SignalInfo/GMT/Blocks.lean) |
+| Appendix A, equation (23) | [SignalRead.GMT.representFactor and represent](SignalInfo/GMT/Representation.lean), [crossNormAny](SignalInfo/GMT/Blocks.lean) |
 | Proposition 3, finite graphs | [SignalRead.GMT.finiteGraphDuality and finiteTraceBound](SignalInfo/GMT/Equivalence.lean) |
 | Theorem 7(a), countable orthonormal basis | [logOptimum and logReplacement](SignalInfo/Extension/LogOptimum.lean), [logTraceLimit](SignalInfo/Extension/LogTrace.lean) |
 | Theorem 7(b)–(c), finite dimensions and strictly subunit thresholds | [deficiency](SignalInfo/Extension/Deficiency.lean), [rigidity](SignalInfo/Extension/Rigidity.lean), [goldenTraceIff](SignalInfo/Extension/GoldenEquality.lean), [goldenDeficiency](SignalInfo/Extension/GoldenDeficiency.lean), [goldenRigidity](SignalInfo/Extension/GoldenRigidity.lean) |
+| Theorem 8, fixed positive prior | [weightedVariational, programConvex and exactLevel](SignalInfo/Sharp/Variational.lean) |
+| Theorem 9, conditional mean root fidelity | [conditionalMaximum, conditionalBound and conditionalWitness](SignalInfo/Sharp/Conditional.lean), [curveInverse](SignalInfo/Sharp/Curve.lean) |
+| Theorem 10, arbitrary finite blocks | [dephasingBound and dephasingWitness](SignalInfo/Sharp/Dephasing.lean), [blockMassRect](SignalInfo/Sharp/BlockRect.lean) |
+| Appendix B, direct proofs | [polarObservable](SignalInfo/Sharp/Observable.lean), [momentExp and momentEntropyBasis](SignalInfo/Sharp/Moment.lean), [directInformation and directDephasing](SignalInfo/Sharp/Direct.lean) |
 | Exact overlaps and dimension | [exactPairs and allPairs](SignalInfo/Extension/Prescribed.lean), [rankMaximum](SignalInfo/Extension/RankPlan.lean), [rankGap](SignalInfo/Extension/RankGap.lean) |
 | Graph families and sharpness | [completeOptimal](SignalInfo/Extension/CompleteOpt.lean), [transitiveOptimum](SignalInfo/Extension/Transitive.lean), [cycleOptimal](SignalInfo/Extension/CycleOptimal.lean), [pathOptimum](SignalInfo/Extension/PathOpt.lean), [sharpDual](SignalInfo/Extension/Symmetry.lean) |
 | Deformations and exact examples | [threeClass](SignalInfo/Extension/ThreeClass.lean), [tableSpectra and tableEntropy](SignalInfo/Extension/Examples.lean), [capacities](SignalInfo/Extension/Capacity.lean), [pathThree](SignalInfo/Extension/PathThree.lean) |
 
-In equation (17), `representFactor` accepts a positive semidefinite block density with positive diagonal-block traces and any rectangular factor $X=A^*A$. It constructs both ensembles, proves $\bar\rho=AA^*$ and gives exact equalities for the Holevo quantity and the nuclear norm of every block. `represent` supplies a factor when only $X$ is given. Conversely, `canonicalFactor` constructs the block density from the unrotated square roots of any finite ensemble with positive normalized priors. The [audit](Audit.lean) tests the rectangular case on a one-row factor with two singular blocks of trace $1/2$. The [reverse implication](SignalInfo/GMT/Reverse.lean) uses the norm equality before bounding the trace pairing.
+In equation (23), `representFactor` accepts a positive semidefinite block density with positive diagonal-block traces and any rectangular factor $X=A^*A$. It constructs both ensembles, proves $\bar\rho=AA^*$ and gives exact equalities for the Holevo quantity and the nuclear norm of every block. `represent` supplies a factor when only $X$ is given. Conversely, `canonicalFactor` constructs the block density from the unrotated square roots of any finite ensemble with positive normalized priors. The [audit](Audit.lean) tests the rectangular case on a one-row factor with two singular blocks of trace $1/2$. The [reverse implication](SignalInfo/GMT/Reverse.lean) uses the norm equality before bounding the trace pairing.
 
-The four-state counterexample leaves the three-state conjecture open in this development. The operator result concerns the optimum and replacement. The equality classification and deficiency identity are finite-dimensional. The appendix proves the equivalence for finite graphs. The coding interpretation of the entropy maximum uses the cited coding theorem. The numerical estimates, attribution and literature claims are outside Lean.
+The four-state counterexample leaves the three-state conjecture open in this development. The operator result concerns the optimum and replacement. The equality classification and deficiency identity are finite-dimensional. The appendix proves the equivalence for finite graphs. The coding interpretation of the entropy maximum uses the cited coding theorem. The alternative variance argument in Appendix B, numerical estimates, attribution and literature claims are outside Lean.
 
 ## What verification establishes
 
 - [verify.py](verify.py) checks source hashes before and after the run, derives the dependency order from the Lean imports and requires every module to be reachable from `SignalInfo`.
 - [Audit.lean](Audit.lean) inspects every local constant, rejects local axioms and permits only `propext`, `Classical.choice` and `Quot.sound` as transitive axioms. The verifier compares named source theorems with the full inventory.
-- [proof_links.py](proof_links.py) traces the six conditional reductions in Appendix A separately from the use of the established optimum to recover the trace inequality. It checks both routes to finite equality and excludes the measurement bound from the Golden–Thompson proofs. Lean also checks that the two rigidity statements agree definitionally.
-- The verifier uses `Lean.Environment.replay` to check all 1,633 compiled project constants again in Lean's kernel. Two pairs of modules generate identical `congr_simp` lemmas. The verifier compares the declarations, including their proof terms, and replays each extra copy under a fresh name. It independently runs `#print axioms` for each declaration in the paper index.
+- [proof_links.py](proof_links.py) traces the six conditional reductions in Appendix A separately from the use of the established optimum to recover the trace inequality. It checks both routes to finite equality and excludes the measurement bound from the Golden–Thompson proofs. It checks the weighted optimum, both attaining families and the independence of the direct polar proofs from the graph optimum. Lean checks definitional agreement of the two rigidity statements and of each direct bound with its Section 7 counterpart.
+- The verifier uses `Lean.Environment.replay` to check all 1,828 compiled project constants again in Lean's kernel. Some modules generate identical `congr_simp` or `eq_1` lemmas. The verifier compares the declarations, including their proof terms, and replays each extra copy under a fresh name. It independently runs `#print axioms` for each declaration in the paper index.
 
 For interactive work after the dependencies are installed, `lake build SignalInfo` compiles the library. Use the Python command above for the inventory comparison, dependency checks, kernel replay and paper references. See the [provenance notice](NOTICE.md) for authorship, licences and review status.

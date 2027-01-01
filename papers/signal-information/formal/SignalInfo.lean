@@ -7,3 +7,5 @@ import SignalInfo.GMT.Equivalence
 import SignalInfo.Extension.Capacity
 import SignalInfo.Extension.GoldenDeficiency
 import SignalInfo.Extension.GoldenRigidity
+import SignalInfo.Sharp.Dephasing
+import SignalInfo.Sharp.Direct

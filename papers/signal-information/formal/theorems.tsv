@@ -1,102 +1,122 @@
 pages	item	declaration	scope
-2,6,7,17	Theorem 1(a)	SignalInfo.scalar_tangent	Elementary tangent inequality p(k - log p) <= exp(k) - p underlying the Gibbs bound.
-6,7	Theorem 1(a)	SignalRead.Extension.scalarTangentIff	The scalar tangent is tight exactly when p = exp(k). It is strict at p = 0.
-2,6,7,17	Theorem 1(a)	SignalInfo.trace_exp_hermitian	Trace of the matrix exponential of a Hermitian matrix equals the sum of exponentiated eigenvalues.
-2,6,7,17	Theorem 1(a)	SignalInfo.matrix_gibbs_variational	Matrix Gibbs variational inequality S(Gamma) + Re Tr(Gamma T) <= log Re Tr(exp T).
-2,7,17	Theorem 1(b)	SignalInfo.matrix_pow_entry_le	Entrywise norm domination for powers of complex matrices dominated by a nonnegative real matrix.
-2,7,17	Theorem 1(b)	SignalInfo.matrix_exp_entry_le	Entrywise norm domination for complex matrix exponentials under entrywise bounds.
-2,7,17	Theorem 1(b)	SignalInfo.trace_exp_domination	Trace exponential domination Re Tr(exp T) <= Tr(exp K) after diagonal shifting.
-2,7,13,17	Theorem 1(b)	SignalInfo.BlockDomination.walks	Block walk domination for finite-graph matrices over any real Banach algebra with norm-one identity.
-2,7,13,17	Theorem 1(b)	SignalInfo.BlockDomination.domination	Entrywise Banach-algebra semigroup domination ||(exp T)_ij|| <= (exp K)_ij on any finite graph.
-2,7,13,17	Theorem 1(b)	SignalInfo.BlockDomination.trace_test	Diagonal trace domination test for block-operator exponentials.
-2,7,17	Theorem 1(c)	SignalInfo.dual_certificate	General dual upper bound on S(Gamma) for complex PSD density matrices, with K real symmetric and nonnegative off the diagonal.
-7,8,17	Lemma 1	SignalInfo.neg_mul_log_hasSum	Convergent series representation 1 - x + x log x = sum_{m>=0} (1 - x)^(m+2)/((m+2)(m+1)) on [0,1].
-7,8,17	Lemma 1	SignalInfo.complex_trace_series	Trace-power series using real parts of traces of Hermitian powers, also for singular complex densities.
-7,8,17	Lemma 1	SignalInfo.seriesEntropy_eq_vNEntropy	Trace-power entropy equals von Neumann entropy for the complexification of a real PSD density matrix.
+2,7,20	Theorem 1(a)	SignalInfo.scalar_tangent	Elementary tangent inequality p(k - log p) <= exp(k) - p underlying the Gibbs bound.
+7	Theorem 1(a)	SignalRead.Extension.scalarTangentIff	The scalar tangent is tight exactly when p = exp(k). It is strict at p = 0.
+2,7,20	Theorem 1(a)	SignalInfo.trace_exp_hermitian	Trace of the matrix exponential of a Hermitian matrix equals the sum of exponentiated eigenvalues.
+2,7,20	Theorem 1(a)	SignalInfo.matrix_gibbs_variational	Matrix Gibbs variational inequality S(Gamma) + Re Tr(Gamma T) <= log Re Tr(exp T).
+2,7,20	Theorem 1(b)	SignalInfo.matrix_pow_entry_le	Entrywise norm domination for powers of complex matrices dominated by a nonnegative real matrix.
+2,7,20	Theorem 1(b)	SignalInfo.matrix_exp_entry_le	Entrywise norm domination for complex matrix exponentials under entrywise bounds.
+2,7,20	Theorem 1(b)	SignalInfo.trace_exp_domination	Trace exponential domination Re Tr(exp T) <= Tr(exp K) after diagonal shifting.
+2,7,14,20	Theorem 1(b)	SignalInfo.BlockDomination.walks	Block walk domination for finite-graph matrices over any real Banach algebra with norm-one identity.
+2,7,14,20	Theorem 1(b)	SignalInfo.BlockDomination.domination	Entrywise Banach-algebra semigroup domination ||(exp T)_ij|| <= (exp K)_ij on any finite graph.
+2,7,14,20	Theorem 1(b)	SignalInfo.BlockDomination.trace_test	Diagonal trace domination test for block-operator exponentials.
+2,8,20	Theorem 1(c)	SignalInfo.dual_certificate	General dual upper bound on S(Gamma) for complex PSD density matrices, with K real symmetric and nonnegative off the diagonal.
+8,20	Lemma 1	SignalInfo.neg_mul_log_hasSum	Convergent series representation 1 - x + x log x = sum_{m>=0} (1 - x)^(m+2)/((m+2)(m+1)) on [0,1].
+8,20	Lemma 1	SignalInfo.complex_trace_series	Trace-power series using real parts of traces of Hermitian powers, also for singular complex densities.
+8,20	Lemma 1	SignalInfo.seriesEntropy_eq_vNEntropy	Trace-power entropy equals von Neumann entropy for the complexification of a real PSD density matrix.
 8	Theorem 2	SignalInfo.feasible_strict_point	Feasible matrix with a positive lower spectral bound for all real off-diagonal thresholds below one.
 8	Theorem 2	SignalInfo.feasible_with_slack	One feasible point has a positive spectral lower bound and strict slack on every off-diagonal pair.
 8	Theorem 2	SignalInfo.feasible_isCompact	Compactness of the feasible spectrahedron F(p,c).
 8	Theorem 2	SignalInfo.seriesEntropy_continuousOn	Continuity of the trace-power entropy on F(p,c).
-3,8	Theorem 2	SignalInfo.maximizer_pos_eigenvalues	Strict positive definiteness of any entropy maximizer on F(p, c) when c_ij < 1 for i != j.
-3,9,17	Theorem 2	SignalInfo.maximizer_kkt	KKT optimality, nonnegative off-diagonal multipliers and complementary slackness for K_* = log G_*.
-9,11	Theorem 2	SignalInfo.vNEntropy_mul_conjTranspose_eq	Entropy identity for the two products of a rectangular matrix with its adjoint.
-3,8,9,17	Theorem 2	SignalInfo.jozsa_schlienz_exact	Unique positive definite, entrywise nonnegative real maximizer, universal pure bound and attainment by real vectors with the prescribed optimal Gram matrix.
-3,9	Theorem 2	SignalLab.strict_replacement	The same supremum for strict off-diagonal overlap bounds, by approximation from below.
-3,9,10,17	Theorem 3	SignalInfo.negative_offdiag_min_entropy	General n-state minimum-entropy theorem for real PSD density matrices with nonpositive off-diagonal entries.
-3,4,10,17	Theorem 4(a)	SignalInfo.jozsa_schlienz_D1_impossible	Upper entropy comparison against the uniform +1/4 Gram matrix for complex matrices with larger or equal off-diagonal magnitudes.
-3,4,10,17	Theorem 4(b)	SignalInfo.jozsa_schlienz_D2_impossible	Lower entropy comparison against the uniform -1/4 Gram matrix for complex matrices with smaller or equal off-diagonal magnitudes.
-4,10,11,17	Theorem 5	SignalInfo.mbStates_capacity_le	Entropy at most log 2 for the planar Mercedes-Benz states at any prior.
-4,10,11,17	Theorem 5	SignalInfo.mbStates_uniform_entropy	Uniform Mercedes-Benz ensemble has entropy log 2, attaining the entropy bound.
-4,10,11,17	Theorem 5	SignalInfo.defStates_capacity_exact	Maximum average-state entropy log 2 + (1/4) log(32/27) for the +5/8 deformed states over all priors.
-4,10,11,17	Theorem 5	SignalInfo.jozsa_schlienz_capacity_increase	Every pairwise magnitude increases and the final uniform entropy strictly exceeds the initial upper bound.
-4,11	Theorem 6(a)	SignalInfo.fannesH_posDef	Signed cycle H(t) is positive definite for 0 < t < 1/2.
-4,11	Theorem 6(a)	SignalInfo.fannesAbsH_posDef	Entrywise modulus |H(t)| is positive definite for 0 < t < 1/2.
-4,11	Theorem 6(a)	SignalInfo.fannesGibbs_posDef	Relaxed Gibbs optimizer G_*(t) is positive definite for 0 < t < 1.
-4,11,12,17	Theorem 6	SignalInfo.fannes_four_state_counterexample	For 0 < t < 1/2 the four realized states have the specified fidelities and average entropy S(H(t)) > S(|H(t)|).
-4,11,12,17	Theorem 6	SignalInfo.fannesGibbs_entropy	Exact closed-form entropy log 4 - (1+t) log(1+t) - (1-t) log(1-t) of the 4-cycle Gibbs maximizer G_*(t).
-4,11,12,17	Theorem 6	SignalInfo.fannes_four_cycle_gibbs_optimum	Strict ordering S(|H(t)|) < S(H(t)) < S(G_*(t)) and universal entropy upper bound for the four-cycle floors.
-3,8,13	Theorems 2 and 7(a)	SignalRead.strong_entropy	Quadratic concavity estimate for real Gram entropy, including singular matrices.
-3,8,13	Theorems 2 and 7(a)	SignalRead.loss	Squared Frobenius distance to the graph optimizer is at most twice the real Gram entropy loss.
-3,8,13	Theorems 2 and 7(a)	SignalRead.unique	Uniqueness of the maximizing real matrix under partial graph constraints.
-3,9,10	Theorem 4	SignalLab.no_D1	Realization of the positive triple and obstruction to D1 in every finite dimension.
-3,9,10	Theorem 4	SignalLab.no_D2	Realization of the negative triple and obstruction to D2 in every finite dimension.
+3,8,9	Theorem 2	SignalInfo.maximizer_pos_eigenvalues	Strict positive definiteness of any entropy maximizer on F(p, c) when c_ij < 1 for i != j.
+3,9,20	Theorem 2	SignalInfo.maximizer_kkt	KKT optimality, nonnegative off-diagonal multipliers and complementary slackness for K_* = log G_*.
+9,10,12	Theorem 2	SignalInfo.vNEntropy_mul_conjTranspose_eq	Entropy identity for the two products of a rectangular matrix with its adjoint.
+3,8,9,10,20	Theorem 2	SignalInfo.jozsa_schlienz_exact	Unique positive definite, entrywise nonnegative real maximizer, universal pure bound and attainment by real vectors with the prescribed optimal Gram matrix.
+3	Theorem 2	SignalLab.strict_replacement	The same supremum for strict off-diagonal overlap bounds, by approximation from below.
+3,10,20	Theorem 3	SignalInfo.negative_offdiag_min_entropy	General n-state minimum-entropy theorem for real PSD density matrices with nonpositive off-diagonal entries.
+4,10,20	Theorem 4(a)	SignalInfo.jozsa_schlienz_D1_impossible	Upper entropy comparison against the uniform +1/4 Gram matrix for complex matrices with larger or equal off-diagonal magnitudes.
+4,10,20	Theorem 4(b)	SignalInfo.jozsa_schlienz_D2_impossible	Lower entropy comparison against the uniform -1/4 Gram matrix for complex matrices with smaller or equal off-diagonal magnitudes.
+4,11,20	Theorem 5	SignalInfo.mbStates_capacity_le	Entropy at most log 2 for the planar Mercedes-Benz states at any prior.
+4,11,20	Theorem 5	SignalInfo.mbStates_uniform_entropy	Uniform Mercedes-Benz ensemble has entropy log 2, attaining the entropy bound.
+4,11,20	Theorem 5	SignalInfo.defStates_capacity_exact	Maximum average-state entropy log 2 + (1/4) log(32/27) for the +5/8 deformed states over all priors.
+4,11,20	Theorem 5	SignalInfo.jozsa_schlienz_capacity_increase	Every pairwise magnitude increases and the final uniform entropy strictly exceeds the initial upper bound.
+4,5,12	Theorem 6(a)	SignalInfo.fannesH_posDef	Signed cycle H(t) is positive definite for 0 < t < 1/2.
+4,5,12	Theorem 6(a)	SignalInfo.fannesAbsH_posDef	Entrywise modulus |H(t)| is positive definite for 0 < t < 1/2.
+4,5,12	Theorem 6(a)	SignalInfo.fannesGibbs_posDef	Relaxed Gibbs optimizer G_*(t) is positive definite for 0 < t < 1.
+4,5,12,13,20	Theorem 6	SignalInfo.fannes_four_state_counterexample	For 0 < t < 1/2 the four realized states have the specified fidelities and average entropy S(H(t)) > S(|H(t)|).
+4,5,12,13,20	Theorem 6	SignalInfo.fannesGibbs_entropy	Exact closed-form entropy log 4 - (1+t) log(1+t) - (1-t) log(1-t) of the 4-cycle Gibbs maximizer G_*(t).
+4,5,12,13,20	Theorem 6	SignalInfo.fannes_four_cycle_gibbs_optimum	Strict ordering S(|H(t)|) < S(H(t)) < S(G_*(t)) and universal entropy upper bound for the four-cycle floors.
+3,10,13	Theorems 2 and 7(a)	SignalRead.strong_entropy	Quadratic concavity estimate for real Gram entropy, including singular matrices.
+3,10,13	Theorems 2 and 7(a)	SignalRead.loss	Squared Frobenius distance to the graph optimizer is at most twice the real Gram entropy loss.
+3,10,13	Theorems 2 and 7(a)	SignalRead.unique	Uniqueness of the maximizing real matrix under partial graph constraints.
+4,10	Theorem 4	SignalLab.no_D1	Realization of the positive triple and obstruction to D1 in every finite dimension.
+4,10	Theorem 4	SignalLab.no_D2	Realization of the negative triple and obstruction to D2 in every finite dimension.
 4,6,10	Table 1	SignalRead.Extension.tableSpectra	Characteristic polynomials and purities for the four equal-prior triples.
 4,6,10	Table 1	SignalRead.Extension.tableEntropy	Exact entropy formulas for the two signed triples.
-4,6,11,12	Table 1	SignalRead.Extension.cyclePurities	Purities for the three cycle matrices.
-4,10,11	Theorem 5	SignalRead.Extension.capacities	Transfer of the entropy bounds and attaining priors to arbitrary realizations with the specified overlaps.
-4,11,12	Theorem 6(a)	SignalLab.four_signals	Four-state ensembles realizing the signed and entrywise absolute Gram matrices for 0 < t < 1/2.
-10	Proposition 1	SignalLab.strict_gain_iff	Criterion for a strict gain in the nonnegative gauge.
-10	Proposition 1	SignalLab.no_drop	No D2 deformation in the nonpositive gauge.
-10	Proposition 1	SignalRead.Extension.phaseChange	Phase variation with fixed magnitudes and strict entropy change.
-10	Proposition 1	SignalRead.Extension.threeClass	Classification for three independent pure states with nonzero weighted triple product and positive priors.
-11,12,15	Theorem 6 and Proposition 2(b)	SignalRead.Extension.cycleThermal	Four-cycle thermal matrix and partition function.
-11,12,15	Theorem 6 and Proposition 2(b)	SignalRead.Extension.cycleOptimal	Four-cycle graph optimum for edge threshold strictly between zero and one.
-12	Example 1	SignalRead.Extension.pathForced	Spectrum and entropy for the three-vertex path with zero end overlap.
-12	Example 1	SignalRead.Extension.pathThree	Binding edge constraints and strict improvement when the end overlap is free.
-12,15	Example 1 and Corollary 1	SignalRead.Extension.pathPrescribed	Fixing just the path edges preserves the optimum. Fixing all pairs lowers it.
-11,12,15	Theorem 6 and Corollary 1	SignalRead.Extension.cyclePrescribed	Prescribed edge and all-pair comparisons on the four-cycle.
-13,17	Theorem 7(a)	SignalRead.optimum	Finite mixed optimum and pure attainment including unit thresholds.
-13,17	Theorem 7(a)	SignalRead.real_signals	Real pure vectors realizing the optimal Gram matrix.
-13,17	Theorem 7(a)	SignalRead.replace_noise	Finite replacement preserving lower bounds on every fidelity and on Holevo information.
-13,17	Theorem 7(a)	SignalRead.graph	Mixed-state optimum for partially specified undirected graphs.
-13,17	Theorem 7(a)	SignalRead.Extension.separableOptimum	Maximum using countable density matrices, with finite-dimensional attainment for dimension at least the alphabet size.
-13,17	Theorem 7(a)	SignalRead.Extension.separableReplacement	Real pure replacement in the countable matrix formulation.
-13,17	Theorem 7(a)	SignalRead.Extension.traceRoot_rebase	Basis independence of the trace-norm fidelity.
-13,17	Theorem 7(a)	SignalRead.Extension.logTraceLimit	Convergence to the regularized logarithmic trace formula.
-13,17	Theorem 7(a)	SignalRead.Extension.logChi_rebase	Basis independence of the logarithmic Holevo quantity.
-13,17	Theorem 7(a)	SignalRead.Extension.logOptimum	Optimum and attainment for positive trace-one operators on a space with a countably infinite orthonormal basis.
-13,17	Theorem 7(a)	SignalRead.Extension.logReplacement	Real pure replacement for the operator formulation.
+4,5,6,12	Table 1	SignalRead.Extension.cyclePurities	Purities for the three cycle matrices.
+4,11,21	Theorem 5	SignalRead.Extension.capacities	Transfer of the entropy bounds and attaining priors to arbitrary realizations with the specified overlaps.
+4,5,12	Theorem 6(a)	SignalLab.four_signals	Four-state ensembles realizing the signed and entrywise absolute Gram matrices for 0 < t < 1/2.
+10,11	Proposition 1	SignalLab.strict_gain_iff	Criterion for a strict gain in the nonnegative gauge.
+10,11	Proposition 1	SignalLab.no_drop	No D2 deformation in the nonpositive gauge.
+10,11	Proposition 1	SignalRead.Extension.phaseChange	Phase variation with fixed magnitudes and strict entropy change.
+10,11	Proposition 1	SignalRead.Extension.threeClass	Classification for three independent pure states with nonzero weighted triple product and positive priors.
+5,12,13,16	Theorem 6 and Proposition 2(b)	SignalRead.Extension.cycleThermal	Four-cycle thermal matrix and partition function.
+5,12,13,16	Theorem 6 and Proposition 2(b)	SignalRead.Extension.cycleOptimal	Four-cycle graph optimum for edge threshold strictly between zero and one.
+13	Example 1	SignalRead.Extension.pathForced	Spectrum and entropy for the three-vertex path with zero end overlap.
+13	Example 1	SignalRead.Extension.pathThree	Binding edge constraints and strict improvement when the end overlap is free.
+13,16	Example 1 and Corollary 1	SignalRead.Extension.pathPrescribed	Fixing just the path edges preserves the optimum. Fixing all pairs lowers it.
+5,12,13,16	Theorem 6 and Corollary 1	SignalRead.Extension.cyclePrescribed	Prescribed edge and all-pair comparisons on the four-cycle.
+13,14,20	Theorem 7(a)	SignalRead.optimum	Finite mixed optimum and pure attainment including unit thresholds.
+13,14,20	Theorem 7(a)	SignalRead.real_signals	Real pure vectors realizing the optimal Gram matrix.
+13,14,20	Theorem 7(a)	SignalRead.replace_noise	Finite replacement preserving lower bounds on every fidelity and on Holevo information.
+13,14,20	Theorem 7(a)	SignalRead.graph	Mixed-state optimum for partially specified undirected graphs.
+13,14,20	Theorem 7(a)	SignalRead.Extension.separableOptimum	Maximum using countable density matrices, with finite-dimensional attainment for dimension at least the alphabet size.
+13,14,20	Theorem 7(a)	SignalRead.Extension.separableReplacement	Real pure replacement in the countable matrix formulation.
+13,14,20	Theorem 7(a)	SignalRead.Extension.traceRoot_rebase	Basis independence of the trace-norm fidelity.
+13,14,20	Theorem 7(a)	SignalRead.Extension.logTraceLimit	Convergence to the regularized logarithmic trace formula.
+13,14,20	Theorem 7(a)	SignalRead.Extension.logChi_rebase	Basis independence of the logarithmic Holevo quantity.
+13,14,20	Theorem 7(a)	SignalRead.Extension.logOptimum	Optimum and attainment for positive trace-one operators on a space with a countably infinite orthonormal basis.
+13,14,20	Theorem 7(a)	SignalRead.Extension.logReplacement	Real pure replacement for the operator formulation.
 13,14	Theorem 7(b)	SignalRead.Extension.polarEdges	Existence of admissible polar transports.
 13,14	Theorem 7(b)	SignalRead.Extension.omegaFormula	Normalized Gibbs state for a Hermitian Hamiltonian.
-13,14,17	Theorem 7(b)	SignalRead.Extension.deficiency	Exact three-term finite deficiency on the support sum via measurement for strictly subunit thresholds.
-13,14,17	Theorem 7(b)	SignalRead.Extension.goldenThompson	Finite-dimensional Golden–Thompson trace inequality.
-13,14,17	Theorem 7(b)	SignalRead.Extension.goldenTraceIff	Equality in the finite Golden–Thompson inequality is equivalent to commutation.
-13,14,17	Theorem 7(b)	SignalRead.Extension.goldenBound	Trace bound on the direct sum of supports.
-13,14,17	Theorem 7(b)	SignalRead.Extension.goldenDeficiency	Three-term identity and commutator estimate by Golden–Thompson for every admissible polar choice.
-13,14,15,17	Theorem 7(c)	SignalRead.Extension.rigidity	Both directions of the finite equality classification via measurement for strictly subunit thresholds.
-13,14,15,17	Theorem 7(c)	SignalRead.Extension.goldenActive	Transport between active supports at equality.
-13,14,15,17	Theorem 7(c)	SignalRead.Extension.goldenRank	At equality the rank of the mixture equals the sum of the individual ranks.
-13,14,15,17	Theorem 7(c)	SignalRead.Extension.goldenRigidity	Both directions of the same classification via Golden–Thompson and closed walks.
-15	Corollary 1	SignalRead.Extension.planMax	Attainment under feasible exact overlap prescriptions.
-15	Corollary 1	SignalRead.Extension.exactPairs	Exactness criterion on a subset of pairs for strictly subunit thresholds.
-15	Corollary 1	SignalRead.Extension.allPairs	All-pair criterion by positive definiteness and signs of logarithm entries.
-15,16	Proposition 2(a)	SignalRead.Extension.completeOptimal	Complete graph optimum.
-15,16	Proposition 2(a)	SignalRead.Extension.completeSpectrum	Spectrum of the complete graph optimizer with multiplicities.
-15,16	Proposition 2(a)	SignalRead.Extension.completeGrowth	Uniform bound on the asymptotic remainder.
-15,16	Proposition 2(b)	SignalRead.Extension.TransitiveGraph.derivative	Normalized edge value via a logarithmic derivative.
-15,16	Proposition 2(b)	SignalRead.Extension.TransitiveGraph.parameter	Existence and uniqueness of the positive thermal parameter.
-15,16	Proposition 2(b)	SignalRead.Extension.transitiveOptimum	Optimality for vertex- and edge-transitive graphs of positive degree.
-15,16	Proposition 2(c)	SignalRead.Extension.pathOptimum	Binding on paths and uniqueness of the real symmetric positive definite completion with tridiagonal logarithm, for positive priors and edge bounds strictly between zero and one.
-16	Section 7	SignalRead.Extension.rankIff	Realizability of complex Gram matrices under a dimension cap.
-16	Section 7	SignalRead.Extension.rankMaximum	Attainment under a feasible rank cap.
-16	Section 7	SignalRead.Extension.rankGap	Strict separation of the two rank-two maxima for a uniform triple.
-19	Appendix A	SignalRead.GMT.crossNormAny	Root fidelity as a cross-block nuclear norm for arbitrary rectangular amplitudes.
-19	Appendix A	SignalRead.GMT.representFactor	Block representation for any rectangular factor of a density with positive block traces, including singular densities and singular diagonal blocks.
-19	Appendix A	SignalRead.GMT.represent	Entropy and nuclear norm identities without a supplied factorization.
-19	Appendix A	SignalRead.GMT.canonicalFactor	Canonical square-root factor for every finite ensemble with positive normalized priors, including all block norm and entropy identities.
-18,19	Proposition 3	SignalRead.GMT.graphIffState	Equivalence of the finite graph and normalized state bounds.
-18,19	Proposition 3	SignalRead.GMT.stateIffEntropy	Equivalence of the state and entropy bounds, including singular states.
-18,19	Proposition 3	SignalRead.GMT.entropyIffOptimum	Equivalence of the entropy bound and optimum formula.
-18,19	Proposition 3	SignalRead.GMT.finiteGraphDuality	All six implications between adjacent formulations, independent of the unconditional optimum.
-18,19	Appendix A	SignalRead.GMT.finiteTraceBound	Finite graph trace bound recovered from the independently proved mixed-state optimum.
-19	Appendix A	SignalRead.Extension.sharpDual	Attainment of the dual bound for each admissible matrix when the prior can vary.
+13,14,20	Theorem 7(b)	SignalRead.Extension.deficiency	Exact three-term finite deficiency on the support sum via measurement for strictly subunit thresholds.
+13,14,15,20	Theorem 7(b)	SignalRead.Extension.goldenThompson	Finite-dimensional Golden–Thompson trace inequality.
+13,14,15,20	Theorem 7(b)	SignalRead.Extension.goldenTraceIff	Equality in the finite Golden–Thompson inequality is equivalent to commutation.
+13,14,20	Theorem 7(b)	SignalRead.Extension.goldenBound	Trace bound on the direct sum of supports.
+13,14,15,20	Theorem 7(b)	SignalRead.Extension.goldenDeficiency	Three-term identity and commutator estimate by Golden–Thompson for every admissible polar choice.
+14,15,20	Theorem 7(c)	SignalRead.Extension.rigidity	Both directions of the finite equality classification via measurement for strictly subunit thresholds.
+14,15,20	Theorem 7(c)	SignalRead.Extension.goldenActive	Transport between active supports at equality.
+14,15,20	Theorem 7(c)	SignalRead.Extension.goldenRank	At equality the rank of the mixture equals the sum of the individual ranks.
+14,15,20	Theorem 7(c)	SignalRead.Extension.goldenRigidity	Both directions of the same classification via Golden–Thompson and closed walks.
+15,16	Corollary 1	SignalRead.Extension.planMax	Attainment under feasible exact overlap prescriptions.
+15,16	Corollary 1	SignalRead.Extension.exactPairs	Exactness criterion on a subset of pairs for strictly subunit thresholds.
+15,16	Corollary 1	SignalRead.Extension.allPairs	All-pair criterion by positive definiteness and signs of logarithm entries.
+16	Proposition 2(a)	SignalRead.Extension.completeOptimal	Complete graph optimum.
+16	Proposition 2(a)	SignalRead.Extension.completeSpectrum	Spectrum of the complete graph optimizer with multiplicities.
+16	Proposition 2(a)	SignalRead.Extension.completeGrowth	Uniform bound on the asymptotic remainder.
+16	Proposition 2(b)	SignalRead.Extension.TransitiveGraph.derivative	Normalized edge value via a logarithmic derivative.
+16	Proposition 2(b)	SignalRead.Extension.TransitiveGraph.parameter	Existence and uniqueness of the positive thermal parameter.
+16	Proposition 2(b)	SignalRead.Extension.transitiveOptimum	Optimality for vertex- and edge-transitive graphs of positive degree.
+16	Proposition 2(c)	SignalRead.Extension.pathOptimum	Binding on paths and uniqueness of the real symmetric positive definite completion with tridiagonal logarithm, for positive priors and edge bounds strictly between zero and one.
+19	Section 8	SignalRead.Extension.rankIff	Realizability of complex Gram matrices under a dimension cap.
+19	Section 8	SignalRead.Extension.rankMaximum	Attainment under a feasible rank cap.
+20	Section 8	SignalRead.Extension.rankGap	Strict separation of the two rank-two maxima for a uniform triple.
+23	Appendix A	SignalRead.GMT.crossNormAny	Root fidelity as a cross-block nuclear norm for arbitrary rectangular amplitudes.
+20,23	Appendix A	SignalRead.GMT.representFactor	Block representation for any rectangular factor of a density with positive block traces, including singular densities and singular diagonal blocks.
+23	Appendix A	SignalRead.GMT.represent	Entropy and nuclear norm identities without a supplied factorization.
+23	Appendix A	SignalRead.GMT.canonicalFactor	Canonical square-root factor for every finite ensemble with positive normalized priors, including all block norm and entropy identities.
+22,23	Proposition 3	SignalRead.GMT.graphIffState	Equivalence of the finite graph and normalized state bounds.
+22,23	Proposition 3	SignalRead.GMT.stateIffEntropy	Equivalence of the state and entropy bounds, including singular states.
+22,23	Proposition 3	SignalRead.GMT.entropyIffOptimum	Equivalence of the entropy bound and optimum formula.
+20,22,23	Proposition 3	SignalRead.GMT.finiteGraphDuality	All six implications between adjacent formulations, independent of the unconditional optimum.
+22,23	Appendix A	SignalRead.GMT.finiteTraceBound	Finite graph trace bound recovered from the independently proved mixed-state optimum.
+23	Appendix A	SignalRead.Extension.sharpDual	Attainment of the dual bound for each admissible matrix when the prior can vary.
+17	Theorem 8	SignalRead.Sharp.programConvex	Convex entropy superlevel region at a prescribed diagonal.
+17	Theorem 8	SignalRead.Sharp.exactLevel	Entrywise domination at the requested entropy, including endpoints.
+17,21	Theorem 8	SignalRead.Sharp.weightedVariational	Linear objective on a compact convex region for any nonnegative pair weights and a fixed positive prior. Real pure signals attain the mixed-state maximum at exactly the requested information.
+17,18	Theorem 9	SignalRead.Sharp.curveInverse	Unique inverse on [1/n, 1] for every information level from zero to log n.
+17	Lemma 2	SignalRead.Sharp.projectionEntropy	Rank-one Gibbs test with a diagonal reference, allowing zero weights on unused coordinates.
+18	Theorem 9	SignalRead.Sharp.unequalMass	Independent unequal-label normalization.
+18	Theorem 9	SignalRead.Sharp.informationBound	Forward bound for all nonnegative priors, including point masses.
+18	Theorem 9	SignalRead.Sharp.conditionalBound	Collision-dependent and universal bounds when independent draws differ with positive probability.
+18	Theorem 9	SignalRead.Sharp.conditionalWitness	Uniform real pure signals attain the constant root fidelity.
+18	Theorem 9	SignalRead.Sharp.conditionalMaximum	Exact maximum over finite dimensions and priors admitting unequal draws, attained at the uniform prior.
+19	Theorem 10	SignalRead.Sharp.blockMassRect	Both orientations, actual rectangular trace norms.
+19	Theorem 10	SignalRead.Sharp.blockReduction	Scalar Gram reduction including zero masses and unequal sizes.
+19	Theorem 10	SignalRead.Sharp.dephasingBound	Range and sharp lower bound on the entropy increase.
+19	Theorem 10	SignalRead.Sharp.dephasingWitness	Attainment for every allowed mass on every partition into nonempty blocks.
+24	Appendix B	SignalRead.Sharp.polarObservable	After padding, a Hermitian T bounded above by the identity pairs with weighted block trace norms. T and T squared have the same diagonal blocks.
+24	Appendix B	SignalRead.Sharp.expQuadratic	Quadratic upper bound on exp(tx) for t >= 0 and x <= 1, including negative x.
+24	Appendix B	SignalRead.Sharp.momentExp	Exponential trace bound for a Hermitian test bounded above by one, with reference second moment at most its first.
+24	Appendix B	SignalRead.Sharp.momentEntropyBasis	Entropy bound from the two reference moments in any reference eigenbasis, including zero weights on unused directions.
+24	Appendix B	SignalRead.Sharp.directDephasing	Direct polar test for the block trace-norm range and entropy cost, including zero block masses and unequal sizes.
+24	Appendix B	SignalRead.Sharp.directInformation	Direct polar test for the forward Holevo bound, extended to every prior by continuity.
