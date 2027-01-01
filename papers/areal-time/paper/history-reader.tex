@@ -1,0 +1,959 @@
+% Local working manuscript. Build with tectonic history-reader.tex in this directory.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,graphicx}
+\usepackage{xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{deep}{HTML}{006960}
+\definecolor{rust}{HTML}{9E411F}
+\definecolor{quiet}{HTML}{405C6D}
+\usepackage[unicode,colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={How much coherence can a readable quantum clock retain in polarized Gowdy gravity?},
+ pdfsubject={Working draft for mathematical and physical review},pdfdisplaydoctitle=true}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Clock coherence and field readings}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}Mathematical physics}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Working draft \enspace$\cdot$\enspace Human review pending}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{1.75em}
+\linespread{1.045}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.0ex \@plus -0.6ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}{\large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.6ex \@plus -0.4ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}{\normalsize\sffamily\bfseries\color{deep}}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\makeatletter\@addtoreset{equation}{section}\makeatother
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\begin{document}
+\thispagestyle{opening}
+{\noindent\sffamily\small\bfseries\color{deep}QUANTUM COSMOLOGY\hfill RESEARCH DRAFT\par}
+\vspace{9pt}
+{\noindent\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}
+How much coherence can a readable quantum clock retain in polarized Gowdy gravity?\par}
+\vspace{6pt}
+{\noindent\sffamily\small\color{quiet}Research direction by Jason Adams
+\hfill \hyperref[sec:review]{Contributions and review status}\par}
+\vspace{5pt}
+{\color{deep}\hrule height .6pt}
+\vspace{6pt}
+\begingroup\small
+
+\noindent\textbf{Abstract.}
+Suppose a reader can measure the gravitational wave field once,
+at one of two nearby values of the orbit area in a polarized vacuum
+$T^3$ Gowdy universe. Each harmonic has its own unknown reciprocal
+scale for position and momentum. How well can the reader distinguish
+the two areas if, after undoing evolution, the conditional field
+states still agree to degree $r$? For areas $e^a/w$ and $e^{a+h}/w$
+with $w\to\infty$ and $h\sqrt w$ bounded, we find a sharp threshold.
+Vanishing error requires a mean transported excitation of at least
+$(4\arcsin r-o(1))\log(w)/h$ in twice the frequency-weighted particle
+number. The bound is attainable to leading order. In particular,
+a single exact history costs $2\pi$ in these units.
+We determine the full limiting error below threshold and give
+a construction using two doublets whose translation charges cancel.
+On a fixed grid of $m$ readings of a single history the threshold
+becomes $(4\pi/\sqrt3)\sqrt{1-m^{-2}}$. If the state is unknown,
+the field vacuum alone limits what one can guarantee.
+The result concerns the observability of a reduced gravitational
+time and depends on the available canonical pair.
+\par\endgroup
+
+\section{Two ways to make a record of time}
+
+A clock reading can be encoded in the rest of a system at preparation,
+or it can become distinguishable through subsequent dynamics. These
+mechanisms can produce the same success probability. The distinction
+matters in a gravitational model. If we stipulate an independent field
+state for each possible area, even a label carried by a spectator
+could look like evidence for time.
+
+We separate them by asking for a record in the gravitational wave
+field, imposing the residual translation constraint, and comparing the
+two conditional preparations \emph{after transport to the same area}.
+A normalized overlap of one then requires a single field history.
+Smaller overlaps quantify a relaxation of this condition. We charge
+for excitation relative to one exact vacuum history. The reader may
+know the preparation but receives neither a copy of it nor a clock.
+The measurement must work with wholly unknown gains.
+
+There are two relevant frequency ranges. At harmonic number of
+order the inverse area, many weak changes of the vacuum combine
+into a normal observation. At the lowest harmonics an energetic
+preparation can leave a much sharper record. Almost all of its
+motion can, however, be confused with a change of gain. We prove
+that the remaining motion has a phase range constrained by a
+\emph{conditional} second moment. Using only an unconditional
+mean energy in that step would lose the sharp constant.
+
+\subsection{Physical setting and access}
+
+Take the standard areal reduction and the unitary scaled-field
+quantization of polarized Gowdy gravity \cite{CCM,CCMV}. The
+spatial period is $2\pi$, the area unit is fixed and $\hbar=1$.
+The homogeneous variables are left out. Each $j\ge1$ has two real
+members, cosine and sine. With $t>0$ the orbit area, write
+\begin{equation}\label{eq:raw}
+ u=\log(wt),\qquad x=jt,\qquad p=t\,dq/dt,\qquad
+ \dot q=p,\qquad\dot p=-x^2 q .
+\end{equation}
+Dots are derivatives in $u$, with $w$ fixed. Each real member
+has $[q,p]=i$. The scaled variable $\sqrt t\,q$ obeys the oscillator
+equation with squared frequency $j^2+1/(4t^2)$ in $t$.
+Physical vectors are invariant under rotations of doublet $j$
+by $j$ times the translation angle. The total angular momentum
+weighted by $j$ vanishes. Individual doublets need not be radial.
+
+The reader has one field on the finite band $1\le j\le N$, with
+$N/w\to\infty$. For each doublet the supplied canonical pair is
+\begin{equation}\label{eq:data}
+       g_j\sqrt j\,q,\qquad p/(g_j\sqrt j),\qquad g_j>0 .
+\end{equation}
+The $g_j$ are arbitrary and fixed across the alternatives, common
+to the two members at each $j$. Choose a quantum measurement
+independent of the hidden label and gains. Minimize the mean
+probability of misidentification at the worst gains. Translation
+averaging can always make the measurement physical.
+Only finite changes of canonical coordinates are used at any
+stage of the experiment. Knowing which raw momentum is supplied
+is essential. A freely adjustable additive multiple of $q$ would
+change the experiment.
+
+For instance let $D=(q\cdot p+p\cdot q)/2$ on a doublet.
+The unitary $U_d=\exp(i\log(d)D)$ sends a position wave function
+to $d\psi(d q)$. Interference with this dilation gives the two
+operators $(I\pm iU_d)/2$, independent of all gains. In the
+reference vacuum of Section~\ref{sec:ref} the probability of
+the plus result at $d=2$ is $1/2+6\chi(x)/(25+9\chi(x)^2)$.
+Thus even a bounded test is sensitive to the area. Our optimality
+statements allow all measurements and put no charge on the
+measurement apparatus, the schedule or the supply of couplings.
+
+\subsection{The state and the resource}
+
+The proposed marks are $u=a_w$ and $a_w+h$, with $a_w\to a$,
+$h>0$ and
+\begin{equation}\label{eq:window}
+   w\to\infty,\qquad h\sqrt w\to\delta\in[0,\infty),\qquad
+   L=\log w,\qquad \Lambda=L/h .
+\end{equation}
+The reader knows both possibilities. Fix the probabilities at
+$1/2$. Let $V_i$ evolve the field from the first mark to mark $i$
+and take $V_0=I$. The joint vector with a two-label clock is
+\[
+  2^{-1/2}\sum_{i=0}^1 |i\rangle\otimes(V_i\otimes I)\psi_i,
+  \qquad \|\psi_i\|=1,\qquad r_w=|\langle\psi_0,\psi_1\rangle| .
+\]
+The $\psi_i$ may include a common, inaccessible purifying system.
+Thus $r_w$ is twice the modulus of the off-diagonal element of
+the clock after the controlled operation $V_i^*$. It is generally
+different from the coherence of the original marginal. In
+particular $r_w=1$ allows the observed states to differ.
+For $r_w<1$ we allow explicit correlations beyond a common orbit.
+We do not assume that these relaxed states solve the orbit constraint.
+
+Let $N_j$ count the quanta summed over the two real members
+in the transported Hankel basis specified below.
+Define the cost at preparation by
+\begin{equation}\label{eq:budget}
+ E_H(\psi)=2\sum_{j\ge1} j\,\langle N_j\rangle_\psi,\qquad
+       e_w=\frac{E_H(\psi_0)+E_H(\psi_1)}{2\Lambda}.
+\end{equation}
+The one-history cost is conserved by transport. It is a reference
+occupation, equal to twice the asymptotic late-time excitation
+energy in the scaled Hamiltonian normalization of \cite{Comp}.
+We do not bound the instantaneous energy near zero by this number.
+In particular the reference itself is highly excited there relative
+to the ground of the scaled Hamiltonian.
+
+\section{The accuracy and its price}\label{sec:result}
+
+Write $\varphi,\Phi$ for the standard normal density and distribution
+function. The separation contributed by the very high modes is
+\begin{equation}\label{eq:normal}
+ d=\delta e^{-a/2}\sqrt{J_H},\qquad
+ J_H=\int_0^\infty \frac{\eta(x)^2}{1+\chi(x)^2}\,dx
+       \simeq 0.29054 ,
+ \qquad p_\pm(z)=\varphi(z\mp d/2),
+\end{equation}
+where $\eta=-x\chi'$ and \eqref{eq:kernels} below specifies $\chi$.
+Given that normal observation and a pair of pure states of overlap
+modulus $c$, the minimum binary error is
+\begin{equation}\label{eq:qd}
+ Q_d(c)=\frac14\int_{\mathbb R}
+  \left[p_++p_- -
+   \sqrt{(p_++p_-)^2-4p_+p_-c^2}\right]\,dz .
+\end{equation}
+This follows by diagonalizing the difference of the two weighted
+rank-one operators at each $z$. In particular $Q_d(1)=\Phi(-d/2)$.
+Write $[v]_+=\max(v,0)$ and put
+\begin{equation}\label{eq:surface}
+       B_d(r,e)=Q_d\big(\sin[\arcsin r-e/4]_+\big),\qquad
+             0\le r\le1,\quad e\ge0 .
+\end{equation}
+For a mean budget we use the lower convex envelope $B_d^{\rm cv}$
+in \emph{both} variables. Equivalently, minimize the average of
+$B_d$ in a mixture with mean first coordinate at least $r$ and
+mean second coordinate at most $e$. Truncating the second coordinate
+at $2\pi$ and using monotonicity gives the same value. The minimum
+exists by compactness and can be taken over finite mixtures.
+
+\begin{theorem}[Reading two nearby areas]\label{th:binary}
+For any sequence with $\liminf r_w\ge r$ and $\limsup e_w\le e$,
+the worst-gain errors $\epsilon_w$ satisfy
+$\liminf\epsilon_w\ge B_d^{\rm cv}(r,e)$.
+There are pure clock--field preparations and measurements attaining
+this bound in the limit, with $r_w=r$ and $e_w\le e+o(1)$.
+In particular, vanishing error is possible precisely for
+\begin{equation}\label{eq:threshold}
+                          e\ \ge\ 4\arcsin r .
+\end{equation}
+For $r=1$ the preparations can be single exact histories, known to
+the reader. In this case the optimum with the literal cap
+$E_H\le e\Lambda$ has the same limit, including at $e=0$.
+\end{theorem}
+
+Indeed $Q_d(c)>0$ for $c>0$ and finite $d$. The zero set in
+\eqref{eq:surface} is the epigraph of a convex function, so taking
+mixtures preserves it. A cap $e_w=o(1)$ can still pay for a finite
+field record when $r<1$. A literal cap of zero would force the
+field vacuum on both branches.
+
+\begin{corollary}[Below the vacuum resolution]\label{cor:below}
+If $h\sqrt w\to0$, the optimal error is
+\[
+           \frac{1-\cos[\arcsin r-e/4]_+}{2}.
+\]
+For a common history and $0\le e\le2\pi$ this is
+$(1-\sin(e/4))/2$.
+\end{corollary}
+In fact $Q_0(\sin v)=(1-\cos v)/2$ is increasing and convex on
+$[0,\pi/2]$, so in this case \eqref{eq:surface} is already convex.
+
+\begin{theorem}[Equally spaced readings]\label{th:grid}
+Take a single exact history and $m\ge2$ fixed, equally likely
+readings $a_w+kh$, $0\le k<m$. Vanishing worst-gain error is
+possible at scaled cost $\limsup E_H/\Lambda\le e$ if and only if
+\begin{equation}\label{eq:grid}
+               e\ \ge\ \frac{4\pi}{\sqrt3}\sqrt{1-m^{-2}} .
+\end{equation}
+\end{theorem}
+
+The grid result uses the entire list. Pairing consecutive marks
+would give only $2\pi$ for every $m$. The right hand side of
+\eqref{eq:grid} tends to $4\pi/\sqrt3$ as $m\to\infty$.
+We prove Theorems~\ref{th:binary} and~\ref{th:grid} below.
+
+\paragraph{A different question for an unknown history.}
+Suppose the preparation can be adversarial and the reader has
+only a budget bound. For $E_H=o(w)$ the binary minimax error tends
+to $\Phi(-d/2)$, even if the reader is told the state before
+choosing a measurement. The vacuum gives the lower bound in this
+minimax assertion. A band above a cutoff $o(w)$ can be made
+uniformly close to its vacuum, and already supplies the full
+normal observation, as shown below. At $h\sqrt w\to0$ guessing
+is minimax to leading order for \emph{any} budget containing the
+vacuum. An engineered record and a guaranteed reading have quite
+different resource requirements.
+
+\section{The vacuum observation}\label{sec:ref}
+
+\subsection{Transported quadratures}
+
+Use the asymptotically free out solution \cite[Sec.~VIII]{CCM}
+and define
+\[
+ P_*(x)=\frac{\pi x}{2}|H^{(2)}_0(x)|^2,\qquad
+ \chi(x)=P_*/(2x)-P_*'/2,\qquad
+ \eta(x)=-x\chi'(x),\qquad b(x)=xP_*+\eta .
+\]
+The Bessel equation and Wronskian give the following covariance in
+$(q,p)$, in the convention of twice the symmetrized moments,
+and its transformation to the identity:
+\begin{equation}\label{eq:axes}
+ H(x)=\begin{pmatrix}P_*/x&-\chi\\-\chi& b\end{pmatrix},
+ \quad\det H=1,\qquad
+ Q=\sqrt b\,q+\frac{\chi}{\sqrt b}p,\qquad P=p/\sqrt b .
+\end{equation}
+Indeed the raw solution is $\sqrt{\pi/2}\,H_0^{(2)}(x)$ and
+its log derivative gives the momentum component. Equations
+\eqref{eq:raw} give $\dot b=2x^2\chi$ and
+$\dot\chi=xP_*-b$. Along the motion
+$\dot Q=(x^2/b)P$, $\dot P=-(x^2/b)Q$.
+Thus $N_j=(|Q|^2+|P|^2-2)/2$ is conserved, where squares now
+include both real members. In scaled coordinates the large-$x$
+power is $P_*=1-1/(8x^2)+O(x^{-4})$ and the cross moment is
+$P_*'/2=O(x^{-3})$ \cite{NSJ}. At each positive area the vacuum
+is in the scaled Fock space. The squared pair creation coefficients
+are $O(j^{-4})$, hence summable.
+
+Nicholson's formula \cite[10.9.30]{DLMF} gives
+$P_*=(2/\pi)\int_0^\infty K_0(v)(1+v^2/(4x^2))^{-1/2}dv$,
+which also gives the differentiated large-$x$ expansion by
+finite Taylor bounds. Apply $1-x\partial_x$, divide by $2x$,
+and use $v=2xy$. The resulting kernels are
+\begin{equation}\label{eq:kernels}
+ \binom{\chi(x)}{\eta(x)}
+ =\frac2\pi\int_0^\infty\binom{K_0(2xy)}{\mathcal L(2xy)}
+                   \frac{dy}{(1+y^2)^{3/2}},\qquad
+ \mathcal L(z)=\int_0^\infty e^{-\sqrt{z^2+s^2}}\,ds .
+\end{equation}
+In fact $-zK_0'(z)=\mathcal L(z)$ by $s=z\sinh v$ in the
+derivative of $\int_0^\infty e^{-z\cosh v}dv$.
+The second differentiation is dominated since $0<\mathcal L\le1$.
+Both kernels have integral $\pi/2$ on the positive axis, by
+integrating the exponential first. Consequently, with $b_*=2/\pi$,
+\begin{equation}\label{eq:ends}
+ \begin{aligned}
+ x\downarrow0:\quad & b,\eta\longrightarrow b_*,\qquad
+                    \chi\sim b_*\log(1/x),\\
+ x\to\infty:\quad & b\sim x,\qquad\chi,\eta\sim(2x)^{-1}.
+ \end{aligned}
+\end{equation}
+At zero use dominated convergence for $\eta$, then integrate
+in log area and use $\dot{(P_*/x)}=-2\chi$.
+At infinity change back to $v=2xy$.
+
+\subsection{Eliminating unknown gains}
+
+For any fixed finite band and decision rule, average all its
+effects over $[-B,B]^N$ in the logarithms of the gains. The
+risk at unit gains is no larger than the original worst risk.
+Take a simultaneous weak-star limit as $B\to\infty$ against
+trace-class operators. Translation of the box by any fixed vector
+changes a vanishing fraction of its volume. Thus the new effects
+commute with every gain and have the same risk at all gains.
+This argument preserves a uniform risk bound over preparations.
+It permits a separate change of gain \emph{in a comparison of
+states by an invariant test}, even though the physical gains are
+fixed across hypotheses.
+
+On the radial subspace of a vacuum doublet, a gain translates the
+log radius after the radial Jacobian has been absorbed. Fourier
+transformation gives multiplicity one. Hence on any product of
+such subspaces a compressed invariant effect is a measurable
+function of their commuting dilations, with values in the effects
+on the remaining modes. This follows from the spectral theorem
+for multiplication by coordinate functions. Conversely one can
+measure these dilations and condition the rest of the test on
+the outcome.
+
+In the vacuum the density of $Z_j=-D_j$ is
+\begin{equation}\label{eq:meixner}
+        f_\theta(z)=\frac{\cos\theta\,e^{\theta z}}
+                        {2\cosh(\pi z/2)},\qquad
+        \theta=\arctan\chi(x).
+\end{equation}
+Indeed Gaussian integration gives
+$\langle U_d\rangle=2d/[1+d^2+i(d^2-1)\chi]$. Euler's beta
+integral applied to \eqref{eq:meixner} gives the same characteristic
+function and the moment generating function
+$1/(\cos s-\chi\sin s)$ near $s=0$. This is a rescaled
+Meixner--Pollaczek weight \cite{KVJ}.
+The mean is $\chi$, the variance is $1+\chi^2$ and the
+information for log area is $\eta^2/(1+\chi^2)$.
+
+\begin{lemma}[Vacuum band]\label{lem:band}
+On the vacuum modes $J<j\le N$ with $J=o(w)$, the posterior for
+the two marks, under their equal mixture, converges in law to
+that of the two normal densities in \eqref{eq:normal}. If
+$\delta=0$ the two laws approach one another in total variation
+for any cutoff. The same conclusions hold for any fixed pair
+from the grid with $d$ multiplied by their index difference.
+\end{lemma}
+\begin{proof}
+Let $\Delta_j$ be the change of $\theta$ and put
+$s_j=|\Delta_j|\sqrt{1+\chi_j^2}$ at the first mark.
+By \eqref{eq:ends}, $s_j\le C h\min(1,w/j)$, since the logarithmic
+derivative of $1+\chi^2$ is bounded. Riemann sums on compact
+subintervals of $(0,\infty)$ and this bound at both ends give
+$\sum s_j^2\to d^2$ and $\sum s_j^3=O(wh^3)=o(1)$.
+The normalized third absolute moments are uniformly bounded,
+by the moment generating function evaluated at
+$\pm c/\sqrt{1+\chi^2}$ for small fixed $c$. Taylor expand the
+log normalizer $-\log\cos\theta$, whose third derivative is
+bounded in modulus by $2(1+\chi^2)^{3/2}$. By independence and
+the Lyapunov central limit theorem the log likelihood ratio of
+later to earlier converges under the two hypotheses to normal
+laws of means $\mp d^2/2$ and variance $d^2$ when $d>0$.
+For $d=0$ the relative entropy tends to zero even on the whole
+band. These statements give the claimed posterior limits.
+\end{proof}
+
+For a mean occupation cost $o(w)$, choose $J=o(w)$ growing faster
+than the budget. The probability of any Hankel quantum above $J$
+is bounded by $E_H/[2(J+1)]$. Projecting to that vacuum and
+normalizing costs $o(1)$ in vector norm, also for purifications.
+This proves the earlier minimax upper bound for unknown histories.
+It also explains why the vacuum experiment is useful even if the
+low harmonics are strongly excited.
+
+\section{What motion survives the unknown scale?}\label{sec:motion}
+
+For the converse we may supply the purifying system and additional
+modes to the reader. We first show that after the high vacuum
+observation only a slowly growing set of very low harmonics need
+be retained as dynamical degrees of freedom.
+
+\subsection{Removing the middle band}
+
+Assume bounded $e_w$. Put $M=\lfloor L^6\rfloor$ and
+$J=\lceil\Lambda L\rceil$. Enlarge the band to at least $J$ if
+necessary. Project $j>J$ to the Hankel vacuum as above, including
+the unobserved tail. The squared error in the vector is $O(1/L)$.
+This projection is taken in the transported frame, changes
+$r_w$ by $o(1)$ and increases the normalized cost by at most
+$o(1)$. If $\delta>0$, $J=o(w)$. If $\delta=0$ we need only
+the vanishing variation part of Lemma~\ref{lem:band}.
+
+On the other modes let $U(s)$ be the propagator from $a_w$ to
+$a_w+s$ in the raw variables, generated by the sum of
+$(|p|^2+x^2|q|^2)/2$ with $x=je^{a_w+s}/w$. Compare it, using
+invariance, with
+\[
+ W(s)=\exp\Big(-i\sum_j A_j(s)D_j\Big)U(s),\qquad A_j(0)=0,
+ \qquad
+ \dot A_j=\frac{x^2\chi}{b}+\frac{\eta\chi}{2(1+\chi^2)} .
+\]
+Write $i\dot W=W K$. The right generator $K$ is the raw generator
+plus $\sum \dot A_j D_j$, pulled back by $U(s)$. In the moving
+axes \eqref{eq:axes} it has summands
+\begin{equation}\label{eq:quotient}
+ \left(\frac{x^2}{b}+\frac{\eta}{2(1+\chi^2)}\right)
+       \frac{|P|^2+|Q|^2}{2}
+ +\frac{\eta}{2(1+\chi^2)}\frac{|P|^2-|Q|^2}{2}
+ +\frac{\eta\chi}{2(1+\chi^2)}D(Q,P).
+\end{equation}
+Here $D(Q,P)$ is symmetrized. To check the formula substitute
+$D=D(Q,P)-\chi|P|^2$ and $b^2=x^2(1+\chi^2)+b\eta$.
+Pullback rotates the axes by the angles in Section~\ref{sec:ref}.
+The number coefficient is $O(1+j/w)$ and the two coefficients
+changing particle number are bounded uniformly.
+
+On $M<j\le J$, cut the input to $\sum j N_j\le J$. Discarded
+probability is $O(1/L)$. On that subspace the total number is
+at most $n=J/M$. After subtracting a scalar, the diagonal operator
+in \eqref{eq:quotient} has norm at most $C(n+J/w)$. The pair
+creation and annihilation terms have norm at most
+$C\sqrt{(n+1)(n+J)}$ on the input subspace. In the number basis
+each column of the annihilation sum has absolute sum at most $Cn$,
+and each row at most $C(n+J)$. For creation the two bounds
+interchange with $n$ replaced by $n+2$. The square root of the
+product bounds the operator norm by Cauchy--Schwarz.
+Integrating $\dot W$ on the fixed cut input gives error
+\[
+ C h\left[n+J/w+\sqrt{(n+1)(n+J)}\right]=o(1)
+\]
+since $hJ\sim L^2$ and $hL^2\to0$. This holds for any fixed
+multiple of $h$. Undo the cut by the norm estimate on its
+discarded part. The middle modes may now be kept as spectators
+with their full initial correlations. Global phases can be
+dropped throughout.
+
+\subsection{A phase description on the low modes}
+
+We will need joint inner products along gain orbits, including
+between different conditional preparations. We derive them with
+a coherent-state isometry. Its classical variables are used to
+bound a measurement, with no assumption that the reader can
+observe them.
+
+Use the initial axes on $j\le M$. For the $2M$ oscillators set
+$T\psi(\alpha)=\langle\alpha|\psi\rangle$ with normalized coherent
+vectors, measure $\prod_\ell d^2\alpha_\ell/\pi$, and spectator
+values retained. Write $Q_c+iP_c=\sqrt2\alpha$ and put
+\begin{equation}\label{eq:variables}
+ X=|P_c|^2/\Lambda,\qquad Y=|Q_c|^2/\Lambda,\qquad
+ Z=P_c\cdot Q_c/\Lambda,\qquad Z^2\le XY .
+\end{equation}
+The coherent resolution of unity gives
+\[
+ \int (X+Y)\|T\psi\|^2\le (E_H(\psi)+4M)/\Lambda .
+\]
+Both facts follow directly from the coefficients
+$e^{-|\alpha|^2/2}\bar\alpha^n/\sqrt{n!}$ in each oscillator.
+
+\begin{lemma}[Low-mode orbits]\label{lem:phase}
+Let $W$ now act only on $j\le M$. For each fixed integer $k\ge0$
+and fixed real $z$, under the bound $E_H(\psi)=O(\Lambda)$,
+\begin{equation}\label{eq:orbit}
+ T\exp\left(\frac{iz\sum_{j\le M}D_j}{b_* L\Lambda}\right)
+       W(kh)\psi
+       =\exp[-i(kZ/2+zX)]\,T\psi+o(1)
+\end{equation}
+in norm. The error is uniform over such inputs with the same
+budget bound, including arbitrary spectators.
+\end{lemma}
+\begin{proof}
+For a single annihilator $a$, $Ta^*=\bar\alpha T$. Set
+$R=Ta-\alpha T$. For finite particle vectors $\zeta$,
+\[
+ \|R\zeta\|^2=\|\zeta\|^2,\qquad
+ \|\alpha R\zeta\|^2=\|T a^*a\zeta-|\alpha|^2T\zeta\|^2
+                 =\langle a^*a+2\rangle_\zeta .
+\]
+The second equality of norms uses $|\bar\alpha|=|\alpha|$,
+and the last follows from the first two radial moments $n+1$,
+$(n+1)(n+2)$. Also $Ta^2-\alpha^2T=Ra+\alpha R$.
+Thus for a sum $K$ of symmetrized single-oscillator quadratics
+with coefficients bounded by $C/L$, and its ordinary quadratic
+symbol $k_s$ in $(Q_c,P_c)$, we have for normalized vectors
+\begin{equation}\label{eq:coherent}
+ \|TK\zeta-k_sT\zeta\|
+     \le\frac{C'}{L}\sqrt{M\big(\langle\mathcal N\rangle_\zeta+M\big)}
+\end{equation}
+where $\mathcal N$ is total low number. This follows by summing
+the one-oscillator estimates and applying Cauchy--Schwarz.
+
+On the low band, uniformly through $kh$,
+$\chi/(b_*L)\to1$, $\eta,b\to b_*$, and the rotations of the
+axes tend uniformly to zero. In \eqref{eq:quotient} the coefficient
+of $D(Q,P)$ is $(1+o(1))/(2L)$ and both others are $o(1/L)$.
+For the adjoint motion $W(s)^*\psi$, the generator acts on the
+left. The expectation of $\mathcal N+2M$ stays $O(\Lambda+M)$,
+by the linear evolution of the quadratures with coefficient
+matrices bounded by $C/L$ and hence norms bounded by $e^{Cs/L}$.
+The inverse flow has the same bound. Integrate
+\eqref{eq:coherent} against the unitary multiplier solving the
+scalar equation. The error is $O(\sqrt{M(\Lambda+M)}/\Lambda)=o(1)$.
+These estimates first apply on Schwartz vectors, preserved by
+the finite quadratic flows, then by approximation in the number
+form norm. Applying the adjoint estimate to $W(kh)\psi$ gives
+the forward estimate with the opposite phase. The integrated
+symbol differs from $kZ/2$ by $o(1)(X+Y)$, harmless in norm since
+$|e^{iv}-1|^2\le2|v|$.
+
+Finally the additional gain in \eqref{eq:orbit} has duration one
+and coefficients $O(1/\Lambda)$ in the initial axes. Use the same
+estimate with that bound and
+$D_j=D(Q_j,P_j)-\chi_j|P_j|^2$. Its multiplier is
+$e^{-izX}$ up to a phase bounded by $o(1)(X+Y)$.
+\end{proof}
+
+\subsection{What an invariant test can distinguish}\label{sec:fibers}
+
+Form the matrix of measures by pushing the scalar products
+$\langle T\psi_i,T\psi_j\rangle$ forward to $(X,Y,Z)$. The average
+diagonal is a probability law. The first moment bound and
+\eqref{eq:variables} give tightness, also for the off-diagonal
+entries by Cauchy--Schwarz. Pass to a subsequence with weak limit
+$G\,d\mu$, where $\mu$ is the average diagonal and $G$ a positive
+matrix of trace two almost everywhere. Here and below $i,j=0,1$
+for the binary problem. In particular
+\begin{equation}\label{eq:limits}
+ \int G_{ii}\,d\mu=1,\qquad
+ \left|\int G_{01}\,d\mu\right|\ge r,\qquad
+ \int(X+Y)\,d\mu\le e,\qquad |G_{01}|\le1 .
+\end{equation}
+Only lower semicontinuity of the moment is needed.
+Take measurable vectors $v_i$ of Gram matrix $G$, for example
+the columns of its positive square root. By Lemma~\ref{lem:phase}
+the inner products of all the orbit vectors converge to those of
+\begin{equation}\label{eq:limitorbit}
+                 e^{-izX}e^{-ikZ/2}v_k
+             \quad\text{in } L^2(\mu;\mathbb C^2),\qquad k=0,1 .
+\end{equation}
+
+Here is the consequence of gain invariance. For any sequence of
+invariant binary effects, take a further subsequence on which all
+matrix elements between the orbit vectors for rational $z$
+converge. Positivity and domination by the Gram matrix define a
+positive contraction on the closed span of \eqref{eq:limitorbit}.
+Invariance under simultaneous changes of $z$ says it commutes
+with multiplication by $e^{-izX}$, first for rational and then
+for all real $z$. The span is reducing for these unitaries.
+Extending by zero, the effect commutes with the spectral
+projections of $X$. Thus one may grant the observer $X$ and bound
+the error separately at each value. Equivalently, restrict to
+cells of a finite partition of $X$, apply the two-vector formula
+there, and refine along a generating sequence of partitions.
+The conditional scalar products converge by the martingale
+convergence theorem. This argument retains all multiplicities
+and arbitrary correlations with the other modes.
+
+Use the conditional quantities
+\begin{align}
+ n_i&=\mathbb E_\mu(G_{ii}\mid X),&
+ R&=|\mathbb E_\mu(G_{01}\mid X)|,\nonumber\\
+ C&=|\mathbb E_\mu(e^{-iZ/2}G_{01}\mid X)|,&
+ E&=X+\mathbb E_\mu(Y\mid X) .
+ \label{eq:fibers}
+\end{align}
+Here $n_0+n_1=2$, $\mathbb E[R]\ge r$ and $\mathbb E[E]\le e$.
+At posterior probabilities $(1-t,t)$ the conditional lower
+bound on the error is
+\[
+ \frac12\left[A-\sqrt{A^2-4t(1-t)C^2}\right],
+ \qquad A=(1-t)n_0+tn_1 .
+\]
+Its average over $X$ bounds the limit inferior of the optimal
+remaining risk from below. This holds uniformly in $t$ by compactness,
+since the original optimal risks are $1$-Lipschitz in $t$ and
+the limiting expression is continuous. The high vacuum outcomes
+can select an invariant remaining test by Section~\ref{sec:ref}.
+Using Lemma~\ref{lem:band} and averaging over the normal posterior
+therefore gives the conditional expression \eqref{eq:qd} with
+$p_++p_-$ replaced in both places by $n_1p_++n_0p_-$.
+For fixed product $p_+p_-$ the function
+$s-\sqrt{s^2-4p_+p_-C^2}$ is convex on its domain.
+Pairing $z$ with $-z$ gives a lower bound $Q_d(C)$ even when
+the weights conditioned on $X$ are unequal.
+
+\subsection{The phase bound}
+
+For each conditional law, put $\vartheta=Z/2$. The key estimate is
+\begin{equation}\label{eq:angle}
+    \mathbb E(\vartheta^2\mid X)
+     \le X\,\mathbb E(Y\mid X)/4\le E^2/16,\qquad
+            \arcsin C\ \ge\ \arcsin R-E/4 .
+\end{equation}
+For the second inequality take unit vectors $v=(1,0)$ and
+$u=(G_{01},\sqrt{1-|G_{01}|^2})$ in the conditional $L^2$ space.
+Their overlap has modulus $R$. Replacing $u$ by $e^{-i\vartheta}u$
+gives modulus $C$. The angle between these two versions of $u$
+is at most $E/4$ when $E/4\le\pi/2$. Indeed the real part of
+their inner product is at least $\cos(E/4)$ by Jensen applied to
+the convex decreasing function $s\mapsto\cos(\min\{\sqrt s,\pi\})$
+on $[0,\infty)$. Convexity follows from the decrease of
+$\sin v/v$ up to $\pi$. The triangle inequality for the unit
+sphere angle after phase alignment gives \eqref{eq:angle}.
+For $E/4>\pi/2$ it holds trivially. This use of conditional
+expectation is essential. A mean bound on $X+Y$ alone does
+not bound the unconditional mean of $XY$.
+
+Combining the estimates, the error is bounded below by
+$\mathbb E Q_d(C)\ge\mathbb E B_d(R,E)\ge B_d^{\rm cv}(r,e)$.
+The extraction could start on any subsequence approaching the
+limit inferior. This proves the converse in
+Theorem~\ref{th:binary}.
+
+\section{An attaining field preparation}\label{sec:attain}
+
+We describe a way to produce any finite list of phases
+$\vartheta_l$ with probabilities $p_l$ and a common $X=A>0$.
+Only doublets one and two need to be excited. Assign distinct
+integers $n_l$ and give these doublets respective angular momenta
+$2n_l,-n_l$ in branch $l$. Every branch has translation charge zero.
+The measurement below acts within this constraint.
+
+In the momentum representation of doublet one let $b_0,\chi_0$
+be evaluated at $x=e^{a_w}/w$. Set
+\[
+ R_0^2=b_0\Lambda A,\qquad \ell=\chi_0/b_0,\qquad
+ \tau=\log(|p|/R_0),\qquad s_l=\frac{\vartheta_l}{b_* A}.
+\]
+Absorb the factor $|p|$ in the radial wave function so its measure
+is $d\tau$. Use a fixed smooth compactly supported function $F$
+of unit norm and the packet
+\begin{equation}\label{eq:packet}
+       L F(L^2(\tau-s_l/L))\,\exp(i\ell R_0^2\tau) .
+\end{equation}
+In doublet two use the same radial function for every index,
+smooth and supported in $1<|P|<2$ in its initial Hankel axes.
+In raw momenta this includes the common phase
+$\exp(i\chi |p|^2/(2b))$ from \eqref{eq:axes}.
+For fixed angular indices doublet two costs $O(1)$.
+Use the vacuum above these two doublets.
+
+Write $\widehat p=p/|p|$. On the packet in branch $l$,
+in the sense of the norm of the difference applied to the vector,
+\begin{equation}\label{eq:centers}
+ \frac{P}{\sqrt\Lambda}=\sqrt A\,\widehat p+o(1),\qquad
+ \frac{Q}{\sqrt\Lambda}
+ =\frac{\sqrt{b_0}\ell}{\sqrt\Lambda}
+       \left(|p|-\frac{R_0^2}{|p|}\right)\widehat p+o(1)
+ =\frac{2\vartheta_l}{\sqrt A}\,\widehat p+o(1).
+\end{equation}
+Indeed $q=i\nabla_p$ differentiates the carrier in
+\eqref{eq:packet}. The derivatives of the envelope, angular
+factor and radial Jacobian contribute $O((L^2+1)/\Lambda)$.
+The remaining term uses $\chi_0/L\to b_*$ and
+$\tau=s_l/L+O(L^{-2})$. Thus the scaled mean cost is
+\begin{equation}\label{eq:packetprice}
+                A+\frac4A\sum_l p_l\vartheta_l^2+o(1).
+\end{equation}
+There are no interference terms in the cost because different
+angular sectors are orthogonal and the number operator is radial.
+
+Evolution for $kh$ with fixed $k$ can be replaced on doublets
+one and two by free multiplication by $\exp(-ikh|p|^2/2)$
+on each. To bound the difference, on the freely evolved first
+packet $\||q|^2\psi\|\le C L^2\Lambda$ uniformly up to $kh$.
+In log radius the Laplacian is $|p|^{-2}(\partial_\tau^2+
+\partial_\phi^2)$ before absorbing the Jacobian. The two radial
+derivatives each cost at most $C(L^2+L\Lambda+h\Lambda)$, and
+$|p|^2\asymp\Lambda$. Doublet two gives $O(1+L^2)$ by the same
+argument. Duhamel's estimate for the potential in \eqref{eq:raw}
+is $O(h w^{-2}L^2\Lambda)=o(1)$. The free multiplier on doublet
+two is $1+o(1)$, while on the first it equals, uniformly on
+each packet,
+\[
+       \exp(-ikhR_0^2/2)\,\exp(-ik\vartheta_l)+o(1).
+\]
+
+The reader can now translate the log radius by the known offsets
+to align the packets and compensate the resulting constant carrier
+phases, controlled by the angular indices. Each operation commutes
+with the unknown log translations. A common residual radial vector
+can be ignored. This gives a finite angular state with coefficients
+$\sqrt{p_l}\,\exp(-ik\vartheta_l)$ times the chosen preparation
+phases, up to a common phase and an error vanishing in norm.
+Superpositions and measurements mixing these angular vectors
+are allowed because each has total charge zero.
+
+\paragraph{Binary application.}
+In one component of the mixture put $R$ equal to its specified
+coherence and $E$ to its budget, reduced if necessary to
+$4\arcsin R$. For $E>0$ take two equal weights, $A=E/2$ and
+$\vartheta_\pm=\pm E/4$. At preparation use phases zero for
+the first alternative, and $\mp\arccos R$ for the second.
+The transported overlap is exactly $R$ and the final angular
+overlap tends to $\cos(\arccos R+E/4)$. Equation
+\eqref{eq:packetprice} gives cost $E+o(1)$. At $E=0$ use common
+fixed radial packets in the Hankel axes of both doublets and the
+same pair of preparation phases. The cost is $O(1)$ before division
+by $\Lambda$ and the limiting angular overlap is $R$.
+Measure the high vacuum dilations on $3\le j\le N$ and apply
+the optimal angular test for the posterior they give.
+Lemma~\ref{lem:band} proves attainment of \eqref{eq:surface}.
+
+Use disjoint angular labels for the different components of an
+optimal mixture and superpose them with amplitudes the square roots
+of their weights. The reader can project onto the components
+without disturbing the internal interference. All transported
+overlaps have the same phase. Lower the component coherences
+if needed to give mean $r$, and take only the necessary costs.
+For $r=1$ both initial vectors can be identical. A strict positive
+cap is met by approaching it from below and taking a diagonal
+sequence, by continuity of the convex envelope on that edge.
+At zero cap and $r=1$ use the vacuum directly. This completes
+the proof of Theorem~\ref{th:binary}.
+
+\section{How to use a mean budget}\label{sec:hull}
+
+The convexification is physically relevant even on one history.
+Put $q_d(e)=Q_d(\cos(e/4))$ for $0\le e\le2\pi$.
+For $d>0$ there is a unique $e_*\in(0,2\pi)$ satisfying
+\begin{equation}\label{eq:contact}
+       e_* q_d'(e_*)=q_d(e_*)-q_d(0).
+\end{equation}
+At $r=1$ the optimal error follows the line from the vacuum to
+$(e_*,q_d(e_*))$, then $q_d$ itself up to $2\pi$, then zero.
+For example with $d=1$, $e_*\simeq3.41020$. At half that cost the
+single packet pair gives error $0.21665$, while combining the
+vacuum and the full pair gives $0.20234$. Both strategies use
+one common orbit. The latter can use the zero angular sector for
+the vacuum.
+
+To see uniqueness, use the probability density $(p_++p_-)/2$
+and write $b_z=4p_+p_-/(p_++p_-)^2$, $x_z=1-b_z$.
+In terms of $\theta=e/4$, $1-2q_d$ is the expectation of
+$g=\sqrt{1-b_z\cos^2\theta}$. For $0<\theta<\pi/2$,
+\[
+ g''=\frac{b_z(\cos(2\theta)-b_z\cos^4\theta)}
+                   {(1-b_z\cos^2\theta)^{3/2}} .
+\]
+Putting $v=\tan\theta$, the sign of the expected second derivative
+is the sign of
+$\mathbb E(W_v x_z)/\mathbb E W_v-v^4$, with
+$W_v=b_z(v^2+x_z)^{-3/2}$. The ratio of the weighted mean to
+$v^4$ decreases strictly. Its logarithmic derivative is at most
+$0+3/v-4/v$. It goes from infinity to zero, since for small $v$
+the numerator $\mathbb E(W_v x_z)$ stays bounded below and
+$\mathbb E W_v\le v^{-3}$. Differentiation under the integral
+is local in the open interval. Also $|g'|\le1$ and $x_z>0$
+almost surely, so the endpoint derivatives of $q_d$ are zero.
+Thus $q_d$ is first strictly concave and then strictly convex.
+Differentiating the difference of the two sides of
+\eqref{eq:contact} gives $e q_d''(e)$ and proves the assertion.
+
+\section{More than two readings}\label{sec:many}
+
+For a single orbit the measure in Section~\ref{sec:fibers}
+reduces to a scalar probability measure $\mu$ with the same
+vector on every branch before evolution. If the mean error on
+the fixed grid tends to zero, so does the error on each pair.
+For each pair the high normal densities overlap everywhere,
+and the conditional low angular inner product must therefore
+vanish almost surely. In the notation of \eqref{eq:variables},
+\begin{equation}\label{eq:zeros}
+   \mathbb E(e^{ik\vartheta}\mid X)=0,\qquad
+       1\le k<m,\qquad \vartheta=Z/2 .
+\end{equation}
+Importantly the same law works for all the pairs. We now need
+a trigonometric moment bound.
+
+\begin{lemma}[Second moment of a phase]\label{lem:mom}
+For any real random variable $\vartheta$ with vanishing Fourier
+moments at integers $1,\ldots,m-1$,
+\begin{equation}\label{eq:sigma}
+ \mathbb E\vartheta^2\ge \sigma_m^2
+       :=\frac{\pi^2}3(1-m^{-2}).
+\end{equation}
+Equality requires the uniform law on
+$\vartheta_l=(2l-m+1)\pi/m$, $l=0,\ldots,m-1$.
+\end{lemma}
+
+This constant occurs in the frequency-width problem studied
+by Margolus \cite[Eq.~(11) and pp.~2--3]{Marg}, with moment
+order two and frequency in cycles converted to angle. There
+the periodic optimizer follows from the discrete Fourier
+transform and the unrestricted calculation includes numerical
+minimization. We include a proof for arbitrary probability laws
+with an explicit remainder.
+
+\begin{proof}
+Let $\theta\in[-\pi,\pi]$ be the wrapped angle.
+For $c=\cos\theta$ we have
+\begin{equation}\label{eq:kernel}
+ \theta^2=2\int_0^\infty t\sinh t
+      \left(\frac1{\cosh t+c}-\frac1{\cosh t+1}\right)dt .
+\end{equation}
+Integrate by parts to get twice the integral of
+$\log[(\cosh t+1)/(\cosh t+c)]$. For $0<\theta<\pi$ the
+derivative is $2\sin\theta\int_0^\infty(\cosh t+c)^{-1}dt
+=2\theta$ by $y=\tanh(t/2)$. The boundary terms vanish
+and the endpoint follows by monotone convergence.
+
+Let $T_m$ be the Chebyshev polynomial and
+$F_m(c)=1+(-1)^m T_m(c)\ge0$ on $[-1,1]$. For $a=\cosh t>1$
+the polynomial
+\[
+       \frac{1-F_m(c)/F_m(-a)}{a+c}
+\]
+has degree at most $m-1$ and agrees with $(a+c)^{-1}$ at the
+centered grid of the lemma. Its expectation agrees with the
+uniform grid average by the moment conditions, since polynomials
+in $c$ of degree below $m$ are linear combinations of the first
+$m$ cosines including the constant. As $F_m(-a)=1+\cosh(mt)$,
+subtraction in \eqref{eq:kernel} gives the identity
+\begin{equation}\label{eq:excessgrid}
+ \mathbb E\theta^2-\sigma_m^2
+  =\mathbb E\left[F_m(c)
+     \int_0^\infty\frac{2t\sinh t\,dt}
+                      {(\cosh t+c)(1+\cosh(mt))}\right].
+\end{equation}
+Here $\sigma_m^2$ is the sum of the centered squared angles divided
+by $m$. All kernel differences before subtraction are nonnegative
+and integrable in expectation by \eqref{eq:kernel}. The remainder
+is nonnegative, and $\vartheta^2\ge\theta^2$. Equality forces
+no wrapping and support on the stated roots. The vanishing
+moments then force equal weights.
+\end{proof}
+
+Apply the lemma to the conditional laws in \eqref{eq:zeros}.
+Equation~\eqref{eq:angle} forces $E\ge4\sigma_m$ almost surely.
+Conversely take the uniform centered grid of phases in
+Section~\ref{sec:attain} and set $A=2\sigma_m$. This gives cost
+$4\sigma_m+o(1)$, and the angular states at the marks are the
+columns of a Fourier matrix up to phases. A projective
+measurement distinguishes them with vanishing error. This proves
+Theorem~\ref{th:grid}. The same argument at equality shows
+$X=2\sigma_m$ almost surely in every limiting law that attains the
+threshold. Equations~\eqref{eq:angle} and \eqref{eq:excessgrid}
+then force $Z^2=XY$ and the centered grid of phases conditionally.
+These are restrictions on the preparation, even allowing arbitrary
+initial correlations among the harmonics.
+
+\section{Physical interpretation and scope}
+
+A reader can reliably distinguish two very close areas either by
+spending a growing amount of transported excitation or by allowing
+the conditional field to contain a record beyond the common
+dynamics. For example, a transported coherence of $1/2$ requires
+at least $2\pi/3$ in scaled cost for vanishing error. A common
+orbit requires three times that. In both cases the preparation
+may depend on the list of possible readings. Any one fixed,
+finite-$E_H$ history has scaled cost tending to zero.
+The entire lower bound applies beyond Gaussian and product states.
+
+The reference and the units matter. The Hamiltonian generating
+log-area evolution in the raw variables contains a time-dependent
+quadratic potential. The conserved weight in \eqref{eq:budget}
+is defined in a different basis. The result cannot be obtained
+by inserting this weight into a mean-energy speed limit for an
+autonomous Hamiltonian \cite{ML}. Calibration uncertainty can
+also be studied through local projected information
+\cite{WA}. Here a continuum of finite gain changes restricts
+the allowed decisions, and the limiting differences of the
+low-mode states can be of order one. A global energy budget
+including control and measurement \cite{CY} would require more
+than the preparation cost used here.
+
+Time in this model has already been chosen by areal reduction.
+Relational constructions with quantum reference clocks
+\cite{HSL} raise further questions about the choice and quality
+of that reference. The controlled transport defining $r_w$
+requires a model of the evolution. We establish which records
+are compatible with that comparison under one concrete choice of
+observables. We do not derive a preferred time from an unreduced
+constraint or supply an apparatus internal to the universe.
+There is no observation at zero area and no claim of control of
+the backreaction of the preparation or the reader. In particular
+the angular construction uses increasingly fine radial control.
+
+\subsection{Contributions and review status}\label{sec:review}
+Jason Adams set the research direction through questions,
+prompts and suggestions and requested formal verification. He
+did not derive the proofs. OpenAI ChatGPT and Codex developed
+the mathematics in this project. Codex wrote this draft, the
+arguments and the computational checks, and investigated the
+literature with assistance from Consensus. Human review of the
+mathematics, source comparisons and authorship is pending.
+This is a local working manuscript. The main field arguments are
+analytic. The companion directory records exactly which subresults
+have been checked in Lean. Numerical quadrature is illustrative.
+No assertion of priority is made.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{CCM} A. Corichi, J. Cortez and G. A. Mena Marugán.
+Quantum Gowdy $T^3$ model: A unitary description.
+\emph{Phys. Rev. D} \textbf{73}, 084020 (2006). \arx{gr-qc/0603006}.
+\bibitem{CCMV} A. Corichi, J. Cortez, G. A. Mena Marugán and J. M. Velhinho.
+Quantum Gowdy $T^3$ model: Schrödinger representation with unitary dynamics.
+\emph{Phys. Rev. D} \textbf{76}, 124031 (2007). \arx{0710.0277}.
+\bibitem{Comp} \emph{Reading areal time from an unknown quantum state
+in polarized Gowdy cosmology}. Local companion manuscript, especially
+Sections 11, 24 and 26--31. See \texttt{areal-time.tex} and
+\texttt{../AUTHORSHIP.md} in this working directory.
+\bibitem{NSJ} M. Niedermaier and M. Sedighi Jafari.
+Asymptotic velocity domination in quantized polarized Gowdy cosmologies.
+\emph{Ann. Phys.} \textbf{490}, 170492 (2026). \arx{2509.13162}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/10.5\#E5}{10.5.5},
+\href{https://dlmf.nist.gov/10.9\#E30}{10.9.30},
+\href{https://dlmf.nist.gov/10.32\#E9}{10.32.9}.
+\bibitem{KVJ} H. T. Koelink and J. Van der Jeugt.
+Convolutions for orthogonal polynomials from Lie and quantum algebra
+representations. \arx{q-alg/9607010}.
+\bibitem{Marg} N. Margolus. The finite-state character of physical dynamics.
+\arx{1109.4994}.
+\bibitem{ML} N. Margolus and L. B. Levitin.
+The maximum speed of dynamical evolution. \arx{quant-ph/9710043}.
+\bibitem{WA} S. S. Wani and S. Al-Kuwari.
+Quantum speed limit under calibration uncertainty. \arx{2605.27423}.
+\bibitem{CY} L. Chen and Y. Yang.
+Optimal quantum metrology under energy constraints. \arx{2506.09436}.
+\bibitem{HSL} P. A. Höhn, A. R. H. Smith and M. P. E. Lock.
+Trinity of relational quantum dynamics.
+\emph{Phys. Rev. D} \textbf{104}, 066001 (2021). \arx{1912.00033}.
+\end{thebibliography}
+\endgroup
+\end{document}
