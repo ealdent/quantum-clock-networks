@@ -15,8 +15,8 @@ These distinctions matter to the interpretation as a clock.
 The observer needs an area unit, a spatial period, mode identification
 and a justified restriction on the preparation. A common gain may be
 completely unknown, while a relative gain error of order $k^{-2}$
-can reproduce the signal. The meter uses global spatial modes and an
-externally supplied interaction on a chosen slice. Copies at a common
+can reproduce the signal. The meters use whole harmonics or an arc specified relative to
+an angular register and an externally supplied interaction on a chosen slice. Copies at a common
 area are a statistical resource. Nothing here makes independent copies
 of a cosmological history available to an internal observer. In
 particular, the commuting bits on a single slice of one history are
@@ -37,11 +37,10 @@ slices from the problem of dating a slice on a whole interval.
 At fixed bandwidth a rare shared fluctuation can prevent a choice
 between two known candidates. The same possibility is already covered
 by the worst pair in the interval problem of
-Corollary~\ref{cor:whole}. A next physical test would replace the ideal mode coupling by an
-interaction supported in a finite spatial region with a specified
-switching procedure. One would have to bound frequency mixing,
-calibration drift and disturbance on the same scale as the
-$k^{-2}$ signal. A separate question is which dynamical preparation
+Corollary~\ref{cor:whole}. Section~\ref{sec:aperture} allows the spatial support to shrink.
+A next physical test would replace the instantaneous packet coupling
+by a specified switching procedure, including the dynamics of the
+position reference. A separate question is which dynamical preparation
 mechanisms would furnish an independently justified bound on the
 occupation sum.
 
@@ -98,6 +97,10 @@ penalty for a localized component.\\
 \texttt{AreaClockSpectrum}, \texttt{AreaClockThree}
 & Point cost, scaling, spectral comparison given the projections
 and one exceptional mark in the risk lower bound.\\
+\texttt{AreaArcHeat}, \texttt{AreaArcPrice},
+\texttt{AreaArcRotor}, \texttt{AreaArcProjection}
+& Packet heating, mask costs from Fourier estimates, angular
+averaging and bounds for the projected score.\\
 \bottomrule
 \end{tabularx}
 \end{center}

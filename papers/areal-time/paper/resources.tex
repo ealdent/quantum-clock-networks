@@ -95,6 +95,22 @@ Each entry follows from the corresponding count constraint by
 summing or bounding $j^{-2\nu}$ or $j^{-2\nu-1}$. The active
 scale gives $O(k^{p+1-2\nu}/E)$, proving \eqref{eq:chargedcut}.
 
+\begin{corollary}[Arbitrary resources at the critical exponent]\label{cor:arbitrary}
+If $p=2\nu-1$ and $K_*\to\infty$, the minimax root mean squared
+error is asymptotic to $D_{\lfloor K_*\rfloor}^*$ in all four rows.
+\end{corollary}
+\begin{proof}
+For the upper bound use bandwidth $\lfloor K_*/\log K_*\rfloor$.
+Its logarithm is equivalent to $\log K_*$, so Theorem~\ref{thm:simultaneous}
+applies with unchanged leading term. For the lower bound take
+$n=k=\lfloor K_*\rfloor$ in the critical two-label construction
+at the end of Appendix~\ref{sec:sharp}. The laws agree if $k=N$.
+Otherwise \eqref{eq:fourcaps} is $O(1/E)$, and the squared
+separation is $O(E/\log k)$. Thus the total variation again tends
+to zero. Taking the same limits of the slack and the interior
+point gives the result.
+\end{proof}
+
 For the sharp result the constants lost in these comparisons matter.
 Appendix~\ref{sec:sharp} keeps the coefficient of the occupation
 error in a collective score. Conversely, it uses a pair of

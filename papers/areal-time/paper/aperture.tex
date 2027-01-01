@@ -1,0 +1,110 @@
+\section{How much of the circle must be sampled?}\label{sec:aperture}
+
+The readers so far can resolve individual harmonics around the whole
+circle. Is global spatial access essential even at finite energy?
+Consider one real wave packet in each field system. The observer can
+choose a smooth real function $h$ of norm one, zero spatial mean and
+support in an arc of length at most $\ell$, in the given angular units.
+Take $0<\ell\le1$. The canonical pair supplied in that system is
+\[
+   g q[h],\qquad p_q[h]/g,\qquad
+   D_h=\tfrac12(q[h]p_q[h]+p_q[h]q[h]).
+\]
+The brackets $[h]$ denote smearing with the same function in both
+entries. Zero mean removes the unobserved homogeneous mode. The
+amplitude gain $g>0$ is unknown. Even one common gain suffices
+for the lower bounds, while $D_h$ is independent of it. Compare
+the use of local smearings in cosmology \cite{RAB}.
+Related questions include inferring curvature using a smeared detector
+\cite{PS} and evaluating the effect of curvature on local field
+amplitudes \cite{SZP}. Here the state is unknown and the spatial
+aperture can vary with the number of measurements.
+
+There is a constraint on what locality can mean here. A rotation
+of the spatial origin is gauge. We supply a reference for the
+center of the arc, explicitly including it in the measurement.
+Use an independent angular register $L^2(S^1)$ initially in the
+constant unit vector. At angular coordinate $x$ use the translate
+$h_x$ of the chosen shape. The direct integral of the translated
+couplings commutes with simultaneous translations of field and
+register. This is a case of relativizing an operation to a
+quantum reference \cite[Sec.~3.2]{FJL}. Discard the angular
+register and field after the coupling. Invariant inputs give the
+same meter law as for one fixed origin, since the integral averages
+identical laws. Use a fresh register for each field system. The
+combined system remains invariant. The discarded field by itself
+need not remain in the physical subspace.
+
+Thus the support is relative to a spatial reference at one areal
+slice. The interaction with the packet is collective within the
+arc. Providing that interaction, preparing the reference and
+delivering its recoil are additional physical requirements. A
+measurement model with a compact interaction in spacetime would
+also have to account for temporal switching and propagation
+\cite{FV}. Those questions are outside this experiment.
+
+Allow at most one packet per system, chosen by classical requests,
+possibly based on previous results. In the unrestricted version
+allow any operations on the supplied canonical pairs. In the
+charged version allow the balanced couplings and meter memory of
+Section~\ref{sec:backaction} with generator $D_h$, $1\le R\le m$.
+The angular register cannot itself carry memory or be measured.
+The heating allowance is for the scaled field over \emph{all}
+harmonics. Use the aggregate occupation allowance $mE$ at $p=1$,
+$E>0$ fixed. Use the instantaneous or transported Hankel reference.
+
+\begin{theorem}[Aperture and resolution]\label{thm:arc}
+Put
+\[
+ K=\min\{\sqrt m,(R\mathcal B)^{1/3}\},
+\]
+using just $\sqrt m$ in the unrestricted case. There is no hard
+Fourier cutoff. For either experiment the minimax root mean squared
+error in $v=1/t$ tends to zero if and only if
+\begin{equation}\label{eq:arc}
+                    \ell K\longrightarrow\infty.
+\end{equation}
+When this holds the error is asymptotic to
+\[
+                    2\sqrt{\frac{E}{\log(\ell K)}} .
+\]
+Both assertions hold for independent identical preparations and
+for arbitrary joint inputs supported on the tensor product of the
+physical subspaces.
+\end{theorem}
+
+A fixed positive arc preserves the leading logarithmic precision of
+individual harmonic readings at one request per system with
+$N\ge K$. Indeed Corollary~\ref{cor:arbitrary} gives this value
+at two requests per system. Its proof also works at one, by
+assigning one harmonic per system in the single raw score.
+For $\ell=K^{-\alpha}$, $0<\alpha<1$, the leading error increases
+by $(1-\alpha)^{-1/2}$. At $\ell=K^{-1}$ consistency fails.
+In the charged case the two conditions are $m\ell^2\to\infty$
+and $R\mathcal B\ell^3\to\infty$. For example $R=m$,
+$\mathcal B=m^{-1/4}$ and $\ell=m^{-1/8}$ allow both a shrinking
+arc and vanishing total added field energy.
+
+Two numerical checks illustrate the proof in Appendix~\ref{sec:packets}.
+Take $a=1/\ell=64$, $J=5$ and $v=1.76,2.24$ in the instantaneous
+convention. Before restoring the tails, the two comparison products
+agree in packet covariance to $3\times10^{-14}$ across seven
+test packets. Restoring frequencies above $2048$ gives occupation
+costs $0.0832322$ and $0.0822868$. On the estimation side take
+$w_a$ proportional to $\exp[-5/(1-4a^2x^2)]$ inside the arc
+and zero outside. With carriers up to $65536$ and $a=1,8,32$,
+the peak weights $\max_k B_k$ are $1.139,1.163,1.178$.
+The corresponding ratios $\sum_k(B_k^2/k)/W$ entering the
+leading error are already $0.9972,0.9988,1.0014$. The peak alone
+would overstate the effect of the lower edge of the band.
+
+The argument is as follows. For the lower bound the
+two competing preparations can retain different long-wavelength
+covariances. Only the correlation kernel at separations within
+the arc contributes to a packet. We construct kernels that agree
+there up to an irrelevant constant, then restore the correct
+high-frequency tails at the scale set by the resources. For the
+upper bound use modulated smooth functions and the raw dilation.
+The translation constraint removes the contribution to the
+coherent signal from distinct harmonics. It does not remove the
+noise from measuring a packet.

@@ -1,0 +1,459 @@
+\section{Proof of Theorem~\ref{thm:arc}}\label{sec:packets}
+
+Use spatial measure $dx/(2\pi)$, with real orthonormal sine and
+cosine modes. Write $h_k$ for the two coefficients of $h$ at $k>0$
+and $m_s=\sum_k k^s|h_k|^2$, so $m_0=1$. In this appendix
+\[
+ x_k=X_k/\sqrt k,\qquad y_k=\sqrt k\,Y_k-v x_k/2
+\]
+are the measured coordinates for gain $\sqrt t$. This value can
+be chosen separately by two explanations with unknown gain.
+The generator $D_h$ is the same at every gain. Use $x_h,y_h$
+for the smeared coordinates.
+
+\subsection{Field energy and the packet}
+
+Up to the vacuum subtraction the Hamiltonian in these variables is
+\[
+ \frac12\sum_k\left(y_k^2+\tfrac v2\{x_k,y_k\}+
+                         (k^2+v^2/2)x_k^2\right)
+\]
+with summation also over real members. Write $W_k=k^2+v^2/2$,
+$W_h=m_2+v^2/2$. A dilation multiplies the packet components by
+$e^{-s},e^s$ and leaves the orthogonal components fixed. The sum
+of cross terms is unchanged. With a symmetric control on a fresh
+input the energy change is
+\begin{align}
+ \Delta H={}&\mathbb E\sinh^2 s\,
+     \big(\langle y_h^2\rangle+W_h\langle x_h^2\rangle\big)\nonumber\\
+ &+\mathbb E(\cosh s-1)\,
+  \Re\langle x_h\psi,x_{(W-W_h)h}\psi\rangle .
+ \label{eq:arcenergy}
+\end{align}
+This follows by substituting $x\mapsto x+(e^{-s}-1)h x_h$
+and the reciprocal rule for $y$. All differences have finite
+expectation for a bounded control and a smooth packet. One can
+first take finite Fourier truncations and pass to the limit in
+the quadratic forms. The subtraction drops out.
+
+Translation invariance eliminates correlations between different
+frequencies in $\langle x_h x_{Wh}\rangle$, which is consequently
+nonnegative. Since $\cosh s-1\le\sinh^2 s/2$, for any of the
+product inputs used below,
+\begin{equation}\label{eq:packetcharge}
+ \Delta H\ \gtrsim\ H_h\,\mathbb E\sinh^2 s,\qquad
+ H_h=m_1+m_2 m_{-1}.
+\end{equation}
+Indeed their position and momentum variances are uniformly
+comparable to $1/k$ and $k$. For any invariant marginal of
+occupation cost $e$ the upper bound is
+$C(1+e)H_h\mathbb E\sinh^2 s$, by the same diagonal calculation
+and \eqref{eq:excess}. For a schedule fixed in advance with deferred
+readout, the pointer argument following \eqref{eq:heating} applies
+also to joint inputs.
+
+\subsection{Hiding a change of inverse area inside an arc}
+
+Put $a=1/\ell$ and fix a large integer $J$. There are real coefficients
+$c_k$, $k\ge1$, with
+\begin{align}
+ &c_k=0\quad(k\le J),\qquad |c_k|\le C_J/k,\qquad
+ \sum_{k\ge1}c_k\cos(kx)=\text{constant for }|x|\le1/a,\nonumber\\
+ &\sum_{J< k\le n}k(1/k-c_k)^2\le\log^+(n/a)+C_J
+                      \qquad(n\ge J).
+ \label{eq:maskarc}
+\end{align}
+Here $\log^+u=\max(0,\log u)$. In fact $|c_k|\le C/k$ for all
+$k>J$ with an absolute $C$ if the lower cutoff is implemented as
+below.
+
+Start from $F(x)=-\log(2|\sin(x/2)|)$, with cosine coefficients
+$1/k$ by the Abel limit of $-\log(1-re^{ix})$ in real part.
+Let $\omega$ be smooth, even, one on $[-1,1]$ and zero outside
+$[-2,2]$. For sufficiently large $a$ take the positive-frequency
+cosine coefficients of
+\[
+ (1-\omega(ax))\left(F(x)-\log a+\sum_{h=1}^J u_h(\cos(hx)-1)\right)
+ \qquad (|x|\le\pi).
+\]
+The first $J$ coefficients can be made zero. The matrix of the
+linear system is $I+O_J(1/a)$ and the right side has entries
+$-1/h+O(1/a)$, since the integral of
+$|\omega(ax)(F(x)-\log a)|$ is $O(1/a)$. Thus $u_h$ stay bounded
+at fixed $J$. At $k>J$ we obtain
+$|c_k-1/k|\le C_J/a$. The second derivative of the displayed
+function has $L^1$ norm $O_J(a)$, by the bounds $C/|x|$ and
+$C/x^2$ for the first two derivatives of $F$. Hence
+$|c_k|\le C_J a/k^2$. Below $a$ sum the first estimate for the
+squared difference, above $a$ expand the square and use the second
+on the correction terms. This proves \eqref{eq:maskarc}. For bounded
+$a$ depending on $J$ take all $c_k=0$ and enlarge $C_J$.
+For uniformity choose the threshold at least $C J^3$, large
+enough that $\max |u_h|\le2$. The trigonometric correction is then
+$O(J^3/a^2)$ on the support of $\omega(ax)$ and its derivative
+is $O(J^3/a)$ there. Its second derivative is $O(J^3)$ everywhere.
+Thus the two coefficient estimates above $J$ have absolute constants
+when the construction is used. This gives $k|c_k|\le C$.
+
+Take an interior value $v_0$ and labels $v_\pm=v_0\pm d$ with
+$d>0$ small. Write the reference data of \eqref{eq:excess} at $v$
+as $\rho_k(v), b_k(v)$ and put $P_k^0=1/\rho_k(v_0)$.
+Introduce two comparison products, initially with no occupation
+restriction. Their covariances in $x_k,y_k$ are
+\[
+ \begin{pmatrix}
+ P_k^0/k & R^\pm_k\\ R^\pm_k & k(1+(R^\pm_k)^2)/P_k^0
+ \end{pmatrix},\qquad
+ R^\pm_k=P_k^0\left(\mathbf1_{k\le J} b_k(v_0)
+                      -\frac{v_0}{2k}\right)\mp \frac d2 c_k .
+\]
+These give physical radial Gaussians. After returning to the
+scaled variables their shears are $O(1/k)$, sufficient for summable
+overlap losses. The two packet states agree for \emph{every} allowed
+$h$. The position variances agree termwise. The cross difference
+is $-d c_k$, and the momentum variance difference is $-v_0$ times
+the cross difference since $c_k=0$ for $k\le J$.
+But $\sum c_k |h_k|^2=0$ by inserting the difference kernel of
+\eqref{eq:maskarc} into the double spatial integral against $h$.
+Its constant contributes zero by the zero mean of $h$. The reduced
+one-mode states are centered Gaussian, so their covariance determines
+their law on the whole supplied pair.
+
+Take $n=\max(J,\lceil K\rceil)$ and restore the true reference in
+each product above $n$. Write $\mathcal E_\pm$ for the resulting
+occupation cost per system. We have
+\begin{equation}\label{eq:arccost}
+ \sqrt{\mathcal E_\pm}\le
+       \frac d2\sqrt{\log^+(n/a)+C_J}+C d+C J^{-2}.
+\end{equation}
+Indeed the precision mismatch is $O(d/k^2)$. Up to $J$ the shear
+mismatch is $O(d/k)$, and above $J$ it is
+$\pm d(1/k-\rho_k(v_0)c_k)/2-b_k(v_\pm)$. In the norm
+with weights $k$ the $b$ tail costs $O(J^{-2})$. Replacing
+precisions and the denominator factors in \eqref{eq:gap} by one
+in the leading difference costs $O(d)$. Apply \eqref{eq:maskarc},
+including the fixed initial sum in $C_J$. All these statements
+use the uniform estimates in Section~\ref{sec:vacua}.
+
+\subsection{How much information can the restored tail carry?}
+
+We need bounds uniform even for packets of very large momentum
+variance. Put $e=d+n^{-2}$, $B=(m_{-1}m_1)^{1/2}\ge1$.
+For a selected packet there are purifications $\psi_\pm$ of
+the two restored states in a common two-oscillator space such that
+\begin{align}
+ \|\psi_+-\psi_-\|&\le C e/n,\nonumber\\
+ B\|\psi_+-\psi_-\|+\|D_h(\psi_+-\psi_-)\|
+       &\le C e\sqrt{H_h}/n^{3/2},\qquad
+ \|D_h\psi_\pm\|\le C B .
+ \label{eq:packetgraph}
+\end{align}
+Here and below the packet generator acts only on the first oscillator.
+We give details because the first estimate alone would not justify
+the heating bound.
+
+For a packet write its covariance as $(P,Q,R)$ in the convention
+of \eqref{eq:V}. Set $r=\sqrt P$, $z=\sqrt{PQ-R^2-1}$. For any
+$s>0$ a purification is
+\begin{equation}\label{eq:purpacket}
+ (\pi r s)^{-1/2}\exp\left(-\frac{X^2+Y^2}{2}
+                +iR X^2/2+i z XY\right),\quad
+ X=x/r,\quad Y=y/s .
+\end{equation}
+Here $y$ is an auxiliary \emph{position} variable. Integration or
+differentiation in $x$ gives the stated covariance. The dilation
+generator is $-i(x\partial_x+1/2)$. In all the products
+$P\asymp m_{-1}$, $Q\asymp m_1$, $|R|\le C$.
+Above $n$ the restoration changes the mode entries by at most
+$C(e/k^3,e/k,e/k)$ in position, momentum and cross order.
+For instance the cross difference from a true reference is
+$O(d/k+k^{-3})$ and the momentum variance uses its square.
+Below, a difference means the change between a comparison product
+and its restoration. Both comparison products have the same
+packet covariance. Thus
+\begin{equation}\label{eq:packetpar}
+ |\Delta\log P|+|\Delta\log Q|\lesssim e/n^2,\qquad
+ |\Delta R|\lesssim (e/n)\sum_{k>n}|h_k|^2 .
+\end{equation}
+
+For $B$ bounded by a fixed large constant, we must also control
+$z$ near zero. For independent standard oscillator coordinates
+let $u,w$ be the complex one-particle coefficient vectors of the
+smeared position and momentum, in the covariance normalization.
+Their entries in a mode with position $P_k$ and cross $R_k$
+are $h_k\sqrt{P_k}$ and $h_k(R_k+i)/\sqrt{P_k}$ respectively.
+Thus $\|u\|^2=P$, $\|w\|^2=Q$, $\langle u,w\rangle=R+i$,
+and $z=\|u\wedge w\|$. Rescale $u,w$ by $1/\sqrt{m_{-1}}$
+and $\sqrt{m_{-1}}$ respectively. Both rescaled norms are
+bounded. Their changes are respectively
+\[
+ O(e/n^2),\qquad
+ O\left(e\sqrt{m_{-1}\sum_{k>n}|h_k|^2/k}\right).
+\]
+Use the triangular formula for the coefficients and the mode
+bounds above. The second quantity is at most a constant times
+both $eB/n$ and $e\sqrt{m_{-1}m_2}/n^{3/2}$.
+The change of the exterior product norm is therefore bounded
+by $C e\min(1/n,\sqrt{H_h}/n^{3/2})$.
+Use $s=1$ in \eqref{eq:purpacket}. Differentiation in
+$\log r,R,z$ gives bounded norms also after $D_h$, by Gaussian
+moments. This proves \eqref{eq:packetgraph} in this range.
+
+When $B$ exceeds a sufficiently large constant $z\asymp B$.
+Choose $s$ to keep $z/(rs)$ identical for the two states,
+so the potentially large mixed phase cancels in their comparison.
+Then $|\Delta\log s|$ is bounded by a constant times the sum
+of the right sides of \eqref{eq:packetpar}. Along log-linear
+interpolation of $r,s$ and linear interpolation of $R$, with
+fixed mixed phase coefficient, each parameter derivative of
+\eqref{eq:purpacket} has bounded norm. After $D_h$ its norm
+is $O(B)$, since differentiation in $x$ introduces at most
+one power of $z$. The required two estimates follow from
+\[
+ B\le\sqrt{H_h},\qquad
+ B\sum_{k>n}|h_k|^2\le B\sqrt{m_1/n}
+       \le\sqrt{m_{-1}m_2/n}.
+\]
+This proves \eqref{eq:packetgraph} without any restriction on
+the Fourier spread of a packet.
+
+On $m$ independent copies the unrestricted comparison of
+Lemma~\ref{lem:adaptive} costs $O(m e^2/n^2)$ in squared distance.
+For charged meters align the discarded purifications as in
+\eqref{eq:align}. By \eqref{eq:packetgraph}, the aligned difference
+at a given $s$ is bounded both by $C e/n$ and by
+$C|s|e\sqrt{H_h}/n^{3/2}$. The first follows from the norm
+estimate and the size of the aligning unitary minus identity.
+For the second subtract the equality at zero and use the graph
+norm estimate. Apply the first two block comparisons of
+Section~\ref{sec:backaction} separately, one for all requests
+by count and the other for all requests by heat.
+Equation~\eqref{eq:packetcharge} gives
+\[
+ 1-\mathcal A\lesssim e^2
+            \min\{m/n^2,R\mathcal B/n^3\}.
+\]
+The bounds are uniform over the requested shapes. Thus total
+variation is $O(e)$ with our choice of $n$, also for the
+unrestricted reader with $K=\sqrt m$.
+
+If $K/a$ stays bounded on a subsequence, first take $J$ large
+and then $d$ small and fixed. Both costs in \eqref{eq:arccost}
+are below $E$ and total variation is at most $1/2$.
+If $K/a\to\infty$, fix $0<\varepsilon<1$, choose $J$ large
+and take $d=(1-\varepsilon)2\sqrt{E/\log(K/a)}$.
+Then the costs are below $E$ for large $K$ and total variation
+tends to zero. Averaging the two squared risks gives at least
+$d^2(1-\mathrm{TV})$ by the common part of the laws.
+Let $\varepsilon$ decrease to zero. This proves the lower bounds.
+
+\subsection{Choosing the packets}
+
+Suppose $K/a\to\infty$. Put $S=\log(K/a)$, $J_0=\lceil a S\rceil$,
+$J_1=\lfloor K\rfloor$, $I=\{J_0,\ldots,J_1\}$ and $M=|I|$.
+Start with a nonzero smooth real even function supported in
+$(-1/2,1/2)$, scaled to $w_a(x)$ of unit norm by compressing its
+support by the factor $a$. Let $A_k$ be its complex Fourier
+coefficients, real and even. By Parseval and repeated integration
+by parts, for each fixed $b$,
+\[
+ \sum_{k\in\mathbb Z} A_k^2=1,\qquad
+ |A_k|\le C_b a^{-1/2}(1+|k|/a)^{-b}.
+\]
+Use $h_j$ proportional to $-(w_a(x)\sin(jx))''$.
+The two spatial derivatives suppress very low frequencies.
+The normalized sine coefficients are
+\[
+ h_{jk}=c_j(k/j)^2(A_{k-j}-A_{k+j}),\quad k\ge1,\qquad
+ c_j=1+O(a/j) .
+\]
+For the normalization, expand the square and replace $k/j$ by
+one near $j$. Each fixed moment of $|k-j|$ in $A_{k-j}^2$
+is bounded by the corresponding power of $a$ times a constant.
+The reflected tail decays faster than any power of $a/j$.
+
+Define $B_k=\sum_{j\in I}h_{jk}^2$. The following estimates hold
+uniformly as $K/a\to\infty$:
+\begin{align}
+ &m_2(h_j)\lesssim j^2,\qquad
+ m_{-1}(h_j)=1/j+O(a/j^2),\qquad m_{-3}(h_j)\lesssim j^{-3},
+    \nonumber\\
+ &W=\sum_k B_k/k=S-\log S+O(1),\qquad
+ \sup_k B_k\le1+O(a/J_0),\qquad
+ \sum_k B_k^2\lesssim M.
+ \label{eq:packetarray}
+\end{align}
+Indeed in $m_s$ the power of $k/j$ after squaring is $4+s$,
+positive in each case, so the same moment bounds apply.
+Summing $m_{-1}$ gives $W$. For the column estimate
+$\sum_{j\in I}A_{k-j}^2\le1$. Replacing $(k/j)^4$ by one in
+that sum costs $O(a/J_0)$ by the moment estimates with denominator
+$J_0$, and the reflected term again gives a negligible tail.
+Finally $\sum B_k=M$.
+
+Choose $j_i$ independently uniformly in $I$ for each copy $i$.
+Put $q=M/m$. The ideal sum to be read is
+\[
+         -2q\sum_i D_{h_{j_i}} .
+\]
+Its reference expectation, averaged over the schedule, is
+$\sum B_k\chi_k=v W/2+O(J_0^{-2})$ by \eqref{eq:cross}.
+Randomness of the reference means contributes variance at most
+$C m q^2=O(1)$. In the charged case group the copies in blocks of
+size $R$, with a possible shorter last block. As before use pointers
+with even smooth initial wavefunction supported in momentum
+$[-1,1]$. Use controls $-2\lambda q$ times that momentum and set
+\[
+      \lambda^{-2}=C_*(1+E)q^2(1+mK/\mathcal B).
+\]
+By \eqref{eq:arcenergy}, \eqref{eq:packetarray} and the mean
+occupation bound, a large constant $C_*$ enforces the total heat
+allowance. The summed independent position noise after rescaling
+has variance $O((m/R)\lambda^{-2})=O(1)$ since
+$K^2\le m$ and $K^3\le R\mathcal B$ in this case.
+
+\subsection{Fluctuations on physical joint inputs}
+
+Set $Z_j=-2D_{h_j}-\sum_k h_{jk}^2\chi_k$ for one copy, and
+$Z=q\sum_i Z_{j_i}^{(i)}$. We prove, for each fixed $c>0$,
+\begin{equation}\label{eq:packetclip}
+ \left(\mathbb E\min(cS,|Z|)^2\right)^{1/2}
+                         \le\sqrt{E S}+o(\sqrt S).
+\end{equation}
+The expectation includes the schedule. Work first on finite
+occupation vectors, allowing an auxiliary system in the purification.
+Use the two real reference oscillators at each $k$.
+Write $N_{ik}$ for their total number in copy $i$.
+
+Expand $Z_j$ in quadratic terms indexed by unordered frequency
+pairs $\{k,l\}$, including $k=l$. The coefficients of oscillator
+monomials, after subtracting vacuum expectations, have magnitudes
+bounded by $d_{jkl}=C u_{jk}u_{jl}$ where
+\[
+ u_{jk}=|h_{jk}|(\sqrt{k/j}+\sqrt{j/k}),\quad
+ b_{jk}=\sum_l d_{jkl}.
+\]
+This follows by expanding $x_h,y_h$ in the standard quadratures
+using \eqref{eq:excess}. The annihilation and creation coefficients
+are bounded by constants times $k^{-1/2}$ and $k^{1/2}$ for $x_k$
+and $y_k$ respectively. From the Fourier bounds, for fixed $b$
+as large as needed,
+\begin{align}
+ b_{jk}&\le C_b\min(1,(k/j)^{3/2})(1+|k-j|/a)^{-b},
+     \nonumber\\
+ \sum_{k,l} d_{jkl}&\lesssim a,\qquad
+ \sum_{k,l} d_{jkl}^2\lesssim 1,\qquad
+ \sup_k k^{-1}\sum_{j\in I} b_{jk}\lesssim a/J_0 .
+ \label{eq:packetrows}
+\end{align}
+Indeed $u_{jk}$ satisfies the first bound with an extra factor
+$a^{-1/2}$, so $\sum_k u_{jk}\lesssim\sqrt a$.
+For the last bound sum the decay factor over $j$ and separate
+$k\ge J_0$ from $k<J_0$.
+
+For each pair separate the transition out of the vacuum of
+the affected doublets and its adjoint. It creates one quantum
+in each sine oscillator, or two in one sine oscillator. Call
+their sum $L_j$ and write $Z_j=L_j+T_j$.
+Use $L,T$ for the corresponding $q$-weighted sums on the copies.
+Put
+\[
+ B_{ij}=\sum_k b_{jk}N_{ik},\qquad
+ B=q\sum_i B_{i j_i},\qquad
+ \mathbb E_{\rm schedule}\langle B\rangle\lesssim E a/J_0=o(1).
+\]
+The last step follows by summing \eqref{eq:packetrows} against
+the occupations, since $2\sum_{i,k} k\langle N_{ik}\rangle\le mE$.
+
+We record two row estimates in the number basis.
+\begin{enumerate}
+\item The absolute row and column sums of $T$ at a basis index
+$n$ are at most $C B(n)$. Indeed the ladder factors for a pair
+are bounded by a constant times one plus its total number, and
+the vacuum row and column have been removed. Any nonzero entry
+changes $B$ by at most $Cq$ by \eqref{eq:packetrows}.
+\item For a single copy, changing any matrix entry of
+$L_j^{(i)}$ by a multiplier of modulus at most $d$ gives an
+operator $V$ with
+\begin{equation}\label{eq:packetL}
+ \|V\psi\|^2\le C d^2(1+a\langle B_{ij}\rangle).
+\end{equation}
+This includes multipliers depending on the other occupation indices.
+To see it, first take $d=1$. For the lowering part the row sum
+is at most $Ca$, and the column sum at input $n$ is at most
+$C B_{ij}(n)$. Apply weighted Cauchy--Schwarz in each row and
+sum columns. For creation consider the output of a given pair
+at input $n$. The row sum there is bounded by
+$C(d_{jkl}+B_{ij}(n))$. The same pair contributes $C d_{jkl}$.
+Every different pair that can be lowered at that output needs
+a frequency already occupied at $n$. Its coefficient can be
+charged to such a frequency in $B_{ij}(n)$. Thus after row
+Cauchy--Schwarz the factor in the input column is at most
+$C\sum_{k,l}d_{jkl}(d_{jkl}+B_{ij}(n))$.
+Use \eqref{eq:packetrows}. This proves \eqref{eq:packetL} by
+rescaling.
+\end{enumerate}
+
+We first estimate $L$ without a cutoff. By independence of
+the schedule and by orthogonality between violations of the
+translation constraint in different copies,
+\begin{equation}
+ \mathbb E_{\rm schedule}\|L\psi\|^2
+ \le \|\mathcal P\,\mathbb E_{\rm schedule} L\psi\|^2
+                + q^2\sum_i\mathbb E_{\rm schedule}\|L_{j_i}^{(i)}\psi\|^2 ,
+ \label{eq:packetproj}
+\end{equation}
+where $\mathcal P$ projects to the physical subspace in all copies.
+Indeed in each cross term the output from the other copy is
+still physical here. This uses no independence of the input.
+The last term is $O(mq^2+q a\mathbb E_{\rm schedule}\langle B\rangle)
+=O(1)$ by \eqref{eq:packetL} and $a\le K\le\sqrt m$.
+
+Between physical states a transition creating one quantum at each
+of two different frequencies vanishes. Their signed momenta
+cannot sum to zero. For $k=l$, averaging the sine contribution
+over translations gives half the sum of the two real contributions.
+The vacuum projection on the whole doublet commutes with this
+average. Thus $\mathcal P\,\mathbb E_{\rm schedule} L\psi$
+is exactly the transition part of the whole-doublet score
+with coefficients $B_k/m$. The factor two in $Z_j$ was essential.
+By the transition estimate in Appendix~\ref{sec:sharp} its norm is at most
+\[
+ \sqrt{\frac1m\sum_k B_k^2(1+\chi_k^2)}
+        +\sqrt{E\sum_k B_k^2(1+\chi_k^2)/k}
+       \le \sqrt{E S}+o(\sqrt S).
+\]
+Use \eqref{eq:packetarray} and $\chi_k=O(1/k)$.
+
+Finally use a diagonal multiplier $P$ equal to one for $B\le S$,
+decreasing linearly to zero at $2S$. The first row estimate gives
+$\|TP\psi\|^2\le C S\langle B\rangle$ by the argument for
+\eqref{eq:weakmoment}, since output rows have $B\le2S+Cq$.
+The commutator of a local $L_{j_i}^{(i)}$ with $P$ has entry
+multipliers of size at most $Cq/S$. Consequently
+\[
+ \mathbb E_{\rm schedule}\|[L,P]\psi\|^2
+ \le C m(q/S)^2\,q^2\sum_i
+             (1+a\mathbb E_{\rm schedule}\langle B_{i j_i}\rangle)
+       = O(S^{-2}).
+\]
+Here we used Cauchy--Schwarz over copies and $m q^2\le1$.
+This commutator estimate allows \eqref{eq:packetproj} to be used
+on the original state despite the schedule-dependent cutoff.
+Apply the spectral clip to $P\psi$ and to $(1-P)\psi$ separately.
+The first part costs at most
+$\|L\psi\|+\|[L,P]\psi\|+\|TP\psi\|$ in norm and the second
+at most $c\sqrt{S\langle B\rangle}$. Take the root mean square
+over schedules. This proves \eqref{eq:packetclip}.
+
+Finite-mode, finite-number truncations of the input preserve
+translation invariance, converge in norm and have convergent
+occupation costs. All ladder sums above converge on their
+finite-particle vectors by the stated smoothness bounds.
+Since the spectral clip is bounded, the estimate passes to
+the original input. Add the pointer and schedule noise by the
+Lipschitz property of clipping. Finally multiply by $2/W$ and
+project onto $[l,H]$. The possible error is bounded by the
+interval diameter, so a sufficiently large fixed $c$ suffices.
+Equation~\eqref{eq:packetclip} yields the asserted sharp upper
+bound.

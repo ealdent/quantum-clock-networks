@@ -25,6 +25,8 @@ Section 17 and Appendix E quantify imperfect evolution. In the transported frame
 
 Section 18 and Appendix F treat a finite register with arbitrary probabilities and specified propagation links. For raw momentum, the minimum point capacity times the occupation scale in (18.5), divided by $E$, must diverge for consistency when the mark values have nonvanishing spread. The same criterion works when only changes in occupation probabilities are restricted, with arbitrary phases. At finite energy the reciprocal price gives the error order once the price is large. Two clocks with identical propagation spectra can give the sharp leading precision and maximal worst-case error respectively. The propagation links are assumptions, not a proposed fundamental Hamiltonian.
 
+Section 19 and Appendix G restrict the raw reading to one real wave packet per system in an angular arc of length $\ell$. A rotor supplies the spatial reference. At finite energy put $K=\min(\sqrt m,(R\mathcal B)^{1/3})$, omitting the heat term for unrestricted access to each packet. Consistency is equivalent to $\ell K\to\infty$ and the leading RMS error is $2\sqrt{E/\log(\ell K)}$. The coupling is on a single slice. The theorem does not model causal switching or the preparation cost of the reference.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -51,6 +53,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Departures from evolution | AreaClockTrace, AreaClockExtend, AreaClockFlag, AreaClockScale, AreaClockRate, AreaClockTruncate, AreaClockMixture | Point estimate and exponential extension, flag normalization, spectral truncation, rate exponents and strict four-label penalty. The extension to Hilbert-space paths is in the text. |
 | Finite clocks | AreaClockCapacity, AreaClockNetwork, AreaClockGreen, AreaClockSpectral, AreaClockPopulation | Finite variational minimum, normalized extension, price scaling, spectral cutoff, population-only trace and its implication from bounds on vectors. |
 | Clock comparison | AreaClockPath, AreaClockEndpoint, AreaClockGap, AreaClockSpectrum, AreaClockThree | Path bounds, gap inequality and equality case, projected resolvent comparison, single-mark substitution costs and the three-label strict risk penalty. The spectral decomposition and asymptotic transfer are in the paper. |
+| Spatial packets | AreaArcHeat, AreaArcMask, AreaArcPrice, AreaArcTail, AreaArcRows, AreaArcRotor, AreaArcProjection, AreaArcScore | Heating and invisible-kernel algebra, finite sums, row and projection bounds, averaging and score estimates. Fourier asymptotics, Gaussian purification and the infinite-dimensional realization remain in the paper. |
 | Entangled systems | AreaOccupation, AreaCutoff, AreaShared, AreaRotation, AreaSharedRisk | Clipped bound given the ladder and spectral inputs, cyclic randomization, actual random schedule and risk given the conditional score bounds. |
 
 The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. For example, the passage from continuous meter outcomes to conditional sector integrals needs human mathematical review.
@@ -58,7 +61,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history defect clock_graph
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history defect clock_graph aperture
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done
