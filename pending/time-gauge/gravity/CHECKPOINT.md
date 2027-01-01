@@ -162,9 +162,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [The volume measurement fixes the divergent translation](GowdyVolumeUVFlow.md). Without it every fixed threshold loses its mass in one direction. Convergence of a proper distribution on even one preparation fixes the subtraction up to a finite limit and implies norm convergence on every input.
 
+[Arbitrary phase choices still permit backward probability flow](GowdyVolumeUVReverse.md) in every momentum band and log-area window. A single unprojected step starting in the radiation vacuum can exceed any proposed bound on reverse probability per unit time at a preset threshold.
+
 ## Where to resume
 
-Test the direction of the volume clock after subtraction. Include arbitrary time and momentum dependent phase conventions consistent with composition.
+Derive the phase ambiguity from momentum conservation and the action on each mode. Test the other clock orientation with a single excited pair.
 
 ## Other results saved at `c963265a`
 
@@ -174,4 +176,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,608 registered Lean modules and 9,654 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,623 registered Lean modules and 9,724 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. Later modules have incremental checks. Independent physics review is pending.
