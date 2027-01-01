@@ -152,9 +152,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Sustained maximal speed](GowdyVolumeRigid.md) is impossible in the moving two-field rotor after any admissible scalar subtraction, even one that creates a kernel at every area. The finite ground energy is strictly concave as a function of squared area.
 
+[Clock discrimination](GowdyVolumeRobust.md) survives independent scalar subtractions on the two quantizations. For fixed field grid and small nonzero log area, the crossing projection distance tends to one. Two possible radiation profiles and positive packets of bounded absolute bandwidth suffice. Under arbitrary field refinement the proved test times can tend to zero.
+
 ## Where to resume
 
-Test which chart distinctions and radiation correlations survive scalar subtraction in large spatial lattices and under simultaneous refinement.
+Construct joint limits with distinct radiation histories at fixed area while all grids refine. Check the result after instantaneous ground subtraction, then test whether any fixed-momentum continuum clock survives.
 
 ## Other results saved at `c963265a`
 
@@ -164,4 +166,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,454 registered Lean modules and 8,731 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,496 registered Lean modules and 8,872 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
