@@ -11,6 +11,7 @@
 - **Any number of heavy things.** If other heavy things change beside the size, such as heavy fields, a state is no longer a sum of two quick waves. Then the statement is this: along *every* history that relativity allows, every state contains a content that changes by Schrödinger's equation in the time of this history. This holds for any metric on the space of the heavy variables, any shift and any order of the factors, as in the equations of relativity for finitely many places. And the answer to a question about a motion that relativity forbids falls faster than any power of $1/K$.
 - **No history has to be chosen.** Ask a state about all starts in a region at once. Nearly all of what it says comes from starts at which the content follows Schrödinger's equation in the time of relativity. This holds for every state that obeys the equations of gravity at finitely many places, if its momenta are bounded and it is not much smaller in the region than around it.
 - **Not every state contains time.** A state can also grow or shrink like an exponential and not swing. Where it does, no start tells time.
+- **With one size and positive energy, every state does.** Let space be flat with one size for all places, and let it contain a field whose places act on each other as in relativity. Then no condition on the state is left except at one single size: bounded fields and bounded momenta there. Nearly all of every such state tells the time of clocks at rest, all the way through any range of sizes.
 - **One time for all places, or one for each.** If space is cut into finitely many places and neighbours act on each other as in relativity, one equation for each place is too much: in a simple model no state obeys them all. One equation for all places together is enough for the theorem. Then there is one time for all places.
 - **The amount of matter need not be known.** A state can be spread over universes with very different amounts of matter. Then each amount has a universe of its own and a time of its own, and questions that do not ask for the amount find a mixture of these.
 - **What is put in.** That a body at rest has the energy that relativity says. So how fast each clock runs is not derived. What comes out is that a state without time contains the clock at all its ages, one for each size, in the right order and with the right distances.
@@ -160,7 +161,7 @@ If the set of starts is given, no bound for the momenta is needed, and the time 
 
 - It is a share of $\int\|\Psi\|^2$ over the metrics near the region. If the state has almost all of its weight elsewhere, nothing follows for the small part in the region. In the test below such a region has larger relative errors.
 - It is not a probability. The integral depends on the variables that are used for the metric, and a history counts as often as it passes places of the grid. The next paragraph counts each history once.
-- A bound for the momenta does not follow from the equations, because DeWitt's metric has both signs. Without one, nothing is said about how much of a state is fast.
+- A bound for the momenta does not follow from the equations of many places, because DeWitt's metric then has many minus signs. Without one, nothing is said about how much of a state is fast. With one size for all places [it follows](#one-size-and-fields-that-act-on-each-other).
 - Nothing is said about how much of a state leaves. The $K$ that is needed depends on $T$.
 - No number is given for $E$, $D$, $c_0$ or for the size of $K$ that is needed, and not how they grow with the number of places. So nothing follows yet for a given universe.
 - If the places act on each other, there may be no states other than zero that obey the equations of all places. The [section on such places](#if-the-places-act-on-each-other) has more.
@@ -216,6 +217,37 @@ This one equation has states other than zero near every point, if its coefficien
 > **A state has one lapse only.** Let there be two places of the model above. If a state obeys the one equation for two fixed lapses that are not multiples of each other, it is zero ([Twolapses](Twolapses.lean) `one_lapse`).
 
 **What follows for time.** If neighbours act on each other and space is a lattice, a state cannot give each place a time of its own in this model. It can give one time to all places together, for a lapse that is chosen. Another lapse is another theory with other states. In relativity before quantum theory all lapses describe the same spacetime, and a lattice loses this.
+
+## One size, and fields that act on each other
+
+In the theorems on nearly all of a state two conditions were left: bounded momenta, and a state that is not much smaller in the region than around it. Both can be proved from the equation if space has one size for all places and the energy of what it contains is positive.
+
+Let space be flat with the size $e^a$. It contains a field with the mass $\mu$ with the values $f_x$ at $n$ places, and each place acts on its neighbours. Empty space has a positive energy $\Lambda$. Any other matter has the energy $h(a)$, which may change with the size. The equation without time is
+
+$$\frac1{K^2}\Bigl(-\frac{\partial^2}{\partial a^2}+\sum_x\frac{\partial^2}{\partial f_x^2}\Bigr)\Psi=\Bigl(e^{6a}\bigl(\Lambda+\mu^2\sum_xf_x^2\bigr)+e^{4a}\sum_x\sum_{y}(f_x-f_y)^2\Bigr)\Psi+\frac2K\,e^{3a}h(a)\,\Psi .$$
+
+> **Every state tells time, all the way.** Choose a range of sizes, as large as you like, and one size $a_0$ in it. Take all states that obey the equation, are zero at $a_0$ for fields larger than $R_0$, and have momenta of at most $P$ there. Choose a share $\varepsilon$, a step of time $\tau$ and an error $\eta$, as small as you like. Then for all large $K$ the following holds for every one of these states. Ask it about all starts of a fine grid in this range. The good starts weigh together at least a fixed part of the state. All others weigh together at most $\varepsilon$ times what the good ones weigh ([Allthrough](Allthrough.lean) `every_state_of_relativity`).
+>
+> A start is good if three things are true. A history of this universe begins there and obeys Hamilton's equations. It goes on until space reaches one end of the range and moves out of it. And what the state says about the other matter along this history obeys Schrödinger's equation with the energy $h$, in the time of clocks at rest, up to less than one step $\tau$ before the end (`Lives`).
+
+So nothing is asked of the state at other sizes, no history is chosen, and the time $T$ is no longer limited by hand: each start is followed as long as its history lasts in the range. The same holds for any other positive potential in which the fields can act on each other in any way (`every_state`).
+
+**Why no state gets out of hand.** Look at the sum
+
+$$\mathcal E(a)=\int\Bigl(\frac{\|\Psi_a\|^2+\sum_x\|\Psi_x\|^2}{K^2}+\langle\Psi,(V+\tfrac2KE)\Psi\rangle\Bigr)df$$
+
+over all fields at one size, where $V$ is the potential and $E=e^{3a}h$. From one size to another it changes at most by a factor that does not depend on $K$ ([Fieldenergy](Fieldenergy.lean)). A state that grows like $e^{K\kappa a}$ would break this. The same argument for the slopes of the state bounds its momenta ([Fieldslopes](Fieldslopes.lean)), and nothing runs faster through the fields than the size itself, so large fields stay empty ([Fieldflow](Fieldflow.lean) `flow`). This is the usual way to control a wave equation, with the size in the place of the time. It needs a potential that is positive.
+
+**Why no history stops on the way.** Friedmann's equation holds along each of them ([Everyfield](Everyfield.lean) `friedmann`). Because the energy is positive, space grows at all moments or shrinks at all moments, with a least speed (`never_still`, [Fieldhistories](Fieldhistories.lean) `short`). So the size itself is a clock that never runs backward along a history. The fields and the momenta stay bounded, and the history comes to an end of the range in a bounded time (`reaches`).
+
+**What this does not cover.**
+
+- One size for all places is an approximation. The fields act on the size of the whole and not on the shape of space from place to place. With a size at each place the sizes count with the minus sign at every place, and then this way to bound a state is not open.
+- A space with positive curvature adds the term $-k\,e^{4a}$, which can make the potential negative. Where it is negative, states can grow.
+- The number of places is finite. Nothing is said about finer and finer lattices.
+- How large $K$ has to be is not computed. It depends on the range, on $\varepsilon$, $\tau$, $\eta$ and on the number of places.
+- The energy $h$ of the other matter is bounded. The energy of the field itself is not.
+- States with space that grows and space that shrinks both count, and nothing prefers one of them.
 
 ## A complete example with a different age at each place
 
@@ -435,6 +467,15 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Mostgood.lean](Mostgood.lean) | Nearly all of a state follows Schrödinger's equation, for all starts of a grid, for any length of time and with no history given. Fifteen reports |
 | [Mostgravity.lean](Mostgravity.lean) | The same for the equations of gravity. Twelve reports |
 | [Mostexample.lean](Mostexample.lean) | States for which all hypotheses are met, and the good starts carry at least 99% of the weight that is told. Thirteen reports |
+| [Allthrough.lean](Allthrough.lean) | One size and fields that act on each other: every state tells time all the way through any range of sizes. Five reports |
+| [Everyfield.lean](Everyfield.lean) | The equation of this universe, Friedmann's equation, and a size that never stands still. Fourteen reports |
+| [Fieldenergy.lean](Fieldenergy.lean) | The energy of a state changes from size to size by a bounded factor, and large fields stay empty. Twenty-four reports |
+| [Fieldslopes.lean](Fieldslopes.lean) | The same for the slopes of the state, which bounds its momenta. Ten reports |
+| [Fieldbalance.lean](Fieldbalance.lean) | The state between two sizes bounds the state at all sizes. Seventeen reports |
+| [Fieldflow.lean](Fieldflow.lean) | The three together, for the equation without time. Eighteen reports |
+| [Fieldhistories.lean](Fieldhistories.lean) | A history stops only at an end of the range of sizes, after a bounded time. Twenty-two reports |
+| [Wholeway.lean](Wholeway.lean) | Nearly all of a state is followed until just before each history leaves a region. Five reports |
+| [Fieldway.lean](Fieldway.lean) | The same for this universe, from the bound on the state. Three reports |
 | [Nojoint.lean](Nojoint.lean) | If neighbours act on each other with the factor of relativity, no state obeys the equations of both. Seventy-nine reports |
 | [Twolapses.lean](Twolapses.lean) | With two such places a state belongs to one lapse only. Six reports |
 | [Jointstates.lean](Jointstates.lean) | States of two places that act on each other without this factor. Thirteen reports |

@@ -1011,6 +1011,15 @@ EXPECTED = {
     "cosmos/Nojoint.lean": 79,
     "cosmos/Twolapses.lean": 6,
     "cosmos/Onelapse.lean": 12,
+    "cosmos/Everyfield.lean": 14,
+    "cosmos/Wholeway.lean": 5,
+    "cosmos/Fieldway.lean": 3,
+    "cosmos/Fieldhistories.lean": 22,
+    "cosmos/Fieldenergy.lean": 24,
+    "cosmos/Fieldslopes.lean": 10,
+    "cosmos/Fieldbalance.lean": 17,
+    "cosmos/Fieldflow.lean": 18,
+    "cosmos/Allthrough.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1912,6 +1921,15 @@ IMPORTS = {
     "cosmos/Nojoint.lean": ("cosmos/Strongweak.lean",),
     "cosmos/Twolapses.lean": ("cosmos/Anylapse.lean", "cosmos/Nojoint.lean"),
     "cosmos/Onelapse.lean": ("cosmos/Mostgravity.lean",),
+    "cosmos/Everyfield.lean": ("cosmos/Mostgravity.lean",),
+    "cosmos/Wholeway.lean": ("cosmos/Everyfield.lean",),
+    "cosmos/Fieldway.lean": ("cosmos/Everyfield.lean", "cosmos/Wholeway.lean"),
+    "cosmos/Fieldhistories.lean": ("cosmos/Everyfield.lean",),
+    "cosmos/Fieldenergy.lean": ("cosmos/Strongweak.lean", "polarized/Drum.lean"),
+    "cosmos/Fieldslopes.lean": ("cosmos/Fieldenergy.lean",),
+    "cosmos/Fieldbalance.lean": ("cosmos/Fieldslopes.lean",),
+    "cosmos/Fieldflow.lean": ("cosmos/Fieldbalance.lean",),
+    "cosmos/Allthrough.lean": ("cosmos/Fieldway.lean", "cosmos/Fieldhistories.lean", "cosmos/Fieldflow.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
