@@ -1,0 +1,268 @@
+\section{A lower bound from radial pairs and its attainment}\label{sec:followproof}
+
+\subsection{Bounded operators in the moving frame}
+
+In one real doublet take the circular annihilation operators for the
+instantaneous coordinates $Z$ in \eqref{eq:logflow}, transported
+back to the fixed initial slice. Suppress $j$ and write
+$g=g(je^u/w)=-f_u(j/w)$ and $\rho=\rho(je^u/w)$. Then
+$a_\pm'=-i\rho a_\pm+g a_\mp^\dagger$. Let $|n\rangle$ be the
+radial number state with $n$ quanta of each sign. Fix the vacuum
+phase by $\langle0|0'\rangle=0$ and construct the higher states
+by creation. Differentiating the vacuum equation and then the
+creation operators gives
+\begin{equation}\label{eq:radialder}
+ |n\rangle'=2in\rho|n\rangle+
+        g\{n|n-1\rangle-(n+1)|n+1\rangle\}.
+\end{equation}
+These single-doublet identities hold on oscillator wave functions,
+which are polynomials times Gaussians and vary smoothly in norm.
+In particular the derivative of the vacuum is $-g|1\rangle$.
+For fixed $w$ the infinite product vacuum path $\Omega(u)$ has
+\begin{equation}\label{eq:groundmetric}
+     \|\Omega'\|^2=\sum_j f_u(j/w)^2=w A_u+O(1),
+     \qquad \langle\Omega,\Omega'\rangle=0 .
+\end{equation}
+To justify the product, initialize phases at one slice where the
+product exists. The tail variation is bounded by the integral
+of the square root of the tail sum, uniformly small by the
+$j^{-4}$ bound at fixed $w$. Differentiate finite products,
+then pass in norm using orthogonality of the one-pair terms
+and convergence of every fixed finite part. The last estimate
+in \eqref{eq:groundmetric} for the norm follows by decreasing
+integral comparison.
+
+Let $L_j=|0\rangle\langle1|$ act on that doublet, extended by
+zero on its nonradial part, and write $\Pi_n=|n\rangle\langle n|$.
+These operators preserve the translation constraint. We have
+\begin{equation}\label{eq:paircomm}
+ [L_j,L_j^*]=\Pi_0-\Pi_1,\qquad
+ L_j'=g(\Pi_0-\Pi_1)-2i\rho L_j-2g|0\rangle\langle2|.
+\end{equation}
+Different harmonics commute. Write
+$n_j(u)=\langle h,N_j h\rangle/2$ with $N_j$ the full instantaneous
+doublet number, so $B_w=\int\sum k n_j$. In particular
+$\|L_jh\|^2\le n_j$, $\|(1-\Pi_0)h\|^2\le2n_j$.
+The same symbols for projections at different frequencies will
+be distinguished by the summation index.
+
+\paragraph{Proof of Theorem~\ref{thm:following}.}
+Work first on $a\le j/w\le b$ with $0<a<b<\infty$ fixed.
+There $\int\sum n_j=o(1)$. Set $L=\sum f_u(j/w)L_j$,
+$X=L+L^*$ and $T=\int\sum f_u(j/w)^2\,d\lambda_h$ on this band.
+Write $\|\cdot\|_2$ for the integrated vector norm.
+Cauchy--Schwarz and the commutator give
+\[
+ \|Lh\|_2^2=o(w),\qquad
+ \|L^*h\|_2^2\le T+\|Lh\|_2^2,\qquad
+ \|Xh\|_2\le\sqrt T+o(\sqrt w).
+\]
+Integrate the derivative of $\langle h,Xh\rangle$ over $[0,U]$.
+The endpoints vanish and \eqref{eq:paircomm} gives
+$\Re\int\langle h',Xh\rangle=T+o(w)$. Indeed the diagonal
+correction is $O(\int\sum n_j)$, the other terms are bounded
+by $C\int\sum r_h\sqrt{n_j}$ including the coefficient derivatives.
+Put $v=h/r_h$ on its support and zero elsewhere. The real component
+of $h'$ in the direction $v$ is $r_h'$ almost everywhere.
+The integral pairing of $r_h'v$ with $Xh$ is bounded in absolute
+real part by $2\|r_h'\|_2\|Lh\|_2=o(w)$. Thus by Cauchy--Schwarz
+\[
+ \delta^2-\|r_h'\|_2^2=\|h'-r_h'v\|_2^2\ge T-o(w).
+\]
+The estimates are uniform on the fixed band. Exhaust $(0,\infty)$
+using \eqref{eq:groundmetric}. The path $r_h\Omega$ gives the
+matching field cost. Smooth envelopes tending to the right endpoint
+at width $w^{-1/4}$ have squared derivative $o(w)$, proving the
+minimum assertion.
+
+\subsection{The finite covariance problem}
+
+For a positive diagonal matrix $K$ and real vector $F$, consider
+\begin{equation}\label{eq:matrixpair}
+ \inf_{V>0}
+ \left\{ F^{\top} V^{-1} F+
+           \frac\mu4\operatorname{tr}K(V+V^{-1}-2I)\right\}.
+\end{equation}
+The variable is real symmetric. Set $T=K^{1/2}V K^{1/2}$ and
+$S=(K^2+4K^{1/2}FF^{\top}K^{1/2}/\mu)^{1/2}$. The value is
+$\frac\mu2\operatorname{tr}(S-K)$ since the difference from it
+is $\frac\mu4\operatorname{tr}((T-S)T^{-1}(T-S))$. Thus the
+unique solution has $T=S$. By integrating the scalar identity
+$\int_0^\infty \log((z^2+s^2)/(z^2+k^2))\,dz=\pi(s-k)$
+for $s,k>0$ (differentiate in $s$), and using the matrix
+determinant lemma, the value is also
+\begin{equation}\label{eq:matrixlog}
+ G(K,F,\mu)=\frac{\mu}{2\pi}\int_0^\infty
+       \log\left(1+\frac4\mu\sum_i\frac{K_i F_i^2}{K_i^2+z^2}\right)\,dz .
+\end{equation}
+The derivative in $\mu$ is the cost
+$\operatorname{tr}K(V+V^{-1}-2I)/4$ at the minimizer by
+differentiation at the critical point. Both the value and this
+derivative are continuous for $K_i>0$, $\mu>0$.
+
+\subsection{From a regular field to a finite problem}
+
+We prove the lower bound in Theorem~\ref{thm:pairdual}. It suffices
+to work on a subsequence with bounded $\delta^2/w$ and $B_w$.
+First restrict scaled frequencies to a fixed compact interval
+in $(0,\infty)$, partitioned into finitely many disjoint bins $I_i$
+of positive length (choose disjoint endpoints). There are $m_i$
+harmonics with $j/w\in I_i$, where $m_i/w\to |I_i|$. Set
+\[
+ B_i=\frac1{\sqrt{m_i}}\sum_{j/w\in I_i} L_j,\qquad
+ X_i=B_i^*+B_i,\quad Y_i=B_i^*-B_i,\qquad
+ F_i(u)=\frac1{\sqrt{|I_i|}}\int_{I_i}f_u(y)\,dy .
+\]
+First allow $h$ to be supported in a subinterval $J$ of the
+clock. Use $K_i=\inf_{J\times I_i} k>0$ and normalize $h$ to one.
+Then $\int\sum n_j=O(1)$ on this band. Cauchy--Schwarz gives
+$\sum K_i\|B_ih\|_2^2\le B_w$. The following are real inner
+products in the integrated space:
+\begin{align}
+ \langle Y_i h,X_l h\rangle_{\mathbb R}&=\delta_{il}+o(1),&
+ \left\langle h'/\sqrt w,X_i h\right\rangle_{\mathbb R}
+     &=\int F_i(u)\,d\lambda_h+o(1),\label{eq:pairgram}\\
+ \|X_i h\|_2^2+\|Y_i h\|_2^2&=4\|B_ih\|_2^2+2+o(1). \nonumber
+\end{align}
+For the first relation use skew-adjointness of $Y_i$, commutation
+between bins and \eqref{eq:paircomm} on a bin. Its averaged
+commutator differs from one by $O(1/m_i)$. This also proves the
+last relation. In the middle relation integrate by parts as before,
+now with coefficient $1/\sqrt{wm_i}$. The nondiagonal errors are
+$O(1/\sqrt w)$ by Cauchy--Schwarz. The diagonal Riemann sums
+converge uniformly.
+
+Pass to a convergent subsequence of the bounded Gram matrices and
+write $V$ for the limiting Gram matrix of the $X_i h$. It is positive
+definite by the first relation. Projection onto the span of those
+vectors gives lower bounds $F^{\top}V^{-1}F$ on the limiting squared
+derivative divided by $w$ and $(V^{-1})_{ii}$ on the limit of
+$\|Y_i h\|_2^2$, where $F=\lim\int F(u)\,d\lambda_h$.
+Equivalently take the corresponding Schur complements of the limiting
+Gram matrix. Thus
+\[
+ \liminf\big(\delta^2/w+\mu B_w\big)\ \ge\ G(K,F,\mu).
+\]
+
+For a general law take a finite smooth partition of unity
+$\sum_l\eta_l^2=1$ in clock space, with each support contained
+in a short interval $J_l$. Apply the argument to each normalized
+$\eta_l h$ with nonvanishing limiting mass, weighted back by its
+squared norm. Terms of vanishing mass can be dropped by positivity.
+The total derivative cost changes by
+$\int\sum_l|\eta_l'|^2\,d\lambda_h=O(1)$ for a fixed partition.
+Taking the clock mesh to zero and using uniform continuity gives
+the lower bound $\int G(K(u),F(u),\mu)\,d\lambda$, with
+$K_i(u)=\inf_{I_i}k(u,\cdot)$. Now take the frequency mesh to
+zero and exhaust the positive axis. On a compact frequency range
+the sums in \eqref{eq:matrixlog} converge under the integral by
+a bound $C/(1+z^2)$. The omitted frequencies change the value by
+at most the integral of $f_u^2$ there since $\log(1+x)$ is
+one-Lipschitz on $x\ge0$. This proves the bound with
+$\int G_u(\mu)\,d\lambda$ and hence \eqref{eq:derivativevalue}.
+
+\subsection{Constructing the field vectors}
+
+Consider auxiliary mathematical oscillators, one per bin, with
+lowerings $a_i$ and vacuum variances one for $a_i+a_i^*$ and
+$i(a_i^*-a_i)$. A real Gaussian with position covariance $V$ for
+these coordinates has momentum covariance $V^{-1}$ and mean numbers
+$(V_{ii}+(V^{-1})_{ii}-2)/4$. This follows by differentiating its
+real wave function proportional to $\exp(-x^{\top}V^{-1}x/4)$,
+with momenta $-2i\partial_x$. Choose the optimizer of
+\eqref{eq:matrixpair} at each $u$ with
+\[
+       K_i(u)=|I_i|^{-1}\int_{I_i} k(u,y)\,dy
+\]
+and $F_i(u)$ as before. The normalized Gaussian varies smoothly
+on the compact clock interval since the positive matrix root is
+smooth there. For a fixed partition and $\mu>0$, cut its number
+expansion off at total number $n$ and renormalize. The error in
+norm and in the graph norm of each $a_i$ tends uniformly to zero
+by compactness of the continuous Gaussian family in these norms.
+The resulting coefficients are smooth with bounded derivatives for
+fixed sufficiently large $n$.
+
+Embed the number vector of $q$ quanta in bin $i$ as the uniform
+normalized superposition of all choices of $q$ different sites
+in that bin occupied by one radial pair each. The other sites
+are instantaneous vacua. Use tensor products over the bins
+and the instantaneous ground elsewhere, all pulled back as in
+\eqref{eq:radialder}. Denote by $z_w(u)$ the embedded unit vector
+and by $z(u)$ the truncated oscillator vector. This embedding is
+isometric for $m_i\ge n$, and all its vectors satisfy the
+translation constraint. Each site in a bin has the same expected
+number. Hence the cost density converges uniformly to
+$\sum_i K_i(u)\langle z,a_i^*a_i z\rangle$.
+
+We record the derivative estimate explicitly. On the symmetric
+one-pair subspace of a bin, $B_i$ maps level $q$ to $q-1$ with
+coefficient $\sqrt{q(1-(q-1)/m_i)}$ by counting subsets, and
+$B_i^*$ has the adjoint coefficients. Thus the bin-average part of
+the real off-diagonal terms of \eqref{eq:radialder}, divided by
+$\sqrt w$, acts in the limit as $F_i(u)(a_i^*-a_i)$. The diagonal
+phase, coefficient derivatives and transitions from a singly
+occupied site to its second pair are $O(1)$ in norm before division.
+For the last assertion the new site with two pairs identifies
+its predecessor, and there are at most $n$ occupied sites.
+For the within-bin deviations $d_j=f_u(j/w)-\overline f_i$ from
+the discrete mean let $D=\sum_{j/w\in I_i}d_j L_j$. On the
+symmetric level $q$,
+\[
+ \|D|q\rangle\|^2=\frac{q(q-1)}{m_i(m_i-1)}\sum_j d_j^2 .
+\]
+Indeed for a fixed subset after lowering, the sum of the coefficients
+on the available sites is the negative of their sum on that subset.
+Alternatively expand the square using the two-site expectations.
+The raised vector has squared norm larger by
+$(1-2q/m_i)\sum_j d_j^2$ by the commutator. Both have zero
+symmetric component. Distinct nonsymmetric bins and pairs
+created outside the bins are orthogonal. These facts give
+\begin{equation}\label{eq:embed}
+ \frac{\|z_w'(u)\|^2}{w}\ \longrightarrow\
+ \left\|\sum_i F_i(u)(a_i^*-a_i)z(u)\right\|^2
+             + A_u-\sum_i F_i(u)^2
+\end{equation}
+uniformly in $u$. The last difference is exactly the squared error
+of piecewise constant approximation to $f_u$, extended by zero
+off the chosen band.
+
+Multiply by the prescribed envelope $r$. Its squared derivative
+is an additive $O(1)$ in the integrated norm because $z_w$ is
+normalized. For a general limiting law, first approximate it weakly
+by squared smooth unit envelopes supported inside $(0,U)$.
+Take the oscillator cutoff to infinity after $w$, and then refine
+and exhaust the frequency range. At every fixed $\mu>0$ the
+limiting mean cost and scaled squared residual are respectively
+\[
+ \int G_u'(\mu)\,d\lambda,\qquad
+ \int \big(G_u(\mu)-\mu G_u'(\mu)\big)\,d\lambda .
+\]
+Indeed the derivative follows also by convergence of the
+differentiable concave functions in \eqref{eq:matrixlog}, using
+the secant bounds on their derivatives. The error in
+\eqref{eq:embed} from the omitted frequencies and finite mesh
+vanishes uniformly.
+
+\subsection{The multiplier and the optimal reading location}
+
+For $s=4R_u(z)/\mu$ the derivative integrand is
+$(\log(1+s)-s/(1+s))/(2\pi)$. It is positive and strictly decreasing
+in $\mu$, dominated locally by a constant times $R_u(z)$.
+The mean derivative ranges from infinity to zero by monotone
+and dominated convergence. Also $G_u(0+)=0$ and
+$G_u(\infty)=A_u$. This proves the multiplier claims.
+Use a slightly larger $\mu$ for a strictly smaller cost, take a
+diagonal sequence in the preceding construction and let the slack
+decrease to zero. At zero budget use the vacuum itself. For each
+finite $b$ the maximum is positive since at a finite maximizing
+$\mu$ the residual integrand is $2R_u(z)/(\pi(1+4R_u(z)/\mu))$.
+
+For $\nu=p$ or $\nu=1$ respectively, scaling $y$ gives
+$G_u(\mu)=e^{-u}G_0(\mu e^{(1-\nu)u})$. This decreases in $u$
+since $0<\mu G'_0(\mu)<G_0(\mu)$ and $\nu\ge0$. Hence placing the
+limiting law at $U$ minimizes the answer, and its value is
+$e^{-U}\mathcal J_{\delta_0}(e^{\nu U}b)$. At $p=0$ the finite
+matrix problem has just the direction of $F$ active, giving
+$G_u(\mu)=\mu(\sqrt{1+4A_u/\mu}-1)/2$. Maximization yields
+\eqref{eq:pairnumber}. This completes Theorem~\ref{thm:pairdual}.

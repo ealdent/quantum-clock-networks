@@ -1,0 +1,137 @@
+\section{The constraint cost of following the instantaneous vacuum}\label{sec:follow}
+
+The last section required the same evolved field at every possible
+reading. Could a normalized state evade the restriction on the
+reading distribution by following the instantaneous ground instead?
+We quantify exactly how far such a state must depart from the
+constraint. There is a contribution from the conditional field even
+after the clock envelope has been chosen.
+
+Take one field and allow an arbitrary auxiliary system. Use the
+parametrized constraint $C$ of \eqref{eq:transportC}, with
+$\tau=u-\log w$ and $u\in[0,U]$. Write $\Psi=\mathcal V h$,
+$h\in H^1_0([0,U];\mathcal H)$ extended by zero. Set
+\[
+ r_h(u)=\|h(u)\|,\qquad d\lambda_h=r_h^2\,du,\qquad
+ \int r_h^2=1,\qquad \delta^2=\|C\Psi\|^2=\int\|h'\|^2 .
+\]
+Here $h$ is a vector in the frame where exact conditional evolution
+would be constant up to a scalar envelope. All costs are mean
+values in the normalized vector. For $y=j/w$ let
+\begin{align}
+ k(u,y)&=y^p\quad (p\ge0)
+    \quad\text{or}\quad k(u,y)=\tfrac12 e^{-u}\rho(ye^u),\nonumber\\
+ B_w(h)&=\frac14\int\sum_{j\ge1} k(u,j/w)e_{I,j}\,d\lambda_h .
+ \label{eq:scaledoccupation}
+\end{align}
+Use conditional expectations where $r_h>0$ and set the integrand to
+zero elsewhere. Thus $4B_w$ is the mean weighted occupation divided
+by $w^p$, or the mean Hamiltonian excitation divided by $w$.
+All statements refer to the specified log-area parametrization
+and norm of $C$. Multiplying the constraint by a lapse changes the
+question.
+
+\subsection{A residual that no bounded energy can remove}
+
+\begin{theorem}[Cost of following the ground]\label{thm:following}
+If $B_w(h)\to0$ and $\delta^2=O(w)$, then
+\begin{equation}\label{eq:geocost}
+ \delta^2\ \ge\ \int |r_h'|^2\,du
+      +\frac{\pi w}{32}\int e^{-u}\,d\lambda_h-o(w).
+\end{equation}
+The leading field term is attained by following the exact
+instantaneous vacuum with parallel phase for any real nonnegative
+normalized envelope. Consequently the least squared residual
+under any fixed nonnegative mean Hamiltonian cap is
+$(\pi e^{-U}/32+o(1))w$. The same is true under a fixed mean
+$j^p$ occupation cap with $p>0$.
+\end{theorem}
+
+For example, an envelope independent of $w$ has bounded derivative
+cost. Its instantaneous ground family has zero excitation and
+squared residual of order $w$. An envelope multiplying a single
+history can keep the excitation bounded only by shrinking its
+support in probability. At fixed positive mean Hamiltonian cap $E$
+the least squared residual on that restricted class is of order
+$w^2/E$, by Theorem~\ref{thm:movingcost} and the variance inequality
+$4\operatorname{Var}(u)\int |r_h'|^2\ge1$. Integration by parts
+against $u-\mathbb E u$ proves the inequality. A rescaled smooth
+bump about an interior point and the minimizing history give the
+matching order. Thus there are two different ways to meet the
+energy restriction. Neither permits a small constraint residual in
+this limit.
+
+The vacuum term is the squared speed of the instantaneous vacuum
+ray pulled back by the dynamics. Quantum metrics of oscillator
+vacua and geometric terms in a factorization into marginal and
+conditional waves are familiar \cite{OscMet,RG}. What requires
+a bound here is the cost for \emph{arbitrary} conditional states
+subject only to the mean occupation. In particular, closeness of
+vectors by itself gives no pointwise estimate of their derivatives.
+
+The scale condition in \eqref{eq:geocost} matters when separating
+off the envelope. For instance take a smooth bump of width $w^{-2}$
+and a single minimizing orbit for $p=1$. Its entire derivative
+cost is the envelope term and its mean occupation tends to zero
+by \eqref{eq:localspread}. The total squared residual in this
+example is of order $w^4$.
+
+\subsection{How correlations can reduce the residual}
+
+For $B_w$ of order one it is possible to improve the coefficient
+by coherently superposing pair excitations at different harmonics.
+Define the positive functions
+\begin{align}
+ f_u(y)&=\frac1{2(1+4e^{2u}y^2)},\qquad
+ A_u=\int_0^\infty f_u(y)^2\,dy=\frac{\pi e^{-u}}{32},
+ \nonumber\\
+ R_u(z)&=\int_0^\infty
+  \frac{k(u,y)f_u(y)^2}{k(u,y)^2+z^2}\,dy,\qquad
+ G_u(\mu)=\frac{\mu}{2\pi}\int_0^\infty
+          \log(1+4R_u(z)/\mu)\,dz .\label{eq:pairdual}
+\end{align}
+Here $z,\mu>0$. Since $\int R_u=\pi A_u/2$, all the integrals
+at positive arguments are finite. For a probability law $\lambda$
+on $[0,U]$ put
+\[
+ \mathcal J_\lambda(b)=\sup_{\mu>0}
+      \left\{\int G_u(\mu)\,d\lambda(u)-\mu b\right\}.
+\]
+
+\begin{theorem}[Sharp limit at bounded scaled occupation]\label{thm:pairdual}
+Let $b\ge0$ be fixed. Along every sequence with $B_w\le b$ and
+$\lambda_h$ converging weakly to $\lambda$,
+\begin{equation}\label{eq:derivativevalue}
+           \liminf_{w\to\infty}\frac{\delta^2}{w}
+                   \ \ge\ \mathcal J_\lambda(b).
+\end{equation}
+For each law the right side is attained in the limit. If
+$d\lambda=r^2du$, $0\le r\in H^1_0([0,U])$, the attaining sequence
+can have that law exactly at each $w$. If the law can be chosen,
+the minimum limiting value is $\mathcal J_{\delta_U}(b)$, where
+$\delta_U$ denotes unit mass at $U$. For every finite $b$ the
+minimum is strictly positive.
+\end{theorem}
+
+At $b=0$ the value is $\int A_u\,d\lambda$. For $b>0$ there is a
+unique maximizing $\mu$ given by $\int G'_u(\mu)\,d\lambda=b$.
+The response is elementary for the unweighted number budget
+($p=0$) at one limiting mark,
+\begin{equation}\label{eq:pairnumber}
+ \mathcal J_{\delta_u}(b)
+    = A_u\left(\sqrt{1+b}-\sqrt b\right)^2 .
+\end{equation}
+The factor here is the familiar reduction in one quadrature
+variance by squeezing. Its oscillator in this problem counts
+\emph{collective pairs}. For example $4b=1$ lowers the coefficient
+by the factor $(3-\sqrt5)/2$. The corresponding vectors can be
+constructed in the translation-invariant sector without an
+auxiliary clock record. Entanglement with another system cannot
+further reduce the leading coefficient.
+
+The trace formula for a quadratic boson Hamiltonian is standard
+\cite[Theorem~6.1]{MSU}. Appendix~\ref{sec:followproof} uses its
+finite matrix version. The extra steps here are a lower bound by
+bounded transitions in the actual field, and a matching embedding
+of the finite oscillator states into the radial doublets. No
+assumption of Gaussian fluctuations in the input is required.

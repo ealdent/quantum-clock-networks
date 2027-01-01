@@ -55,6 +55,8 @@ The [energy check](checks/baseline.py) compares direct mode functions and an ind
 
 Section 27 and Appendix O price a distribution of readings on one history as the area tends to zero. At bounded mean instantaneous energy the allowed log-area standard deviation is of order at most $1/w$ where $t=e^u/w$. With arbitrary reciprocal gains, even knowing the input, one field adds vanishing decision value for every bounded loss. At bounded particle number the situation changes. Theorems 54–55 give the two-mark limit at minimum cost and the bandwidth and repetition test when the preparation is unknown. The [two-mark check](checks/spread.py) evaluates Bessel transfers directly. The statistical limits and the moving-window proof are analytic.
 
+Section 28 and Appendix P vary the conditional states themselves and minimize the squared norm of the log-area constraint. A bounded mean instantaneous Hamiltonian forces at least $(\pi e^{-U}/32+o(1))w$ even when the clock law is free. The sharp limit at larger budgets uses superpositions of radial pairs. The [finite matrix check](checks/pair_response.py) compares trace, covariance and integral formulas and a sequence of finite collective modes. The general Hilbert space argument is in the manuscript.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -110,7 +112,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done
