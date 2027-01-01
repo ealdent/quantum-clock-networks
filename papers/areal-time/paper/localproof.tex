@@ -377,6 +377,30 @@ Indeed on any fixed time interval the integral stays bounded.
 On its complement the ratio of $e^{R_b}-1$ to $R_b$ is uniformly
 arbitrarily close to one by taking that interval large.
 
+A useful finite estimate applies to a gapped band alone.
+Write $M=H_b$, $g=\kappa_b$, and let $T_b$ be its infimum
+at overlap at least $c_b+s$. For $0<2s\le Mg$, $c_b+s\le1$,
+\begin{equation}\label{eq:localsandwich}
+ 1-\sqrt{PQ}\frac{s}{Mg}
+ \ \le\ \frac{M T_b}{PQ s^2}
+ \ \le\ \left(1+\frac{2s}{Mg}\right)^2.
+\end{equation}
+Indeed if the middle ratio for a candidate is below one, divide
+\eqref{eq:localhard} by $s$ after subtracting $c_b$. The last
+term is then at most $\sqrt{PQ}\,s/(2Mg)$. Use
+$2\sqrt x\le1+x$. For the upper bound perturb $v_0,v_1$ along
+$K_0^+v_1,K_1^+v_0$ by amplitudes $Qh,Ph$ respectively, with
+$h=(s/M)(1+2s/(Mg))$. After normalization the overlap is at
+least $c_b+s$. Indeed the raw overlap is at least
+$c_b+hM-PQh^2 M/g$, and the product of the norms is at most
+$1+(P^2+Q^2)h^2 M/(2g)$. Use $hM-h^2 M/(2g)\ge s$.
+The cost is at most $PQ h^2M$. The abstract form of
+\eqref{eq:localsandwich} and its limiting coefficient are
+verified in \texttt{AreaLocalInfimum} and \texttt{AreaLocalLimit}.
+The inputs are orthogonal ground decompositions, the gap,
+the ground overlap and the weak inverse equations on a common
+form domain. The oscillator calculation of $H_b$ is analytic.
+
 For the gapped cases use $b=0$. For $0<p<1$ choose
 $b=s^\gamma$ with $1<\gamma<1/p$, and for $p=1$ take
 $b=s/\sqrt{\log(1/s)}$. Then $c_b-c=o(s)$ and
