@@ -70,9 +70,13 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Conformal backgrounds](SplitConfQuantum.md) extend the original vacuum lower bound to any strictly positive smooth metric factor, arbitrary raw momentum and every nonzero smooth signed lapse. With common width d the detected component must satisfy d² N^(7/2) → 0 for strong convergence after scalar subtraction. This is a necessary condition on the displaced column.
 
+## Does the finite pulse have a limit?
+
+[Almost-everywhere failure of convergence](SplitSqueezeClock.md) holds for every preselected refining sequence of uniform widths and scalar shifts in the original prescription. At almost every fixed pulse duration even the ray of the evolved flat vacuum fails to converge. The optimal interval on which the return probability stays uniformly near one is little-o of N^(-9/2) at fixed positive ℏ. This is a kinematical statement for one constraint flow.
+
 ## Where to resume
 
-Test finite-duration pulses, the quadratic constraints on tensor perturbations and widths that vary by wavelength. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
+Test the quadratic constraints on tensor perturbations and widths that vary by wavelength. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -82,4 +86,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 448 registered Lean modules and 2,459 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 489 registered Lean modules and 2,651 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
