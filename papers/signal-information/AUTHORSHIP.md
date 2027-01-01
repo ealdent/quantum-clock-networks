@@ -29,7 +29,7 @@ The project record attributes substantive research, formalization, verification,
 
 ## Weighted optimization and block dephasing
 
-Jason Adams asked for a deeper priority search, formal proofs and integration into Paper V. OpenAI Codex derived the inverse optimization and block dephasing results, developed the independent polar argument, wrote the [Lean proofs](formal/SignalInfo/Sharp/), added checks of the proof dependencies, and prepared the [literature comparison](SHARP-PRIORITY.md). Codex revised the manuscript, proof index, verification guide and draft archives. The additional variance argument and the separate convex separation argument in the priority review are written proofs only.
+Jason Adams asked for a deeper priority search, formal proofs and integration into Paper V. OpenAI Codex derived the inverse optimization and block dephasing results, developed the independent polar argument, wrote the [Lean proofs](formal/SignalInfo/Sharp/), added checks of the proof dependencies, and prepared the [literature comparison](SHARP-PRIORITY.md). Codex revised the manuscript, proof index, verification guide and draft archives. At Adams’s request, Codex also wrote [Appendix C](release/signal-information.pdf#page=25), formalized the finite variance comparison and convex separation argument, and checked how they depend on the earlier results. The variance estimate follows the work of Nishiyama and Sason. The separation argument uses the finite graph inequality of Güneysu, Milatovic and Truc.
 
 ## What the checks establish
 

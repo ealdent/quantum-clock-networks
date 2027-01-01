@@ -78,8 +78,8 @@
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \newcommand{\leantag}[1]{{\footnotesize\sffamily\color{deep}[\begingroup\def\_{\textunderscore\allowbreak}\texttt{#1}\endgroup]}}
 % The hash identifies the ZIP independently of its download location.
-\newcommand{\leanrevision}{2fe9898336b24eecc21264b2b81dc9bee99562f7}
-\newcommand{\leandigest}{626b74c5a4d3fa64f971db2f3f1ea8e181c62e5bcf194121d29e361757bca95e}
+\newcommand{\leanrevision}{1b201133b2ea1c442609e11425c670002b233670}
+\newcommand{\leandigest}{ba0a357dd2797664cbdd245a818848f3c0f585802bbba265a6d754c40b6c5377}
 
 \makeatletter
 \renewenvironment{thebibliography}[1]
@@ -109,7 +109,7 @@ Root Fidelity and Block Dephasing\par}
 \textbf{Abstract.}
 How much information can signals carry if specified pairs must remain similar? Conversely, how similar can the signals be at a given information content? We answer two questions of Jozsa and Schlienz and extend the optimization to mixed signals. For a positive prior $p$ and pairwise lower bounds $c_{ij}$ on root fidelity, the maximum Holevo information over separable output spaces is the maximum entropy of a real positive semidefinite matrix $G$ with diagonal $p$ and $G_{ij}\ge\sqrt{p_i p_j}\,c_{ij}$ on the specified pairs. Real pure signals attain it. In finite dimensions we prove equivalence to a graph trace inequality of G\"uneysu, Milatovic and Truc and classify the optimizers for thresholds below one.
 
-For the inverse problem in unrestricted finite dimension, we maximize any nonnegative weighted sum of root fidelities at exactly the prescribed Holevo information. For independent labels conditioned to differ, the maximum mean is the same for uniform and freely chosen priors. With $n$ labels and mean $A$, the sharp information ceiling is $h_n((1+(n-1)A)/n)$, where $h_n(a)$ is the entropy of one probability $a$ and $n-1$ equal remaining probabilities. Dephasing a state into $n$ blocks increases its entropy by at least $\log n-h_n((1+b)/n)$, where $b$ sums the trace norms of all off-diagonal blocks. A single family attains both bounds. We give a second proof by a polar observable and verify both routes in Lean.
+For the inverse problem in unrestricted finite dimension, we maximize any nonnegative weighted sum of root fidelities at exactly the prescribed Holevo information. For independent labels conditioned to differ, the maximum mean is the same for uniform and freely chosen priors. With $n$ labels and mean $A$, the sharp information ceiling is $h_n((1+(n-1)A)/n)$, where $h_n(a)$ is the entropy of one probability $a$ and $n-1$ equal remaining probabilities. Dephasing a state into $n$ blocks increases its entropy by at least $\log n-h_n((1+b)/n)$, where $b$ sums the trace norms of all off-diagonal blocks. A single family attains both bounds. Lean verifies the graph proof, two polar tests and a proof by convex separation.
 
 We also show that channel capacity can rise when every pairwise overlap increases and give a four-state counterexample to an entropy bound using the root-fidelity matrix.
 
@@ -196,7 +196,7 @@ Requiring $\abs{\braket{\psi_i}{\psi_j}}>c_{ij}$ for $i\ne j$ leaves the supremu
 Theorem~\ref{thm:mixed-opt} extends the optimum to mixed signals on separable spaces and classifies the finite-dimensional optimizers for thresholds below one.
 
 \textbf{The inverse problem and dephasing.}
-Theorem~\ref{thm:weighted-inverse} answers the fixed-prior part of (Q2) by maximizing a linear function on the part of $\calF(p,0)$ where $S(G)\ge S_0$. A maximizer can always be chosen at equality. When the two labels are drawn independently and conditioned to differ, Theorem~\ref{thm:conditional-mean} gives the exact answer for uniform or freely chosen priors. The same matrices attain the minimum entropy cost of erasing the off-diagonal blocks of a state at fixed total block trace norm (Theorem~\ref{thm:block-coherence}). Section~\ref{sec:sharp} derives these bounds from the graph optimum. Appendix~\ref{app:short} gives a direct proof of the two explicit inequalities.
+Theorem~\ref{thm:weighted-inverse} answers the fixed-prior part of (Q2) by maximizing a linear function on the part of $\calF(p,0)$ where $S(G)\ge S_0$. A maximizer can always be chosen at equality. When the two labels are drawn independently and conditioned to differ, Theorem~\ref{thm:conditional-mean} gives the exact answer for uniform or freely chosen priors. The same matrices attain the minimum entropy cost of erasing the off-diagonal blocks of a state at fixed total block trace norm (Theorem~\ref{thm:block-coherence}). Section~\ref{sec:sharp} derives these bounds from the graph optimum. Appendices~\ref{app:short} and~\ref{app:alternatives} give proofs by polar tests and convex separation.
 
 Turning from upper bounds to lower bounds, we establish a general $n$-state companion inequality for real density matrices with nonpositive off-diagonal entries.
 
@@ -881,12 +881,12 @@ entropy $S_0$ and is still optimal, even when weights vanish
 \leantag{SignalRead.Sharp.exactLevel}.
 At this point divide column $i$ of the positive square root by $\sqrt{p_i}$.
 The resulting real unit vectors have the prescribed weighted Gram matrix
-and nonnegative inner products. Their information is exactly $S_0$.
+and nonnegative inner products. They attain $\chi=S_0$.
 \end{proof}
 
-For example, suppose only adjacent labels in an ordered alphabet matter.
-Taking $w_{i,i+1}=1/(n-1)$ for $n\ge2$ and all other weights zero gives
-each adjacent pair equal importance, even for very unequal priors.
+For example, take $w_{i,i+1}=1/(n-1)$ for $n\ge2$ and all other weights zero.
+This gives adjacent pairs equal importance even for unequal priors.
+Appendix~\ref{app:alternatives} proves the theorem by convex separation.
 
 \subsection{A common entropy bound}
 
@@ -1069,7 +1069,7 @@ Thus $S(G)\le\log3-\tfrac23\log2<\log2$, with equality in the first bound for tw
 
 \subsection{Scope of the formal results}
 
-The verifier checks file hashes and the locations, signatures and axioms of 828 named theorems. Lean~4.24.0 replays all local constants in 168 modules. Proof tags identify supporting results.
+The verifier checks file hashes and the locations, signatures and axioms of 871 named theorems. Lean~4.24.0 replays all local constants in 177 modules. Proof tags identify supporting results.
 
 \begin{table}[ht]
   \centering
@@ -1104,7 +1104,7 @@ For (b) and (c), \texttt{goldenTraceIff} proves the Golden--Thompson equality cr
 
 \textbf{Sharp bounds.}
 In \nolinkurl{SignalInfo/Sharp}, \texttt{weightedVariational} ranges over all finite output dimensions.
-The direct proofs in Appendix~\ref{app:short} replace the upper bound on information and the lower bound on dephasing cost. The inversion and attaining examples are common to both routes. Table~\ref{tab:sharp-map} shows how they fit together.
+The polar proofs in Appendices~\ref{app:short} and~\ref{app:alternatives} establish the same information and dephasing inequalities. The inversion and attaining examples are common to all three proofs. Table~\ref{tab:sharp-map} gives the main steps.
 
 \begin{table}[ht]
   \centering
@@ -1121,11 +1121,11 @@ The direct proofs in Appendix~\ref{app:short} replace the upper bound on informa
     Attainment & \texttt{Variational} reaches the exact entropy. \texttt{Conditional} realizes the uniform optimum. & \texttt{Dephasing} embeds the same $G_c$ along one unit vector per block. \\
     \bottomrule
   \end{tabularx}
-  \caption{\small\color{quiet}Lean modules in \nolinkurl{SignalInfo/Sharp}. Both direct tests use \texttt{Observable} and \texttt{Moment}.}
+  \caption{\small\color{quiet}Lean modules in \nolinkurl{SignalInfo/Sharp}. The two polar tests use \texttt{Moment} and \texttt{VarianceBounds}.}
   \label{tab:sharp-map}
 \end{table}
 
-Lean checks that each direct bound has definitionally the same statement as its graph counterpart. The verifier traces the direct proofs to the polar observable and excludes the graph optimum. The entropy tests use a diagonalizing basis of the reference state, whose support contains that of the tested state. The case $D=+\infty$ and the variance comparison at the end of Appendix~\ref{app:short} are written arguments.
+Lean checks that the alternative proofs give definitionally the same statements. The verifier excludes the graph optimum from both polar arguments and the exponential bound from the variance proof. It checks the separation argument both with the graph inequality as a hypothesis and with its proof supplied. Lean checks support in a reference eigenbasis and for the measured laws. Zero priors follow by continuity. Without support inclusion $D=+\infty$ and the bound is immediate.
 
 Lean also checks Propositions~\ref{prop:three-class} and~\ref{prop:closed-forms}, Corollary~\ref{cor:exact}, Example~\ref{ex:path-slack}, the rank obstruction, exact table entries and Theorem~\ref{thm:capacity} for arbitrary realizations of the stated overlaps. The capacity interpretation uses the coding theorem~\cite{sw1997,holevo1998}. Decimal estimates and historical claims lie outside Lean.
 
@@ -1133,7 +1133,7 @@ Lean also checks Propositions~\ref{prop:three-class} and~\ref{prop:closed-forms}
 
 Jason Adams directed the research through prompts, questions and suggestions. He derived none of the proofs.
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
-  \item \textbf{OpenAI ChatGPT and Codex} developed the graph, mixed-state, walk and negative-off-diagonal proofs, D1 and D2 examples, signed cycle, solver and literature review. Codex proved Corollary~\ref{cor:exact}, the rank example and Proposition~\ref{prop:gmt}, formalized the block results and both rigidity proofs, derived and formalized the inverse and dephasing results and their direct bounds, integrated the archive and revised the paper and checks.
+  \item \textbf{OpenAI ChatGPT and Codex} developed the graph, mixed-state, walk and negative-off-diagonal proofs, D1 and D2 examples, signed cycle, solver and literature review. Codex proved Corollary~\ref{cor:exact}, the rank example and Proposition~\ref{prop:gmt}, formalized the block results and both rigidity proofs, derived and formalized the inverse and dephasing results including the variance and separation proofs, integrated the archive and revised the paper and checks.
   \item \textbf{Google Antigravity (Gemini)} wrote the original core Lean modules, verifier and Python checks, checked references, drew Figure~\ref{fig:main} and drafted the paper and release.
   \item \textbf{Anthropic Claude} reviewed the mathematics and references, replaced Step~2 of Theorem~\ref{thm:pure-opt}'s proof and corrected two DOIs.
 \end{itemize}
@@ -1350,7 +1350,81 @@ denominator in their integral. With $u_t=(1-t)a+tm$ this yields, by direct integ
  =a\log\frac{a}{m}+(1-a)\log\frac{1-a}{1-m}
  =\log n-h_n(a).
 \]
-At $a=1$ the integrand at $t=0$ is understood as its limit $1-m$.
+At $a=1$ the integrand tends to $1-m$ as $t\downarrow0$. Appendix~\ref{app:alternatives} derives the comparison.
+
+\clearpage
+\section{Variance and convex separation}\label{app:alternatives}
+
+\textbf{The variance comparison.}
+We derive the finite case of the integral bound in~\cite[Eq.~(185)]{ns2020}
+needed in Appendix~\ref{app:short}. Measure $T$ in an eigenbasis. Let $x_i$
+be the eigenvalues and $P,Q$ the outcome laws in $X,Y$. Under the support
+condition above, $P\ll Q$ and $D(X\Vert Y)\ge D(P\Vert Q)$
+\leantag{SignalRead.Sharp.varianceMeasure}. The means are $a,m$.
+Both second moments are at most their respective means
+\leantag{SignalRead.Sharp.polarVariance}.
+
+Put $R_t=(1-t)P+tQ$ and $u_t=(1-t)a+tm$. For $0<t<1$, differentiation gives
+\[
+ \frac{d}{dt}D(P\Vert R_t)=t\sum_{i:R_{t,i}>0}\frac{(P_i-Q_i)^2}{R_{t,i}} .
+\]
+Indeed, add $t(Q_i-P_i)$ to each summand before differentiating.
+The corrections sum to zero. When $P_i=0$, the corrected derivative is
+$Q_i$ even at $t=0$, so integration recovers $D(P\Vert Q)$ without a
+positivity assumption on $P$ \leantag{SignalRead.Sharp.slopeSumIntegral}.
+
+The second moment under $R_t$ is at most $u_t$, so its variance is at most
+$u_t(1-u_t)$. Completing the square against $k(x_i-u_t)$ in each summand
+gives, for every real $k$,
+\[
+ \frac{d}{dt}D(P\Vert R_t)
+ \ge t\big[2k(a-m)-k^2\operatorname{Var}_{R_t}(x)\big]
+ \ge t\big[2k(a-m)-k^2u_t(1-u_t)\big].
+\]
+Since $0<u_t<1$, take $k=(a-m)/[u_t(1-u_t)]$, even if the variance vanishes.
+The right side becomes $t(a-m)^2/[u_t(1-u_t)]$, exactly the derivative
+for the binary laws $(a,1-a)$ and $(m,1-m)$. Integrating proves the comparison
+\leantag{SignalRead.Sharp.varianceIntegral}, including $a=1$.
+The two substitutions in Appendix~\ref{app:short} now give the signal
+and block bounds \leantag{SignalRead.Sharp.varianceInformation}
+\leantag{SignalRead.Sharp.varianceDephasing}.
+
+\medskip
+\noindent\textbf{The weighted optimum by separation.}
+For Theorem~\ref{thm:weighted-inverse} we need only dominate the chosen
+score $u=\sum_{i<j}w_{ij}f_{ij}$. Set $C_{ij}=C_{ji}=w_{ij}/(2\sqrt{p_i p_j})$
+for $i<j$ and $C_{ii}=0$. For any $d\in\R^n$ and $t\ge0$ apply
+\eqref{eq:gmt-dual} to $K=\diag(d)+tC$. Writing $L(G)=\Tr(CG)$ gives
+\[
+ d\cdot p+tu+\chi\le\log\Tr e^K
+ =\max_G\big\{d\cdot\diag G+tL(G)+S(G)\big\}.
+\]
+Here $G$ ranges over entrywise nonnegative real density matrices with
+\emph{free diagonal}. The Gibbs state attains the maximum, since a scalar
+shift makes $K$ entrywise nonnegative \leantag{SignalRead.Sharp.supportMaximum}.
+
+The set of triples $(\diag G,y,z)$ with $y\le L(G)$ and $z\le S(G)$ is closed
+by compactness of the densities and convex by concavity of entropy.
+If $(p,u,\chi)$ lay outside, strict separation would give coefficients
+$(d,t,r)$ with
+\[
+ d\cdot p+tu+r\chi>\sup_{G,\,y\le L(G),\,z\le S(G)}
+       \big\{d\cdot\diag G+ty+rz\big\}.
+\]
+Since $y,z$ can decrease without bound, $t,r\ge0$. For $r>0$ divide by
+$r$ and apply the Gibbs formula above with $d/r,t/r$. For $r=0$ apply
+the same argument with coefficient $\varepsilon>0$ and let
+$\varepsilon\downarrow0$. The supremum changes by at most
+$\varepsilon\log n$ since it suffices to take $z=S(G)$.
+Both cases contradict strict separation
+\leantag{SignalRead.Sharp.weightedSeparation}.
+
+Thus one $G$ has diagonal $p$, $L(G)\ge u$ and $S(G)\ge\chi$.
+Interpolation and Gram realization finish as in Section~\ref{sec:sharp}.
+Lean derives the result from the graph trace inequality
+\leantag{SignalRead.Sharp.weightedViaGMT}. The unconditional proof
+\leantag{SignalRead.Sharp.weightedViaSeparation} supplies that inequality
+using the mixed optimum via Appendix~\ref{app:gmt}.
 
 \clearpage
 \begin{thebibliography}{99}

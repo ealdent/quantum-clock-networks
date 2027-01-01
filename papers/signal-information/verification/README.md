@@ -1,6 +1,6 @@
 # Verification record
 
-The [standalone Lean archive](../release/signal-information-lean.zip) contains the complete Lean project for [Paper V](../release/signal-information.pdf), including the finite mixed-state results, the six implications in Appendix A, both equality proofs and the [sharp bounds](#sharp-bounds-in-lean) by two routes. The [release hashes](../release/SHA256SUMS) identify the draft, the [editable source](../release/signal-information-source.zip), the [arXiv ZIP](../release/signal-information-arxiv.zip) and the proof archive. This is an unreleased expansion of the seven-module package at `signal-information-v0.1.0`. Independent human review is pending.
+The [standalone Lean archive](../release/signal-information-lean.zip) contains the complete Lean project for [Paper V](../release/signal-information.pdf), including the finite mixed-state results, the six implications in Appendix A, both equality proofs and the [sharp bounds](#sharp-bounds-in-lean) with their alternative proofs. The [release hashes](../release/SHA256SUMS) identify the draft, the [editable source](../release/signal-information-source.zip), the [arXiv ZIP](../release/signal-information-arxiv.zip) and the proof archive. This is an unreleased expansion of the seven-module package at `signal-information-v0.1.0`. Independent human review is pending.
 
 The [ZIP builder](build_archives.py), [archive checker](check_release.py), [standalone Lean verifier](../formal/verify.py), [companion export](export_companions.py), [authoring-source verifier](check_equivalence.py) and [numerical experiments](check_signal_information.py) use [Apache 2.0](../formal/LICENSE). This guide uses [CC BY 4.0](../paper/CC-BY-4.0.txt).
 
@@ -13,7 +13,7 @@ cd signal-information-lean
 python3 verify.py --cache --fresh
 ```
 
-Lake retrieves the nine [pinned dependencies](../formal/lake-manifest.json). The verifier requests the cache for all 23 direct Mathlib imports. For subsequent checks in the same directory use `python3 verify.py`. The `--fresh` switch refuses an existing project build.
+Lake retrieves the nine [pinned dependencies](../formal/lake-manifest.json). The verifier requests the cache for all 24 direct Mathlib imports. For subsequent checks in the same directory use `python3 verify.py`. The `--fresh` switch refuses an existing project build.
 
 For an offline check in a new extraction, use an installed Lean binary and a trusted, precompiled Mathlib 4.24.0 package tree. The [standalone guide](../formal/README.md#offline-verification) explains the path layout and how the verifier handles partial caches.
 
@@ -29,20 +29,20 @@ Both modes run the same audit, proof dependency checks, kernel replay and paper 
 
 | Check | Outcome |
 | --- | --- |
-| Sources | 182 files hashed before and after verification. The ZIP has 183 files including `SHA256SUMS`. |
-| Import closure | [SignalInfo](../formal/SignalInfo.lean) imports all 168 modules, including 22 mixed-state, 14 Appendix A, 109 extension and 16 sharp-bound modules. |
+| Sources | 191 files hashed before and after verification. The ZIP has 192 files including `SHA256SUMS`. |
+| Import closure | [SignalInfo](../formal/SignalInfo.lean) imports all 177 modules, including 22 mixed-state, 14 Appendix A, 109 extension and 25 sharp-bound modules. |
 | Offline compilation | Lean 4.24.0 compiled every module with `--trust=0 -DwarningAsError=true`. |
-| [Transitive axiom audit](../formal/Audit.lean) | 1,828 local constants checked. No local axioms. Only `propext`, `Classical.choice` and `Quot.sound` allowed. |
-| Kernel replay | Lean's kernel accepted all 1,828 local constants again. The verifier compares per-module counts and replays extra copies of identical generated `congr_simp` and `eq_1` lemmas under fresh names. |
-| [Theorem inventory](../formal/inventory.tsv) | All 828 source theorems matched their module, line range, sorted axiom set and SHA-256 digest of the printed signature. |
-| [Paper index](../formal/theorems.tsv) | All 121 independent `#print axioms` results agreed with the inventory. |
-| [Proof dependencies](../formal/proof_links.py) | All six reductions are present. The Golden–Thompson proofs avoid the measured bound. The direct polar arguments avoid the graph optimum. Lean checks definitional agreement of the rigidity statements and each pair of sharp bounds. |
+| [Transitive axiom audit](../formal/Audit.lean) | 1,909 local constants checked. No local axioms. Only `propext`, `Classical.choice` and `Quot.sound` allowed. |
+| Kernel replay | Lean's kernel accepted all 1,909 local constants again. The verifier compares per-module counts and replays extra copies of identical generated `congr_simp` and `eq_1` lemmas under fresh names. |
+| [Theorem inventory](../formal/inventory.tsv) | All 871 source theorems matched their module, line range, sorted axiom set and SHA-256 digest of the printed signature. |
+| [Paper index](../formal/theorems.tsv) | All 137 independent `#print axioms` results agreed with the inventory. |
+| [Proof dependencies](../formal/proof_links.py) | All six reductions are present. The Golden–Thompson proofs avoid the measured bound. Both polar tests avoid the graph optimum. The conditional separation proof takes the graph trace bound as input. Lean checks that the alternative proofs of rigidity and the sharp bounds give the same statements. |
 
 The [finite mixed-state argument](../formal/SignalInfo/Mixed/Optimum.lean) proves the weighted Gibbs bound by a basis measurement. [Strong concavity](../formal/SignalInfo/Mixed/Strong.lean) and the [loss estimate](../formal/SignalInfo/Mixed/Loss.lean) give uniqueness of the real graph optimizer, including boundary cases. For the mathematical background see [Mixed states](../../../studies/frontiers/MIXED.md).
 
 ## Sharp bounds in Lean
 
-[Section 7](../release/signal-information.pdf#page=17) and [Appendix B](../release/signal-information.pdf#page=24) use finite matrices and natural logarithms. The archive includes 84 named theorems in `SignalRead.Sharp`, with 20 entries in the paper index. Root fidelity is $\|\sqrt{\rho_i}\sqrt{\rho_j}\|_1$, the absolute inner product for pure signals.
+[Section 7](../release/signal-information.pdf#page=17), [Appendix B](../release/signal-information.pdf#page=24) and [Appendix C](../release/signal-information.pdf#page=25) use finite matrices and natural logarithms. The archive includes 127 named theorems in `SignalRead.Sharp`, with 36 entries in the paper index. Root fidelity is $\|\sqrt{\rho_i}\sqrt{\rho_j}\|_1$, the absolute inner product for pure signals.
 
 **Fixed positive prior, Theorem 8.** [`weightedVariational`](../formal/SignalInfo/Sharp/Variational.lean#L134) uses arbitrary nonnegative weights on unordered pairs. [`dominatingGram`](../formal/SignalInfo/Sharp/VarGram.lean) applies the graph optimum to the actual fidelities. The program is compact and convex. [`exactLevel`](../formal/SignalInfo/Sharp/Variational.lean#L85) interpolates toward identical signals without lowering any entry. Real pure signals in dimension $n$ attain the optimum at exactly $S_0$, including both endpoints. The upper bound allows any finite output dimension and $\chi\ge S_0$.
 
@@ -56,9 +56,15 @@ $$
 
 **Block dephasing, Theorem 10.** [`blockMassRect`](../formal/SignalInfo/Sharp/BlockRect.lean#L51) identifies the zero-extended trace norms with those of the actual rectangular blocks. The sum counts both directions. [Padding](../formal/SignalInfo/Sharp/Blocks.lean), the [positive-mass reduction](../formal/SignalInfo/Sharp/BlockPositive.lean) and [a limit](../formal/SignalInfo/Sharp/BlockLimit.lean) cover unequal sizes, singular states and zero masses. [`dephasingBound`](../formal/SignalInfo/Sharp/Dephasing.lean#L38) gives the range and entropy cost. [`dephasingWitness`](../formal/SignalInfo/Sharp/Dephasing.lean#L55) attains equality at every $b\in[0,n-1]$ on every partition into nonempty blocks.
 
-**How the routes differ.** After graph reduction, [`projectionEntropy`](../formal/SignalInfo/Sharp/Test.lean#L37) tests a rank-one projector on a scalar Gram matrix. The [direct proofs](../formal/SignalInfo/Sharp/Direct.lean) build a [Hermitian observable](../formal/SignalInfo/Sharp/Observable.lean) from independently chosen polar unitaries. Its first two diagonal block moments agree. The [moment bound](../formal/SignalInfo/Sharp/Moment.lean) uses this identity and only an upper bound on the spectrum. The [reference basis](../formal/SignalInfo/Sharp/DirectData.lean) allows zero eigenvalues. Both routes use the weighted Gibbs bound. [Audit.lean](../formal/Audit.lean) checks that the direct results have the same types as `informationBound` and `dephasingBound`. [proof_links.py](../formal/proof_links.py) checks the intermediate steps and excludes the graph optimum and the scalar reductions from both direct arguments. The inversion and witnesses are shared.
+**Graph and exponential proofs.** After graph reduction, [`projectionEntropy`](../formal/SignalInfo/Sharp/Test.lean#L37) tests a rank-one projector on a scalar Gram matrix. The [direct proofs](../formal/SignalInfo/Sharp/Direct.lean) build a [Hermitian observable](../formal/SignalInfo/Sharp/Observable.lean) from independently chosen polar unitaries. Its first two diagonal block moments agree. The [moment bound](../formal/SignalInfo/Sharp/Moment.lean) uses this identity and only an upper bound on the spectrum. The [reference basis](../formal/SignalInfo/Sharp/DirectData.lean) allows zero eigenvalues. These two arguments use the weighted Gibbs bound. [Audit.lean](../formal/Audit.lean) checks that the direct results have the same types as `informationBound` and `dephasingBound`. [proof_links.py](../formal/proof_links.py) checks the intermediate steps and excludes the graph optimum and the scalar reductions from both direct arguments. The inversion and witnesses are shared.
 
-The written arguments for infinite relative entropy outside the reference support, the alternative variance comparison and the [priority review](../SHARP-PRIORITY.md) are outside the Lean claims. The two final inequalities cover singular inputs.
+**Variance proof of both curves.** [`polarVariance`](../formal/SignalInfo/Sharp/PolarVariance.lean) adds the second moment bound in the tested state. [`varianceMeasure`](../formal/SignalInfo/Sharp/VarianceMeasure.lean) preserves both moments, proves support inclusion for the outcome laws and applies the measured entropy inequality. [`slopeSumIntegral` and `binaryIntegral`](../formal/SignalInfo/Sharp/VarianceIntegral.lean) derive the integral formulas coordinate by coordinate, including zero masses. [`varianceIntegral`](../formal/SignalInfo/Sharp/Variance.lean) completes the square without dividing by a possibly zero variance. Lean checks the finite case needed here, including the endpoint $a=1$. The [two final bounds](../formal/SignalInfo/Sharp/VarianceBounds.lean) have the same types as their graph counterparts. The verifier checks that neither proof uses the graph optimum, the weighted Gibbs bound or the exponential estimate.
+
+**Separation proof of Theorem 8.** The [Gibbs maximum](../formal/SignalInfo/Sharp/SupportPlanes.lean) gives one real density matrix for each linear test, initially with a free diagonal. The [joint region](../formal/SignalInfo/Sharp/SeparationData.lean) of diagonals, scores and entropies is closed and convex when scores and entropies may be decreased. [Strict separation](../formal/SignalInfo/Sharp/Separation.lean) yields one matrix at the required diagonal meeting both bounds. A uniform entropy bound allows the separating functional to have zero entropy coefficient. The witness can depend on the weights.
+
+The verifier distinguishes two [final statements](../formal/SignalInfo/Sharp/SeparationGMT.lean). It checks that `weightedViaGMT` uses the graph-to-entropy implications of Appendix A without invoking the mixed optimum. The unconditional `weightedViaSeparation` has the same type as `weightedVariational`. It supplies the local graph trace proof, which uses the mixed optimum.
+
+Both applications check support in a reference eigenbasis and allow singular states. The signal proofs extend from positive to nonnegative priors by continuity. The general observation that relative entropy is infinite outside the reference support and the historical conclusions in the [priority review](../SHARP-PRIORITY.md) are outside the Lean claims.
 
 ## Appendix A in Lean
 
@@ -178,7 +184,7 @@ For an additional check of the original source layout, follow the [frontier setu
 python3 papers/signal-information/verification/check_equivalence.py --extension
 ```
 
-The extended check compiles all 145 companion modules against the original five shared modules. It compares the qualified names, source lines, printed signature hashes and axiom sets of all 636 companion theorems against the standalone [inventory](../formal/inventory.tsv). The [extended run](logs/extension.txt) checked 150 modules, 733 theorems and 1,612 local constants. The ZIP also includes the root import and a standalone core with nine additional four-cycle results, the complex entropy series and the strict-slack witness. The 16 Sharp modules are checked only by the integrated verifier.
+The extended check compiles all 145 companion modules against the original five shared modules. It compares the qualified names, source lines, printed signature hashes and axiom sets of all 636 companion theorems against the standalone [inventory](../formal/inventory.tsv). The [extended run](logs/extension.txt) checked 150 modules, 733 theorems and 1,612 local constants. The ZIP also includes the root import and a standalone core with nine additional four-cycle results, the complex entropy series and the strict-slack witness. The 25 Sharp modules are checked only by the integrated verifier.
 
 Omit `--extension` to select just Appendix A and its dependencies. The [Appendix A log](logs/equivalence.txt) records 36 modules, 265 theorems and 589 replayed constants.
 
@@ -202,7 +208,7 @@ The [sharp-curve check](../../../tools/check_consequences.py) uses NumPy. From t
 python3 verification/check_release.py
 ```
 
-The checker verifies the release hashes, complete archive file lists, regular-file metadata, byte-for-byte agreement with the sources, shared licence and citation files, Lean digest in the manuscript and draft metadata. It checks all 145 companion exports and requires every paper index entry to appear in the theorem inventory. It also checks that all 41 distinct public proof tags in the manuscript occur in the standalone index. It does not run the Lean verifier or typeset the manuscript.
+The checker verifies the release hashes, complete archive file lists, regular-file metadata, byte-for-byte agreement with the sources, shared licence and citation files, Lean digest in the manuscript and draft metadata. It checks all 145 companion exports and requires every paper index entry to appear in the theorem inventory. It also checks that all 51 distinct public proof tags in the manuscript occur in the standalone index. It does not run the Lean verifier or typeset the manuscript.
 
 To rebuild the three ZIPs from a checked-out source tree, run `python3 verification/build_archives.py /path/to/empty-directory`. It reads the proof manifest, fixes ZIP entry times and permissions, and writes no repository files when given an external directory. The compressed bytes can depend on the compressor version.
 
@@ -222,6 +228,6 @@ for pass in 1 2 3; do
 done
 ```
 
-Fresh extractions of both source archives produced the same 26-page [draft PDF](../release/signal-information.pdf) byte for byte with pdfTeX 1.40.28, TeX Live 2025 and the fixed timestamp above. All fonts were embedded. References settled by the third pass, with no missing files, unresolved citations or overfull boxes. The EPS converter warning with shell escape disabled is harmless because the figure is supplied in PDF form. Redrawing the TikZ source with Tectonic preserved the previous figure's pixels at 200 dpi and updated its title metadata.
+Fresh extractions of both source archives produced the same 27-page [draft PDF](../release/signal-information.pdf) byte for byte with pdfTeX 1.40.28, TeX Live 2025 and the fixed timestamp above. All fonts were embedded. References settled by the third pass, with no missing files, unresolved citations or overfull boxes. The EPS converter warning with shell escape disabled is harmless because the figure is supplied in PDF form. Redrawing the TikZ source with Tectonic preserved the previous figure's pixels at 200 dpi and updated its title metadata.
 
 These are local compatibility checks. An eventual arXiv preview must be checked separately. The [authorship record](../AUTHORSHIP.md) describes the AI contributions and pending human review. The named author must decide whether to accept responsibility for the contents under [arXiv's policy](https://info.arxiv.org/help/moderation/index.html).

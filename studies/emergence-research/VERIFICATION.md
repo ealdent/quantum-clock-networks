@@ -102,12 +102,14 @@ The program verifies the log-noise integrals by independent quadrature, varies t
 | Direction-window study | 28 | 1,032 |
 | Paper III formal package | 31 | 1,126 |
 | Paper IV formal package | 5 | 199 |
-| Paper V formal package | 166 | 828 |
+| Paper V formal package | 175 | 871 |
 | [Clock-flow study](../clock-flow/lean.tsv) | 1,053 | 5,063 |
 | Emergence study | 750 | 3,399 |
 | [Areal-time paper](../../papers/areal-time/checks/lean.tsv) including study dependencies | 555 | 2,591 |
 
-**The 35,410 rows identify 35,205 distinct source locations in 6,387 files.** The areal-time table repeats 205 rows across 41 emergence files. The census requires every field in those rows to match before counting each location once. This leaves 514 additional files and 2,386 additional locations for the paper. The tables contain 32,711 distinct displayed names. Names repeat across packages, and some entries are structure fields. A further 1,353 standalone copies are byte-identical to indexed files and 123 Paper V authoring copies differ by imports or namespaces.
+**The 35,453 rows identify 35,248 distinct source locations in 6,396 files.** The areal-time table repeats 205 rows across 41 emergence files. The census requires every field in those rows to match before counting each location once. This leaves 514 additional files and 2,386 additional locations for the paper. The tables contain 32,754 distinct displayed names. Names repeat across packages, and some entries are structure fields. A further 1,353 standalone copies are byte-identical to indexed files and 123 Paper V authoring copies differ by imports or namespaces.
+
+The standalone scan excludes paths containing a hidden directory. To include all 1,353 copies when the checkout itself is under a hidden directory, we ran the survey from the repository root with `census.ROOT = Path(".")`. The inventory totals agreed with the default run.
 
 **Time-gauge uses a different unit.** Its [current manifest](../../pending/time-gauge/verify.py) requests 52,844 `#print axioms` reports in 10,888 Lean files. Of these, 100 files with 927 requests are byte-identical to files under [processed/time-gauge](../../processed/time-gauge/), leaving 10,788 additional files with 51,917 requests. A request can inspect a helper or a definition. Adding requests to inventory locations or counting either as independent mathematical results would misstate the evidence.
 

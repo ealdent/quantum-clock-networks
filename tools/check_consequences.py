@@ -1,4 +1,4 @@
-"""Numerical spot checks for the two written Paper V corollaries in DISCOVERIES.md.
+"""Numerical spot checks for the sharp curves in Paper V, Theorems 9 and 10.
 
 Run from the repository root with NumPy installed:
     python3 -W error tools/check_consequences.py

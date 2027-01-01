@@ -8,7 +8,7 @@
 | Sharp mean for uniform or freely optimized priors | **Known in important cases.** The pure-state result follows directly from old entropy bounds. The binary mixed-state inequality is explicit in print. The general mixed-state curve looks like a potentially new application of known inequalities. Moderate confidence. |
 | Minimum entropy increase at fixed sum of off-diagonal block trace norms | **Potentially new in full generality.** The function, a saturating family and the two-block specialization all have close or exact precedents. The distinction is the sum of actual block norms even when no common basis change aligns all pairs. Moderate confidence. |
 
-Both curves have a [short common proof](#a-short-derivation-from-published-inequalities) from earlier results. [Appendix B](release/signal-information.pdf#page=24) gives the polar proof. [Lean verifies](verification/README.md#sharp-bounds-in-lean) the graph and polar routes, including the attaining examples. The separate variance, graph specialization and convex separation arguments below are written comparisons. Historical priority remains open.
+Both curves have a [short common proof](#a-short-derivation-from-published-inequalities) from earlier results. [Appendix B](release/signal-information.pdf#page=24) gives the polar proof. [Appendix C](release/signal-information.pdf#page=25) derives the required finite variance comparison and gives a convex separation proof for arbitrary weights. [Lean verifies](verification/README.md#sharp-bounds-in-lean) these arguments, the graph and exponential proofs, and the attaining examples. The direct complete-graph specialization below remains a written comparison. Historical priority remains open.
 
 ## 1. Root fidelity at fixed information
 
@@ -94,7 +94,7 @@ For both, take $G=((1-c)I+c\mathbf 1\mathbf 1^\top)/n$ for $0\le c\le1$. Its fir
 
 **The exponential estimate predates the matrix literature.** Pad the blocks with zero coordinates to equal dimensions and choose each polar factor unitary by completing the singular-vector bases. This preserves the pairings and gives $(T^2)_{ii}=v_i^2I$. Under the spectral distribution of $T$ in state $Y$, the variable $T-m$ is centered, bounded above by $1-m$ and has variance $m(1-m)$. [Hoeffding, 1963, Lemma 2, Eq. (4.18), journal p. 22](https://userpages.cs.umbc.edu/lomonaco/f08/643/hwk643/Hoeffding.pdf#page=11), crediting Bennett, gives exactly $\operatorname{Tr}(Ye^{tT})\le 1-m+me^t$ after undoing the centering.
 
-**An existing sharp bound from two moments.** Measuring $T$ also puts the problem directly under [Nishiyama and Sason, 2020, Theorem 2, p. 7](https://arxiv.org/pdf/2004.11197#page=7). Indeed $(T^2)_{ij}=v_iv_j\sum_k v_k^2 U_{ik}U_{kj}$ is $v_iv_j$ times a contraction. Trace-norm duality on each block and the maximizing choice of $U_{ij}$ give $\operatorname{Tr}(XT^2)\le a$, even though some eigenvalues of $T$ can be negative. The two outcome variances are therefore bounded by $a(1-a)$ and $m(1-m)$. The denominator in their [Eq. (185), p. 24](https://arxiv.org/pdf/2004.11197#page=24) increases in each variance. Data processing and substitution of these upper bounds give, for $u_t=(1-t)a+tm$,
+**An existing sharp bound from two moments.** The [finite comparison in Lean](formal/SignalInfo/Sharp/Variance.lean) derives the integral inequality needed for the two curves directly, including zero-probability outcomes. Measuring $T$ also puts the problem directly under [Nishiyama and Sason, 2020, Theorem 2, p. 7](https://arxiv.org/pdf/2004.11197#page=7). Indeed $(T^2)_{ij}=v_iv_j\sum_k v_k^2 U_{ik}U_{kj}$ is $v_iv_j$ times a contraction. Trace-norm duality on each block and the maximizing choice of $U_{ij}$ give $\operatorname{Tr}(XT^2)\le a$, even though some eigenvalues of $T$ can be negative. The two outcome variances are therefore bounded by $a(1-a)$ and $m(1-m)$. The denominator in their [Eq. (185), p. 24](https://arxiv.org/pdf/2004.11197#page=24) increases in each variance. Data processing and substitution of these upper bounds give, for $u_t=(1-t)a+tm$,
 
 $$
 D(X\Vert Y)\ge\int_0^1\frac{t(a-m)^2}{u_t(1-u_t)}\,dt
@@ -119,7 +119,7 @@ Thus both explicit inequalities follow from a particular graph and a single scal
 
 ### How much more is needed for arbitrary weights?
 
-Here is a direct check using convex separation. It gives a second way to see the role of the older trace theorem. The Lean proof uses the full forward optimum instead.
+Here is a direct check using convex separation. It gives a second way to see the role of the older trace theorem. The [conditional Lean proof](formal/SignalInfo/Sharp/SeparationGMT.lean) takes the finite graph trace inequality as input. The unconditional specialization supplies the [local proof](formal/SignalInfo/GMT/Equivalence.lean) of that inequality, which uses the forward optimum.
 
 Fix the desired positive prior $p$ and weights, and let $C$ be real symmetric with zero diagonal and $C_{ij}=w_{ij}/(2\sqrt{p_i p_j})$ for $i<j$. Write $u=\sum_{i<j}w_{ij}f_{ij}$ for the mixed ensemble's score. Use the [entropy form of the graph inequality](release/signal-information.pdf#page=22), Proposition 3(iii), with $K=\operatorname{diag}d+tC$ for arbitrary $d\in\mathbb R^n$ and $t\ge0$. It gives
 

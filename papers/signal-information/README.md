@@ -20,7 +20,7 @@ The paper translates that inequality into an attainable signal design and proves
 - [Theorem 9, p. 18](release/signal-information.pdf#page=18). Draw two labels independently and condition on their being different. For mean root fidelity $A$ and $n\ge2$ labels, the information ceiling is $h_n((1+(n-1)A)/n)$. Here $h_n(a)$ is the entropy of one probability $a$ and $n-1$ equal remaining probabilities. The uniform prior attains the ceiling even when the prior is free. The proof also gives a bound that depends on the prior.
 - [Theorem 10, p. 19](release/signal-information.pdf#page=19). Dephasing into $n$ blocks gains at least $\log n-h_n((1+b)/n)$ in entropy, where $b$ sums the trace norms of all off-diagonal blocks, counting both directions. Equality is attainable throughout $0\le b\le n-1$ for every choice of nonempty finite blocks.
 
-The last two bounds share a family of optimizers and a [one-page proof by a polar observable](release/signal-information.pdf#page=24). The [proof guide](verification/README.md#sharp-bounds-in-lean) traces both routes. The [priority review](SHARP-PRIORITY.md) separates earlier special cases and underlying inequalities from the full statements.
+The last two bounds share a family of optimizers and a [one-page proof by a polar observable](release/signal-information.pdf#page=24). [Appendix C](release/signal-information.pdf#page=25) derives the same inequalities from variances and proves the weighted optimum by convex separation. The [proof guide](verification/README.md#sharp-bounds-in-lean) traces the dependencies of each argument. The [priority review](SHARP-PRIORITY.md) separates earlier special cases and underlying inequalities from the full statements.
 
 ### Results
 
@@ -31,7 +31,7 @@ The last two bounds share a family of optimizers and a [one-page proof by a pola
 
 ## From the paper to the proofs
 
-The [standalone Lean archive](release/signal-information-lean.zip) contains all 168 modules, including the companion proofs. Its [paper index](formal/theorems.tsv) maps 121 declarations to the [26-page manuscript](release/signal-information.pdf). The [inventory](formal/inventory.tsv) records source lines, axiom sets and signature hashes for 828 named theorems. See [Section 9](release/signal-information.pdf#page=20) and the [verification record](verification/) for the scope of the checks.
+The [standalone Lean archive](release/signal-information-lean.zip) contains all 177 modules, including the companion proofs. Its [paper index](formal/theorems.tsv) maps 137 declarations to the [27-page manuscript](release/signal-information.pdf). The [inventory](formal/inventory.tsv) records source lines, axiom sets and signature hashes for 871 named theorems. See [Section 9](release/signal-information.pdf#page=20) and the [verification record](verification/) for the scope of the checks.
 
 | Pages | What the standalone archive checks | Selected Lean declarations |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Download the four draft files and `SHA256SUMS` from [release/](release/) into th
 
 ### Lean
 
-[Download the exact proof archive linked on page 1](https://raw.githubusercontent.com/ealdent/quantum-clock-networks/2fe9898336b24eecc21264b2b81dc9bee99562f7/papers/signal-information/release/signal-information-lean.zip). Its SHA-256 is `626b74c5a4d3fa64f971db2f3f1ea8e181c62e5bcf194121d29e361757bca95e`.
+[Download the exact proof archive linked on page 1](https://raw.githubusercontent.com/ealdent/quantum-clock-networks/1b201133b2ea1c442609e11425c670002b233670/papers/signal-information/release/signal-information-lean.zip). Its SHA-256 is `ba0a357dd2797664cbdd245a818848f3c0f585802bbba265a6d754c40b6c5377`.
 
 Extract [signal-information-lean.zip](release/signal-information-lean.zip) into an empty directory. With Python 3.10+, Git, Lean 4.24.0 and Lake, verify the entire archive, including the sharp bounds and both appendices. The first run downloads the pinned Mathlib dependencies.
 
@@ -91,7 +91,7 @@ For a fresh offline check with a precompiled Mathlib `v4.24.0` package directory
 LEAN=/path/to/lean LEAN_PACKAGES=/path/to/.lake/packages python3 verify.py --offline --fresh
 ```
 
-Both modes check the paper index, the two equality proofs, the six reductions in Appendix A, the two polar proofs in Appendix B and the full kernel replay. No repository checkout is required. The [standalone instructions](formal/README.md) describe the dependencies, repeat checks and how to locate a declaration. The [verification guide](verification/README.md#authoring-sources) also gives optional checks against the original source layout.
+Both modes check the paper index, the two equality proofs, the six reductions in Appendix A, the polar tests and convex separation in Appendices B and C, and the full kernel replay. No repository checkout is required. The [standalone instructions](formal/README.md) describe the dependencies, repeat checks and how to locate a declaration. The [verification guide](verification/README.md#authoring-sources) also gives optional checks against the original source layout.
 
 ### Manuscript
 
