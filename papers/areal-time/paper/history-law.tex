@@ -373,7 +373,8 @@ $B\ge0$, with $r=\cos(\min(B,\pi/2))$ and $y_q=\min(qB/\pi,1)$,
            \left[\frac{\pi}{q+\ell(y_q)}-B\right]_+ +o(q^{-2})
                     \qquad(q\to\infty).
 \end{equation}
-The function $\ell$ is continuous and strictly increasing. Some
+The function $\ell$ increases strictly from $\ell(0)\ge13/48$
+to $1$ and is $\pi^2/8$-Lipschitz. Some
 values by quadrature are
 \[
 \begin{array}{c|ccccc}
@@ -383,14 +384,24 @@ values by quadrature are
 \]
 \end{theorem}
 
-For a concrete distinction choose a combined budget
-$e/4+B=\pi/(q+c)$, where $c=(\ell(0)+\ell(1/2))/2$.
-At all sufficiently large fixed $q$, an
-exact history cannot achieve vanishing error at that budget,
-whereas the split $B=\pi/(2q)$ with the balance in excitation
-can. This example uses the mark price and a bound on speed along
-the path. It tests two restrictions on preparation in the same
-field experiment. The continuous limit loses this distinction.
+\paragraph{Comparing any two fixed allocations.}
+Spend $B=x\pi/q$ on speed with $0\le x<1$. Denote the resulting
+overlap bound by $r_x=\cos(\min(x\pi/q,\pi/2))$.
+For any fixed real $c$, expansion of \eqref{eq:tshift} gives
+\begin{equation}\label{eq:shares}
+   q^2\left(\frac{E_q^*(r_x)}4+\frac{x\pi}q-
+                     \frac{\pi}{q+c}\right)
+      \longrightarrow\pi\big(c-\ell(x)\big).
+\end{equation}
+The positive part is eventually unnecessary for each such $x$.
+Take two shares $0\le x<y<1$ and any $\ell(x)<c<\ell(y)$.
+At the same total budget $e/4+B=\pi/(q+c)$, the larger speed
+share allows vanishing error and the smaller one does not, for
+all sufficiently large fixed $q$. For example one can compare
+an exact history to $y=1/2$ with $c=(\ell(0)+\ell(1/2))/2$.
+The improvement comes from allowing conditional states to vary
+after transport. This comparison uses the mark price and a
+speed bound along the path.
 
 Appendix~\ref{sec:shiftproof} gives the proof. The correction
 uses an eigenvalue expansion for Toeplitz matrices. Phase

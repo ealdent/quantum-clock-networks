@@ -9,24 +9,47 @@ converge to zero and at $y=1$ it must converge to $\phi$.
 These lower limits match the trials $\alpha=0$ and
 $\alpha=\phi$, respectively.
 
-In fact $h_y(\phi)$ decreases strictly in $y$ for $\phi\ne0$.
-For $0\le y<z\le1$, split the squared distance at an intermediate
-angle $\beta$ by minimizing
+Here are quantitative bounds including the angle at the cut. Use
+a representative $|\phi|\le\pi$ and minimize over real $\alpha$
+with the ordinary squared difference. For each angle one can
+choose the representative nearest $\phi$. The triangle inequality
+for chords and Cauchy--Schwarz give $l(\phi)\le h_y(\phi)$.
+Taking $\alpha=y\phi$ gives $h_y(\phi)\le\phi^2$.
+
+Fix $\phi\ne0$. Write $f(y)=\log(h_y(\phi)/l(\phi))/l(\phi)$.
+Freezing any minimizing representative $\alpha$ at an interior
+$y$ gives a smooth upper bound on $f$ near $y$, equal at $y$.
+The stationarity equation $y(\phi-\alpha)=(1-y)\sin\alpha$
+gives the derivative of this upper bound there,
 \[
-        \frac{l(\alpha)}y+
-        \frac{\operatorname{dist}(\alpha,\beta)^2}{z-y}
-        +\frac{\operatorname{dist}(\beta,\phi)^2}{1-z}
+   -\frac{l(\alpha)^2}{4 y^2 h_y(\phi)l(\phi)}.
 \]
-over both angles. A zero denominator requires zero numerator and
-contributes zero. Minimizing first over $\beta$ recovers $h_y$ by
-constant speed along a shortest arc. The first two terms are at
-least $l(\beta)/z$ by the triangle inequality for chord lengths
-and Cauchy--Schwarz. Equality requires $\alpha=\beta$ since a
-nonzero arc is longer than its chord, and then $\beta=0$.
-But $\beta=0$ does not minimize the $h_z$ problem at $\phi\ne0$.
-A small movement toward $\phi$ decreases the displacement cost
-linearly and costs only quadratically in $l$. At $z=1$ the
-constraint itself excludes zero. This proves strictness.
+It is strictly negative since $l(\alpha)=0$ would force
+$\phi=\alpha$. Its magnitude is at most
+$h_y(\phi)/(4l(\phi))\le\pi^2/16$, using
+$l(\phi)\ge4\phi^2/\pi^2$.
+
+For clarity, a continuous function with a differentiable
+upper bound touching at each interior point, of strictly positive
+derivative there, is strictly increasing. On any closed
+subinterval ending before the right endpoint a minimum
+anywhere except at the left endpoint contradicts the value of
+the touching bound just to its left. Continuity covers the
+remaining endpoint. For a nonnegative derivative add an
+arbitrarily small positive slope first. Applying this argument
+to $f(1-y)$ and $f(y)+y\pi^2/16$ shows that $f$ decreases
+strictly and is $\pi^2/16$-Lipschitz. Since $f(1)=0$, this
+also proves integrability uniformly in $y$.
+
+In particular $\ell$ increases strictly and has Lipschitz
+constant at most $\pi^2/8$. A simple positive lower bound is
+useful below. At $y=0$ write $\rho=\phi^2/l(\phi)\in[1,5/2]$.
+Then $\log\rho\le(\rho-\rho^{-1})/2$ and
+$\phi^2-l(\phi)\le\phi^4/12$ give
+$f(0)\le(\rho^2+\rho)/24\le35/96$. Thus
+\[
+                        13/48\le\ell(0)\le\ell(y)\le\ell(1)=1 .
+\]
 
 Uniformly in $y$ at small angles,
 \begin{equation}\label{eq:shiftsmooth}
@@ -42,8 +65,9 @@ $\alpha-y\phi=O((1-y)y^3\phi^3)$. In the sum of the two quadratic
 terms the excess over $\phi^2$ is
 $(\alpha-y\phi)^2/[y(1-y)]$. Taylor expansion of $l(\alpha)$
 gives \eqref{eq:shiftsmooth}. Thus $y\mapsto H_y$ is continuous
-into $C[0,4]$ with nonnegative values, and \eqref{eq:shift}
-defines a continuous strictly increasing function with $\ell(1)=1$.
+into $C[0,4]$ with nonnegative values. The extension of the
+integrand at zero is $H_y(0)$. Assigning zero at this one
+point gives the same integral, as in the Lean proof.
 
 \subsection{The edge of the finite spectrum}
 
@@ -153,34 +177,64 @@ the exact expression
                 -\frac12\left(u+\frac{\beta^2}u\right)\right\}.
 \end{equation}
 
-Put $d_q=D_q(1)=2q\sin(\pi/(2(q+1)))$. At $\beta\ge d_q$
-the price is zero by Theorem~\ref{th:tickspeed}. Otherwise
-restrict to $u\le d_q$. Indeed at $u\ge d_q$ the inner infimum
-is attained at $t=u$, by $D_q(u/t)\ge d_q$ and monotonicity of
-$t+d_q^2/t$ there. The remaining $(d_q^2-\beta^2)/(2u)$ cannot
-increase with $u$.
+Put $d_q=D_q(1)=2q\sin(\pi/(2(q+1)))$ and
+$M(z,t)=(t+z^2/t)/2=z+(t-z)^2/(2t)$. We give a finite
+bound. Set $F(y)=\pi-\pi\ell(y)/q$ and let
+$\delta_q=\sup_y|D_q(y)-F(y)|$ on $[0,1]$. For $q\ge16$,
+$\delta_q\le1/q$, write $h_*=8/q$. Then
+$|D_q-\pi|\le h_*$, $\operatorname{Lip}(F)\le h_*$ and
+$4h_*\le\pi$. Denote the right hand side of
+\eqref{eq:twoshifts} by $V(\beta)$. We claim
+\begin{equation}\label{eq:shiftuniform}
+ \left|V(\beta)-[F(\min(\beta/\pi,1))-\beta]_+\right|
+            \le \delta_q+3h_*^2/\pi\qquad(\beta\ge0).
+\end{equation}
 
-For $0<u\le d_q<\pi$ we claim that the inner infimum equals
-\[
-                 \pi-\frac\pi q\ell(u/\pi)+o(q^{-1})
-\]
-uniformly. Taking $t=\pi$ proves the upper bound. At a minimizing
-$t$ the identity $(t+D^2/t)/2=D+(t-D)^2/(2t)$, together with
-\eqref{eq:shiftmatrix}, forces $t$ to stay bounded and
-$t=\pi+O(q^{-1/2})$. Thus $\ell(u/t)=\ell(u/\pi)+o(1)$
-uniformly and the same identity gives the lower bound.
+Indeed $D_q(y)\ge d_q>0$. For $u\ge d_q$ the inner minimum
+occurs at $t=u$ by monotonicity of $M(d_q,t)$ there. For
+$\beta\ge d_q$ the choice $t=u$ for every $u$, and then the
+limit as $u\to\infty$, give $V=0$. The positive part in
+\eqref{eq:shiftuniform} is at most $\delta_q+h_*^2/\pi$,
+by comparison to $F(1)$ and $\pi-d_q\le h_*$.
 
-Finally $(u+\beta^2/u)/2=\beta+(u-\beta)^2/(2u)$.
-Taking $u=\beta$ gives a lower bound, using $u\downarrow0$
-when $\beta=0$. A maximizing sequence to within $o(q^{-1})$
-must have $|u-\beta|=O(q^{-1/2})$, uniformly even at zero,
-since $u$ is bounded above. Uniform continuity of $\ell$
-therefore gives
+For $0\le\beta\le d_q$ one can restrict to $u\le d_q$
+since $(d_q^2-\beta^2)/(2u)$ is nonincreasing. Also $V\ge0$
+by taking $u=d_q$. For the upper estimate choose $t=\pi$.
+The quadratic term in $M(D_q(u/\pi),\pi)$ costs at most
+$h_*^2/(2\pi)$. Replacing $F(u/\pi)$ by $F(\beta/\pi)$
+costs at most
 \[
-        q E_q^*(r)/4=\pi-\beta-\pi\ell(\beta/\pi)/q+o(q^{-1})
-                       \qquad(0\le\beta\le d_q).
+      h_* |u-\beta|/\pi
+        \le (u-\beta)^2/(2u)+h_*^2/(2\pi).
 \]
-Here $\beta=qB+O(q^{-2})$. In the remaining regime the positive
-part in \eqref{eq:tshift} is zero for $B\ge\pi/q$. Between
-$\pi/(q+1)$ and $\pi/q$ it is $o(q^{-2})$ by continuity at
-$\ell(1)=1$. This proves Theorem~\ref{th:shift}.
+This proves the upper estimate after subtraction of $M(\beta,u)$.
+
+For the lower estimate, uniformly for $0<u\le d_q$ and $t\ge u$,
+put $z=D_q(u/t)$. Then
+\[
+ F(u/\pi)-z\le\delta_q+h_* |t-\pi|/\pi
+       \le\delta_q+(t-z)^2/(2t)+3h_*^2/\pi .
+\]
+The first inequality uses $u/t\le1$. In the second,
+$|t-\pi|\le|t-z|+h_*$. For $t\le4\pi$ complete the square
+in $|t-z|$ and for $t>4\pi$ use $t-z\ge t/2$ and
+$h_*/\pi\le1/4$. Taking $u=\beta$ when positive, or $u\downarrow0$
+otherwise, proves \eqref{eq:shiftuniform}.
+
+Replacing $F(y)$ by $q\pi/(q+\ell(y))$ costs at most $4/q^2$.
+For $0\le B\le\pi/q$ the sine bound gives
+$0\le qB-\beta\le4/q^2$. The positive part using this new
+fraction has Lipschitz constant at most two in $\beta$ on
+$[0,\pi]$. For $B\ge\pi/q$ both prices vanish exactly.
+Dividing by $q$ gives the finite error in \eqref{eq:tshift},
+\[
+    \left|\frac{E_q^*(r)}4-
+       \left[\frac{\pi}{q+\ell(y_q)}-B\right]_+\right|
+        \le\frac{\delta_q}q+\frac{76}{q^3}.
+\]
+Equation~\eqref{eq:shiftmatrix} gives $\delta_q=o(q^{-1})$.
+This proves Theorem~\ref{th:shift}. The Lean calculation of the
+error and the comparison of allocations takes the spectral
+expansion, the chord endpoint and the lower spectral bound as
+inputs. The Toeplitz argument and reduction to
+\eqref{eq:twoshifts} are analytic.
