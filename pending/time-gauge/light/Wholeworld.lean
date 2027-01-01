@@ -3,7 +3,7 @@ import Openstates
 
 /- **A closed universe with matter and infinitely many waves of light, and its own size as the clock.** The matter is anything with any law `R`. There are at most countably many waves of light. All of them act on the matter with their true strength, so they also act on each other through it. The masses act in proportion to the size of space. General relativity demands that the whole energy is zero (`Wholeworld`).
 
-Such a universe is of the kind of `Anyuniverse` (`filled_lives`): its content is the matter and all waves together, and `Openlight.exists_moves` gives the law of this content. So in every solution the size tells a time in which the matter and all waves follow Schrödinger's equation together (`world_time`). `there_are` shows that the conditions can be met: the universes of `Sizeclock` are of this kind, and the mean square of their size is finite. -/
+Such a universe is of the kind of `Anyuniverse` (`filled_lives`): its content is the matter and all waves together, and `Openlight.exists_moves` gives the law of this content. So in every solution the size tells a time in which the matter and all waves follow Schrödinger's equation together (`world_time`). `there_are` gives solutions of the equation of `Anyuniverse` for matter without light: the universes of `Sizeclock` are of this kind, and the mean square of their size is finite. Solutions with infinitely many waves that act on matter are found in `Filledstates.there_are`. -/
 namespace Wholeworld
 open ContinuousLinearMap Anyrest Anyuniverse Openfield Openlight Openclock Opentime Openstates Waveclocks Stored Truecounts Atomlight Blockforce
 open OneTime (turn turn_norm turn_add)

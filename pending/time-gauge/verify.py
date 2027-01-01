@@ -903,6 +903,13 @@ EXPECTED = {
     "light/Openstates.lean": 5,
     "light/Sizewave.lean": 5,
     "light/Wholeworld.lean": 4,
+    "light/Meanlight.lean": 8,
+    "light/Fieldcuts.lean": 12,
+    "light/Fieldlimits.lean": 3,
+    "light/Fieldstates.lean": 6,
+    "light/Anysizes.lean": 1,
+    "light/Filledstates.lean": 12,
+    "light/Filledcases.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1697,6 +1704,13 @@ IMPORTS = {
     "light/Openstates.lean": ("light/Opencoat.lean", "light/Onewave.lean"),
     "light/Sizewave.lean": ("light/Clocksagree.lean", "light/Anyuniverse.lean"),
     "light/Wholeworld.lean": ("light/Anyuniverse.lean", "light/Openstates.lean"),
+    "light/Meanlight.lean": ("light/Openlight.lean",),
+    "light/Fieldcuts.lean": ("light/Meanlight.lean", "light/Spinstates.lean"),
+    "light/Fieldlimits.lean": ("light/Meanlight.lean",),
+    "light/Fieldstates.lean": ("light/Fieldcuts.lean", "light/Fieldlimits.lean", "light/Opentime.lean", "light/Atomintime.lean"),
+    "light/Anysizes.lean": ("light/Wholeworld.lean",),
+    "light/Filledstates.lean": ("light/Fieldstates.lean", "light/Anysizes.lean", "light/Populated.lean", "light/Uneventful.lean"),
+    "light/Filledcases.lean": ("light/Filledstates.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

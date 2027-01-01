@@ -485,11 +485,11 @@ So far one or two waves were the clocks, and the rest had some law. For light wi
 
 > **Each wave of the field is a clock.** Take *any* state of the matter and the whole field with one exact energy and a finite mean number of quanta, and any wave with a positive frequency. This wave shows a time to the matter and *all other waves*. In it they follow Schrödinger's equation together, with their full interaction, in the classical wave of the clock. The error is the one of the sections above. Only single quanta of the clock have to be weak. Nothing is asked of the strength of the other waves ([Opentime](Opentime.lean) `field_time`, `weak_quanta`).
 
-> **There are such states.** Let the matter have finitely many levels, and let one wave act on it in any way. Let the other waves, also infinitely many, act on it with strengths that are the same in all its states. Then for all small enough quanta there is a state with one exact energy to which the theorem applies ([Openstates](Openstates.lean) `field_states`).
+> **There are such states, whatever way the waves act on the matter.** Let the matter have finitely many levels. Let all waves have positive frequencies, and let only finitely many of them lie below any given frequency, as for light in a closed space. Then near the energy of *every* pattern of quanta there is an exact energy of matter and field together. The distance is at most a number that grows with the root of the number of quanta. And the state that belongs to it has a finite mean number of quanta. So the theorem applies to it. The light can have as much energy in it as one likes ([Fieldstates](Fieldstates.lean) `there_is`, `still_states`, `strong_light`).
 
-**Why it works.** Apply the interaction once, twice, three times and so on, and add all this up. Each time the number of quanta grows by at most one, and the strength only like its root. So the sum has a limit at all times ([Openlaw](Openlaw.lean) `bound_adds`). This is done for states with finitely many quanta. All other states are limits of such states ([Openpaths](Openpaths.lean) `exists_law`).
+**Why it works.** Apply the interaction once, twice, three times and so on, and add all this up. Each time the number of quanta grows by at most one, and the strength only like its root. So the sum has a limit at all times ([Openlaw](Openlaw.lean) `bound_adds`). This is done for states with finitely many quanta. All other states are limits of such states ([Openpaths](Openpaths.lean) `exists_law`). For the exact energies, look first at finitely many patterns. There each pattern has an exact energy of the whole nearby. The mean number of quanta in these states has a bound that does not depend on how many patterns are kept, so nothing is lost when more and more of them are added ([Fieldlimits](Fieldlimits.lean)).
 
-**What this does not say.** The sum $\sum_k\lVert A_k\rVert^2$ is finite only if waves that are very short act weakly. For point-like matter it is not. That there are states with one exact energy is not proved here for infinitely many waves that act on the matter in a general way. In the examples all waves but one only shift the energy.
+**What this does not say.** The sum $\sum_k\lVert A_k\rVert^2$ is finite only if waves that are very short act weakly. For point-like matter it is not. In the states with one exact energy it is known how much energy the light has, but not how this energy is divided between the waves. That one chosen wave is strong in such a state is proved only if the others act with strengths that are the same in all states of the matter ([Openstates](Openstates.lean) `field_states`).
 
 ### A turning body instead of a wave
 
@@ -606,7 +606,7 @@ So in such a universe there is not a time of the size and another one of the lig
 **What this does not show.**
 
 - **The equation is that of a simple universe.** Gravity is only the size of space. The order of $a$ and $p$ is the simplest one, and the mass acts by a bounded quantity. For a field with infinitely many massive waves it is not bounded.
-- **States.** That there are solutions is proved for matter with finitely many levels and without light that acts on it ([Wholeworld](Wholeworld.lean) `there_are`). For a general content the theorems say what is true in every solution and not that there is one.
+- **States.** That there are solutions with matter and infinitely many waves that act on it is proved under one condition: what feels the masses must not act on the light directly. For example, there can be two bodies. The masses of the first grow with the universe, and the second acts on all waves in any way ([Filledstates](Filledstates.lean) `there_are`, [Filledcases](Filledcases.lean) `two_bodies`). In this example the first body changes with the size, and the light and the second body together stay in a state with one exact energy. If the same matter feels the masses and acts on the light, it is open whether there are solutions of length one. The energy of the size is negative and that of the light is positive, so both could grow without limit.
 - **One life.** The second half of the round belongs to negative sizes. If the state is fixed by its part with positive sizes, it shows the mirror image of the first half ([Anyuniverse](Anyuniverse.lean) `one_life`).
 - **Many universes in one state.** Each block has its own story with its own largest size. Nothing in the state picks one of them.
 - **No direction, and the question is chosen,** as before.
@@ -1109,6 +1109,13 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Openstates](Openstates.lean) | There are states with one exact energy for the field. Five machine-checked statements |
 | [Anyuniverse](Anyuniverse.lean) | The size of a closed universe is a clock for any content. Twenty-four machine-checked statements |
 | [Wholeworld](Wholeworld.lean) | The same for matter and infinitely many waves of light, and examples. Four machine-checked statements |
+| [Meanlight](Meanlight.lean) | Bounds by the mean number of quanta. Eight machine-checked statements |
+| [Fieldcuts](Fieldcuts.lean) | Exact energies for finitely many patterns, with a bound that does not depend on how many. Twelve machine-checked statements |
+| [Fieldlimits](Fieldlimits.lean) | Nothing is lost when more patterns are added. Three machine-checked statements |
+| [Fieldstates](Fieldstates.lean) | States with one exact energy for matter and infinitely many waves that act on it in any way. Six machine-checked statements |
+| [Anysizes](Anysizes.lean) | Closed universes of every largest size for any matter with finitely many levels. One machine-checked statement |
+| [Filledstates](Filledstates.lean) | Closed universes with matter and infinitely many waves that act on it. Twelve machine-checked statements |
+| [Filledcases](Filledcases.lean) | Three examples of them. Nine machine-checked statements |
 | [Sizewave](Sizewave.lean) | The size and a wave of light show one common time. Five machine-checked statements |
 | [Steadypart](Steadypart.lean) | A projection made of overtones that follows Schrödinger's equation does not move. Eight machine-checked statements |
 | [Wavesums](Wavesums.lean) | Finite sums of overtones, and that they are zero if they are zero for a short time. Sixteen machine-checked statements |
