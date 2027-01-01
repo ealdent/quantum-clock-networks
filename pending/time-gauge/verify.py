@@ -10168,6 +10168,15 @@ EXPECTED = {
     "gravity/GowdyVolumeUVNarrow.lean": 3,
     "gravity/GowdyVolumeUVPartition.lean": 5,
     "gravity/GowdyVolumeUVZeroPhase.lean": 10,
+    "gravity/GowdyVolumeUVGaussianBase.lean": 2,
+    "gravity/GowdyVolumeUVGaussianFid.lean": 3,
+    "gravity/GowdyVolumeUVGaussianIneq.lean": 4,
+    "gravity/GowdyVolumeUVGaussianReadBase.lean": 4,
+    "gravity/GowdyVolumeUVGaussianRead.lean": 4,
+    "gravity/GowdyVolumeUVGaussian.lean": 3,
+    "gravity/GowdyVolumeUVPacketImage.lean": 4,
+    "gravity/GowdyVolumeUVVolumeUnique.lean": 4,
+    "gravity/GowdyVolumeUVOneTest.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -20190,6 +20199,15 @@ IMPORTS = {
     "gravity/GowdyVolumeUVNarrow.lean": ("gravity/GowdyVolumeUVReverseBand.lean", "gravity/GowdyArealFourierBase.lean"),
     "gravity/GowdyVolumeUVPartition.lean": ("gravity/GowdyVolumeProp.lean",),
     "gravity/GowdyVolumeUVZeroPhase.lean": ("gravity/GowdyVolumeUVRowHamiltonian.lean",),
+    "gravity/GowdyVolumeUVGaussianBase.lean": ("gravity/GowdyVolumeUVGeoLaw.lean",),
+    "gravity/GowdyVolumeUVGaussianFid.lean": ("gravity/GowdyVolumeUVGaussianBase.lean",),
+    "gravity/GowdyVolumeUVGaussianIneq.lean": ("gravity/GowdyVolumeUVGaussianBase.lean",),
+    "gravity/GowdyVolumeUVGaussianReadBase.lean": ("gravity/GowdyVolumeUVGaussianBase.lean",),
+    "gravity/GowdyVolumeUVGaussianRead.lean": ("gravity/GowdyVolumeUVGaussianReadBase.lean",),
+    "gravity/GowdyVolumeUVGaussian.lean": ("gravity/GowdyVolumeUVGaussianFid.lean", "gravity/GowdyVolumeUVGaussianIneq.lean", "gravity/GowdyVolumeUVGaussianRead.lean"),
+    "gravity/GowdyVolumeUVPacketImage.lean": ("gravity/GowdyVolumeUVGaussian.lean", "gravity/GowdyVolumeUVForecast.lean"),
+    "gravity/GowdyVolumeUVVolumeUnique.lean": ("gravity/GowdyVolumeUVPacketImage.lean",),
+    "gravity/GowdyVolumeUVOneTest.lean": ("gravity/GowdyVolumeUVVolumeUnique.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

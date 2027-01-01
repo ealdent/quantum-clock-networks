@@ -208,9 +208,11 @@ A [binary record of the original field](GowdyVolumeUVField.md) recovers log area
 
 [Global charge and measurement checks](GowdyCharge.md) identify all neutral occupation labels, construct the exact single-mode evolutions at nonzero charge, and prove that direct field measurements drive every fixed rank-one retention probability to zero.
 
+[One additional volume probability](GowdyVolumeUVOneTest.md) per chosen interval, on a reference-dependent Gaussian preparation, fixes the remaining phase up to an overall scalar under the exact forward field hypotheses. The acceptance deficit bounds the fidelity loss on that preparation.
+
 ## Where to resume
 
-Complete the volume calibration check. The all-sector direct sum, the homogeneous integral, and a low-disturbance readout remain open.
+Assemble the infinite evolution over all neutral charge profiles, then include the homogeneous momentum integral. Recheck what the field and volume data fail to distinguish once those extra degrees of freedom are present. The low-disturbance readout is also open.
 
 ## Other results saved at `c963265a`
 
@@ -220,4 +222,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,948 registered Lean modules and 11,306 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,957 registered Lean modules and 11,337 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.
