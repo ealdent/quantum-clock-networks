@@ -146,9 +146,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Sequential clock tests](GowdyVolumeSequence.md) have a joint limit. All finite sharp log-volume histories on the indicated carrier sector reduce to a single random initial volume plus the calibrated displacement. Disjoint histories have vanishing complex overlap.
 
+[The volume generator](GowdyVolumeLocal.md) is self-adjoint with a complete local domain characterization. The maximal propagation speed of log area per unit log volume is exactly $4/3$ at every nontrivial fixed model.
+
 ## Where to resume
 
-Identify the intrinsic generator and velocity of the volume clock. Test persistence of chart dependence, compare radiation preparations and quantify what remains after scalar subtraction.
+Relate the generator to local current, test persistence of chart dependence, compare radiation preparations and quantify what remains after scalar subtraction.
 
 ## Other results saved at `c963265a`
 
@@ -158,4 +160,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,384 registered Lean modules and 8,412 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,418 registered Lean modules and 8,578 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
