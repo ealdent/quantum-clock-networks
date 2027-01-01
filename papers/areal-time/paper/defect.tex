@@ -24,7 +24,7 @@ purification at $u$ has the form
 \]
 As in Section~\ref{sec:histories}, this specifies a state with a
 clock register in $L^2([0,1])$. We require that some such
-purification be absolutely continuous with
+interaction-picture vector $\phi$ be absolutely continuous with
 \begin{equation}\label{eq:defect}
  \int_0^1\|K^{1/2}\phi(u)\|^2\,du\le E,\qquad
  \int_0^1\|(1+K)^{a/2}\phi'(u)\|^2\,du\le\delta^2,
@@ -42,6 +42,19 @@ its parametrization and the unobserved purification are part of this
 model. We use one-time conditioning throughout. Operational choices
 for measurement events relative to clocks are discussed in \cite{HSC}.
 
+There is also a weaker version. Let $p_k(u)$ be the population of
+the $K=k$ subspace after undoing the evolution. Keep the mean
+bound, require the square roots to be absolutely continuous and use
+\[
+  \sum_k(1+k)^a\int_0^1 |(\sqrt{p_k})'|^2\,du\le\delta^2
+\]
+in place of the speed of a purification. Conditional states may
+otherwise vary measurably, including their phases. Use the continuous
+representatives of these populations throughout. Taking norms on
+each subspace proves this bound from \eqref{eq:defect} by the
+reverse triangle inequality. All the upper bounds below use only
+this weaker condition. Every lower example obeys \eqref{eq:defect}.
+
 \subsection{Which states can occur at one reading?}
 
 For $E,\delta>0$ define a spectral weight
@@ -55,7 +68,7 @@ conditional occupation distribution. In particular the large-$k$
 power for positive $\delta$ is $b$, which need not be one.
 
 \begin{theorem}[Conditional occupation test]\label{thm:trace}
-Every conditional state in \eqref{eq:defect}, pulled back to the
+Every conditional state in either class, pulled back to the
 initial slice, satisfies $\operatorname{Tr}G(K)\rho_u\le3$.
 Conversely, any state $\sigma$ with $\operatorname{Tr}G(K)\sigma\le1$
 can be included with probability $1/2$ at any prescribed $u_0$
@@ -84,7 +97,8 @@ the integral on the unit interval and average the starting point.
 Summing gives $1+1+1=3$. One may use finite spectral projections
 and pass by monotone convergence. In this Fock representation the
 occupation basis is countable. Real and imaginary components can be
-handled separately.
+handled separately. For the population assumption take
+$z=\sqrt{p_k}$ directly.
 
 For the converse purify $\sigma$ by a unit vector $\psi$. Set
 $\lambda(k)=\sqrt{A/B}$ and
@@ -116,14 +130,16 @@ with $K$.
 
 \subsection{The precision law}
 
-Use the momentum experiments of Section~\ref{sec:resources},
-with $p\ge2\nu-1$, arbitrary reciprocal gains and $E>0$ fixed.
+Use any experiment of Section~\ref{sec:resources}, with
+$p\ge2\nu-1$ and $E>0$ fixed.
 Write $J(x)$ for \eqref{eq:heatdesign} at excitation budget $x$.
 For unrestricted measurements remove the heat constraint and put
 $h_j=1$. For balanced meters require expected heating averaged
 over $u$ at most $\mathcal B$ on each history. Write
-$\mathcal R$ for minimax \emph{mean squared} error in $v$, taking
-the worst reading after the common strategy has been chosen.
+$\mathcal R$ for minimax \emph{mean squared} error in the indicated
+target, taking the essential supremum over readings after the
+common strategy has been chosen. On the absolutely continuous
+vector examples with fixed calibration this equals the supremum.
 
 \begin{theorem}[Departures from a common orbit]\label{thm:precision}
 Let $N\to\infty$ and let $\delta\ge0$ vary. For any fixed

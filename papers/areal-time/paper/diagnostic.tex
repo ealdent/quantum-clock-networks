@@ -1,0 +1,214 @@
+\subsection{A single bounded test of the clock correlations}\label{sec:diagnostic}
+
+There is a common reason for the thresholds above. A fixed change
+of label can be hidden by spending a particular amount of excitation.
+Reliable dating requires ruling out an appreciable probability of
+such a change \emph{conditional on the clock reading}. We make
+precise when this is necessary. Excitation alone need not hide
+anything if the admissible preparations are more tightly specified.
+
+Keep the transported reference. Now allow a known law $\pi$ of
+marks $r$ with values $v_r\in[l,H]$. Use any row of
+Section~\ref{sec:resources}, with its indicated target, access and
+calibration. The worst conditional mean squared error is denoted
+by $\mathcal R$ for all four rows. Take the essential supremum over
+marks and the supremum over allowed preparations, with the same
+reader throughout. Use $p\ge q=2\nu-1$. Put
+\begin{align}
+ k_0 &= \left\lfloor\max\left(1,\min\left\{
+ N,m^{1/q},T^{1/(q+1)},(m\mathcal B)^{1/(q+1)},
+ (R\mathcal B)^{1/(q+2)}\right\}\right)\right\rfloor,\nonumber\\
+ Y &= S_{k_0},\qquad S_n=\sum_{j\le n}j^{p-2\nu}.
+ \label{eq:hidescale}
+\end{align}
+As usual, omit the two heat entries except for balanced meters.
+Let $\rho_r$ denote the conditional state in the frame undoing the
+evolution. For $z>0$ use the bounded effect $H_z=\min(1,K/z)$.
+For a class of histories define
+\begin{equation}\label{eq:boundedtest}
+ b_r=\operatorname{Tr}(H_Y\rho_r),\qquad
+ M_Y=\sup_{\rm histories}\operatorname*{ess\,sup}_{r} b_r .
+\end{equation}
+Equivalently $M_Y$ is the smallest $b$ such that
+$\langle {\bf1}_A\otimes H_Y\rangle\le b\,\pi(A)$ for every
+measurable clock event $A$, in every joint state after undoing
+the controlled evolution. This is a restriction on preparations.
+The field reader is never given $r$ or the outcome of the test.
+
+Assume a fixed mean allowance $E>0$ over the clock law, average
+heating when charged, and that the class contains all constant
+states in the transported frame with mean $K$ at most $E$.
+The class is independent of the allowed calibrations.
+For the necessity argument impose the following additional
+condition. For every fixed $C\ge1$ there is an $\eta_C\in(0,1]$
+independent of the resources such that, given any allowed history
+and any one state $\sigma$ with $\operatorname{Tr}(K\sigma)\le CY$,
+the class also permits the history
+\begin{equation}\label{eq:replacement}
+       (1-\eta_C b_r)|0\rangle\langle0|+\eta_C b_r\sigma .
+\end{equation}
+The vector $|0\rangle$ is the vacuum of all $m$ systems.
+Thus the preparation rules allow some of the excitation to be
+spent on a different state, common in the transported frame.
+This holds under the sole mean constraint with $\eta_C=1/C$.
+It also holds under restrictions coupling the marks, as shown below.
+
+\begin{theorem}[Conditional occupation and reliability]\label{thm:diagnostic}
+Assume $\operatorname{Var}_\pi(v)$ is bounded below by a positive
+constant. For the unknown shift require also that, for some fixed
+interior shift $\mu_0$ and $d_0>0$, for almost every $r$ the set
+of $s$ satisfying
+\[
+  |v_s-v_r|\ge d_0,\qquad
+  \mu_0 v_s/v_r\in[\mu_-,\mu_+]
+\]
+has probability at least $d_0$. This holds for a fixed law with
+full support on $[l,H]$. Uniformly in the resources and the class
+with the stated constants,
+\begin{equation}\label{eq:diagnosticrisk}
+        M_Y\ \lesssim\ \mathcal R\ \lesssim\ M_Y^{q/p}.
+\end{equation}
+At the critical exponent $p=q$ or when $J(1)\asymp S_N$,
+$\mathcal R\asymp M_Y$. In all cases consistency is equivalent to
+\begin{equation}\label{eq:probability}
+ \forall\epsilon>0,\qquad
+ \sup_{\rm histories}\operatorname*{ess\,sup}_r
+      \Pr_{\rho_r}(K\ge\epsilon Y)\longrightarrow0.
+\end{equation}
+Sufficiency uses neither \eqref{eq:replacement} nor the spread
+or shift assumptions.
+\end{theorem}
+
+\begin{proof}
+The probability in \eqref{eq:probability} times $\min(1,\epsilon)$
+is at most $b_r$, which in turn is at most the probability plus
+$\epsilon$. A constant mixture of the vacuum with one circular
+pair at $j=1$ in every copy, of occupation $K=4$ on that branch,
+shows $M_Y\gtrsim 1/Y$.
+
+For the upper bound use \eqref{eq:cliploss} with
+$y=\max(1,YM_Y)$. It applies also in the first two rows by
+\eqref{eq:second} and Theorem~\ref{thm:hankelrate}. The same
+aggregate excitation bound controls the potential panel of bits.
+The calibrated reader can use these bits too. For $z=yJ(y)$ use
+$H_z\le (1+Y/z)H_Y$ to obtain
+\begin{equation}\label{eq:testupper}
+              \mathcal R\lesssim J(y)^{-1}+M_Y .
+\end{equation}
+If $A<1$ in \eqref{eq:chargedcut}, $Y=1$ and a constant suffices.
+Otherwise $J(y)\gtrsim(Y/y)^{q/p}$ for $1\le y\le Y$.
+Indeed at $p=q$ the cutoff in \eqref{eq:chargedcut} for budget $y$
+is at least $k_0$. At $p>q$, $Y\asymp k_0^{p-q}$. For
+$y\le k_0^{p-q}$ put $d=(y/k_0^{p-q})^{1/p}$.
+Then $(k_0 d)^{p+i}\le y k_0^{q+i}$ for $i=0,1,2$, so one can
+use bandwidth $\lfloor k_0 d\rfloor$ and obtain a coefficient
+of order at least $(k_0 d)^{p-q}/y=(k_0^{p-q}/y)^{q/p}$.
+For larger $y\le Y$ use $k_0$. This proves the upper bound.
+When $J(1)\asymp S_N$ use \eqref{eq:cliploss} at $y=1$ directly,
+since $Y\le S_N$.
+
+For the converse take a history with $b_r\ge M_Y/2$ on a set of
+positive measure. Choose $r$ there. On the exact vacuum input
+choose $s$ separated by a fixed distance with heat at most a
+constant times $\mathcal B$ when charged. The variance assumption
+gives uniformly positive mass at such distances since
+$\int(v_s-v_r)^2\,d\pi(s)\ge\operatorname{Var}_\pi(v)$.
+For unknown shift use the specified set, with the first shift
+fixed at $\mu_0$ before choosing $s$. Nonnegativity of the
+individual heat terms on the vacuum input allows the selection.
+
+At $r$ prepare the observed reference product of $s$ through
+$k=\min(N,\lceil c k_0\rceil)$ for a large fixed $c$ and keep the
+true reference above. For the position rows match the precision
+and, where observed, the shear. Normalize the common position gain
+in each explanation. For momentum set each measured reference
+precision to one and match $\mu v$ in the unknown-shift case.
+All calibrations can be fixed within each explanation at their
+respective tested values. By the reference expansions the changes
+are $O(j^{-\nu})$, so the cost is at most $C Y$ by the power sums.
+If $k<N$ one of the applicable entries of \eqref{eq:fourcaps}
+is $O(c^{-q})$. Thus the total variation between the two output
+laws is at most $1/2$ for $c$ sufficiently large, using the heat
+of the first input alone as in Appendix~\ref{sec:defproof}.
+At $k=N$ the laws agree. The sum of the two squared risks is
+bounded below by a positive constant.
+
+Pull the alternative product back from $r$ to define $\sigma$ in
+\eqref{eq:replacement}. Its contribution to the second risk is
+multiplied by at least $\eta_C M_Y/2$. This proves the lower
+bound. For an essential supremum choose $v_r$ in the support of
+the law restricted to the high-$b$ set, and $v_s$ in the support
+of the full law. The vacuum risk and the risk on the constant
+$\sigma$ branch are continuous in the label for the chosen fixed
+calibrations, as in Section~\ref{sec:historyrisk}. Taking arbitrarily
+small neighborhoods therefore gives the same lower bound.
+\end{proof}
+
+For \eqref{eq:defect} the replacement can use $\eta_C=1/(2C)$.
+Put $f(r)=\sqrt{b_r}=\|H_Y^{1/2}\phi(r)\|$. Then
+\[
+ Y\int f^2\le E,\qquad
+ (1+Y)^a\int |f'|^2\le\delta^2 ,
+\]
+since $(1+Y)^a H_Y\le(1+K)^a$ and taking a norm contracts
+distances. Purify \eqref{eq:replacement} with orthogonal flags
+and amplitudes $\sqrt{\eta_C} f,\sqrt{1-\eta_C f^2}$.
+The latter is $\sqrt{\eta_C}$-Lipschitz in $f\in[0,1]$.
+The excitation bound follows at once, and the squared weighted
+speed is at most
+$\eta_C[(1+CY)^a+1]|f'|^2\le(1+Y)^a |f'|^2$
+by concavity. The proof holds as written for link differences
+in place of derivatives.
+
+In fact the same conclusions hold if the \emph{only} regularity
+condition at this resolution is the displayed speed bound on
+$\sqrt{b_r}$ itself. The upper proof uses $b_r$ alone, and the
+replacements above meet the stronger bound on purifications.
+The criterion allows unrestricted phases and arbitrary changes
+within an occupation level. In particular it does not require that
+a general quantum state can be recovered at the reading.
+
+\paragraph{Why two powers occur in \eqref{eq:diagnosticrisk}.}
+Both bounds are attainable even with the same marks, resources
+and $M_Y$. Take unrestricted full band access, $p>q$,
+$m\to\infty$, $N\ge m^{1/q}$ and write $k=m^{1/q}$. Then
+$Y\asymp k^{p-q}$. Choose $h\to0$ with $h\ge Y^{-q/p}$.
+Use three marks. Give an interior value $v_0$ probability
+$E/(hY)$ and split the remainder equally between
+$v_0+c h^{q/(2p)}$ and a fixed distinct interior value. Choose
+the fixed value close enough for the shift overlap assumption
+and $c>0$ sufficiently small. The first mark is the rarest
+eventually.
+
+The first class has just the mean constraint. In the second
+each conditional state must also be a mixture with a component
+of mean at most $E$ carrying weight at least $1-2h$. Both
+satisfy \eqref{eq:replacement} with $\eta_C=1/C$ since
+$b_r\le h$ by the mean bound. In both, $M_Y=h$ exactly.
+At $v_0$ use an eigenvalue $z\in[Y/2,Y]$ of $K$ with probability
+$hY/z$, vacuum otherwise and everywhere else. Such a $z$ exists
+for large $m$ by the spacing $4/m$ of the available circular pairs.
+
+For the first class hide the nearby reference at $v_0$ up to
+$n=\lfloor k h^{1/p}\rfloor$, matching $\mu v$ if needed.
+The squared target separation is of order $c^2 h^{q/p}$.
+The cost at $v_0$ is $O(c^2 h^{q/p} n^{p-q})=O(c^2 hY)$.
+Above $n$ the squared distance between output purifications is
+$O(c^2 h^{q/p} m n^{-q})=O(c^2)$, using \eqref{eq:fourcaps}.
+This proves $\mathcal R\asymp h^{q/p}$. In the second class the
+ordinary schedule for $E$ costs $O(Y^{-q/p})$ in mean squared error
+on the component of bounded mean. The remainder contributes $O(h)$
+by clipping. Thus $\mathcal R\asymp h$. A moderately excited
+conditional state and a small admixture of a much more excited
+state can have the same bounded test value and markedly different
+effects on precision.
+
+For example take raw momentum, $p=3$, $E=c=1$, $v_0=1.6$,
+$m=N=65\,536$, $h=Y^{-1/3}$ and a third mark at $1.3$.
+Then $h\simeq0.0007751$. The product alternative through
+$n=6020$ costs about $0.250$ averaged over marks. Using the
+Hankel cross moments, the joint squared overlap above $n$ is
+$\prod_{j>n}(1+(\Delta\chi_j)^2/4)^{-m}$ through $N$.
+This gives total variation at most $0.235$ and a lower bound of
+$0.0175$ on the mean squared error in the first class by averaging
+the two conditional risks.

@@ -7,6 +7,7 @@ not depend on $\delta$ or on the resources.
 \subsection{Conditional upper bounds}
 
 For every $y\ge1$ the schedule of Theorem~\ref{thm:heating}
+or the position schedule of Theorem~\ref{thm:hankelrate}
 designed for $y$ gives a positive loss effect $Q_u$ in the
 interaction picture with
 \begin{equation}\label{eq:losseffect}
@@ -18,8 +19,9 @@ The measurement strategy itself is independent of the mark. The
 dependence of $Q_u$ on $u$ includes scoring against the true label.
 For states of mean occupation at most $y$ the second bound is
 exactly the uniform upper argument of Theorem~\ref{thm:rare},
-using $d_j=yj^{-p}$. In the uncharged case read the spectral sums
-directly. For higher costs mix with vacuum down to cost $y$ and
+using $d_j=yj^{-p}$ for balanced meters. In the uncharged case
+read the spectral sums directly or use \eqref{eq:second} on all
+copies for the position comparisons. For higher costs mix with vacuum down to cost $y$ and
 use nonnegative loss. Only the actual history must satisfy the
 heating constraint. The schedule averaged over marks has expected
 load bounded in terms of $E$, by \eqref{eq:defect} and the cyclic
@@ -59,12 +61,16 @@ as the first label. At fixed $u_0$ each new doublet is independent
 on this input, so every heating term is nonnegative. In the
 uncharged case any such $u_0$ will do.
 
-Apply the lower construction of Theorem~\ref{thm:heating} with
+For momentum use the lower construction of Theorem~\ref{thm:heating} with
 excitation $y$ and this first label, taking the other label at
 a sufficiently small constant times
 $\min\{1,J(y)^{-1/2}\}$ in $v$. Keep $M=\mu v$ fixed when the
 shift is unknown. The interior choice leaves uniform room for
-the perturbation. The reciprocal gains can normalize each observed
+the perturbation. For the two position rows take the corresponding
+small displacement in $\theta$ and the calibrated product interpolation
+from Theorems~\ref{thm:joint} and~\ref{thm:hankelrate} at budget $y$.
+The position-only reader can be supplied the position marginal with
+gain chosen to cancel the raw normalization. For momentum the reciprocal gains can normalize each observed
 precision at the tested label. Balanced couplings and their heating
 are independent of those gains. The comparison of estimate laws
 uses only the heat at $u_0$. A fixed multiple of $\mathcal B$ here
@@ -103,7 +109,8 @@ For a sharper upper bound, any cutoff $L>0$ gives
 \end{equation}
 The mean is at most $E$. To control the variation integrate the
 derivative of this quadratic form and use Cauchy--Schwarz, since
-$\min(k,L)\le L^{1-b}\sqrt{k(1+k)^a}$. Under \eqref{eq:small}
+$\min(k,L)\le L^{1-b}\sqrt{k(1+k)^a}$. It suffices to differentiate
+the squared population amplitudes, first in finite sums. Under \eqref{eq:small}
 choose $L/S_N\to\infty$ so slowly that the right side is $E+o(1)$.
 The probability above $L$ is then $o(1/S_N)$. The normalized low
 part has occupation at most $E+o(1)$ uniformly. Apply the strategy

@@ -20,59 +20,18 @@ Consequently a state of mean at most $z$ has mean price at most
 $C_r(z)$. It also follows that
 $C_*(cz)\ge\min(1,c)C_*(z)$ for $c>0$.
 
-Use \eqref{eq:cliploss} with $y\ge1$, $z=yJ(y)$. The strategy
-again respects average heating because the average occupation is
-at most $E$. By \eqref{eq:scalarclock}
-\begin{equation}\label{eq:graphupper}
- \mathcal R\lesssim J(y)^{-1}+C_*(yJ(y))^{-1}.
-\end{equation}
-For $A\ge1$, \eqref{eq:chargedcut} implies uniformly for $1\le y\le Y$
-that $J(y)\gtrsim(Y/y)^{1/p}$. At $p=1$, the bandwidth for budget
-$y$ is at least $k_0$. At $p>1$ use $Y\asymp k_0^{p-1}$. The
-bandwidth at $y$ is at least a constant times $(y k_0)^{1/p}$.
-For example $T\ge k_0^2$ gives
-$(yT)^{1/(p+1)}\ge(y k_0^2)^{1/(p+1)}\gtrsim(y k_0)^{1/p}$,
-and the other three constraints give the same bound.
-The comparison of designs in \eqref{eq:chargedcut} is algebraic
-and applies to these growing budgets.
-
-Put $C=C_*(Y)\le Y/E$. When $C\ge1$ choose
-$y=\max(1,Y/C)$. Then $J(y)\gtrsim C^{1/p}$ and
-$C_*(yJ(y))\ge\min(C,J(y))$. For $C<1$ a constant estimate
-suffices, as also when $A<1$, since then $Y=1$.
-At $J(1)\asymp S_N$ take $y=1$ directly.
-This proves the upper estimates.
-
-For the lower estimate pick a mark $r$ of smallest price at $Y$.
-The spread assumption implies that marks a fixed positive distance
-away in inverse area have total probability bounded below uniformly
-in $r$. Indeed $\sum_s\pi_s(v_s-v_r)^2\ge\operatorname{Var}_\pi(v)$
-and $|v_s-v_r|\le H-l$. On the exact reference history choose
-such a mark $s$ with conditional heating at most a fixed multiple of
-$\mathcal B$. As in Appendix~\ref{sec:defproof} this is possible by
-nonnegativity on the product input. In either experiment keep
-gains fixed across marks within each explanation. At the two
-tested marks the gains of the second explanation can match the
-reference precisions of the first. A common change of coordinates
-makes both one.
-
-At $r$ take the observed product of $s$ up to
-$k=\min(N,\lceil c k_0\rceil)$ for a large fixed $c$, with true
-references above. Its occupation is at most $C'Y$ by
-$|\chi_j(v_s)-\chi_j(v_r)|\lesssim j^{-1}$ and the power sums.
-If $k<N$, one of the resource terms in \eqref{eq:fourcaps} at
-$\nu=1$ is $O(1/c)$ by \eqref{eq:graphscale}. The one-sided
-comparison in Appendix~\ref{sec:sharp} makes the total variation
-distance at most $1/2$ by increasing $c$. For $k=N$ it is zero.
-Thus the sum of the two conditional squared risks on the products
-is bounded below by a positive constant.
-
-The altered product has mean price at most
-$\max(1,C')C_*(Y)$ by concavity. Dilute by the vacuum down to
-price one if necessary and apply Lemma~\ref{prop:graphtrace}.
-The realized fraction of the product at $r$ is at least a constant
-times $(1+C_*(Y))^{-1}$. This proves the lower estimate. It also
-gives the claim for $J(1)\asymp S_N$, since $Y\le S_N$.
+We show $M_Y\asymp(1+C_*(Y))^{-1}$. The upper estimate follows
+from \eqref{eq:scalarclock} at $z=Y$ and $M_Y\le1$.
+At a mark attaining the minimum, take an eigenstate of $K$ of
+eigenvalue $z=4\lceil mY/4\rceil/m\in[Y,5Y]$, using circular pairs
+at the first harmonic. Its price is at most $5 C_*(Y)$ by concavity.
+Mix it with vacuum in proportion $1/(1+5C_*(Y))$ for the excited
+component. Apply Lemma~\ref{prop:graphtrace}. This proves the
+matching lower estimate. Both classes satisfy \eqref{eq:replacement}
+by the link argument following Theorem~\ref{thm:diagnostic}.
+The latter theorem proves part one since $Y\le S_N$ and
+$J(1)\lesssim Y$ by \eqref{eq:chargedcut}. In particular
+$Y\asymp S_N$ in the high-resource assertion.
 
 \subsection{Sharp precision}
 
