@@ -114,9 +114,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [A reversible change of clock](GowdyArealSwitch.md) recovers exactly the admissible polarized histories in both directions. Swapping the area and energy readings preserves their entire absolute-error distribution and the inverse-resolution cost.
 
+[Volume time with both polarizations](GowdyCrossVolume.md) selects a unique slice at every geometric log volume. The ADM action gives an exact $3/4$ speed floor, the two inverse branches and the four field equations in volume time.
+
 ## Where to resume
 
-Use the spatial volume as a replacement clock with both polarizations active. Compare its classical speed with quantum probability flow. The full local quantum constraints and independence of slicing remain open.
+Test the quantum probability of crossing a volume threshold and the role of the two orientations. Full quantum constraints and slicing independence remain open.
 
 ## Other results saved at `c963265a`
 
@@ -126,4 +128,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 941 registered Lean modules and 5,609 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 971 registered Lean modules and 5,833 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A new clean replay started from `ae75aeea` with 8,859 Lean files, 34,868 requested reports and 45 scripts. Later modules have incremental checks. Independent physics review is pending.
