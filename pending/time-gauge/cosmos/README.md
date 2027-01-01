@@ -256,6 +256,16 @@ So for such questions no history has to be chosen, and all histories agree on on
 
 **When the clock tells nothing.** The law is of use only if the clock is tied to the size of space. It has to show the marks in question inside the histories and not at their ends. This is a property of the state. If only one level of the clock is there at the start, only this level is there at all sizes, and the clock shows every mark equally at every place ([Nohistory](Nohistory.lean) `start_free`). Then the sum does not change with the mark at all. At each single place, without any history, the state at the mark $b$ changes with $b$ by Schrödinger's equation of the rest and by what flows in from neighbouring sizes and fields (`mark_law`, `balance`). This is exact, for every $K$. That the flow through the border of a whole region is small is not proved.
 
+**The reading in numbers.** [clockinside.py](clockinside.py) solves the equation for one size, one field, a clock with eight levels and a rest with two, and adds the answers over histories of 8 to 12 moments. The mark is moved by one step of the clock, $0.25$. Everything is a part of what is asked, for growing and shrinking histories together.
+
+| State at the start, $K=600$ | Distance from the law | What the theorem allows, without the error of the histories | Distance if the rest is taken to stand still |
+|---|---:|---:|---:|
+| The clock shows $0$ at the size $a_0$ | 0.010 | 0.025 | 0.73 |
+| A clock with one level | 0.042 | 0.40 | 0 |
+| A random state | 0.21 | 0.47 | 0.23 |
+
+In the last row $K$ is 300. In the first row the clock tells the time: at the marks $-0.25$, $-0.125$, $0.125$ and $0.25$ the rest has moved by $-0.248$, $-0.125$, $0.127$ and $0.251$ since the mark $0$ ($K=1000$). In the other two it tells nothing or next to nothing, and the law is true because what it allows is large. The distance in the first row does not go to zero with $K$. It comes from the ends of the histories. Without them it falls about as $1/K$. The error of the histories, measured along each of them, is about 0.04. The general bound $4\eta(1+2\eta)N$ of the theorem is larger than what is asked at these $K$.
+
 **Are different histories in one state different answers?** Yes, if they begin a fixed distance apart. In quantum theory the chances of two answers add if the answers exclude each other. Two packets never do so exactly, but nearly.
 
 > **The chances add.** Take any state and any finitely many starts, $N$ of them, each two of which differ by at least $d$ in the values of the heavy variables and their momenta together. Ask which of them it is. The part of the state that all these answers account for together is the sum of the parts for each answer alone, up to the share $\sigma\approx NC/(\sqrt K\,d)$. After the answer "this one", the same question gets the same answer, and every other start gets an answer of at most the share $C/(\sqrt K\,d)$. The number $C$ does not depend on the state ([Separately](Separately.lean) `starts_add`). For finitely many histories with different starts the same holds at each later moment, for all large $K$ (`histories_add`).
@@ -547,6 +557,7 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Contained.lean](Contained.lean) | States that contain a history, with an error that is small against the answer. Forty-nine reports |
 | [jointstates.py](jointstates.py) | How many numbers are free in a state that obeys the equations of several places. Exact arithmetic |
 | [fieldflow.py](fieldflow.py) | States of a universe with one size and one or two fields: their energy, their momenta, and the share of the starts that fail |
+| [clockinside.py](clockinside.py) | What the rest is when the clock shows a mark, added over all histories, for a clock that is set, a clock with one level and a random state. Floating point |
 | [growing.py](growing.py) | The share of the starts that fail, for states that swing and for one that grows. Floating point |
 | [mostof.py](mostof.py) | Which share of a state follows Schrödinger's equation, computed for five kinds of states and three wrong laws. Floating point |
 | [packets.py](packets.py) | The answers along many histories, computed for random states with two to four heavy variables. Floating point |
