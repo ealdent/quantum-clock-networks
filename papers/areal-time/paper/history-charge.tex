@@ -1,0 +1,49 @@
+\subsection{A limit on the most expensive part of the window}\label{sec:charge}
+
+How close to a peak restriction must an average be to recover
+the response at the marks? Write $Q_w(x)=E_H(v(x))/(4\Lambda)$
+and give $[0,T]$ uniform probability measure $dP=dx/T$.
+For $0<l\le1$ charge
+\begin{equation}\label{eq:fraction}
+      \sup\left\{\int Q_w\,d\rho:\quad
+          \rho\text{ a probability},\quad d\rho/dP\le 1/l\right\}.
+\end{equation}
+This is the mean over the most expensive fraction $l$ of the
+window, allowing ties. The definition is the usual bounded-density
+formula for expected shortfall applied to $-Q_w$
+\cite[Eqs.~(1.1)--(1.2)]{HM}. At $l=1$ it gives
+the full mean. At $l=0$ use the peak, the same as the essential
+supremum by lower semicontinuity. Write $I_p(B,l)$ for the
+least limiting charge for the same task as in Theorem~\ref{th:between}.
+
+Let $\mathcal O_p$ consist of the pairs $(V,K)$ from each
+optimal exact-history mixture in Theorem~\ref{th:cubic}, with
+$V=\operatorname{Var}(W_0)$ and $K=\mathbb E(J-1)$. This is a
+compact set and all pairs can use finite mixtures. It matters
+here that $V$ and $K$ refer to the \emph{same} mixture.
+
+\begin{theorem}[Transition to a peak limit]\label{th:fraction}
+Take the field limit at each fixed $B,l$ first. Uniformly for
+$0\le l\le1$ as $B\downarrow0$,
+\begin{equation}\label{eq:fractionlaw}
+ I_p(B,l)=D_p-\max_{(V,K)\in\mathcal O_p}
+       \left\{B\sqrt{1+l V/3}+\frac{K B^3}{24}\right\}
+                      +o(B l+B^3).
+\end{equation}
+For $p=1$ the maximizing pair is $(V_1,K_1)$ and the
+remainder is $O_q(B^2 l+B^5)$.
+\end{theorem}
+
+In particular the coefficient $K/24$ in this formula matters at
+its stated precision when $l=O(B^2)$. At $q=p=1$ and
+$l/B^2\to\lambda$ finite we obtain
+\[
+      I_1(B,l)+B=\frac{\pi}{\sqrt3}
+       -\left(\frac1{30}+\frac{\lambda\pi^2}{90}\right)B^3
+       +o(B^3).
+\]
+If $l\to0$ more slowly, the saving in combined price is instead
+asymptotic to $\pi^2 B l/90$. Thus even an average over a
+vanishing fraction of the window can allow a much larger
+change than a ceiling. Appendix~\ref{sec:fractionproof} gives
+the proof.

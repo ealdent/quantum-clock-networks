@@ -1,0 +1,238 @@
+\section{Limits on a fraction of each window}\label{sec:fractionproof}
+
+\subsection{A family of endpoint weights}
+
+For $l>0$ let $\rho_l$ have density $1/l$ on $[0,l/2]$
+and $[1-l/2,1]$, zero elsewhere. Put $r(t)=\min(t,1-t)$ and
+\[
+      G_l(t)=
+       \begin{cases}
+          r(t)/2-r(t)^2/(2l),& r(t)\le l/2,\\
+          l/8,& r(t)\ge l/2.
+       \end{cases}
+\]
+For $l=0$ use equal point masses at the endpoints and $G_0=0$.
+The zero-boundary solution of $-G_l''=\rho_l$ on the open
+interval has the following properties,
+\begin{align}
+ \int g\,d\rho_l&=\int_0^1 G_l' g'\,dt
+           \quad(g\in H^1,\ g(0)=g(1)=0),\nonumber\\
+ \int_0^1 |G_l'|^2dt&=\int G_l\,d\rho_l=l/12,\qquad
+       \int G_l\,d\rho\ge l/12
+                      \quad\text{when } d\rho/dt\le1/l .
+                      \label{eq:greenfraction}
+\end{align}
+The last statement for $l>0$ uses probability measures.
+Indeed the density of $\rho_l$ saturates its bound wherever
+$G_l$ is below its maximum. These identities follow by
+integration on the two end intervals.
+
+For a lower bound use the curves \eqref{eq:cellends} and
+\eqref{eq:cellaction} with price integrated against $\rho_l$.
+For $l>0$ the full mean is bounded by \eqref{eq:fraction},
+so the same cutoff and block proof applies. In the block
+construction, averaging against $\rho_l$ is exactly averaging
+at those offsets in all retained steps. The omitted steps are
+harmless since all prices are nonnegative, with the same
+factor $T/T'$ as before. Compactness in
+Section~\ref{sec:cellclosure} applies with this fixed weight
+as well as with uniform measure. For the peak one can simply
+use the marks for the lower bound. Conversely the paths used
+below have bounded sector prices and repeat at every step.
+The finite-sector approximation controls their price uniformly
+in $t$, including through the quadrature and normalization.
+For such paths the most expensive fraction is computed on
+$[0,1]$ since averaging any admissible density over steps
+preserves its bound.
+
+\subsection{Separating the angle from motion in the open step}
+
+Use the notation $v(t)=(f(t),b(t))$ from
+Section~\ref{sec:between}. Let
+$U=\arccos\mathbb E\cos\alpha\le B$ and use $B$ small.
+The constant-speed shorter arc $u(t)$ between the endpoints
+in the real unit sphere has its first coordinate
+\[
+   \frac{\sin((1-t)U)}{\sin U}
+                +\frac{\sin(tU)}{\sin U}e^{-i\alpha}
+\]
+and second coordinate zero. At $U=0$ take the constant
+curve. Write $w=v-u$ and $H^2=\int_0^1\|\dot w\|^2dt$.
+The endpoint condition, $\ddot u=-U^2u$ and the equality
+of norms give the exact identity
+\begin{equation}\label{eq:arcdifference}
+ \int_0^1\|\dot v\|^2dt
+   =U^2+H^2-U^2\int_0^1\|w\|^2dt
+   \ge U^2+(1-B^2)H^2 .
+\end{equation}
+In fact $\|w(t)\|\le\sqrt{r(t)}H$. In estimates involving
+scalar multiplication use the first coordinate of $u,w$.
+Then
+\begin{equation}\label{eq:arcdensity}
+   \big||u(t)|^2-1\big|
+       \le C r(t)|\cos\alpha-\cos U|,\qquad
+   \mathbb E|\cos\alpha-\cos U|\le2(1-\cos U).
+\end{equation}
+These follow from the product of the two arc coefficients
+and the definition of $U$.
+
+\subsection{A uniform upper bound}
+
+Take any exact-history optimizing mixture with parameters $(V,K)$.
+Use the trial \eqref{eq:cubictrial} at angle $U$ in every tag.
+Let $d_j=(1-k_j)R_j$ denote the root displacement conditional on
+tag $j$, and take $A_j=2d_j$. Write $W$ for the actual price
+$A_j/4+\theta^2/A_j$ and $\bar W=\mathbb E W$. The bounded
+radii and the common lower bound on $R_j$ give, uniformly
+over optimal mixtures,
+\[
+        \bar W=D_p-U-KU^3/24+O(U^5),\qquad
+        W=W_0+O(U).
+\]
+Use
+\[
+      v(t)=\frac{u(t)\big[1-2U G_l(t)(W-\bar W)\big]}
+                  {\|u(t)\big[1-2U G_l(t)(W-\bar W)\big]\|_2}.
+\]
+The zero second coordinate is understood. If needed one can give
+coincident tags orthogonal multiplicities. The covariance argument
+of Theorem~\ref{th:cubic} gives $\mathbb E W|u(t)|^2\le\bar W$
+throughout the step. Under the law weighted by $|u(t)|^2$ the
+variance of $W$ is $V+O(U)$, since $\alpha=O(U)$ uniformly.
+Expanding the normalized price gives
+\[
+              \mathbb E W|v(t)|^2
+                \le\bar W-4U G_l(t)V+O(U^2 l).
+\]
+The resulting charge is at most
+$\bar W-Ul V/3+O(U^2 l)$ by \eqref{eq:greenfraction}.
+
+For the action,
+$\dot w=-2U G_l'(W-\bar W)+O(U^2(|G_l'|+G_l))$
+in norm. This follows by differentiating the normalized
+expression using $\|u-1\|_\infty+\|\dot u\|_\infty=O(U)$
+on the first coordinate, with the first-order scalar
+normalization term zero at the initial law. Thus
+$H^2=U^2 l V/3+O(U^3 l)$. By \eqref{eq:arcdifference}
+we can take
+\[
+           U=\frac{B}{\sqrt{1+l V/3}}-C B^2 l .
+\]
+This proves the upper bound in \eqref{eq:fractionlaw}
+with error $O(B^2 l+B^5)$, using $B^3-U^3=O(B^3 l)$.
+
+\subsection{The converse including small displacements}
+
+Within a tag $j$ use $d_j^2=\mathbb E_j\theta^2$,
+$R_j^2=\mathbb E_j\phi^2$ and $u_j=\mathbb E_j\cos\alpha$.
+Use the same notation for conditioning on the actual radius.
+Fix a small $\epsilon>0$. Retain $d_j\ge\epsilon$, and set
+\[
+      W_*=\frac{d_j}2+\frac{\theta^2}{2d_j}
+                  \quad\text{there},\qquad W_*=0
+                  \quad\text{elsewhere}.
+\]
+The asterisk here uses the actual displacement instead of
+the output radius. Let $D_*=\mathbb E[1_{\{d_j\ge\epsilon\}}d_j]$
+and $V_*=\mathbb E(W_*-D_p)^2$.
+
+Take $m,n$ as in the proof of \eqref{eq:celltag}, now using
+time law $\rho_l$. On a retained tag the identity for
+$\sqrt{mn}$ with $d_j$ in place of $R$ gives the lower bound
+\[
+       \mathbb E_j\int W_*|f|^2d\rho_l
+           -\frac{(d_j\sqrt m-\sqrt n)^2}{2d_j}.
+\]
+The sum of the subtracted terms with mixture weights is
+$O_\epsilon(lB^2)$. Indeed by the reverse triangle inequality
+their sum is bounded by a constant times
+$\mathbb E\int (|f|-1)^2d\rho_l$. Use
+$(|u|-1)^2\le\big||u|^2-1\big|$,
+\eqref{eq:arcdensity} and $\|w(t)\|^2\le r(t)H^2$.
+In the aggregate first term replace $|u|^2$ by one at a
+cost $O_\epsilon(l B^2)$ by \eqref{eq:arcdensity}.
+In the cross term $2\operatorname{Re}\overline u w$, center
+$W_*$ at $D_p$ using
+$2\operatorname{Re}\langle u,w\rangle=-\|w\|^2$ including
+the zero second coordinate of $u$. Replacing $u$ there by
+the constant one costs $O_\epsilon(B\sqrt l H)$ since
+$\|u(t)-u(0)\|\le U$. Apply \eqref{eq:greenfraction} to $w$.
+Thus the weighted charge is at least
+\begin{equation}\label{eq:weightedtag}
+      D_* - H\sqrt{lV_*/3}
+             -C_\epsilon(lB^2+B\sqrt l H).
+\end{equation}
+
+We next prove that dropping the small displacements does not
+lose the cubic comparison. Put $c,m_c$ as in
+\eqref{eq:strictcontact} for $p<1$ and put $c=0,m_c=D_1$
+for $p=1$. Take $2cq\epsilon<-m_c/2$ for $p<1$, and
+$2\epsilon<D_1$ for $p=1$. Replace $R$ in the denominator
+of $J$ by $\max(R,2\epsilon)$ to define $\bar J$.
+For $U>0$ small enough the following holds in every tag,
+with $z_j=A_q(\mu_j)$,
+\begin{align}
+   1_{\{d_j\ge\epsilon\}}d_j+\frac{1-u_j}{U}
+       \ \ge\ m_c+cz_j-U/2-U^3\bar J(\mu_j)/24-C_\epsilon U^5 .
+                                                 \label{eq:smalltags}
+\end{align}
+For $p=1$ one may replace $m_c+cz_j$ by $R_j$.
+For retained tags with $R_j\ge2\epsilon$ this is
+\eqref{eq:cubicdual}. On any tag with $R_j<2\epsilon$
+the right side is bounded strictly below zero, with a fixed
+gap, since $z_j\le qR_j$. Finally if $R_j\ge2\epsilon$
+but $d_j<\epsilon$, then
+\[
+    \epsilon \le R_j-d_j\le(\mathbb E_j\alpha^2)^{1/2}
+                         \le \pi\sqrt{(1-u_j)/2}.
+\]
+The penalty alone eventually exceeds $\pi$ and the bounded
+right side. This proves \eqref{eq:smalltags}.
+
+Average and subtract $(1-\cos U)/U$ as before to get
+\[
+         D_*\ge D_p-U-U^3 K_*/24-O_\epsilon(U^5),
+             \qquad K_*=\mathbb E\bar J-1 .
+\]
+At $U=0$ use $\alpha=0$ and the same contact exclusion
+directly. At $p=1$ keep the additional
+$\Delta=\mathbb E R_j-D_1$ on the right.
+Combining with \eqref{eq:weightedtag} and
+\eqref{eq:arcdifference} uses just
+\[
+ U+H\sqrt l\,(\sqrt{V_*/3}+C_\epsilon B)
+       \le B\sqrt{1+lV_*/3}+O_\epsilon(B^2 l),
+\]
+by Cauchy--Schwarz in the two action coordinates.
+
+Along a minimizing sequence as $B\to0$ the omitted mass tends
+to zero. For $R_j<2\epsilon$ this follows from the fixed gap
+in \eqref{eq:smalltags} and the upper bound. For the remaining
+omitted tags use $\mathbb E(1-u_j)=1-\cos U$.
+The mean of $|d_j-R_j|$ is $O(B)$ by the angle triangle
+inequality. Hence $\mathbb E R_j\to D_p$. The compactness
+argument after \eqref{eq:cellfirst} applies to the conditional
+output laws. In particular $K_*,V_*$ tend along subsequences
+to the pair $K,V$ of a single optimal mixture. For the second
+moment in $V_*$ one can replace $\theta^2$ by $\phi^2$
+and $d_j$ by $R_j$ on $d_j\ge\epsilon,R_j\ge2\epsilon$
+at cost $O_\epsilon(B)$, since angles are bounded and
+$\mathbb E|\alpha|=O(B)$. All other terms have vanishing
+mass and the limiting laws have $R_j>2\epsilon$.
+The limiting $K$ is positive, so replacing $U^3 K_*$
+by $B^3 K_*$ in the subtracted term gives a valid lower
+bound eventually. The errors from replacing the pair by
+its limit are $o(Bl+B^3)$. This subsequence argument works
+for arbitrary $l=l(B)>0$ and proves the uniform claim.
+
+For $p=1$, the discarded mass is $O_\epsilon(B^2)$ as
+$R_j\ge D_1$. The earlier ground space bound now gives
+\[
+       K_*\le K_1+C_q\sqrt\Delta,\qquad
+       V_*\le V_1+C_q(\sqrt\Delta+B).
+\]
+For small $B$ the term $U^3 K_*$ is bounded above by
+$B^3(K_1+C_q\sqrt\Delta)$ regardless of its sign.
+Absorb $C_q(Bl+B^3)\sqrt\Delta$ by the saved $\Delta$,
+at cost $O_q(B^2 l+B^6)$. This proves the stated remainder.
+The peak endpoint is covered by Theorem~\ref{th:cubic}.
