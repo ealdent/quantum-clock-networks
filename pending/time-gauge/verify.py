@@ -8709,6 +8709,20 @@ EXPECTED = {
     "gravity/SplitSqueezeBestWindow.lean": 2,
     "gravity/SplitSqueezeOrbit.lean": 6,
     "gravity/SplitSqueezeFixedTime.lean": 4,
+    "gravity/SplitTraceWaveBase.lean": 13,
+    "gravity/SplitTraceWaveMetric.lean": 8,
+    "gravity/SplitTraceWaveKinetic.lean": 6,
+    "gravity/SplitTraceWaveGrid.lean": 5,
+    "gravity/SplitTraceWaveModes.lean": 6,
+    "gravity/SplitTraceWave.lean": 12,
+    "gravity/SplitFlatStationBase.lean": 4,
+    "gravity/SplitFlatStationCurvature.lean": 4,
+    "gravity/SplitFlatStation.lean": 15,
+    "gravity/SplitTaubExpansion.lean": 7,
+    "gravity/SplitTaub.lean": 9,
+    "gravity/SplitTaubWaveBase.lean": 7,
+    "gravity/SplitTaubWave.lean": 4,
+    "gravity/SplitTaubWaveBound.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -17285,6 +17299,20 @@ IMPORTS = {
     "gravity/SplitSqueezeBestWindow.lean": ("gravity/SplitSqueezeWindow.lean",),
     "gravity/SplitSqueezeOrbit.lean": ("gravity/SplitRayLimit.lean", "gravity/SplitSqueezeBestWindow.lean"),
     "gravity/SplitSqueezeFixedTime.lean": ("gravity/SplitSqueezeOrbit.lean",),
+    "gravity/SplitTraceWaveBase.lean": ("gravity/SplitLaplaceWave.lean",),
+    "gravity/SplitTraceWaveMetric.lean": ("gravity/SplitTraceWaveBase.lean",),
+    "gravity/SplitTraceWaveKinetic.lean": ("gravity/SplitTraceWaveMetric.lean",),
+    "gravity/SplitTraceWaveGrid.lean": ("gravity/SplitTraceWaveKinetic.lean",),
+    "gravity/SplitTraceWaveModes.lean": ("gravity/SplitTraceWaveGrid.lean",),
+    "gravity/SplitTraceWave.lean": ("gravity/SplitTraceWaveModes.lean",),
+    "gravity/SplitFlatStationBase.lean": ("gravity/SplitLaplaceBase.lean", "gravity/SplitFlatCancel.lean"),
+    "gravity/SplitFlatStationCurvature.lean": ("gravity/SplitFlatStationBase.lean",),
+    "gravity/SplitFlatStation.lean": ("gravity/SplitFlatStationCurvature.lean", "gravity/SplitLaplaceWaveBase.lean"),
+    "gravity/SplitTaubExpansion.lean": ("gravity/SplitFlatDegreeEval.lean",),
+    "gravity/SplitTaub.lean": ("gravity/SplitTaubExpansion.lean",),
+    "gravity/SplitTaubWaveBase.lean": ("gravity/SplitTraceWave.lean", "gravity/SplitFlatStation.lean", "gravity/SplitTaub.lean"),
+    "gravity/SplitTaubWave.lean": ("gravity/SplitTaubWaveBase.lean",),
+    "gravity/SplitTaubWaveBound.lean": ("gravity/SplitTaubWave.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
