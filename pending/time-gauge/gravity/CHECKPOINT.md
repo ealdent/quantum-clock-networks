@@ -76,9 +76,13 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Almost-everywhere failure of convergence](SplitSqueezeClock.md) holds for every preselected refining sequence of uniform widths and scalar shifts in the original prescription. At almost every fixed pulse duration even the ray of the evolved flat vacuum fails to converge. The optimal interval on which the return probability stays uniformly near one is little-o of N^(-9/2) at fixed positive ℏ. This is a kinematical statement for one constraint flow.
 
+## Can a wave satisfy all local constraints?
+
+[An exact axial family](SplitAxialShell.md) solves every smooth vacuum lapse and shift constraint on the torus and, with nodal shifts, every grid equation for both curvature rules. Every finite axial profile in the family lifts to smooth solutions. Using independent smooth shift derivatives at the nodes would instead force every symmetric momentum to vanish on every invertible grid. Both shift prescriptions passed the fixed-test bracket limit.
+
 ## Where to resume
 
-Test all lapse and shift constraints together and look for a nondegenerate clock on their common solutions. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
+Test the actual finite constraint brackets on the exact data and compare them to the response of a geometric clock. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -88,4 +92,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 503 registered Lean modules and 2,753 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 527 registered Lean modules and 2,904 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
