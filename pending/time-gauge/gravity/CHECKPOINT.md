@@ -1,4 +1,4 @@
-# Quantum gravity from clocks · paused 31 December 2026
+# Quantum gravity from clocks · 1 January 2027
 
 [Research plan](PLAN.md) · Local worktree on `research/quantum-gravity`, based on `4268c9a`. AI-assisted derivations and Lean proofs, pending independent review.
 
@@ -13,12 +13,15 @@ The distinction between changing and freezing the metric is measurable in the [c
 * [Wick contraction rules](SplitWick.md) and the [curvature check](SplitADMStencil.lean) give a single contraction for each pair after cancellation. Exactness on the grid refers to the actual lattice Poisson bracket. Continuum closure is a limit.
 * [Fourier reconstruction](SplitWickLimit.md), [Hermiticity](SplitForm.lean) and [operator compositions](SplitTree.lean) locate the limit on a common test space. Products are taken **before** removing the cutoff.
 
+## What fails beyond the pair theorem
+
+* [Normals](SplitNormal.md) have no Hilbert-vector column at **any** nonzero finite polynomial input when the lapse is nonzero. The [spatial classification](SplitSpatial.md) gives precisely the constant translations as the shifts that act on these inputs. The domain depends on the inner product and on the prescribed form.
+* [A third gravitational constraint](SplitRepeat.md) fails for the same grids. Translate twice with the constant unit shift along the first axis and take the uniform normal. The continuum Poisson result is identically zero. At least one fixed polynomial matrix element of the nested commutator grows at least as fast as a positive multiple of the fifth power of grid width on a subsequence. The measured defect vanishes precisely when the translation stencil is odd.
+* [The number probe](SplitEnergy.md) detects a different failure for every nonzero lapse. The first bracket is exact and the next vacuum matrix element diverges. This test uses an extra observable.
+
 ## Where to resume
 
-The result gives matrix elements. A vector representing every column, a common invariant operator domain, pointwise positive metrics, a physical inner product and a relational clock in this theory remain open. The [negative control](LieCompress.md) shows how fixed matrix tests alone can coexist with unrelated limiting dynamics. The next discriminating test is whether a nonzero normal can act on even one nonzero polynomial state.
-
-1. Connect `W.encodes` for `normal f` to `Domain.normalData f`. Complete the [escaping Fourier packet test](SplitWickDomain.md) with explicit sine and cosine carriers and the completeness argument. Check the hypotheses before inferring any claim about Hilbert vectors.
-2. Check a third nonlinear constraint against an independently discretized varying shift. The linear-probe proof cannot exclude new double contractions. The classical formulas in [SplitADM](SplitADM.md) supply the comparison.
+Test whether varying the states with the regulator permits bounded normal outputs, even after scalar subtraction. Check whether removing the even part of the translation stencil preserves the full nested action. Keep the physical inner product, positivity of the metric, the metric-dependent third normal bracket and the coupling to clocks as distinct open questions.
 
 ## Other results saved at `c963265a`
 
@@ -28,4 +31,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 135 registered Lean modules and 965 requested axiom reports. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 47 registered Lean modules and 277 requested axiom reports since the December checkpoint. Its import roots were checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
