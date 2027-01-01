@@ -4,11 +4,11 @@ import Twoedges
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-/- **There is a time inside of a black hole for every content.**
+/- **Inside of a black hole there are states without time in which any content follows Schrödinger's equation.**
 
 Let the inside of a black hole have any content with the energy `h s c`. The energy may depend on both sizes of space, `b = r - s` and `c = a ^ 2 * b > 0`. It is bounded for each pair of sizes, self-adjoint, and has two continuous slopes in `c` (`Within`). Its levels may pass into each other.
 
-Then there are states without time in which the sizes of space leave the content in the state that Schrödinger's equation gives (`Within.time`). In detail: Take any smooth family of starting states `ξ`, one for each mass. There is a family of stories `φ` that start with `ξ` and follow Schrödinger's equation with the energy `h` along the known inside of each black hole. For every large `κ` there is a solution `Ψ` of the equation without time, such that the sizes `s` and `c` leave the content in `φ s c` up to a factor of length one, with a mean square error of at most `C / κ ^ 2`. The number `C` does not depend on `κ`. The same holds at each single size of the sphere for `∂_c Ψ`. `κ` is the length of the tube divided by `2 G`, so the error gets small if the tube is long compared with the Planck length.
+Then there are states without time in which the sizes of space leave the content in the state that Schrödinger's equation gives (`Within.time`). In detail: Take any smooth family of starting states `ξ`, one for each mass. There is a family of stories `φ` that start with `ξ` and follow Schrödinger's equation with the energy `h` along the known inside of each black hole. For every large `κ` there is a solution `Ψ` of the equation without time, such that the sizes `s` and `c` leave the content in `φ s c` up to a factor of length one, with a mean square error of at most `C / κ ^ 2`. The number `C` does not depend on `κ`. The same holds at each single size of the sphere for `∂_c Ψ`. `κ` is the length of the tube divided by `2 G`, so for a fixed energy in the tube the error gets small if the tube is long. It grows with the square of this energy.
 
 `bend` continues energies that are given only for positive `c`. It changes nothing on the rectangle where the equation is used.
 

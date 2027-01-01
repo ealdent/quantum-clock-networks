@@ -1,16 +1,16 @@
 import Everyinside
 
-/- **In every state without time the content has a time, also if the matter changes the black hole.**
+/- **In every state without time each wave carries the content along its own story, also if the matter changes the black hole.**
 
 In `Everyinside` the matter inside of the black hole is light, and the sizes of space follow the path of the empty black hole. Here the matter may be heavy. Its energy has a mean part `κ e` that depends on the sizes of space, and a rest `h` that acts on the states of the content. The equation without time is `∂_s ∂_c Ψ = - κ (κ - κ e - h) Ψ`.
 
 **The path with matter.** Let `κ σ` be the phase of the sizes of space. The theory of relativity, in the form of Hamilton and Jacobi, asks for `σ_s σ_c = 1 - e`. Each solution `σ` describes a family of black holes that the matter has changed. Along their paths the content follows Schrödinger's equation with the rest `h` of the energy (`Ride`).
 
-**The theorem** (`kept`, `stays`). Take any solution `Ψ` of the equation without time on a rectangle of sizes. Nothing is asked of its values on the edges. The amplitude to find the story of the content in it (`seen`) is the same at every size `s` of the sphere, up to `C B / κ`. `B` is the largest length of `Ψ`, and `C` does not depend on `κ` or `Ψ`. The mean energy may be as large as `κ` itself. Only the rest `h` has to stay the same while `κ` grows.
+**The theorem** (`kept`, `stays`). Take any solution `Ψ` of the equation without time on a rectangle of sizes. Nothing is asked of its values on the edges. The part of it that lies along the wave and the story of the content (`seen`) is the same at every size `s` of the sphere, up to `C B / κ`. `B` is the largest length of `Ψ`, and `C` does not depend on `κ` or `Ψ`. The mean energy may be as large as `κ` itself. Only the rest `h` has to stay the same while `κ` grows.
 
 **The proof.** The phase times the story solves the equation without time up to one term that does not grow with `κ` (`waveS_c`). Two solutions of the same equation exchange nothing (`exchange`).
 
-What this does not show. `σ` and the story are given here. `Dustroad` has them for a black hole that is filled with matter at rest. The story must stay away from the two edges. What the equation itself leaves out is listed in `Anyinside`. -/
+What this does not show. `σ` and the story are given here and belong to the question. What else the state contains can change. `Mixedholes` takes the stories from the state. `Dustroad` has them for a black hole that is filled with matter at rest. The story must stay away from the two edges. What the equation itself leaves out is listed in `Anyinside`. -/
 namespace Heavyroad
 open scoped InnerProductSpace
 open MeasureTheory Set OneTime ContinuousLinearMap Anyinside Everyinside Topology
@@ -336,7 +336,7 @@ theorem kept (κ0 : 0 < κ) (T0 : 0 ≤ T) (c01 : c₀ ≤ c₁) (o : Ride e h T
     (fun s hs => by rw [hold_eq hs l, hold_eq hs l]; exact e₀ s hs) (fun s hs => by rw [hold_eq hs r, hold_eq hs r]; exact e₁ s hs)
   rwa [seen_held c01 (right_mem_Icc.mpr T0), seen_held c01 (left_mem_Icc.mpr T0)] at k
 
-/-- **The story `χ` is in every state without time, and nothing of it is lost.** Take any solution `Ψ` of the equation without time, with the mean energy `κ e` of the matter and the rest `h`, and let `B` be its largest length on the rectangle. The amplitude to find `χ` in `Ψ` is the same at every size `t` of the sphere, up to an error of at most `C B / κ`. The number `C` depends neither on `κ` nor on `Ψ`. So the matter may be as heavy as the black hole allows, and the error still falls like `1 / κ`. -/
+/-- **The part of a state that lies along the story `χ` is kept.** Take any solution `Ψ` of the equation without time, with the mean energy `κ e` of the matter and the rest `h`, and let `B` be its largest length on the rectangle. The amplitude to find `χ` in `Ψ` is the same at every size `t` of the sphere, up to an error of at most `C B / κ`. The number `C` depends neither on `κ` nor on `Ψ`. So the matter may be as heavy as the black hole allows, and the error still falls like `1 / κ`. -/
 def Stays (e : ℝ → ℝ → ℝ) (h : ℝ → ℝ → W →L[ℂ] W) (T c₀ c₁ : ℝ) (σ σc : ℝ → ℝ → ℝ) (χ : ℝ → ℝ → W) : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧ ∀ κ, 0 < κ → ∀ Ψ G : ℝ → ℝ → W, Timeless κ (total κ e h) T c₀ c₁ Ψ G → ∀ B, (∀ s ∈ Icc 0 T, ∀ c ∈ Icc c₀ c₁, ‖Ψ s c‖ ≤ B) →
     ∀ t ∈ Icc 0 T, ‖seen κ c₀ c₁ σ σc χ Ψ t - seen κ c₀ c₁ σ σc χ Ψ 0‖ ≤ C * B / κ

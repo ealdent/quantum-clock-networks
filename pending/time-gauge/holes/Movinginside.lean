@@ -8,7 +8,7 @@ By the theorem of `Timeinside` there are states without time in which the sizes 
 
 What the clock shows is the phase between two levels. It goes on by the difference of the two masses times a pace (`gap`, `phase_gap`). This pace lies between `√(1 - v ^ 2) / a` for the one mass and for the other, where `v` is the speed of the body (`between`, `as_relativity`). `1 / a` is the pace of the proper time of a body at rest, and `√(1 - v ^ 2)` is the slowing that relativity gives for a moving clock. So the moving clock falls behind a clock at rest (`behind`). If the inner energy is small compared with the mass, the two limits are almost the same.
 
-So the states without time contain more than one parameter that orders the events. Different bodies in them show different times, and each shows the one that relativity gives for its own path.
+So different bodies in such states show different times. The slowing is a property of the energy `√(m ^ 2 + k ^ 2 / a ^ 2)` that was put in. What the theorem adds is that the state without time follows the story of this energy.
 
 What this does not show. The energy of the moving body is taken from relativity. The body is spread evenly along the tube, and its momentum is sharp. The limits of `Timeinside` hold here too. -/
 namespace Movinginside

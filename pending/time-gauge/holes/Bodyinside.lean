@@ -7,7 +7,7 @@ A body at rest in the tube has an inner energy `H`, with any levels. It can be a
 
 For the body alone more can be said. Let `y n t` be what the body does by itself in the time `t`, by Schrödinger's equation with `H`. Then there are states without time in which the size `b` of the sphere and the size `c` leave the body in the state `y n τ`, where `τ` is the proper time that relativity gives for a body at rest in the black hole with the mass `(b + c) / 2`, from the size `r` of the sphere to the size `b` (`shows_proper_time`, `known`). The mean square of the error is at most `C / κ ^ 2`. The size of the sphere may go down to zero.
 
-The proper time is not put in. The equation without time contains only the two sizes of space and the energy `H / a`.
+The proper time enters only through the energy `H / a`, which relativity gives. What the theorem adds is that the state without time follows the story of this energy.
 
 What this does not show. That the energy of a body at rest is `H / a` in this pace is taken from relativity. The body is spread evenly along the tube. `H` is bounded. The limits of `Timeinside` hold here too. -/
 namespace Bodyinside

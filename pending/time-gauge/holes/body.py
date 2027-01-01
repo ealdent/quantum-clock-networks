@@ -14,10 +14,10 @@ The second part has a clock that moves along the tube with the momentum P.  Its 
 the energy of each is sqrt(M^2 + P^2 / a^2) / a.  The clock shows the phase between the levels.  This phase divided by
 M1 - M2 is compared with the proper time of the moving clock and with the proper time of a clock at rest.
 
-The third part takes a state whose values on the edges were written down without any thought of a story: waves with several
-momenta in both directions, and edges that do not fit them.  For three units of length q it asks for the amplitude to find
-the story of the body, at four sizes of the sphere.  By Everyinside.every this amplitude stays the same, up to an error that
-falls like one over k.  For comparison it asks for a story in which the body does not change at all.
+The third part takes one level of the body and a state whose edges contain waves with the three units of length q that are
+asked for, among others, and that do not fit each other.  For each q it asks for the amplitude to find the story of the
+body, at four sizes of the sphere.  By Everyinside.every this amplitude stays the same, up to an error that
+falls like one over k.  For comparison it asks for the story of a body with no energy.
 Standard library only.
 """
 import cmath
@@ -161,7 +161,7 @@ def found(k, q, g, keep):
 
 
 def every(k, units=(1.0, 0.7, -0.8)):
-    """Two grids, and the error of the grid taken out. For each unit of length: the amplitudes, and the same for a body that does not change."""
+    """Two grids, and the error of the grid taken out. For each unit of length: the amplitudes, and the same for a body with no energy."""
     first, second = (any_state(k, n * k, 2 * n * k) for n in (12, 18))
     sharp = lambda q, g: [(2.25 * y - x) / 1.25 for x, y in zip(found(k, q, g, first), found(k, q, g, second))]
     return {q: (sharp(q, G), sharp(q, 0.0)) for q in units}
@@ -187,7 +187,7 @@ def main():
     for k in (50, 100, 200):
         for q, (story, still) in every(k).items():
             change[k, q], other = (max(abs(y - x[0]) for y in x) for x in (story, still))
-            print("k = %3d, unit of length %4.1f | %s | change %.5f, for a body that does not change %.5f"
+            print("k = %3d, unit of length %4.1f | %s | change %.5f, for a body with no energy %.5f"
                   % (k, q, " ".join("%.4f" % abs(y) for y in story), change[k, q], other))
             assert k < 200 or other > 20 * change[k, q], (k, q)
             assert k < 200 or 3 * change[k, q] < change[50, q], q

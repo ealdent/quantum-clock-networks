@@ -11,10 +11,11 @@ in proper time, the stretch a and the mass M obey
     b (1 + t^2) = M,    a = mu (1 + t arctan t) + q t,    proper time since the horizon = M (arctan t + t / (1 + t^2)).
 
 The script first checks with difference quotients that this path solves Einstein's equations for matter at rest.  Then it
-solves the equation without time on a grid, for edges that do not fit any story, and asks at four sizes of the sphere for
+solves the equation without time on a grid, for one level of the body and for edges
+that contain this wave among others and do not fit each other.  It asks at four sizes of the sphere for
 the amplitude to find the body in the state that belongs to this proper time.  By Heavyinside.every_heavy this amplitude is
-the same at every size, up to an error that falls like one over k.  Two other stories are asked for comparison: a body that
-does not change, and the story of the same body in a black hole without matter.  Standard library only.
+the same at every size, up to an error that falls like one over k.  Two other stories are asked for comparison: a body
+with no energy, and the story of the same body in a black hole without matter.  Standard library only.
 """
 import cmath
 import math
@@ -123,7 +124,7 @@ def main():
             most = lambda x: max(abs(y - x[0]) for y in x)
             story, still, empty = sharp(0.8, G), sharp(0.8, 0.0), sharp(0.8, G, 0.0)
             change[mu, k] = most(story)
-            print("matter %.1f, k = %3d | %s | change %.5f, body that does not change %.5f | without matter: %s"
+            print("matter %.1f, k = %3d | %s | change %.5f, body with no energy %.5f | without matter: %s"
                   % (mu, k, " ".join("%.4f" % abs(y) for y in story), most(story), most(still), " ".join("%.4f" % abs(y) for y in empty)))
             assert k < 200 or most(still) > 30 * most(story)
         assert 3 * change[mu, 200] < change[mu, 50]

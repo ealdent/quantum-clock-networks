@@ -1,18 +1,18 @@
 import Movinginside
 
-/- **In every state without time inside of a black hole, the content has the time of relativity.**
+/- **In every state without time inside of a black hole, each wave with a sharp unit carries the content along its own story of Schrödinger's equation.**
 
-`Timeinside` shows that there are states without time in which the content follows Schrödinger's equation. Against this one can say: the values on the edges of those states were chosen with the solution in hand, so the time was put in. This file answers that. Here the state is any solution of the equation without time. Nothing is asked of its values on the edges.
+`Timeinside` shows that there are states without time in which the content follows Schrödinger's equation. Against this one can say: the values on the edges of those states were chosen with the solution in hand, so the time was put in. Here the state is any solution of the equation without time. Nothing is asked of its values on the edges. But the wave and the story are still a part of the question. `Mixedinside` takes the stories from the state.
 
-**What is asked of the state.** Take a known black hole in which the sphere shrinks. Its momentum along the tube is `κ / q`, where the number `q` is the unit of length along the tube. In it the content would follow Schrödinger's equation and go through a story `φ` (`Course`, `courses`). At the size `s` of the sphere one asks: are the sizes of space in the wave of this black hole, and is the content at the place of the story that belongs to `s`? The amplitude for the answer yes is `found`.
+**What is asked of the state.** Take a known black hole in which the sphere shrinks. The momentum that belongs to `c` is `κ / q`, where the number `q` is the unit of length along the tube. In it the content would follow Schrödinger's equation and go through a story `φ` (`Course`, `courses`). At the size `s` of the sphere one asks: are the sizes of space in the wave of this black hole, and is the content at the place of the story that belongs to `s`? The amplitude for the answer yes is `found`.
 
-**The theorem** (`kept`, `every`). For every solution `Ψ`, every `q ≠ 0` and every story, this amplitude is the same at every size `s` of the sphere, up to an error of at most `C B / κ`. `B` is the largest length of `Ψ`, and `C` depends neither on `κ` nor on `Ψ` (`Lasts`). So if the content is in the story at one size, it is in the story at every other size. The size of the sphere orders the states of the content, and the order is the one of Schrödinger's equation. For a body at rest the story is what the body does in the proper time of relativity (`every_shows_proper_time`).
+**The theorem** (`kept`, `every`). For every solution `Ψ`, every `q ≠ 0` and every story, this amplitude is the same at every size `s` of the sphere, up to an error of at most `C B / κ`. `B` is the largest length of `Ψ`, and `C` depends neither on `κ` nor on `Ψ` (`Lasts`). So the part of the state that lies along the story is the same at every size of the sphere. What else the state contains can change, because new waves can enter through the edge `c = c₀`. At the same sizes of space different `q` show different times. For a body at rest the story is what the body does in the proper time of relativity (`every_shows_proper_time`).
 
 **The proof.** The wave times the story solves the same equation without time, up to one term with the mixed slope of the story (`tale_c`). The energy is self-adjoint, so the state and the wave exchange no amplitude except through that term (`keptG`). Going from the slope of the state to the state itself costs two more terms of the same size (`by_parts`).
 
 For `q > 0` the story belongs to the known black hole with `2 m = r + n / q ^ 2` (`unit`). For `q < 0` the sphere grows with time, which is the same solution run backward.
 
-What this does not show. The story must stay away from the two edges `c₀` and `c₁`. The error is compared with the size of `Ψ`, so for a state that contains almost nothing of the story the theorem says little. That one asks for a wave with a sharp `q` is part of the question, not of the state. The energy `h` is taken from relativity. All limits on what the equation itself describes are those of `Anyinside`. -/
+What this does not show. The story must stay away from the two edges `c₀` and `c₁`. The error is compared with the size of `Ψ`, so for a state that contains almost nothing of the story the theorem says little. The amplitude is not a chance, because the length of `Ψ` at one size of the sphere can change. The theorem does not prefer the sphere as the clock (`Otherclock`). That one asks for a wave with a sharp `q` is part of the question, not of the state. The energy `h` is taken from relativity. All limits on what the equation itself describes are those of `Anyinside`. -/
 namespace Everyinside
 open scoped InnerProductSpace
 open MeasureTheory Set OneTime ContinuousLinearMap Anyinside Timeinside Bodyinside Topology
@@ -329,12 +329,12 @@ theorem courses {h h₁ h₂ : ℝ → ℝ → W →L[ℂ] W} (w : Within h h₁
     simp only [path]
     rw [l, back]
 
-/-- **The story `φ` is in every state without time, and nothing of it is lost.** Take any solution `Ψ` of the equation without time, and let `B` be its largest length on the rectangle. The amplitude to find `φ` in `Ψ` is the same at every size `t` of the sphere, up to an error of at most `C B / κ`. The number `C` depends neither on `κ` nor on `Ψ`. -/
+/-- **The part of a state that lies along the story `φ` is kept.** Take any solution `Ψ` of the equation without time, and let `B` be its largest length on the rectangle. The amplitude to find `φ` in `Ψ` is the same at every size `t` of the sphere, up to an error of at most `C B / κ`. The number `C` depends neither on `κ` nor on `Ψ`. -/
 def Lasts (h : ℝ → ℝ → W →L[ℂ] W) (T c₀ c₁ q : ℝ) (φ : ℝ → ℝ → W) : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧ ∀ κ, 0 < κ → ∀ Ψ G : ℝ → ℝ → W, Timeless κ h T c₀ c₁ Ψ G → ∀ B, (∀ s ∈ Icc 0 T, ∀ c ∈ Icc c₀ c₁, ‖Ψ s c‖ ≤ B) →
     ∀ t ∈ Icc 0 T, ‖found κ q c₀ c₁ φ Ψ t - found κ q c₀ c₁ φ Ψ 0‖ ≤ C * B / κ
 
-/-- **The content has one time in every state.** Take any content behind the horizon, any unit of length, and any smooth family `ξ` of starting states that is zero outside of a range of masses. There is a story `φ` that starts with `ξ` and follows Schrödinger's equation along the known black holes. In every state without time, the amplitude to find this story is the same at every size of the sphere, up to an error that is small like `1 / κ` (`Lasts`). -/
+/-- **In every state each wave with a sharp unit carries the content along its own story.** Take any content behind the horizon, any unit of length, and any smooth family `ξ` of starting states that is zero outside of a range of masses. There is a story `φ` that starts with `ξ` and follows Schrödinger's equation along the known black holes. In every state without time, the amplitude to find this story is the same at every size of the sphere, up to an error that is small like `1 / κ` (`Lasts`). -/
 theorem every {h h₁ h₂ : ℝ → ℝ → W →L[ℂ] W} (w : Within h h₁ h₂) {T c₀ c₁ q n₀ n₁ : ℝ} (T0 : 0 ≤ T) (c0 : 0 < c₀) (q0 : q ≠ 0) (near : c₀ < n₀) (nn : n₀ ≤ n₁) (far : n₁ + q ^ 2 * T < c₁)
     {ξ ξ₁ ξ₂ : ℝ → W} (ξc : Continuous ξ₂) (dξ : ∀ c, HasDerivAt ξ (ξ₁ c) c) (dξ₁ : ∀ c, HasDerivAt ξ₁ (ξ₂ c) c) (low : ∀ n ≤ n₀, ξ n = 0) (high : ∀ n, n₁ ≤ n → ξ n = 0) :
     ∃ φ : ℝ → ℝ → W, (Continuous fun p : ℝ × ℝ => φ p.1 p.2) ∧ (∀ c, φ 0 c = ξ c) ∧

@@ -1,19 +1,19 @@
 import Dustroad
 import Heavystates
 
-/- **A black hole that is full of matter: in every state without time a body at rest shows the proper time of relativity.**
+/- **A black hole that is full of matter: in every state without time each wave carries a body at rest along the proper time of relativity.**
 
 The inside of a black hole is filled evenly with matter at rest. Its energy is `κ μ / a` in the pace in which the sphere shrinks evenly, where `a` is the stretch along the tube (`dust`). `μ` can have any value that leaves room for the black hole, `μ ^ 2 r < c₀`. So the matter changes the path of the black hole. In the matter there is a body with the inner energy `H` (`rest`), for example an atom or a clock.
 
 `Dustroad` has the path of this black hole in the theory of relativity, in closed form, and the proper time along it. The state of the body at the sizes `s` and `c` is the one that it reaches by itself in the proper time since the horizon (`told`).
 
 **What is proved.**
-* In every solution of the equation without time, with any values on the edges, the amplitude to find this story is the same at every size of the sphere, up to an error that is small like `1 / κ` (`every_heavy`).
+* In every solution of the equation without time, with any values on the edges, the part that lies along one wave and this story is the same at every size of the sphere, up to an error that is small like `1 / κ` (`every_heavy`).
 * For every large `κ` there is a solution that contains the whole story: at every size of the sphere the amplitude is the whole weight of the story, up to `D / κ` (`full`). The weight is the one over the masses of the black hole and does not depend on `κ` (`weight`).
 
-So the time of relativity comes out of the equation without time also where the matter itself bends the space, and not only for a light body in a given space.
+So the proper time of relativity orders the states of the body also where the matter itself bends the space, and not only for a light body in a given space. `Mixeddust` has the same for every question about the body, if the state is a sum of quick waves.
 
-What this does not show. The energies `κ μ / a` and `H / a` are taken from the theory of relativity. The matter is at rest and even along the tube, without pressure. There are no waves of gravity and no rotation. The sphere stays larger than zero, and the sizes stay away from the horizon. The story must stay away from the edges. The body does not act on the matter except through the two sizes of space. -/
+What this does not show. In `every_heavy` the wave and the story belong to the question. The energies `κ μ / a` and `H / a` are taken from the theory of relativity. The matter is at rest and even along the tube, without pressure. There are no waves of gravity and no rotation. The sphere stays larger than zero, and the sizes stay away from the horizon. The story must stay away from the edges. The body does not act on the matter except through the two sizes of space. -/
 namespace Heavyinside
 open scoped InnerProductSpace
 open MeasureTheory Set OneTime ContinuousLinearMap Anyinside Heavyroad Dustroad Topology
@@ -96,7 +96,7 @@ theorem edges (μ0 : 0 ≤ μ) (q0 : 0 < q) (c0 : 0 < c₀) (c01 : c₀ ≤ c₁
   have z : ∀ {n : ℝ}, ξ =ᶠ[𝓝 n] (fun _ => 0) → ξ₁ n = 0 := fun h => (d _).unique ((hasDerivAt_const _ (0 : W)).congr_of_eventuallyEq h)
   exact ⟨⟨low _ a.le, z (Filter.mem_of_superset (Iio_mem_nhds a) fun n h => low n (le_of_lt h))⟩, high _ b.le, z (Filter.mem_of_superset (Ioi_mem_nhds b) fun n h => high n (le_of_lt h))⟩
 
-/-- **In every state without time a body at rest shows the proper time of relativity, in a black hole that is filled with matter.** The matter is at rest and has the energy `κ μ / a`, which may be as large as the energy of the black hole allows. It changes the path of the black hole, and the story follows the changed path. In every solution of the equation without time the amplitude to find this story is the same at every size of the sphere, up to an error that is small like `1 / κ`. -/
+/-- **In every state without time each wave carries a body at rest along the proper time of relativity, in a black hole that is filled with matter.** The matter is at rest and has the energy `κ μ / a`, which may be as large as the energy of the black hole allows. It changes the path of the black hole, and the story follows the changed path. In every solution of the equation without time the part that lies along one wave and this story is the same at every size of the sphere, up to an error that is small like `1 / κ`. -/
 theorem every_heavy (hH : adjoint H = H) (Ut : ∀ t, HasDerivAt U (-(Complex.I • (H ∘L U t))) t) (μ0 : 0 ≤ μ) (q0 : 0 < q) (c0 : 0 < c₀) (c01 : c₀ ≤ c₁) (T0 : 0 ≤ T) (Tr : T < r) (small : μ ^ 2 * r < c₀)
     (ξc : Continuous ξ₂) (d : ∀ n, HasDerivAt ξ (ξ₁ n) n) (d₁ : ∀ n, HasDerivAt ξ₁ (ξ₂ n) n)
     (near : mass μ q r 0 c₀ < n₀) (far : n₁ < mass μ q r T c₁) (low : ∀ n ≤ n₀, ξ n = 0) (high : ∀ n, n₁ ≤ n → ξ n = 0) :

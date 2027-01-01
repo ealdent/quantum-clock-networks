@@ -927,6 +927,11 @@ EXPECTED = {
     "light/Tiedclocks.lean": 14,
     "light/Tiedsplit.lean": 20,
     "light/Tiedhands.lean": 6,
+    "holes/Otherclock.lean": 4,
+    "holes/Mixedholes.lean": 12,
+    "holes/Mixedanswers.lean": 15,
+    "holes/Mixedinside.lean": 4,
+    "holes/Mixeddust.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1744,6 +1749,11 @@ IMPORTS = {
     "light/Tiedclocks.lean": ("light/Clocksagree.lean",),
     "light/Tiedsplit.lean": ("light/Clocksagree.lean", "light/Openstates.lean"),
     "light/Tiedhands.lean": ("light/Tiedsplit.lean", "light/Tiedclocks.lean"),
+    "holes/Otherclock.lean": ("holes/Everyinside.lean",),
+    "holes/Mixedholes.lean": ("holes/Heavystates.lean",),
+    "holes/Mixedanswers.lean": ("holes/Mixedholes.lean",),
+    "holes/Mixedinside.lean": ("holes/Mixedanswers.lean",),
+    "holes/Mixeddust.lean": ("holes/Mixedanswers.lean", "holes/Heavyinside.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1759,7 +1769,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
           "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py", "light/rounds.py", "light/anyrest.py", "light/manylevels.py", "light/twohands.py",
-          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py")
+          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
