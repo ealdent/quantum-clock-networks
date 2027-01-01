@@ -178,9 +178,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Three readings on one orbit](GowdyVolumeUVSingle.md) give a single neutral excited preparation with two strict reversals and the same threshold probability at three distinct log areas, in any prescribed window. The argument uses different orders of the high-mode and short-step limits.
 
+[Canonical shear](GowdyVolumeUVShear.md) removes the order-one creation term while shifting the geometric scale reading. The normal-order energy matches the divergent phase subtraction, and the two infinite radiation products are related by exact endpoint operators.
+
 ## Where to resume
 
-Test the momentum shear that restores a regular vacuum, including the induced transformation of the conjugate scale reading.
+Prove strong vacuum differentiation in the sheared variables and compare detectors on the full signed momentum space with the scale correction retained.
 
 ## Other results saved at `c963265a`
 
@@ -190,4 +192,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,693 registered Lean modules and 10,037 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 1,711 registered Lean modules and 10,188 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The complete clean replay at `ae75aeea` passed 8,859 Lean files, 34,868 standard-only axiom reports, 23 exact scripts and 22 floating-point checks. A separate export at `d83c9b4c` replayed 897 additional files with the clean dependencies and unchanged earlier sources, bringing coverage to 9,756 files and 40,421 reports. Later modules have incremental checks. Independent physics review is pending.
