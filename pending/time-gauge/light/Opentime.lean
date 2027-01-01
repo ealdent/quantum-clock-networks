@@ -1,6 +1,6 @@
 import Openclock
 
-/- **The time that one wave of a field shows.** `field_time` is the main theorem. It speaks only about the equation without time for the whole field and about Schrödinger's equation at every pattern of the other waves (`Follows`). `weak_quanta` says when the error is small. `universe_time` adds the size of a closed universe and sets the whole energy to zero. -/
+/- **The time that one wave of a field shows.** `field_time` is the main theorem. It speaks only about the equation without time for the whole field and about Schrödinger's equation at every pattern of the other waves (`Follows`). `weak_quanta` says when the error is small. `universe_time` is the case of the whole energy zero, with a rest made of two parts. -/
 namespace Opentime
 open scoped InnerProductSpace Topology
 open ContinuousLinearMap MeasureTheory Filter Anyrest Openpaths Stored Waveclocks Truecounts Atomlight Openfield Openlight Openclock Blocks Blockforce
@@ -95,7 +95,7 @@ theorem both {R S : ℝ → W ≃ₗᵢ[ℂ] W} (hR : Goes R) (hS : Goes S) (com
   group s t v := by simp only [LinearIsometryEquiv.trans_apply, hS.group, hR.group, com]
   cont v := along_law hR (hS.cont v)
 
-/-- **A closed universe with its size, matter and infinitely many waves, and with the whole energy zero.** `W` is the space of the matter and the size together. `R` is the law of the matter and `S` the law of the size. Both may have any energy, also one without a lower bound, and they do not disturb each other. The whole energy is zero, as general relativity demands. Then every wave tells a time in which the size, the matter and all other waves together follow Schrödinger's equation. Because the energy is zero, no phase is left over. -/
+/-- **The case of the whole energy zero, with a rest made of two parts.** `W` is the space of the matter and a second part, for example the size of space. `R` is the law of the matter and `S` the law of the second part. Both may have any energy, also one without a lower bound, and they do not disturb each other. So masses that grow with the size are not included here. They are in `Wholeworld.world_time`. The whole energy is zero, as general relativity demands. Then every wave tells a time in which both parts and all other waves together follow Schrödinger's equation. Because the energy is zero, no phase is left over. -/
 theorem universe_time {S : ℝ → W ≃ₗᵢ[ℂ] W} (matter : Goes R) (size_ : Goes S) (com : ∀ s t v, R s (S t v) = S t (R s v)) (hA : Summable fun k => ‖A k‖ ^ 2) (st : Still f (fun t => (S t).trans (R t)) A 0 Φ) (quanta : Summable fun n => (total n : ℝ) * ‖Φ n‖ ^ 2) {k₀ : κ} (f0 : 0 < f k₀) {L : ℕ} (L0 : 0 < L) {φ : ℕ → Field (Others k₀) W} (hφ : φ = rest Φ st.one.summable k₀) :
     ∃ s, 0 < s ∧ s ≤ L ∧ ∃ ψ : ℕ → ℝ → Field (Others k₀) W,
       (∀ i, ψ i 0 = left (start s L i) (size s L i) φ 0 ∧ (∀ t, ‖ψ i t‖ = ‖ψ i 0‖) ∧ Follows f (fun t => (S t).trans (R t)) A k₀ (start s L i) (ψ i)) ∧
