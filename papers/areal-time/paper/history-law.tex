@@ -1,0 +1,350 @@
+\section{Accuracy at prescribed correlations}\label{sec:law}
+
+There is a common optimization for all $q$ and all mark
+prices, including intermediate success probabilities. It separates
+two changes in the distribution of the angle. The first costs
+excitation. The second describes how much success the final
+distribution permits.
+
+Use the circle and normalized angular measure $H$ of
+Section~\ref{sec:long}. Let $\mathcal H_q$ consist of the laws
+\begin{equation}\label{eq:polylaw}
+        d\zeta=\|p(\phi)\|^2dH,\qquad
+        p(\phi)=\sum_{k=0}^{q-1}p_k e^{ik\phi},\qquad
+        \sum_k\|p_k\|^2=1 .
+\end{equation}
+The $p_k$ are vectors. Their Gram matrix can be any positive
+matrix of trace one and size $q$, so $\mathcal H_q$ is compact
+and convex. For circle probabilities set
+\begin{equation}\label{eq:acceptlaw}
+  A_q(\mu)=\max_{\zeta\in\mathcal H_q}
+           \left(\int\sqrt{d\mu\,d\zeta}\right)^2,\qquad
+  J_q(\nu)=\min_{\zeta\in\mathcal H_q} W_2(\nu,\zeta) .
+\end{equation}
+The integral is the affinity, computed with respect to any
+common dominating measure. The singular part of $\mu$ relative
+to $H$ contributes zero. In particular $A_q(\mu)=1$ exactly
+on $\mathcal H_q$. For $q=1$ this set consists just of $H$.
+
+\begin{theorem}[Angular laws for a growing list]\label{th:law}
+Adopt the assumptions of Theorem~\ref{th:circle}, prescribing
+the limiting complex overlaps by the law $\nu$. Use $q$-mark
+answers and $\limsup e_w\le e$.
+
+\begin{enumerate}
+\item For $h\sqrt w\to0$ the optimal limiting worst-gain mean
+success is
+\begin{equation}\label{eq:law}
+   S_q(\nu,e)=\max \mathbb E A_q(\mu_l),\qquad
+        \mathbb E\nu_l=\nu,\qquad
+        4\mathbb E W_2(\nu_l,\mu_l)\le e .
+\end{equation}
+The maximum is over random pairs of laws. Equality of the mean
+law means equality of integrals against every continuous function.
+\item For all bounded $h\sqrt w$, the least leading price of
+vanishing error is
+\begin{equation}\label{eq:lawprice}
+          4\min_{\mathbb E\nu_l=\nu} \mathbb E J_q(\nu_l).
+\end{equation}
+\end{enumerate}
+Both optima can be achieved uniformly over marks and gains
+with the price as a maximum over marks. In the Toeplitz case
+of Corollary~\ref{cor:toeplitz}, with each fixed diagonal
+converging to the prescribed limit, we can impose the entire
+matrix at every $w$.
+\end{theorem}
+
+The infimum over mixtures in \eqref{eq:lawprice} is the lower
+convex envelope of $J_q$ evaluated at $\nu$. At $q=1$ the
+circle identity makes it redundant. At zero leading price in
+\eqref{eq:law} one simply gets $A_q(\nu)$. Indeed this function
+is concave. For a mixture of $\mu_i$ with weights $t_i$, use
+the maximizing $\zeta_i$ with new weights proportional to
+$t_i A_q(\mu_i)$. Pointwise Cauchy--Schwarz in a common dominating
+measure bounds the affinity from below by
+$(\sum t_i A_q(\mu_i))^{1/2}$. A zero sum is trivial.
+
+Both optimization problems are compact. The affinity of two
+laws is upper semicontinuous for weak convergence since it is
+the infimum of
+$\tfrac12(\int f\,d\mu+\int f^{-1}\,d\zeta)$ over positive
+continuous $f$. Indeed minimize pointwise for densities relative
+to their sum, clipping the optimizer to $[1/M,M]$. Approximate
+the clipped function in $L^1$ of the sum by continuous functions
+with the same bounds, then let $M$ increase. This proves the
+claim also on singular parts. Therefore $A_q$ is upper
+semicontinuous by compactness of $\mathcal H_q$. The transport
+distance is continuous on the compact circle in the weak
+topology. These facts also justify Jensen for arbitrary mixtures
+in the zero-price assertion.
+
+\subsection{From an arbitrary decision to the two laws}
+
+The argument is related to the Fourier description of covariant
+shift estimation \cite{HolevoShift,Imai}. We need an upper bound
+for arbitrary columns and arbitrary tests on a finite block,
+including inhomogeneous preparations.
+
+Grant the identity of a block of $n$ consecutive marks in
+Theorem~\ref{th:matrix}. Use the full list for the gain average
+and omit its last incomplete block. The normal observation
+can be replaced by the distribution at the block start, with
+$o(1)$ change at $h\sqrt w\to0$. If the mean error tends to zero,
+the new mean error still tends to zero for bounded $h\sqrt w$.
+For example, the second moment of a normal likelihood ratio
+under the denominator law is bounded by $\exp(C_0^2 n^2)$
+here. Cauchy--Schwarz gives the assertion including the average
+over blocks. Thus absorb the normal variable into the decision.
+
+At a tag of probability $t>0$ under the block prior, denote the
+input columns in the angle summands of \eqref{eq:splitmatrix}
+by $v_j^s$, $0\le j<n$, so $\sum_{j,s}\|v_j^s\|^2=nt$.
+The output columns are $u_j=\bigoplus_s e^{-ij\theta_s}v_j^s$,
+after a common unitary removes the phase of the block start.
+Use the joint probability law
+\begin{equation}\label{eq:blockcouple}
+  \Pr(s,d\alpha)=\frac1{nt}\left\|\sum_{j=0}^{n-1}
+                        e^{ij\alpha}v_j^s\right\|^2dH(\alpha),
+      \qquad \phi=\alpha+\theta_s \pmod {2\pi}.
+\end{equation}
+Call the two marginals $\nu_l$ and $\mu_l$ respectively, including
+block and tag in $l$. The mean tag price is at least
+$4\sqrt{\mathbb E(\theta_s^2\mid l)}\ge4W_2(\nu_l,\mu_l)$.
+The $\phi$ density is $(nt)^{-1}\|\sum_j e^{ij\phi}u_j\|^2$.
+
+Let $M_y$ be the effects reporting intervals starting at $y$.
+The vector function
+\[
+        U(\phi)=\frac1{\sqrt{nt}}\bigoplus_y
+            \sum_{j=0}^{n-1} e^{i(j-y)\phi}\sqrt{M_y}\,u_j
+\]
+has exactly this density as its squared norm. Its projection $P U$
+onto modes $0,\ldots,q-1$ has squared $L^2$ norm equal to the
+conditional success. If nonzero, $p=PU/\|PU\|_2$ is an allowed
+polynomial. Then
+\[
+      \|PU\|_2=|\langle p,U\rangle|
+           \le \int\|p\|\,\|U\|\,dH \le\sqrt{A_q(\mu_l)} .
+\]
+This proves the block estimate without a stationarity assumption.
+
+The $k$th coefficient of $\mathbb E\nu_l$ is the mean input
+overlap within the blocks with normalization by the number of
+retained marks. Its difference from $c_{w,k}$ is at most
+$k/n+O(n/m)$ for fixed $k<n$. Take successive weak limits of
+the laws of the pairs, first along a subsequence attaining the
+limiting upper success with $n$ fixed, then as $n\to\infty$.
+The limiting mixture has barycenter $\nu$. Its cost is at most
+$e$ and its mean $A_q$ at least the limiting upper success by
+upper semicontinuity. For vanishing error this forces
+$\mu_l\in\mathcal H_q$ almost surely. This proves both converses.
+
+\subsection{A stationary realization}
+
+Take a pair $(\nu_l,\mu_l)$, couple $\alpha$ and $\phi$
+optimally and use the principal angle $\theta=\phi-\alpha$.
+With the tag construction of Corollary~\ref{cor:toeplitz}
+the input has the moments of $\nu_l$, the output those of
+$\mu_l$ and the price is $4W_2(\nu_l,\mu_l)$ at every mark.
+Thus the output at mark $j$ can be represented by the vector
+$e^{-ij\phi}$ in $L^2(\mu_l)$.
+
+Choose a maximizing $p$ in \eqref{eq:acceptlaw}. Write $g$ for
+the density of the absolutely continuous part of $\mu_l$.
+Embed this part isometrically into vector-valued $L^2(H)$ by
+multiplication by $V=\sqrt g\,p/\|p\|$ with any unit direction
+at zeros of $p$. Keep the singular part in a separate summand.
+On the first summand measure in the Fourier basis $e^{-iy\phi}$
+retaining only the index $y$. Report $[y,y+q-1]$. At every $j$
+the correct probability from this summand alone is
+$\|PV\|_2^2\ge|\langle p,V\rangle|^2=A_q(\mu_l)$.
+Any answer on the singular part suffices. Only finitely many
+intersections with the list need be distinguished.
+
+Here and in \eqref{eq:lawprice} the construction can use
+finitely many tags at each $m$. Preserve the mean input moments
+through $m-1$, the mean cost and a lower bound on the mean
+success using the compact convex hull of the triples
+\[
+    \big((\widehat\nu_l(k))_{1\le k<m},
+                      4W_2(\nu_l,\mu_l),z\big),
+                 \qquad 0\le z\le A_q(\mu_l).
+\]
+For the price problem restrict $\mu_l$ to $\mathcal H_q$ and
+use $z=1$. Within each tag preserve the input and output moments
+and the mean squared displacement by finite quadrature as before.
+
+Finally, for an exact sequence of Toeplitz matrices choose
+representing laws $\nu_w$ as in Corollary~\ref{cor:toeplitz}.
+They converge weakly to $\nu$. Before taking finite mixtures,
+pass every input angle through the same conditional law
+$\alpha\mapsto\alpha'$ of an optimal coupling from $\nu$ to
+$\nu_w$. This changes no output law and gives exactly the new
+barycenter. By the triangle inequality in $L^2$ at each tag
+and Cauchy--Schwarz over tags the increase in mean cost is at
+most $4W_2(\nu,\nu_w)=o(1)$. Theorem~\ref{th:matrix} now proves
+the attainments, completing the proof of Theorem~\ref{th:law}.
+
+\subsection{The price on a single exact history}
+
+For a real continuous function $g$ on the circle write
+\[
+           T_q(g)_{ab}=\int e^{i(b-a)\phi}g(\phi)\,dH(\phi),
+                         \qquad 0\le a,b<q .
+\]
+The range of $\int g\,d\zeta$ over \eqref{eq:polylaw} is exactly
+the interval between the extreme eigenvalues of this matrix,
+by the Rayleigh principle applied to each coordinate of $p$.
+
+\begin{corollary}[One history with tick tolerance]\label{cor:tickprice}
+For one exact history the sharp price of reliable $q$-mark
+reading is
+\begin{align}
+          E_q &=4\sqrt{\lambda_{\min} T_q(\phi^2)}, &
+ T_q(\phi^2)_{ab}
+       &=\begin{cases}\pi^2/3,&a=b,\\
+              2(-1)^{a-b}/(a-b)^2,&a\ne b .
+           \end{cases} \label{eq:energyticks}
+\end{align}
+Here $\phi^2$ uses principal angles. In particular
+$E_1=4\pi/\sqrt3$, $E_2=4\sqrt{\pi^2/3-2}$ and
+$E_3=4\sqrt{\pi^2/3+(1-\sqrt{129})/4}$.
+\end{corollary}
+\begin{proof}
+The input law is a point mass at zero, as is every component of
+a mixture representing it. Hence the squared transport distance
+is $\int\phi^2\,d\mu_l$. Apply \eqref{eq:lawprice} and the
+Rayleigh principle. Integrating twice by parts gives the entries.
+The optimal input Gram matrix is the matrix of ones at every
+size and Theorem~\ref{th:matrix} preserves it exactly.
+\end{proof}
+
+The Fourier matrix for squared angular error is familiar from
+phase estimation \cite[Eqs.~(56)--(62)]{Berry}. Here it gives an
+excitation threshold. For a numerical comparison, at the binary
+price $2\pi$ one exact history is sufficient for a reliable answer
+covering two consecutive marks of an arbitrarily long list.
+Identifying the individual mark needs the higher price $E_1$.
+Allowing an error of one tick on either side lowers the threshold
+to $E_3\simeq3.34763$.
+
+\subsection{Computing the joint price and accuracy}
+
+Suppose only a lower bound $r$ on the limiting mean modulus of
+neighbor overlaps is prescribed. Equivalently for optimizing these
+mark criteria, allow a path with speed bound $B$ and set
+$r=\cos(\min(B,\pi/2))$. Theorem~\ref{th:departure} gives the
+necessary overlap. Conversely the stationary realizations below
+have constant neighbor overlap of modulus at least $r$. Rephase
+and use the shorter arcs as in that theorem. We charge excitation
+\emph{at the marks} in this equivalence.
+
+In \eqref{eq:law} and \eqref{eq:lawprice} replace the fixed
+barycenter by the constraint
+$\mathbb E\int(1-\cos\alpha)\,d\nu_l\le1-r$.
+Indeed after successive rephasings the first moment of every
+subsequential limiting law is real and at least $r$. In the
+opposite direction a lower bound on its real part suffices.
+Denote the resulting maximum success by $S_q^*(r,e)$ and
+minimum price by $E_q^*(r)$. These are scalar optimizations
+with matrices of order $q$, independent of the list length.
+
+For $a,b\ge0$ and $0<s\le\pi$ define
+\begin{equation}\label{eq:tickpotential}
+ g_{a,b,s}(\phi)=
+    \min_\alpha\left\{a(1-\cos\alpha)+
+           \frac{b}{2s}\operatorname{dist}(\phi,\alpha)^2\right\}.
+\end{equation}
+For $b>0$ the minimizing angle is given by the increasing branch
+in Corollary~\ref{cor:half} with $K=as/b$. Write $R_q(g)$ for
+the unique $\lambda>0$ with
+\begin{equation}\label{eq:resolvent}
+       \lambda_{\max} T_q((\lambda+g)^{-1})=1 .
+\end{equation}
+We use this definition only for continuous $0\le g\le C\phi^2$.
+Then the left side decreases continuously and strictly from
+infinity to zero. The divergence follows from a diagonal entry.
+
+\begin{corollary}[Finite spectral tests]\label{cor:spectral}
+With the hypotheses of Theorem~\ref{th:law} for the respective
+tasks,
+\begin{align}
+ \frac{E_q^*(r)}4
+  &=\sup_{a\ge0}\left\{
+       \inf_{0<s\le\pi}\left[\frac s2+
+          \lambda_{\min} T_q(g_{a,1,s})\right]
+                            -a(1-r)\right\},\label{eq:ticke}\\
+ S_q^*(r,e)
+  &=\inf_{a,b\ge0}\left\{a(1-r)+be/4+
+       \sup_{0<s\le\pi}\left[R_q(g_{a,b,s})-bs/2\right]\right\}.
+                                                     \label{eq:ticks}
+\end{align}
+For the single exact history omit $a$ in \eqref{eq:ticks},
+set $g=b\phi^2/(2s)$ and drop $a(1-r)$.
+\end{corollary}
+
+\begin{proof}
+For one tag use any joint law of $(\alpha,\phi)$, with the
+two marginals of Theorem~\ref{th:law}. Write $x$ for its mean
+$1-\cos\alpha$ and $v$ for its mean squared displacement.
+Allowing nonoptimal couplings is harmless, as they only increase
+the price. The convex hull of $(x,\sqrt v,z)$ for
+$0\le z\le A_q(\mu_l)$ is compact. To bound success, maximize
+$z-ax-b\sqrt v$ on this hull for each $a,b\ge0$. The least
+resulting upper bound with the two budgets inserted is exact
+by separating any unattainably high success at those budgets
+from the hull extended toward higher costs and lower successes.
+The coefficient of success in a strict separation must be
+positive since $(0,0,0)$ is attainable. The same argument for
+minimizing $\sqrt v$ with $\mu_l\in\mathcal H_q$ uses the first
+budget alone. The law $\alpha=0$ is feasible even at $r=1$.
+
+In each linear optimization use
+$\sqrt v=\inf_{0<s\le\pi}(s/2+v/(2s))$.
+For fixed $s$ choose $\alpha$ pointwise, giving
+\eqref{eq:tickpotential}. The branch in Corollary~\ref{cor:half}
+allows a measurable choice, including a fixed choice at the
+cut. With $\mu_l\in\mathcal H_q$ the remaining minimum is the
+least eigenvalue. This proves \eqref{eq:ticke}.
+
+For \eqref{eq:ticks} we need just the identity
+\begin{equation}\label{eq:rankwell}
+              \max_\mu \left(A_q(\mu)-\int g\,d\mu\right)=R_q(g).
+\end{equation}
+For $\lambda=R_q(g)$ and every allowed $\zeta$, Cauchy--Schwarz
+gives
+\[
+      \left(\int\sqrt{d\mu\,d\zeta}\right)^2
+      \le\int(\lambda+g)\,d\mu\int(\lambda+g)^{-1}\,d\zeta
+      \le\lambda+\int g\,d\mu .
+\]
+Use a top eigenvector in \eqref{eq:resolvent} for the coefficients
+of $\zeta$ and take $d\mu$ proportional to
+$(\lambda+g)^{-2}d\zeta$. Both inequalities become equalities.
+This proves the formulas. For an exact history impose
+$\alpha=0$ before separation.
+\end{proof}
+
+\paragraph{A uniform comparison with continuous readings.}
+Put $z=q(e/4+B)/2$ and $r=\cos(\min(B,\pi/2))$. Then
+\begin{equation}\label{eq:tickcompare}
+       G(z)\le S_q^*(r,e)
+       \le G(z)+\sin^2\!\frac{\pi}{2q}.
+\end{equation}
+For the lower bound use the uniform reader in \eqref{eq:realwave}
+on the integer marks, returning the $q$ integers nearest the
+real estimate. It succeeds whenever the estimate is strictly
+within $q/2$ of the true mark. The limiting error distribution
+has no boundary atoms for positive $z$. For the upper bound
+combine \eqref{eq:tickbasic} with \eqref{eq:mesh} and
+$2\sin(\min(B,\pi/2)/2)\le B$. The estimate holds even for
+$q=1$, where the upper comparison is trivial. In particular the
+success curves converge uniformly after rescaling, with the
+field limit taken first. The thresholds satisfy
+\[
+ 4\left[2\sin\frac{\pi}{2(q+1)}-2\sin\frac{\min(B,\pi/2)}2\right]_+
+       \le E_q^*(r)\le 4\,[\pi/q-B]_+ .
+\]
+Use Theorem~\ref{th:tickspeed} and its proof for necessity
+and the compact cosine in Section~\ref{sec:continuous} for
+sufficiency. Thus $qE_q\to4\pi$ for one exact history.
