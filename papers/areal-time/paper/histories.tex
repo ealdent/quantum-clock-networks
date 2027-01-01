@@ -1,0 +1,216 @@
+\section{Clock readings on a single history}\label{sec:histories}
+
+The counterexample at the end of Section~\ref{sec:marks} used the
+freedom to change the conditional field state arbitrarily with the
+clock reading. A different physical assumption is that the conditional
+states at all readings are related by the field evolution. We find
+that this prevents the rare-mark failure. It also imposes an excitation
+cost on a spread of clock readings, even for the best possible input
+state.
+
+Fix a compact interval $I$ of strictly positive areas. Let $\lambda$
+be a probability law on $I$, and $U(t)$ the evolution of the scaled
+field from a fixed slice to $t$. Impose
+\begin{equation}\label{eq:onehistory}
+ \rho_t=U(t)^{\otimes m}\sigma \big(U(t)^{\otimes m}\big)^*,\qquad
+ \int E_t\,d\lambda(t)\le E .
+\end{equation}
+The systems in $\sigma$ may be entangled. This assumption
+is about correlations between the clock and the rest of the system.
+For example, the map $\psi\mapsto[t\mapsto U(t)^{\otimes m}\psi]$
+is an isometry into $L^2(I,d\lambda;\mathcal H^{\otimes m})$ for
+the physical field Hilbert space $\mathcal H$. Measuring the
+multiplication operator $t$ and the field gives the required law.
+One can also use an externally sampled slice. A single estimate uses
+one slice, with no observation of the rest of the history.
+
+\subsection{Minimum cost and remaining budget}
+
+Pull each reference to the initial slice using the inverse mode
+transfer. Denote the result by $B_j(t)$. Write
+\begin{align}
+ \bar B_j &= \int B_j(t)\,d\lambda(t),\quad
+ b_j=\sqrt{\det\bar B_j},\quad C_j=\bar B_j/b_j,\nonumber\\
+ L_j &= \iint D(B_j(t),B_j(s))\,d\lambda(t)d\lambda(s),\qquad
+ F_N=\sum_{j=1}^N 2j^p(b_j-1).
+ \label{eq:clockprice}
+\end{align}
+Here and below the two draws $s,t$ in a double integral are
+independent. Denote by $C_j(t)$ the forward transport of $C_j$.
+
+\begin{theorem}[A clock law fixes its own reference]\label{thm:center}
+The minimum possible mean cost on the first $N$ harmonics of
+one history is exactly $F_N$, where
+\[
+ b_j^2=1+L_j/2,\qquad 2(b_j-1)=L_j/(b_j+1).
+\]
+Let $F=\lim_N F_N$. For $F<\infty$, the full condition
+\eqref{eq:onehistory} on the state at any one specified area $t$
+is equivalent to
+\begin{equation}\label{eq:residual}
+ \frac1m\sum_{\ell,j}j^p b_j e_{C_j(t)}(V_{\ell j}(t))\le E-F .
+\end{equation}
+If $F>E$, the preparation class is empty.
+\end{theorem}
+
+\begin{proof}
+Bilinearity and $[B,B]=2\det B$ give the determinant identity.
+For any physical covariance $V$ at the initial slice,
+\[
+ \int e_{B_j(t)}(V)\,d\lambda(t)
+     =2(b_j-1)+b_j e_{C_j}(V).
+\]
+Both terms are nonnegative. Sum, using monotone convergence
+and simultaneous congruence invariance. At the minimum prepare the
+radial Gaussian product with covariances $C_j$. For the references
+in Theorem~\ref{thm:threshold}, use smooth positive low-mode
+completions on $I$. The transported Hankel reference at the
+initial slice differs from each $B_j(t)$ by $O(j^{-4})$ in $D$,
+uniformly on $I$, by Section~\ref{sec:vacua}. Its distance in $D$
+to $C_j$ is no greater than this uniform bound by the same averaging
+identity. The summable Gaussian overlap losses thus give a physical
+product also for the infinite band. Finally any proposed state at
+$t$ may be evolved back to define $\sigma$ in \eqref{eq:onehistory}.
+\end{proof}
+
+Minimizing a time average of an oscillator energy is the basis of
+the states of low energy of Olbermann \cite{Olb}. See also
+\cite[Sec.~2]{BN} and the application to the Gowdy scalar
+\cite[p.~31]{NSJ}. The instantaneous limit has also been discussed
+in particle creation models \cite{AGMN}. Here we average the specified
+dimensionless excess, allow atomic laws and keep the minimum itself.
+Its size decides whether the assumed clock record is feasible and
+how much uncertainty can remain in the state.
+
+\subsection{How much spread is possible?}
+
+Use one of the finite-threshold rows in Theorem~\ref{thm:threshold}.
+Define $d$ and $c>0$ by
+$D(H,A)\sim c^2( jt)^{-2d}$, so $p_{\rm c}=2d-1$.
+In particular $(d,c)=(3,1/8)$ for the instantaneous vacuum.
+With a transported Hankel reference $F_N=0$ for every law and every
+cutoff, by exact conservation.
+
+\begin{theorem}[Cost of separated readings]\label{thm:window}
+For all sufficiently large $N$, uniformly over probability laws on $I$,
+\begin{equation}\label{eq:spread}
+ F_N\asymp \mathbb E\,\Phi_N(|t-s|),\qquad
+ \Phi_N(h)=\sum_{j=1}^N j^{p-2d}\min\{1,j^2 h^2\}.
+\end{equation}
+The constants may depend on the interval and the completed reference.
+For $p<p_{\rm c}$ write $\alpha=p_{\rm c}-p$. As $h\downarrow0$,
+\[
+ \Phi_\infty(h)\asymp
+ \begin{cases}
+ h^2 &\alpha>2,\\
+ h^2\log(1/h)&\alpha=2,\\
+ h^\alpha &0<\alpha<2 .
+ \end{cases}
+\]
+At $p=p_{\rm c}-1$ the sharper result is
+\begin{equation}\label{eq:cusp}
+ F=\pi c^2\,\mathbb E\frac{|t-s|}{(ts)^d}
+       +O\big(\mathbb E|t-s|^2\big).
+\end{equation}
+For $p\ge p_{\rm c}$ a finite full budget requires a point mass
+in area. At finite cutoff consider two marks each with probability
+bounded below by a fixed positive number. If these are the only
+two marks and $p\ge p_{\rm c}$, bounded $F_N$ is equivalent to
+\[
+ |t-s|=O\left(N^{-1-(p-p_{\rm c})/2}\right).
+\]
+\end{theorem}
+
+The proof in Appendix~\ref{sec:window} controls phase coincidences
+between distinct readings. For example with the instantaneous vacuum
+and equal probabilities at $1$ and $1+h$, the minimum at $p=4$
+is $\pi h/128+O(h^2)$ for $h>0$. Keeping $N=2^{20}$ harmonics
+and setting $h=2^{-11}$ gives $F_N/h\simeq0.02448$, compared with
+$\pi/128\simeq0.02454$. With amplitude derivative retained in the
+first WKB iterate, the same $p=4$ cost is of order $h^2$.
+These are costs of preparing an orbit consistent with a clock law.
+The observer has yet to estimate the area.
+
+\subsection{Uniform dating with a common history}\label{sec:historyrisk}
+
+Take the worst conditional error on $I$, allowing a different
+admissible initial state in each competing explanation. Use continuous
+calibrations within each explanation. For example an unknown fixed
+position gain may multiply the raw position at every area.
+For a fixed law of full support, the supremum and essential supremum
+of the clipped risks agree. On a finite observed band the state
+depends continuously on $t$ in trace norm, including after the
+continuous canonical changes of coordinates. Each fixed measurement
+strategy therefore has continuous risk.
+
+\begin{corollary}[Which budget sets the precision?]\label{cor:historyrisk}
+Fix a full-support law $\lambda$. In the four experiments of
+Section~\ref{sec:resources} suppose
+\[
+  2\nu-1\le p<p_{\rm c},\qquad E_{\rm free}=E-F>0.
+\]
+Use a compact nondegenerate interval, with the endpoints in the
+benchmarks chosen accordingly. For \eqref{eq:onehistory} the sharp
+resource criterion and limiting precision of
+Theorem~\ref{thm:simultaneous} hold with $E_{\rm free}$ in place of
+$E$. For this fixed-law assertion require any heating bound at
+\emph{each} mark. Sufficiency holds also for average heating.
+
+If the law can be arbitrary, including a point mass, the same
+worst-mark assertion uses $E$ itself and needs only average heating.
+There is no minimum mark probability in either assertion.
+\end{corollary}
+
+\begin{proof}
+The essential estimate is independent of the mark probabilities.
+By \eqref{eq:spread} and its single-mode upper estimate in the proof
+below, $D(C_j(t),A_j(t))=O(j^{-2d})$ and $b_j=1+O(j^{-2d})$
+uniformly. For the first bound, use the decomposition in
+Theorem~\ref{thm:center} with $V=B_j(t)$. For a transported
+reference both errors vanish. Given two determinant-one references
+$A,B$, for any $u>0$ with $(1+u)D(A,B)<u^2$,
+\begin{equation}\label{eq:tailtransfer}
+ e_A(V)\le(1+u)e_B(V)+2(1+u)D(A,B)/u.
+\end{equation}
+Indeed $S=(1+u)B-A$ has positive determinant $u^2-(1+u)D(A,B)$
+and $[S,B]=2u-D(A,B)>0$, so $S$ is positive. Use
+$[S,V]\ge2\sqrt{\det S}$ and rationalize.
+
+On a tail starting at $J$ the weighted sum of the reference
+differences tends uniformly to zero. Choose $u\downarrow0$ slowly
+enough in \eqref{eq:tailtransfer}, in either direction. Thus bounded
+tail costs using the two sets of weights and references differ by
+$o(1)$ as $J\to\infty$, also after averaging over systems. The upper
+bound in Appendix~\ref{sec:sharp} uses just such a tail. At each mark
+its allowance is at most $E_{\rm free}+o(1)$. This proves sufficiency.
+
+For the lower bound use the local alternatives in
+Appendix~\ref{sec:sharp} with fixed positive slack in the remaining
+budget. On any fixed initial band replace their measured Gaussian
+data by a common choice, the transported center at the base label in
+its observed frame. These finitely many modes then cost $o(1)$ by
+continuity as the alternatives approach the base. On the rest of
+the observed band use the original construction. Outside it use
+$C_j(t)$. First take the initial band sufficiently large for the
+tail comparison to fit within the slack, then let $N$ grow.
+Changing the common low modes adds no distinguishability. Evolving
+each candidate back defines a valid initial state by
+\eqref{eq:residual}. The alternatives with a common observation
+give the benchmark by taking the slack to zero. In the four-label
+test use the slack already furnished by its factor
+$1-\varepsilon^2/4$. In the logarithmic test use its factor
+$(1-\varepsilon)^2$. The same strict penalties follow. For
+balanced measurements the per-mark heating bound permits exactly
+the same comparison on these alternatives.
+
+For arbitrary laws, $E_{\rm free}\le E$ and the tail comparison
+is uniform. The upper construction can enforce heating at each
+mark. For necessity use the single-mark laws, where average and
+conditional constraints coincide.
+\end{proof}
+
+In particular the vanishing probability counterexample in
+Section~\ref{sec:marks} requires extra freedom beyond one field
+history. The condition \eqref{eq:onehistory} gives uniform control
+without requiring weak clock--field correlations or independence
+of the preparations.

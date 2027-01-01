@@ -1,0 +1,126 @@
+\section{The cost of a clock window}\label{sec:window}
+
+We prove Theorem~\ref{thm:window}, including the effect of the
+oscillatory modes. Throughout, $s,t\in I$, $h=|t-s|$. The large-$j$
+expansions below are uniform with one derivative in $t$ on $I$.
+
+\subsection{A rotating covariance}
+
+Write a determinant-one covariance as
+\[
+ A=\begin{pmatrix} w+\Re z &\Im z \\ \Im z&w-\Re z\end{pmatrix},
+ \qquad w=\sqrt{1+|z|^2}.
+\]
+For two such matrices,
+$D(A,B)=|z_A-z_B|^2-(w_A-w_B)^2$.
+Use the Hankel frame at time $t$ given by the matrix
+\[
+ L_j(t)=\begin{pmatrix}1/\sqrt g&0\\ b_g/\sqrt g&\sqrt g\end{pmatrix},
+ \qquad g=g(1/(jt)).
+\]
+With $O(\phi)=\left(\begin{smallmatrix}\cos\phi&\sin\phi\\
+-\sin\phi&\cos\phi\end{smallmatrix}\right)$ the fundamental matrix
+can be written $L_j(t)O(\phi_j(t))$, where $\phi'_j=jg$.
+Indeed use the real and imaginary parts of the conjugate Hankel
+solution from Section~\ref{sec:vacua}. A constant choice of phase
+per mode is immaterial. Congruence by the inverse fundamental
+matrix differs from transport to the initial slice by a fixed
+congruence, which preserves all prices and determinants.
+
+The inverse $L_j$ sends $A(\rho,b)$ to
+$A(\rho/g,(b-b_g)/g)$. Let $\widetilde z_j$ be its complex
+coordinate. After the rotation the coordinate becomes
+$z_j=e^{2i\phi_j}\widetilde z_j$. With $u=1/(jt)$, the real part of
+$\widetilde z_j$ is even in $u$ and the imaginary part odd.
+The leading nonzero coefficient is real or purely imaginary, with
+modulus $c$ and order $d$, by the expansions of
+Section~\ref{sec:vacua}. Thus, for $z_j=r_j^*e^{2i x_j}$,
+\begin{equation}\label{eq:angle}
+ r_j^* = c j^{-d}t^{-d}(1+O_{C^1}(j^{-2})),\qquad
+ x'_j=j+O(j^{-1}).
+\end{equation}
+For the second estimate take a smooth argument of
+$u^{-d}\widetilde z_j$ near zero, whose derivative in $t$ is
+$O(j^{-1})$. For the first, parity removes the term of relative
+order $j^{-1}$ in the squared modulus.
+
+Let $r=r_j^*(t)$, $s'=r_j^*(s)$ and $\Delta x=x_j(t)-x_j(s)$.
+Then the price difference in \eqref{eq:clockprice} is
+\begin{equation}\label{eq:polar}
+ D_j=(r-s')^2-
+   \big(\sqrt{1+r^2}-\sqrt{1+(s')^2}\big)^2+4rs'\sin^2\Delta x.
+\end{equation}
+The first two terms together are comparable to $j^{-2d}h^2$.
+Indeed $|(r_j^*)'|\asymp j^{-d}$ with constant sign, and the
+ratio of the two unsquared differences is controlled by
+$(r+s')/2$ for the square-root difference relative to $r-s'$.
+Since $\Delta x=j(t-s)+O(h/j)$, the Lipschitz bound for the sine
+in both directions gives, on a fixed high tail,
+\begin{equation}\label{eq:phasecomparison}
+ D_j\asymp j^{-2d}(h^2+\sin^2(jh)).
+\end{equation}
+More precisely, for all $j\ge1$,
+\begin{equation}\label{eq:phasemain}
+ D_j=4c^2(ts)^{-d} j^{-2d}\sin^2(jh)+O(j^{-2d}h^2).
+\end{equation}
+Use $|\sin^2 a-\sin^2 b|\le |a-b|\,|a+b|$ and
+$j^{-2}\sin^2(jh)\le h^2$. Finitely many low terms obey the same
+error bound by smoothness and the squared difference identity.
+In particular $D_j=O(j^{-2d})$ uniformly in $s,t$.
+
+\subsection{Summing over a band}
+
+By \eqref{eq:clockprice} the factors $b_j+1$ are uniformly bounded
+above and below. It suffices to compare the sum of $j^p D_j$
+with $\Phi_N(h)$ before taking expectations. The upper bound
+follows from $|\sin(jh)|\le\min(1,jh)$ and bounded $h$.
+
+For the lower bound let $J$ be a fixed start of the tail in
+\eqref{eq:phasecomparison}. The first $J-1$ terms of $\Phi_N$
+can be covered by the $J$th term with a constant depending on $J$.
+For $8Jh\ge1$ use just the radial $h^2$ term. For $0<8Jh<1$
+the frequencies with $jh\le1$ satisfy $\sin(jh)\ge jh/2$.
+For $jh>1$, take $k=\lfloor1/(4h)\rfloor$. Then
+$kh\in[1/8,1/4]$, $j-k\ge J$ and $j-k\ge j/2$. The inequality
+\[
+ \sin^2(kh)\le2\big(\sin^2(jh)+\sin^2((j-k)h)\big)
+\]
+controls the unit term of $\Phi_N$ by these two frequencies.
+The weights are comparable and the map $j\mapsto j-k$ is injective.
+Summing proves \eqref{eq:spread}, including exact phase coincidences.
+At $h=0$ both costs vanish.
+
+Splitting the sum at $1/h$ gives the three subcritical orders in
+Theorem~\ref{thm:window}. At $p=p_{\rm c}$ it gives order $(Nh)^2$
+for $Nh\le1$ and $1+\log(Nh)$ otherwise, for bounded $h$.
+Above that threshold the order is
+$N^{p-p_{\rm c}}\min(1,(Nh)^2)$ by using the last half-band.
+These facts give the assertions about two positive-mass marks.
+For a general law with $p\ge p_{\rm c}$, monotone convergence
+forces $s=t$ almost surely if $F$ is finite.
+
+\subsection{The linear coefficient}
+
+Put $f_j=2(b_j-1)$, so $L_j/2-f_j=f_j^2/4$ exactly.
+We have both $L_j=O(j^{-2d})$ and
+$L_j=O(j^{2-2d}\mathbb E h^2)$ by \eqref{eq:phasemain}.
+At $p=2d-2$ their product proves
+$\sum j^p f_j^2=O(\mathbb E h^2)$. Thus
+\[
+ F=2c^2\mathbb E\left[(ts)^{-d}
+             \sum_{j\ge1}\frac{\sin^2(jh)}{j^2}\right]+O(\mathbb E h^2).
+\]
+The Fourier series of the second Bernoulli polynomial gives
+$\sum \sin^2(jh)/j^2=h(\pi-h)/2$ on $[0,\pi]$.
+For larger $h$ the difference from $\pi h/2$ is still $O(h^2)$.
+This proves \eqref{eq:cusp}.
+
+For an additional cutoff check take the instantaneous vacuum
+and equal marks at $1,1+h_N$. At $p=5$, $h_N=1/N$ gives
+$F_N\to\frac1{64}\int_0^1\sin^2 x\,dx/x$. At $p=6$,
+$h_N=N^{-3/2}$ gives $F_N\to1/192$. In both cases replace $f_j$
+by $L_j/2$ as above and use \eqref{eq:phasemain}. The summed
+remainder is $O(h_N^2\sum_{j\le N}j^{p-6})$. For the first limit
+use a Riemann sum, for the second use $\sin(jh_N)\sim jh_N$
+uniformly. The companion calculation checks these constants
+against direct transfer and a large-frequency expansion.
