@@ -4,13 +4,13 @@ import Amounts
 
 In `Twohistories` every state is a mixture of two histories, one in which the universe expands and one in which it contracts, and the two have nothing to do with each other. Here the sizes reach down to zero, and the state has to meet one condition there.
 
-**The setting.** The universe contains some light, `r > 0`. Then `p` stays above zero down to the size zero, and the equation has nothing singular there. The condition is `c Ψ = d Ψ'` at the size zero, with real numbers `c` and `d` that are not both zero. For `d = 0` it says that the state is zero there. This is what DeWitt proposed in 1967. Each such condition lets nothing get lost at the size zero.
+**The setting.** The universe contains some light, `r > 0`. Then `p` stays above zero down to the size zero, and the equation has nothing singular there. The condition is `c Ψ = d Ψ'` at the size zero, with real numbers `c` and `d` that are not both zero. For `d = 0` it says that the state is zero there. This is what DeWitt proposed in 1967. These are the known conditions under which nothing gets lost at the size zero (Lemos 1996).
 
 **What is proved.** The two parts of such a state are equal at the size zero up to a phase `u` (`joined`, `opposite`). So there is one solution `φ` of Schrödinger's equation for *all* times, before and after zero, and the state contains nothing else (`one_history`). The expanding part has the content `φ (τ a)`, the contracting part has `u φ (-τ a)`. Here `τ a` is the time that relativity gives to a body at rest since the size zero. The error is of the order `1 / K`. For every content at the size zero there is such a state (`for_every`).
 
 Questions about the content find `φ` at the two times at which the universe has this size. If the content has a clock that tells `t` from `-t`, a question that asks the clock too finds one moment of the one history. This is a case of `one_history`, because `B` can be any question. See `onestory.py`.
 
-So the two histories are one: the universe contracts to the size zero and expands again, and the time of the body runs through without a jump.
+So the contents of the two histories are one solution on the whole line of time. There are three ways to read this, and the theorem does not choose. One universe contracts to the size zero and expands again. Or two universes leave the size zero in opposite directions of time, as Boyle, Finn and Turok proposed in 2018. Or, if `φ` is its own mirror image, the state holds one half of a history twice.
 
 What this does not show. The condition is put in. Without it a state can hold two unrelated histories. The result holds for the order of the factors without a term with `Ψ'`. Other orders have such a term that is singular at the size zero. Nobody knows whether the theory of relativity can be used there at all. Without light `p` is zero at the size zero, and the bounds fail. Which of the two directions is the later one is not said: the state is the same if one calls `-t` the time. -/
 namespace Onestory

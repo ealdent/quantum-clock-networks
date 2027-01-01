@@ -1,11 +1,13 @@
 # Does time come out of every state of a universe like ours?
 
-31 December 2026 · Research notes · Unreviewed, with Lean checks
+1 January 2027 · Research notes · Unreviewed, with Lean checks
 
-**Yes, if gravity is only the size of space. Take general relativity for a universe that is the same at every place, filled with light, matter at rest and the energy of empty space, as ours is on large scales. Its quantum equation has no time in it. Every solution is exactly the sum of two parts. In one the universe expands, in the other it contracts. In each part the content changes by Schrödinger's equation, and a body at rest ages by the time that relativity gives it. Nothing is asked of the solution. The error is proved to be tiny for a universe of the size that we can see: below $10^{-44}$ for a hydrogen atom from the time of the first atoms until today.**
+**Yes, if the size of space is the only heavy thing that changes, and if the energies of the content lie far below the Planck energy. Take general relativity for a universe that is the same at every place, filled with light, matter at rest and the energy of empty space, as ours is on large scales. Its quantum equation has no time in it. Every solution is exactly the sum of two parts. In one the universe expands, in the other it contracts. In each part the content changes by Schrödinger's equation, and a body at rest ages by the time that relativity gives it. Nothing more is asked of the solution. For a hydrogen atom from the time of the first atoms until today, in a universe of the size that we can see, the proved bound for the error is $4\cdot10^{-45}$.**
 
 - **What is new compared with the earlier pages.** The size of the universe was a clock there too ([Anyuniverse](../light/Anyuniverse.lean)), but the bound was useless for a universe as large as ours. Here it is not. For the inside of a black hole there is a similar theorem ([Askedbody](../holes/Askedbody.lean)), but it needs a question about the sizes of space and leaves slow waves out. Here neither is needed.
-- **With one condition at the size zero there is only one history.** If the state is zero where space has the size zero, the contracting and the expanding part are the two halves of one history. The body's time runs through from before to after without a jump.
+- **With one condition at the size zero there is only one history.** If the state is zero where space has the size zero, the contents of both parts are one solution of Schrödinger's equation on the whole line of time, the expanding part at the time $\tau$ and the contracting part at $-\tau$. Whether this is one universe that passes through the size zero, or two that leave it in opposite directions of time, the theorem does not say.
+- **More of gravity than the size.** The same is proved with weak waves of gravity, and for a space that is stretched differently in its three directions.
+- **One equation for each place.** Relativity has an equation without time for each place. With finitely many places that do not act on each other, every state contains one time for each place, and no time that is common to all.
 - **The amount of matter need not be known.** A state can be spread over universes with very different amounts of matter. Then each amount has a universe of its own and a time of its own, and questions that do not ask for the amount find a mixture of these.
 - **What is put in.** That a body at rest has the energy that relativity says. So how fast each clock runs is not derived. What comes out is that a state without time contains the clock at all its ages, one for each size, in the right order and with the right distances.
 
@@ -19,11 +21,11 @@ $$\Psi''+\bigl(K^2p(a)^2+2K\,h(a)\bigr)\Psi=0 .$$
 
 - $p^2=\Omega_r+\Omega_m a+\Omega_k a^2+\Omega_\Lambda a^4$ is the right side of Friedmann's equation times $a^4$, for light, matter, curvature and the energy of empty space.
 - $h$ is the energy of the content for conformal time, in units of $\hbar H_0$. Only the difference from the mean stands here, because the mean is in $p^2$. A body at rest with the inner energy $H$ has $h=aH$. Light has a constant $h=L$.
-- $K=3Vc^2H_0/(4\pi G\hbar)$ is the action of the universe in units of $\hbar$. For the volume that we can see (a ball with the radius $c/H_0$) it is the square of the Planck energy divided by $\hbar H_0$, about $7\cdot10^{121}$.
+- $K=3Vc^2H_0/(4\pi G\hbar)$ is the action of the universe in units of $\hbar$. For the volume that we can see (a ball with the radius $c/H_0$) it is $(E_P/\hbar H_0)^2$ with the Planck energy $E_P$, about $7\cdot10^{121}$.
 
 ## What is proved
 
-All statements hold between two sizes $0\le\alpha<\beta$ between which the universe does not stop, so $p>0$. If there is light, $\alpha$ may be zero. They hold for every solution $\Psi$. The start can be any state with any slope, and for each there is a solution ([Everyuniverse](Everyuniverse.lean) `there_are`).
+All statements hold between two sizes $0\le\alpha<\beta$ between which the universe does not stop, so $p>0$. If there is light, $\alpha$ may be zero. They hold for every solution $\Psi$ if $K$ is larger than a number that depends on the energies of the content and not on the state. The start can be any state with any slope, and for each there is a solution ([Everyuniverse](Everyuniverse.lean) `there_are`).
 
 > **Two parts.** The state is exactly the sum of an expanding and a contracting part ([Onesize](Onesize.lean) `sum_is`). The difference of their weights is the same at every size, exactly ([Everysize](Everysize.lean) `kept_amount`).
 
@@ -31,15 +33,27 @@ All statements hold between two sizes $0\le\alpha<\beta$ between which the unive
 
 > **The time is the one of relativity.** A body at rest has the age $\tau(a)=\int a\,da/p$ at the size $a$ ([Everyage](Everyage.lean) `body_ages`). Put the other way round, the size as a function of this age obeys Friedmann's equation ([Everyuniverse](Everyuniverse.lean) `relativity`). Light goes on by conformal time, so against the bodies it slows down like $1/a$, which is the redshift (`time_comes_out`, `redshift`).
 
-> **A mixture.** Ask any question about the content and see the size through a smooth window. The answer is the sum of the answers of the expanding and of the contracting universe, up to a number times $1/K$ ([Twohistories](Twohistories.lean) `mixture`).
+> **A mixture.** Take $\int f(a)\,\|B\,\Psi(a)\|^2da$ as the answer to the question $B$ about the content, seen through the smooth window $f$. It is the sum of the answers of the expanding and of the contracting universe, where each size counts with the conformal time $1/p$ spent there, up to a number times $1/K$ ([Twohistories](Twohistories.lean) `mixture`).
 
-> **Any amount of matter.** Let the state be spread over finitely many amounts of matter and light that never change. The part with each amount is exactly a state without time of a universe with this amount. Questions that do not ask for the amount find no superposition, exactly. So their answers are those of a mixture over amounts and directions, and in each part the universe expands or contracts as Friedmann's equation says for its amount ([Amounts](Amounts.lean) `own_universe`, `any_amount`). At the same size a body is older in the universe that contains less (`older`).
+This rule for answers is a choice. Massar and Parentani argue for another one, the kept current, in which the contracting part counts with a minus sign.
+
+> **Any amount of matter.** Let the state be spread over finitely many amounts of matter and light that never change. The part with each amount is exactly a state without time of a universe with this amount. Questions that do not ask for the amount find no superposition, exactly. So their answers are those of a mixture over amounts and directions. The amounts count with different weights at different sizes, because $p$ depends on the amount. In each part the universe expands or contracts as Friedmann's equation says for its amount ([Amounts](Amounts.lean) `own_universe`, `any_amount`). At the same size a body is older in the universe that contains less (`older`).
 
 > **A universe that only expands goes on doing so.** If the contracting part is zero at one size, it is at most of the order $1/K$ at all others ([Everysize](Everysize.lean) `goes_on`).
 
 > **One state, one history.** Let the sizes reach down to zero, in a universe with some light. Let the state meet a condition $c\,\Psi(0)=d\,\Psi'(0)$ with real numbers $c$ and $d$. For $d=0$ the state is zero there, as DeWitt proposed in 1967. Then there is one solution $\varphi(t)$ of Schrödinger's equation for all times $t$ before and after zero, and the state contains nothing else. The expanding part has the content $\varphi(\tau(a))$ and the contracting part $\varphi(-\tau(a))$, up to a phase and an error of the order $1/K$. Here $\tau(a)$ is the time of relativity since the size zero. For every content there is such a state ([Onestory](Onestory.lean) `one_history`, `for_every`).
 
 Without the condition the two parts of a state can have different contents that have nothing to do with each other. With it, a question about the content at one size finds the same body at two times, $\tau$ and $-\tau$. If a clock is part of the content, it tells the two apart.
+
+There are three ways to read this. One universe contracts, passes the size zero and expands. Or two universes leave the size zero in opposite directions of time, as Boyle, Finn and Turok proposed. Or, if the history is its own mirror image, one half of it is described twice. The equation does not choose.
+
+> **Weak waves of gravity.** Let any finite number of waves of gravity be part of the content, each with the energy $(P^2/a^2+n^2a^2\Gamma^2)/2$ that relativity gives it to the lowest order. Everything stays true. The content, now with the waves in it, follows Schrödinger's equation ([Weakwaves](Weakwaves.lean) `with_waves`). The expansion makes quanta of gravity, and the state without time contains this process.
+
+> **A space stretched unevenly.** Let the three directions of space have different lengths. The equation without time then has three variables. For each momentum of the two new ones a body has the age that relativity gives it in such a space, where the expansion is faster ([Threesizes](Threesizes.lean) `uneven_space`, `relativity_uneven`, `drift`). At the same mean size it is younger than in an even space (`younger`).
+
+> **One equation and one time for each place.** Let space have $N$ places, each with its own size, matter and content, and let the state obey one equation without time for each place. Every such state is a sum of $2^N$ parts, one for each choice of places that expand and places that contract. In each part the content is a function of $N$ times, one for each place, and follows Schrödinger's equation in each of them, up to about the sum of the errors of the places ([Manysizes](Manysizes.lean) `every_place`). Each of these times is the one that relativity gives to a body at rest at this place ([Owntimes](Owntimes.lean) `own_times`). If energies at different places do not disturb each other, such states exist for every start ([Manystates](Manystates.lean) `there_are_many`).
+
+So a state without time does not contain one time for all of space. It does not say which moments at two places belong together. That fits relativity, which has no common now. In the model nothing goes from place to place, so no clock can be compared with one elsewhere.
 
 Two things that could have mattered do not. The size and its momentum do not commute, so the equation can be written in several orders. Other orders change the energy of the content only by a number that is the same for all its states and is of the order $1/K$ ([Everyuniverse](Everyuniverse.lean) `any_order`). And an energy that is the same for all states of the content can be counted in $p^2$ or in $h$ (`regroup`).
 
@@ -56,7 +70,7 @@ Two things that could have mattered do not. The size and its momentum do not com
 
 These are the largest errors of the expanding part if the body is given this age. Only the time of relativity fits better and better. The error times $K$ stays about the same for every start.
 
-For our universe no wave can be computed, but the error has a simple leading term. It is about $(E/E_P)^2$, where $E$ is how far apart the energies of the body are and $E_P$ is the Planck energy.
+For our universe no wave can be computed, but the error has a simple leading term. It is about $(E/E_P)^2$, where $E$ is how far apart the energies of the body are and $E_P$ is the Planck energy. This term is in Massar and Parentani 1998, equation (73). The script puts numbers into the proved formula, in floating point.
 
 | Body, from $a=1/1100$ to today | Leading term | Proved bound |
 |---|---|---|
@@ -64,17 +78,21 @@ For our universe no wave can be computed, but the error has a simple leading ter
 | A gram of matter with an energy known to 1 joule | $2.8\cdot10^{-19}$ | $9.4\cdot10^{-10}$ |
 | Energy at which the error is one percent | 0.1 Planck energies, two micrograms | $3\cdot10^{3}$ joules |
 
-[onestory.py](onestory.py) puts a clock with fifteen levels beside a body with two levels and lets the state be zero at the size zero. It asks the state without time what the body does when the clock shows a given time ($K=12000$). The size is not asked.
+[onestory.py](onestory.py) puts a clock with fifteen levels beside a body with two levels and lets the state be zero at the size zero. It adds the answers of the two parts, as `mixture` allows, and asks what the body does when the clock shows a given time ($K=12000$). The start of the body is chosen so that its history is not its own mirror image.
 
 | The clock shows | How often | Body, in the state without time | Body, by Schrödinger's equation at this time | Body, if the two parts have different contents |
 |---|---|---|---|---|
-| −0.712 | 0.03 | 0.958 | 0.979 | 0.314 |
-| −0.356 | 0.15 | 0.787 | 0.799 | 0.098 |
-| 0 | 0.13 | 0.500 | 0.500 | 0.218 |
-| 0.356 | 0.15 | 0.213 | 0.201 | 0.211 |
-| 0.712 | 0.03 | 0.042 | 0.021 | 0.041 |
+| −0.712 | 0.03 | 0.984 | 0.976 | 0.314 |
+| −0.356 | 0.15 | 0.965 | 0.973 | 0.098 |
+| 0 | 0.13 | 0.778 | 0.782 | 0.364 |
+| 0.356 | 0.15 | 0.490 | 0.480 | 0.488 |
+| 0.712 | 0.03 | 0.227 | 0.185 | 0.226 |
 
-The numbers are the chance of one answer of the body. The third and the fourth column differ by at most 0.021, because such a clock is not perfectly sharp. The last column belongs to a state that does not meet the condition. For our universe from the size zero until today the proved bound for a hydrogen atom is $2\cdot10^{-43}$.
+The numbers are the chance of one answer of the body. The third and the fourth column differ by at most 0.043, because such a clock is not perfectly sharp. The last column belongs to a state that does not meet the condition. For our universe from the size zero until today the proved bound for a body at rest with energies as far apart as in a hydrogen atom is $2\cdot10^{-43}$. Such a body is only thought of: there were no atoms near the size zero.
+
+[gravity.py](gravity.py) tests the waves of gravity and the uneven space. For a wave with the wave number 2 and twelve levels beside a body with two levels, the error times $K$ goes to a limit, 58 in the expanding and 47 in the contracting part. If the energy of the wave is kept as it was at the start, the error does not get smaller. The classical wave says that the expansion makes 0.2952 quanta out of none, and Schrödinger's equation gives 0.2954. For the uneven space the error times $K$ stays between 1.1 and 1.4. With the age of an even space the error stays at 0.2. Einstein's equations, solved without the formulas of the theorem, give the same size and the same stretching to all digits.
+
+One wave of 100 hertz with about one quantum is far inside the bound: its energy is spread over $10^{-41}$ Planck energies. All waves of gravity of our universe together are not. If they are random, their energy is spread over far more than one Planck energy.
 
 The square of the energy is a real effect. More energy makes the universe expand faster, so it has another age at the same size. This is why the amount of matter has to be treated by itself. For everything whose amount never changes this is done, and then the spread of the amount has no limit.
 
@@ -86,10 +104,12 @@ The square of the energy is a real effect. More energy makes the universe expand
 
 ## What this does not show
 
-- **Gravity is only the size of space.** There are no waves of gravity, no clumps, no places. General relativity has an equation for each place. Here there is one for all.
+- **Gravity is cut down.** In the main theorems it is only the size of space. Waves of gravity are weak and do not act on each other, and there are finitely many of them with finitely many quanta each. What is left out by this is larger than the error of the theorem, about $1/\sqrt K$ by counting powers. There are no clumps.
+- **The places do not act on each other.** In relativity this is the lowest order if everything changes slowly from place to place. The equations for the momentum at each place are left out.
+- **All heavy things but the size have a momentum that never changes.** If the size is the only one, each state is a sum of two quick waves, and this is no surprise. What had to be proved is the bound. With more heavy variables that act on each other a state is a sum of very many quick waves or of none.
 - **The condition at the size zero is put in.** The equation does not ask for it. A condition that acts on the content would change the content there. And all this holds for the order of the factors in which the equation has no term with $\Psi'$. Most other orders have such a term, and it is singular at the size zero. Whether general relativity can be used at all at such small sizes is not known.
 - **A universe that stops and turns around is left out at the turn.**
-- **Not everything is spread freely.** The energy of what is watched has to be known to better than the Planck energy. Only amounts that never change can be spread without limit, and only finitely many of them are treated. That matter turns into light, as in stars, is not covered for the universe as a whole.
+- **Not everything is spread freely.** The energies of what is watched have to lie in a band far below the Planck energy. For real matter, whose energies have no upper limit, this is a condition on the state. Only amounts that never change can be spread without limit, and only finitely many of them are treated. That matter turns into light, as in stars, is not covered for the universe as a whole.
 - **If one of the two parts is very weak, the bound says little about it,** because the error is compared with both together.
 - **The volume matters.** The error goes like one over the volume of space. For a universe the size of a room nothing would follow.
 - **No arrow.** Nothing prefers the expanding part, and the theorem treats both alike. Also in the one history of `one_history` nothing says which end is the earlier one. Questions that see the size as sharply as $1/K$ could find both together. In our universe this is far below the Planck length.
@@ -102,14 +122,19 @@ That time comes out of this equation in some limit is old. What was not found in
 
 | Source | What it has | Relation |
 |---|---|---|
-| Banks 1985; Halliwell and Hawking 1985, [Phys. Rev. D 31, 1777](https://doi.org/10.1103/PhysRevD.31.1777) | Schrödinger's equation for matter from the equation without time, if the state is one quick wave. | The idea behind all of this. The quick wave is chosen there. |
+| Banks 1985; Halliwell and Hawking 1985, [Phys. Rev. D 31, 1777](https://doi.org/10.1103/PhysRevD.31.1777) | Schrödinger's equation for matter from the equation without time, if the state is one quick wave. | The idea behind all of this. The quick wave is chosen there. Halliwell and Hawking have the waves of gravity with the energy used in `Weakwaves`. |
 | Vilenkin 1989, [Phys. Rev. D 39, 1116](https://doi.org/10.1103/PhysRevD.39.1116) | The expanding and the contracting part, and the kept current between them. | `kept_amount` is this current, with the content in it. Known from its abstract and from later papers. |
-| Massar and Parentani 1999, [arXiv:gr-qc/9812045](https://arxiv.org/abs/gr-qc/9812045) | The same equation with matter, written exactly as a pair of equations for an expanding and a contracting part, for every level of the matter with its own momentum. So each energy has its own expansion. Schrödinger's equation in a time follows for states with a narrow spread of the energy. The passing between the parts is estimated. | The nearest work. The split and the idea of `Amounts` are there. New here are a proved bound for every state, the number in it, the mixture for questions, and states that are spread over many amounts of matter, each with its time. |
+| Massar and Parentani 1999, [arXiv:gr-qc/9812045](https://arxiv.org/abs/gr-qc/9812045) | The same equation with matter, written exactly as a pair of equations for an expanding and a contracting part, for every level of the matter with its own momentum. So each energy has its own expansion. They state that no narrow packet is needed once the passing between the parts is neglected. This passing is estimated to be exponentially small. They argue for the kept current as the rule for chances. | The nearest work. The split and the idea of `Amounts` are there. New here is a proved bound, with the narrow band of energies asked of the content and not of the state, the number in it, and the mixture for questions. |
+| Massar and Parentani 1998, [arXiv:gr-qc/9706008](https://arxiv.org/abs/gr-qc/9706008) | The exact pair of equations, the kept current, and the leading error $(E/E_P)^2$. | The leading term in the table above. |
 | [Mostafazadeh 1998](https://consensus.app/papers/details/w:cb99e16e-bf43-4b5f-8709-cebf3f04d7d1/?utm_source=claude_desktop) | The equation for one size and a massive field as an exact equation for two parts. Read in the abstract only. | Near `Onesize`. |
 | Halliwell 1989, [Phys. Rev. D 39, 2912](https://doi.org/10.1103/PhysRevD.39.2912); Kiefer, [arXiv:gr-qc/9312015](https://arxiv.org/abs/gr-qc/9312015) | The two parts become a mixture if many small waves keep a record and are not asked. | Near `mixture`. Here no record is needed, because the question does not see the size as sharply as $1/K$. For sharper questions a record is needed there and here. |
 | [Gielen and Menéndez-Pidal 2020](https://consensus.app/papers/details/w:743e71ed-c700-4439-b49d-b3a18d4645da/?utm_source=claude_desktop), [2022](https://consensus.app/papers/details/w:a4315ede-c069-498d-af65-ba8b5b64912a/?utm_source=claude_desktop) | Different clocks in one universe give different quantum theories, above all near the beginning. | Here the size is used. At the size zero a condition is put in. |
 | [Rotondo and Nambu 2019](https://consensus.app/papers/details/w:9f3d9680-8514-44ee-a7b7-f195d1287abb/?utm_source=claude_desktop) | The time of a clock made of matter in such a universe is cosmic time, if the two parts do not disturb each other. | Near `body_ages`. They ask how the size changes in the time of the clock. |
-| DeWitt 1967, *Phys. Rev.* 160, 1113 | The condition that the state is zero at the size zero. Cited from memory. | The condition of `one_history`. |
+| DeWitt 1967, *Phys. Rev.* 160, 1113 | The condition that the state is zero at the size zero. Cited from memory. | The condition of `one_history` for $d=0$. |
+| Lemos 1996, [arXiv:gr-qc/9511082](https://arxiv.org/abs/gr-qc/9511082) | For a universe of light: the conditions $c\,\Psi=d\,\Psi'$ are those under which nothing is lost at the size zero. | The conditions of `one_history`. |
+| Gryb and Thébault 2018, [arXiv:1801.05789](https://arxiv.org/abs/1801.05789); Gielen and Menéndez-Pidal, [arXiv:2005.05357](https://arxiv.org/abs/2005.05357), [arXiv:2109.02660](https://arxiv.org/abs/2109.02660) | If a fluid gives the time, such a condition turns the contraction into an expansion. Read in parts. | The same turn. Here no fluid is the clock, and the history of a content is followed. |
+| Boyle, Finn and Turok 2018, [arXiv:1803.08928](https://arxiv.org/abs/1803.08928) | The universe before the size zero is the mirror image of the one after it. Read in parts. | One of the readings of `one_history`. |
+| Tomonaga 1946; Schwinger 1948 | The equation of a field with one time for each place. Cited from memory. | The equations that come out in `every_place`. |
 | Gielen and Turok 2016, [arXiv:1510.00699](https://arxiv.org/abs/1510.00699) | A universe with light passes through the size zero. The equation is solved exactly and goes on around zero through complex sizes. They reject the condition that the state is zero. Small waves on top are treated step by step. | Another way through the size zero. There is no content with a clock whose history is followed. |
 | Piazza and Vareilles 2025, [arXiv:2505.08703](https://arxiv.org/abs/2505.08703) | A universe with light turns around near the size zero, in the time of a test clock. The later sections were read in a summary. | The same physical picture. It is computed for wave packets, without a bound. |
 | [arXiv:1504.08156](https://arxiv.org/abs/1504.08156) | Bounds for the error of approximate solutions for a universe with one size. | The same kind of bound, without a content that changes. |
@@ -129,5 +154,12 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Everyage.lean](Everyage.lean) | The same for a universe with light, matter, curvature and the energy of empty space, with all conditions checked. Thirteen reports |
 | [Amounts.lean](Amounts.lean) | States that are spread over many amounts of matter. Four reports |
 | [Onestory.lean](Onestory.lean) | A condition at the size zero joins both parts to one history for all times. Eight reports |
+| [Anycontent.lean](Anycontent.lean) | Any content whose energy depends smoothly on the size, and amounts of any kind. Six reports |
+| [Weakwaves.lean](Weakwaves.lean) | Weak waves of gravity as part of the content. Five reports |
+| [Threesizes.lean](Threesizes.lean) | A space that is stretched differently in its three directions. Fifteen reports |
+| [Manysizes.lean](Manysizes.lean) | One equation without time for each place gives one time for each place. Thirteen reports |
+| [Manystates.lean](Manystates.lean) | Such states exist for every start, and so do the contents with many times. Twelve reports |
+| [Owntimes.lean](Owntimes.lean) | The time of each place is the one of relativity. Three reports |
+| [gravity.py](gravity.py) | The waves of gravity and the uneven space, computed and compared with Einstein's equations. Floating point |
 | [onestory.py](onestory.py) | A clock and a body in such a state, computed and compared with one history. Floating point |
 | [everysize.py](everysize.py) | The equation solved on a computer, and the numbers for our universe. Floating point |

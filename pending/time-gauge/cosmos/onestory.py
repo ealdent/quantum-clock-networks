@@ -10,6 +10,7 @@ largest error for all sizes and all starts, times K.
 Second table: the body carries a clock with fifteen levels that is set at the size zero.  The state has no time.  The table asks
 what the body does if the clock shows k.  Three columns of answers for the body: from both parts of the state without time, from the
 formula in Onestory.lean (phi(t) and phi(-t) at each size), and from Schroedinger's equation at the time of the clock alone.
+The answers of the two parts are added, as Twohistories.lean allows for a smooth window.  This step is not tested here.
 The readings are not perfectly sharp, so the last column cannot agree exactly.
 Third table: the same question to a state that does not meet the condition.  Its two parts have different contents.
 
@@ -112,7 +113,7 @@ STEP = TURN / READINGS
 SET = [math.cos(math.pi * (j - MID) / (READINGS + 1)) / math.sqrt((READINGS + 1) / 2) for j in range(READINGS)]
 SHOWN = [n for n in range(-MID, MID + 1) if abs(n * STEP) < 0.9 * LAST]
 BODY = (-0.9, 0.9)
-ONE = (math.sqrt(0.5), math.sqrt(0.5))
+ONE = (math.sqrt(0.5), math.sqrt(0.5) * cmath.exp(0.6j))   # not its own mirror image in time
 OTHER = (math.sqrt(0.5), -1j * math.sqrt(0.5))
 
 

@@ -954,6 +954,12 @@ EXPECTED = {
     "cosmos/Everyage.lean": 13,
     "cosmos/Amounts.lean": 4,
     "cosmos/Onestory.lean": 8,
+    "cosmos/Anycontent.lean": 6,
+    "cosmos/Weakwaves.lean": 5,
+    "cosmos/Threesizes.lean": 15,
+    "cosmos/Manysizes.lean": 13,
+    "cosmos/Manystates.lean": 12,
+    "cosmos/Owntimes.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1798,6 +1804,12 @@ IMPORTS = {
     "cosmos/Everyage.lean": ("cosmos/Everyuniverse.lean", "cosmos/Twohistories.lean"),
     "cosmos/Amounts.lean": ("cosmos/Everyage.lean",),
     "cosmos/Onestory.lean": ("cosmos/Amounts.lean",),
+    "cosmos/Anycontent.lean": ("cosmos/Amounts.lean",),
+    "cosmos/Weakwaves.lean": ("cosmos/Anycontent.lean",),
+    "cosmos/Threesizes.lean": ("cosmos/Anycontent.lean", "cosmos/Onestory.lean"),
+    "cosmos/Manysizes.lean": ("cosmos/Anycontent.lean",),
+    "cosmos/Manystates.lean": ("cosmos/Manysizes.lean", "cosmos/Threesizes.lean"),
+    "cosmos/Owntimes.lean": ("cosmos/Manystates.lean", "holes/Dustroad.lean", "cosmos/Onestory.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1813,7 +1825,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
           "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py", "light/rounds.py", "light/anyrest.py", "light/manylevels.py", "light/twohands.py",
-          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py", "cosmos/everysize.py", "cosmos/onestory.py")
+          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py", "cosmos/everysize.py", "cosmos/onestory.py", "cosmos/gravity.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
