@@ -13,6 +13,8 @@ Sections 7–11 give numerical-budget bounds and many-preparation limits. Sectio
 
 Section 13 derives an exact many-copy risk under the joint allowance at fixed bandwidth. A shared draw between two Gaussian states per label suffices for the lower bound. Raw momentum with an instantaneous vacuum has the same limiting worst-case risk on the full interval as independent preparations. For two prescribed slices, even a rare shared draw can create a strictly positive error where independent preparations would give perfect asymptotic discrimination.
 
+For position readings and calibrated collective measurements the same section gives an explicit finite-copy upper bound by measuring groups of $M$ doublets. Appendix B uses Hardy's inequality for recorded power and a radial wavelet measurement for canonical data. For the instantaneous vacuum the exact limiting values on the full interval survive arbitrary correlations, including the calibration penalty at $p=4$.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -32,6 +34,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Disturbance | AreaHeating, AreaCharge, AreaHeatPair, AreaAlignment, AreaMeterBound, AreaCoherence, AreaPointer | Energy identity, charged design, local comparisons, coherence groups and pointer normalization. |
 | Adaptive lower bound | AreaAffinity, AreaRecords, AreaCapped, AreaBlockRisk | Finite records, refinement and risk given the local physical comparisons. |
 | Shared errors | AreaProxy, AreaProxyEnergy, AreaTwoPoint, AreaEnvelope, AreaSupport, AreaBinary, AreaInterval | Posterior inequalities for finite sums and exact minimax risk in the classical problem for two labels and the raw instantaneous interval. |
+| Radial and calibration bounds | AreaRadial, AreaMatrixRoot, AreaMatrixRisk, AreaPowerLine, AreaPowerRisk | Finite algebra after Hardy and Plancherel inputs, general covariance criterion and exact position value in the classical experiment. |
 | Entangled systems | AreaOccupation, AreaCutoff, AreaShared, AreaRotation, AreaSharedRisk | Clipped bound given the ladder and spectral inputs, cyclic randomization, actual random schedule and risk given the conditional score bounds. |
 
 The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. For example, the passage from continuous meter outcomes to conditional sector integrals needs human mathematical review.
@@ -39,7 +42,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared
+for name in design vacua calibration diameter momentum disturbance correlated shared radial
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

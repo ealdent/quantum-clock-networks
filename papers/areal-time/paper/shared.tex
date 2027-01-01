@@ -265,3 +265,122 @@ Indeed $|\Delta M|\sqrt{Z_N}$ is bounded by a constant times
 $\|\Delta\xi\|_p$, so its contribution to the projected coefficient
 is relatively negligible since $V_N/Z_N\to0$. The independent
 lower bounds already attain both leading values.
+
+\subsection{Position gains and calibrated canonical measurements}
+
+The same method gives finite-batch bounds for the two experiments
+of Theorem~\ref{thm:radius}. These use different observations and
+do not impose a heating budget. In \eqref{eq:jointvalue} now estimate
+$\theta$, clip to $[0,L]$ and use one of the following costs.
+\begin{itemize}
+\item For raw positions include the fixed gain parameters in $\alpha$.
+Observe negative log powers $x_j$ and use the previous $C_\alpha$
+with $\xi_{\alpha j}=\log(r_j/G_j)$, where $G_j=g^2a_j/t$ and
+$r_j$ denotes the chosen reference precision. At the closure endpoint
+use the effective common scale $g^2/t$ as in Theorem~\ref{thm:radius}.
+\item For calibrated canonical measurements observe a family of
+positive determinant-one covariances $V_j$. Use
+$C_\alpha(V)=\sum j^p e_{A_j(\theta)}(V_j)$.
+\end{itemize}
+Denote the corresponding value of \eqref{eq:jointvalue} by $V_E$
+with the experiment understood. The interval criterion
+\eqref{eq:envelope} still applies, replacing $v$ by $\theta$.
+
+\begin{theorem}[Correlated position and canonical data]\label{thm:radial}
+Fix $N$ and $E>0$. Use arbitrary joint preparations under the
+allowance $mE$. Put $M=\lfloor m/N\rfloor$, $W=\sum_{j\le N}j^p$.
+The minimax mean squared error lies in
+\[
+ \left[V_E,\quad V_E\left(1+\frac{d}{M-d}
+                   \left(1+\frac{2W}{E}\right)\right)\right]
+\]
+for $M>d$, where $d=1$ for positions and $d=2$ for calibrated
+canonical measurements. At $E=0$ the limiting error is the
+independent-preparation value.
+
+For the instantaneous frequency the position value is exactly
+$D_N(\Psi,E)^2/4$, even with unequal relative calibration tolerances.
+For the instantaneous vacuum the calibrated canonical value is
+$D_N(\Pi,E)^2/4$. In particular the $50\%$ penalty of
+Corollary~\ref{cor:cost} at $p=4$ with perfect relative calibration
+survives arbitrary correlations in the same ordered limits.
+\end{theorem}
+
+\begin{proof}
+As before, a latent observation can be prepared by a common Gaussian
+product conditional on that observation. For positions use the
+minimizer of \eqref{eq:floor} with $P_j=e^{-x_j}/G_j$ and the
+reference shear at the true label. Its measured position law depends
+only on $x$. For joint measurements use $V_j$ itself. The gain
+parameters in each label stay fixed throughout each mixture.
+The closure argument in Theorem~\ref{thm:radius} applies to each
+component of a two-point mixture.
+
+For the upper bound assign $M$ distinct systems per harmonic by a
+uniform permutation. Use \eqref{eq:radposition} with $x_j=-\log U_j$
+or \eqref{eq:radjoint}, as proved in Appendix~\ref{sec:radial}.
+Each marginal estimate holds with the other harmonics as spectators.
+By linearity the expected cost is at most
+\[
+ \frac{M}{M-d}(E+2W)-2W=E+\frac{d}{M-d}(E+2W).
+\]
+Apply the multiplier bound in \eqref{eq:envelope}. The supremum of
+continuous lower endpoints is measurable even over the unbounded
+common gain. At zero budget apply Markov's inequality and the
+compatible-label argument of Theorem~\ref{thm:radius}.
+
+It remains to prove the two exact values. For positions let
+$P(d)=\Psi_N(L-d,L)$ for $0\le d\le L$. We show that $P$ is least
+at this endpoint among pairs at separation $d$, and that
+$z\mapsto P(\sqrt z)$ is convex. Write
+\[
+ \ell_j(y,d)=\tfrac12\log\frac{4j^2+y}{4j^2+y-d},\quad d\le y\le L .
+\]
+For $j<k$ the difference $\ell_j-\ell_k$ is nonnegative, decreases
+as $y$ increases and is convex in $d$ at $y=L$. Indeed it is the
+integral from $y-d$ to $y$ of the positive decreasing function
+$\tfrac12[(4j^2+u)^{-1}-(4k^2+u)^{-1}]$.
+
+For a vector $\ell$ denote by $G(\ell)$ the square root of the
+minimum in \eqref{eq:calcost}. This is a convex function of $\ell$.
+It is the infimum over a scalar center $c$ of the Euclidean norm
+of the nonnegative jointly convex functions
+$2\sqrt{w_j}\sinh((|\ell_j-c|-h_j)_+/4)$. Moreover contracting
+all pairwise differences cannot increase $G$, by the interval
+argument in Section~\ref{sec:radius}. This proves the endpoint
+assertion. It also shows that $f(d)=G(\ell(L,d))$ is convex,
+since the differences at an interpolated $d$ are bounded by those
+of the interpolated vector. We have $f(0)=0$.
+If $D^2=\sum_i t_i d_i^2>0$ for probability weights $t_i$, use
+weights $t_i d_i/D$ and place the remaining mass at zero. Then
+\[
+ f(D)\le \sum_i t_i d_i f(d_i)/D
+ \le \sqrt{\sum_i t_i f(d_i)^2}.
+\]
+This proves the required squared convexity, including a possible
+initial interval of zero price.
+
+If the full diameter is unaffordable, a supporting line to
+$P(\sqrt z)$ at its level $E>0$ has positive slope. Inverting it
+as in Corollary~\ref{cor:whole} yields \eqref{eq:support} for every
+label pair, since using their actual gains costs at least $P(d)$.
+This proves the exact position value. For the calibrated instantaneous
+vacuum the position proof works with center and tolerances fixed to
+zero. Each $\ell_j$ itself has the ordering and convexity just used.
+The calibrated position price equals $\Pi_N$ because the reference
+shears vanish. The lower bound for arbitrary joint measurements
+therefore matches the position upper bound.
+\end{proof}
+
+The sufficient line test \eqref{eq:support} also works for general
+calibrated reference covariances with the pair price \eqref{eq:price}.
+For one observed $V$, put $x=\sqrt{e_A(V)}$, $y=\sqrt{e_B(V)}$.
+Then $2\sqrt{\pi(A,B)}\le x+y$. Indeed apply the determinant trace
+bound to $yA+xB$ against $V$. Squaring gives
+\[
+ 4[(x+y)^2+xyD(A,B)]\le(x+y)^2(2+xy)^2.
+\]
+If $xy>0$, use $xy\le(x+y)^2/4$ and
+$D(A,B)=\pi(A,B)(4+\pi(A,B))$. If $x=0$ or $y=0$, $V$ equals
+the corresponding reference. Sum the square-root comparison by the
+Euclidean triangle inequality with the constant coordinate as before.

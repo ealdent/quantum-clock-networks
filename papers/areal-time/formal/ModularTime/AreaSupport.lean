@@ -47,13 +47,12 @@ theorem root_triangle {x y z : I → ℝ} (hx : ∀ i, 0 ≤ x i)
   rw [mul_pow,Real.sq_sqrt (sum_nonneg fun i _ => hz i),add_sq,Real.sq_sqrt hp,Real.sq_sqrt hq]
   linarith only [h2,h3]
 
-theorem offset_triangle (hw : ∀ i, 0 ≤ w i) (u v x : I → ℝ) (hb : 0 ≤ b) (hr : 0 ≤ r) :
-    2*√(r + b*omega w u v) ≤
-      √(r+b*observation w u x) + √(r+b*observation w v x) := by
+theorem weighted_roots (hw : ∀ i, 0 ≤ w i) (hb : 0 ≤ b) (hr : 0 ≤ r)
+    (p q z : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i) (hz : ∀ i, 0 ≤ z i)
+    (h : ∀ i, 2*√(z i) ≤ √(p i) + √(q i)) :
+    2*√(r + b*∑ i, w i*z i) ≤
+      √(r+b*∑ i, w i*p i) + √(r+b*∑ i, w i*q i) := by
   let lift (f : I → ℝ) (o : Option I) := o.elim r (fun i => b*(w i*f i))
-  let p (i : I) := excess (u i) (x i)
-  let q (i : I) := excess (v i) (x i)
-  let z (i : I) := rootGap (u i-v i)^2
   have hn (f : I → ℝ) (hf : ∀ i, 0 ≤ f i) : ∀ o, 0 ≤ lift f o := by
     rintro (_|i)
     · exact hr
@@ -62,15 +61,23 @@ theorem offset_triangle (hw : ∀ i, 0 ≤ w i) (u v x : I → ℝ) (hb : 0 ≤ 
     cases o with
     | none => simp only [lift,Option.elim_none,two_mul,le_refl]
     | some i =>
-      simp only [lift,Option.elim_some,Real.sqrt_mul hb,Real.sqrt_mul (hw i),z,Real.sqrt_sq_eq_abs]
+      simp only [lift,Option.elim_some,Real.sqrt_mul hb,Real.sqrt_mul (hw i)]
       rw [mul_left_comm,← mul_add]
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       rw [mul_left_comm,← mul_add]
-      exact mul_le_mul_of_nonneg_left (pair_root (u i) (v i) (x i)) (by positivity)
-  have hh := root_triangle (hn p (fun _ => sq_nonneg _)) (hn q (fun _ => sq_nonneg _))
-    (hn z (fun _ => sq_nonneg _)) ht
-  simpa only [Fintype.sum_option,lift,Option.elim_none,Option.elim_some,← mul_sum,
-    observation,omega,p,q,z] using hh
+      exact mul_le_mul_of_nonneg_left (h i) (by positivity)
+  have hh := root_triangle (hn p hp) (hn q hq) (hn z hz) ht
+  simpa only [Fintype.sum_option,lift,Option.elim_none,Option.elim_some,← mul_sum] using hh
+
+theorem offset_triangle (hw : ∀ i, 0 ≤ w i) (u v x : I → ℝ) (hb : 0 ≤ b) (hr : 0 ≤ r) :
+    2*√(r + b*omega w u v) ≤
+      √(r+b*observation w u x) + √(r+b*observation w v x) := by
+  apply weighted_roots hw hb hr (fun i => excess (u i) (x i)) (fun i => excess (v i) (x i))
+    (fun i => rootGap (u i-v i)^2) (fun _ => sq_nonneg _) (fun _ => sq_nonneg _)
+    (fun _ => sq_nonneg _)
+  intro i
+  rw [Real.sqrt_sq_eq_abs]
+  exact pair_root _ _ _
 
 /-- The same multiplier b at all labels suffices if this line
 dominates the squared half gap at every two-label price. -/

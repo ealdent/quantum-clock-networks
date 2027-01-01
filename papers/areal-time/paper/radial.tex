@@ -1,0 +1,83 @@
+\section{A batch measurement with controlled mean occupation}\label{sec:radial}
+
+We prove the two finite-batch inequalities used in
+Theorem~\ref{thm:radial}. In a batch of $M$ doublets at one frequency
+let $P_T=\langle |X|^2\rangle$ and
+$Q_{T,b}=\sum\|(Y_i-bX_i)\psi\|^2$, summed over the $2M$ real
+coordinates. Spectator systems are allowed. The average excess at
+reference $A(r,b)$, plus two, is $(rP_T+Q_{T,b}/r)/M$.
+
+\paragraph{Position data.}
+Write $t=|X|^2$ in this appendix only. For $M>1$,
+\[
+ (M-1)^2\mathbb E(1/t)\le Q_{T,b}.
+\]
+This is Hardy's inequality in dimension $2M$ \cite[Eq.~(1.2)]{Hardy}
+after removal of a quadratic phase. Equivalently, integrate the
+divergence of $X/t$ against the squared norm of the wavefunction
+and apply Cauchy--Schwarz. The denominator vanishes only on a null set.
+If the measured power gain is $G$, record $U=Gt/(M-1)$. Then
+\begin{equation}\label{eq:radposition}
+ \mathbb E\left(\frac{rU}{G}+\frac{G}{rU}\right)
+ \le\frac{rP_T+Q_{T,b}/r}{M-1}.
+\end{equation}
+No phase or gain is needed to produce $U$.
+
+\paragraph{A collective measurement of the calibrated band.}
+Use $M>2$ and put $k=M-1$. Absorb the angular measure normalization
+into a vector-valued function $\psi(t)$, so the radial measure is
+$t^k\,dt$. The vectors include angular dependence and any purification.
+Use the radial packets
+\[
+ f_{\rho,s}(t)=\frac{\rho^{M/2}}{\sqrt{\Gamma(M)}}
+       e^{-(\rho-is)t/2},\qquad
+ d\Lambda=\frac{k}{4\pi}\frac{d\rho\,ds}{\rho^2},
+ \qquad \rho>0,\ s\in\mathbb R.
+\]
+The probability is $\|\langle f_{\rho,s},\psi\rangle_{\rm rad}\|^2
+d\Lambda$, with the inner product integrating only $t$.
+The construction is a continuous wavelet measurement on the positive
+half-line. Under the isometry multiplying by $t^{k/2}$ the packets
+are dilated and modulated powers times exponentials, as in the
+Cauchy family \cite[Eq.~(6)]{HKPA}. For the general affine resolution
+of identity see \cite[Eq.~(3.12)]{GM}. We need its moment bounds for
+the oscillator cost on arbitrary input states.
+
+The measurement is the identity on the angular factor, hence invariant
+under the required translations. Plancherel in $s/2$ leaves the
+joint integration measure
+\[
+ t^k\,dt\,\frac{t^k}{\Gamma(k)}\,\rho^{k-1} e^{-t\rho}\,d\rho .
+\]
+The second factor is a probability law of mean $k/t$ and reciprocal
+mean $t/(k-1)$, where reciprocal mean denotes the mean of $1/\rho$.
+This proves normalization and $\mathbb E(1/\rho)=P_T/(M-2)$.
+
+Record the positive determinant-one matrix $V=A(\rho,s)$.
+In the kinetic part $\rho+(s-b)^2/\rho$, multiplication by $s-b$
+in the amplitude corresponds to applying $-2i\partial_t-b$ to
+$t^k e^{-\rho t/2}\psi(t)$. With $H_b=2\psi'-ib\psi$, the remaining
+integrand after Plancherel is
+\[
+ \rho\|\psi\|^2+\rho^{-1}\|H_b+(2k/t-\rho)\psi\|^2 .
+\]
+Integrating $\rho$ first gives
+\[
+ \frac{t}{k-1}\|H_b\|^2
+ +\frac{2(k+1)}{k-1}\left[(\|\psi\|^2)'+\frac{k}{t}\|\psi\|^2\right].
+\]
+The second term integrates to zero against $t^k\,dt$. The first
+uses only the radial derivative. In fact
+$\int t\|H_b\|^2t^k\,dt\le Q_{T,b}$ since the omitted angular
+kinetic energy is nonnegative. Thus
+\begin{equation}\label{eq:radjoint}
+ \mathbb E[e_{A(r,b)}(V)+2]\le\frac{rP_T+Q_{T,b}/r}{M-2}.
+\end{equation}
+The equalities preceding the angular bound apply first to smooth
+vectors supported away from the origin. These are a form core in
+dimension $2M>2$, by cutting off a smooth compactly supported vector
+at radius $\varepsilon$ with derivative $O(1/\varepsilon)$ on a
+shell of volume $O(\varepsilon^{2M})$. Extend the inequalities by
+form approximation, first truncating the nonnegative measured costs
+and then using monotone convergence. The argument also applies to
+mixed states by purification.
