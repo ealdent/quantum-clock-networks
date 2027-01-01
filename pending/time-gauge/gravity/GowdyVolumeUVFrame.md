@@ -1,6 +1,6 @@
 # Which detector survives the change of momentum?
 
-Let $\mathcal R$ be the balanced radiation Hilbert space and $\mathcal H=L^2(\mathbb R,dk;\mathcal R)$. The [signed direct integral](GowdyVolumeUVFrameBase.lean) of the [centered shears](GowdyVolumeUVChart.md) is the unitary
+Let $\mathcal R$ be the balanced radiation Hilbert space and $\mathcal H=L^2(\mathbb R,dk;\mathcal R)$. The [signed direct integral](GowdyVolumeUVFrameBase.lean) of the [centered shears](GowdyVolumeUVShear.md) is the unitary
 $$
  (F_b X)(k)=C(k,b)X(k).
 $$

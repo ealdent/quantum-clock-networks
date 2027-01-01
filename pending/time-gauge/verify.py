@@ -10008,6 +10008,19 @@ EXPECTED = {
     "gravity/GowdyVolumeUVVacDomain.lean": 5,
     "gravity/GowdyVolumeUVVacQuadratic.lean": 4,
     "gravity/GowdyVolumeUVVacInfinite.lean": 4,
+    "gravity/GowdyVolumeUVGumbelBase.lean": 4,
+    "gravity/GowdyVolumeUVGumbel.lean": 1,
+    "gravity/GowdyVolumeUVGammaProd.lean": 1,
+    "gravity/GowdyVolumeUVGeoLaw.lean": 5,
+    "gravity/GowdyVolumeUVGeoVac.lean": 6,
+    "gravity/GowdyVolumeUVConcentrationBase.lean": 6,
+    "gravity/GowdyVolumeUVConcentration.lean": 4,
+    "gravity/GowdyVolumeUVGeoWindow.lean": 4,
+    "gravity/GowdyVolumeUVNoiseOpt.lean": 3,
+    "gravity/GowdyVolumeUVNoiseStrict.lean": 3,
+    "gravity/GowdyVolumeUVNoisePacket.lean": 7,
+    "gravity/GowdyVolumeUVGeoArea.lean": 7,
+    "gravity/GowdyVolumeUVGeoTrade.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -19872,6 +19885,18 @@ IMPORTS = {
     "gravity/GowdyVolumeUVVacDomain.lean": ("gravity/GowdyVolumeUVVacCriterion.lean", "gravity/GowdyVolumeUVSecant.lean", "gravity/GowdyVolumeUVPacketLimit.lean"),
     "gravity/GowdyVolumeUVVacQuadratic.lean": ("gravity/GowdyVolumeUVVacDomain.lean",),
     "gravity/GowdyVolumeUVVacInfinite.lean": ("gravity/GowdyVolumeUVVacQuadratic.lean",),
+    "gravity/GowdyVolumeUVGumbel.lean": ("gravity/GowdyVolumeUVGumbelBase.lean", "gravity/GowdyWeylAction.lean"),
+    "gravity/GowdyVolumeUVGammaProd.lean": ("gravity/GowdyWeylAction.lean",),
+    "gravity/GowdyVolumeUVGeoLaw.lean": ("gravity/GowdyArealScalingBase.lean", "gravity/GowdyVolumeUVFrameBase.lean", "gravity/GowdyVolumeUVGumbel.lean", "gravity/GowdyVolumeUVGammaProd.lean"),
+    "gravity/GowdyVolumeUVGeoVac.lean": ("gravity/GowdyVolumeUVGeoLaw.lean", "gravity/GowdyVolumeUVSumCut.lean"),
+    "gravity/GowdyVolumeUVConcentrationBase.lean": ("gravity/GowdyVolumeUVGumbelBase.lean",),
+    "gravity/GowdyVolumeUVConcentration.lean": ("gravity/GowdyVolumeUVConcentrationBase.lean",),
+    "gravity/GowdyVolumeUVGeoWindow.lean": ("gravity/GowdyVolumeUVGeoVac.lean", "gravity/GowdyVolumeUVConcentration.lean", "gravity/GowdyVolumeUVGainBase.lean"),
+    "gravity/GowdyVolumeUVNoiseOpt.lean": ("gravity/GowdyVolumeUVConcentration.lean", "gravity/GowdyVolumeUVReverseBand.lean", "gravity/GowdyArealWindowBase.lean"),
+    "gravity/GowdyVolumeUVNoiseStrict.lean": ("gravity/GowdyVolumeUVGumbel.lean", "gravity/GowdyVolumeUVGammaProd.lean"),
+    "gravity/GowdyVolumeUVNoisePacket.lean": ("gravity/GowdyVolumeUVConcentration.lean", "gravity/GowdyArealFourier.lean", "gravity/GowdyArealWindowBase.lean"),
+    "gravity/GowdyVolumeUVGeoArea.lean": ("gravity/GowdyVolumeUVGeoWindow.lean", "gravity/GowdyVolumeUVNoiseOpt.lean", "gravity/GowdyVolumeUVNoiseStrict.lean", "gravity/GowdyVolumeUVNoisePacket.lean"),
+    "gravity/GowdyVolumeUVGeoTrade.lean": ("gravity/GowdyVolumeUVGeoWindow.lean", "gravity/GowdyVolumeUVPacketBase.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

@@ -1,6 +1,6 @@
 # The regular radiation vacuum has a nonzero velocity
 
-Use the [canonical shear](GowdyVolumeUVChart.md) at both endpoints. Put $\nu=n+1$ and let $|1_n\rangle$ mean one right mover and one left mover at $\nu$, with every other oscillator in the ground state. For **every signed** $k\ne0$ and every initial log area $A$, the full infinite product satisfies the following strong derivative in the radiation Hilbert space.
+Use the [canonical shear](GowdyVolumeUVShear.md) at both endpoints. Put $\nu=n+1$ and let $|1_n\rangle$ mean one right mover and one left mover at $\nu$, with every other oscillator in the ground state. For **every signed** $k\ne0$ and every initial log area $A$, the full infinite product satisfies the following strong derivative in the radiation Hilbert space.
 
 $$
 \left.\partial_b S_{\rm reg}(k;A,b)\Omega\right|_{b=A}
