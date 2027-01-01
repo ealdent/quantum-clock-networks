@@ -1,8 +1,8 @@
 # Sharp Bounds for Holevo Information, Root Fidelity and Block Dephasing
 
-**Unreleased working draft.** The `signal-information-v0.1.0` tag contains the seven core modules. This archive adds three companion collections and the sharp bounds of Section 7 and Appendices B and C. A single `import SignalInfo` loads all 177 modules. Verification needs no parent repository, manuscript, editor extension or prebuilt Paper V files.
+**[Version 0.2.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.2.0) · Working draft for verification.** The `signal-information-v0.1.0` tag contains the seven core modules. This archive adds three companion collections and the sharp bounds of Section 7 and Appendices B and C. A single `import SignalInfo` loads all 177 modules. Verification needs no parent repository, manuscript, editor extension or prebuilt Paper V files.
 
-Identify this draft by the SHA-256 digest of `signal-information-lean.zip`. From the directory containing the ZIP, run `shasum -a 256 signal-information-lean.zip` on macOS or `sha256sum signal-information-lean.zip` on Linux. Compare it with the hash on page 1 of the manuscript or the corresponding line in the draft manifest.
+Verify the SHA-256 digest of `signal-information-lean.zip`. From the directory containing the ZIP, run `shasum -a 256 signal-information-lean.zip` on macOS or `sha256sum signal-information-lean.zip` on Linux. Compare it with the hash on page 1 of the manuscript or the corresponding line in the release manifest.
 
 The proofs and verification code use [Apache 2.0](LICENSE). Explanatory text uses [CC BY 4.0](CC-BY-4.0.txt). Cite the manuscript for the results and the verification package for the formalization. [Citation metadata](CITATION.cff) · [BibTeX](CITATION.bib)
 

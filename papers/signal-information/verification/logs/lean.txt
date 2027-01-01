@@ -1,3 +1,7 @@
+Paper V v0.2.0 standalone offline check, 1 January 2027 UTC
+signal-information-lean.zip  SHA-256 57407399965671443ae48ab12e34f5bb824645252d9b4107616df344982dec55
+python3 verify.py --offline --fresh
+
 Checked 191 source files against SHA256SUMS.
 Fresh project object check passed.
 Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)

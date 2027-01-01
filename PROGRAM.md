@@ -59,9 +59,9 @@ Jason Adams set the research direction and supplied questions and suggestions. H
 | II · Entanglement cost on a ring | [Draft PDF](papers/ring-readout/paper/ring-readout.pdf) · [Proofs](papers/ring-readout/README.md) | Working draft |
 | III · Hiding the direction of time | [PDF](papers/direction-window/release/direction-window.pdf) · [Proofs](papers/direction-window/README.md) | [v0.1.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/direction-window-v0.1.0) |
 | IV · Programming measurements | [PDF](papers/programmable-measurements/release/programmable-measurements.pdf) · [Proofs](papers/programmable-measurements/README.md) · [Prior work update](DISCOVERIES.md#paper-iv-and-a-priority-correction) | [v0.1.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/programmable-measurements-v0.1.0) |
-| V · Sharp bounds for Holevo information, root fidelity and block dephasing | [Revised PDF](papers/signal-information/release/signal-information.pdf) · [Proofs](papers/signal-information/README.md) | [Earlier v0.1.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.1.0) |
+| V · Sharp bounds for Holevo information, root fidelity and block dephasing | [Revised PDF](papers/signal-information/release/signal-information.pdf) · [Proofs](papers/signal-information/README.md) | [v0.2.0](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.2.0) |
 
-A GitHub release packages files at a fixed tag. It does not indicate journal acceptance. The working draft of Paper V adds the graph trace comparison, the sharp bounds and an expanded formal package. The [old direction study](studies/direction-window/direction-window.pdf) is the version embedded in the reader.
+A GitHub release packages files at a fixed tag. It does not indicate journal acceptance. Version 0.2.0 of Paper V adds the graph trace comparison, the sharp bounds and an expanded formal package. The [old direction study](studies/direction-window/direction-window.pdf) is the version embedded in the reader.
 
 ### Areal-time working drafts
 
