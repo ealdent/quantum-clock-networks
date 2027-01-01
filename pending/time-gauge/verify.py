@@ -1002,8 +1002,10 @@ EXPECTED = {
     "cosmos/Fromstart.lean": 5,
     "cosmos/Mostof.lean": 8,
     "cosmos/Moststates.lean": 8,
-    "cosmos/Mostgood.lean": 10,
-    "cosmos/Mostgravity.lean": 7,
+    "cosmos/Mostgood.lean": 12,
+    "cosmos/Mostgravity.lean": 8,
+    "cosmos/Crossings.lean": 50,
+    "cosmos/Onceeach.lean": 1,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1898,6 +1900,8 @@ IMPORTS = {
     "cosmos/Moststates.lean": ("cosmos/Mostof.lean", "cosmos/Allneighbours.lean", "cosmos/Wholestory.lean"),
     "cosmos/Mostgood.lean": ("cosmos/Moststates.lean", "cosmos/Wholeweight.lean"),
     "cosmos/Mostgravity.lean": ("cosmos/Mostgood.lean", "cosmos/Gravitytime.lean", "cosmos/Allrules.lean"),
+    "cosmos/Crossings.lean": ("cosmos/Mostof.lean", "cosmos/Strongweak.lean"),
+    "cosmos/Onceeach.lean": ("cosmos/Crossings.lean", "cosmos/Moststates.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

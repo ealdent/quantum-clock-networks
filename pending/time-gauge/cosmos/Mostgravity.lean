@@ -16,8 +16,9 @@ The equations of general relativity at finitely many places (`Gravitytime`), and
 In these four no history is chosen, and nothing is asked of the state besides the equations. But they are about the starts of a given set.
 
 5. Nearly all of a state follows Schrödinger's equation (`gravity_follow`). Here the set of starts is not given either. Take any closed and bounded set `k₀` of positive metrics. Choose the allowed error, the allowed share, and a bound for the momenta of gravity in the state. There is a time `T > 0`, so that for all large `K` the following is true for every state with such momenta that obeys all the equations. Consider all starts of a grid with metrics in `k₀` and with any momenta. The starts that are not good have together at most this share of the state. A start is good (`Good`) if it breaks no rule of relativity by more than `δ`, a history of Arnowitt, Deser and Misner goes on from it for the time `T`, and the content follows Schrödinger's equation along it with the allowed error.
+6. The same for any time `T`, as large as one likes (`gravity_always`). Then some histories leave the region in which they are followed, towards a singularity for example (`Leaves`). All starts that are neither good nor leave have together at most the chosen share.
 
-**What this does not show.** It is not shown that there are states other than zero that obey all the equations, if the places act on each other. The curvature is any smooth function of the metrics. The share is one of the integral of `‖Ψ‖²` over the metrics near the set `k`. This integral depends on the variables that are used for the metric, and it is not a probability. Histories that end before the time `T`, for example at a singularity, are not in the set. The histories are those of space without the content. In `gravity_follow` the bound for the momenta is a hypothesis on the state, and the time `T` can be short. -/
+**What this does not show.** It is not shown that there are states other than zero that obey all the equations, if the places act on each other. The curvature is any smooth function of the metrics. The share is one of the integral of `‖Ψ‖²` over the metrics near the set `k`. This integral depends on the variables that are used for the metric, and it is not a probability. Histories that end before the time `T`, for example at a singularity, are not in the set. The histories are those of space without the content. In `gravity_follow` the bound for the momenta is a hypothesis on the state, and the time `T` can be short. In `gravity_always` nothing is said about how much of the state leaves. -/
 namespace Mostgravity
 open scoped InnerProductSpace
 open MeasureTheory Set Topology Function Placegravity Strongweak Movingwave Gravitytime Historywave Anylaw Anyhistory Anylapse Anyevolution Anypart Manystarts Manytones Mostof Moststates Mostgood
@@ -146,6 +147,37 @@ theorem gravity_follow [Nonempty X] [CompleteSpace W] {w : World X W} {n : ℕ} 
   obtain ⟨G, hG, sum⟩ := h₂ Q cQ inside
   exact ⟨G, fun x hx => is _ (hG x hx).1 (hG x hx).2, sum⟩
 
+/-- **A start `z` that leaves**: the history of Arnowitt, Deser and Misner from `z`, for the lapse `N` and the shift `S`, does not last for the time `T` in `k` with momenta of at most `b`. It may run out of `k`, towards a singularity for example, or its momentum may grow beyond `b`. -/
+def Leaves (w : World X W) (N : X → (X × Pair → ℝ) → ℝ) (S : X × Fin 3 → (X × Pair → ℝ) → ℝ) (k : Set (X × Pair → ℝ)) (T b : ℝ) (z : (X × Pair → ℝ) × (X × Pair → ℝ)) : Prop :=
+  ¬∃ q p, Motion (w.law N S) T q p ∧ q 0 = z.1 ∧ p 0 = z.2 ∧ ∀ s ∈ Icc 0 T, q s ∈ k ∧ ‖p s‖ ≤ b
+
+/-- **For any length of time, nearly all of a state of gravity either tells time or leaves.** As `gravity_follow`, but the time `T` can be chosen, as large as one likes. `k` is a closed and bounded set of positive metrics that contains `k₀`. In it the histories are followed. `b` is a bound for their momenta, and it can be chosen as large as one likes too. For all `K` from some number on, and for every state that obeys all the equations and whose momenta near `k₀` are at most `P` in the mean: all starts with metrics in `k₀` that are neither good nor leave have together at most the weight `ε` times the state on `B`. And the good starts, with those that leave, have together at least the weight `c₀` times the state on `Q`, less `ε` times the state on `B`. -/
+theorem gravity_always [Nonempty X] [CompleteSpace W] {w : World X W} {n : ℕ} (many : 3 * Fintype.card (X × Pair) ≤ 2 * n) (o : w.Good n) {N : X → (X × Pair → ℝ) → ℝ} {S : X × Fin 3 → (X × Pair → ℝ) → ℝ} (sN : ∀ x, ContDiffOn ℝ (n + 3 : ℕ) (N x) (U X)) (sS : ∀ y, ContDiffOn ℝ (n + 3 : ℕ) (S y) (U X))
+    {k₀ k : Set (X × Pair → ℝ)} (hk₀ : IsCompact k₀) (hk : IsCompact k) (sub : k₀ ⊆ k) (within : k ⊆ U X) {M₀ : X × Pair → X × Pair → ℂ} (even₀ : ∀ i j, M₀ i j = M₀ j i) (wide : ∀ x : X × Pair → ℝ, x ≠ 0 → 0 < ∑ i, ∑ j, x i * (M₀ i j).im * x j) :
+    ∃ R B c₀, 0 < R ∧ IsCompact B ∧ B ⊆ U X ∧ 0 < c₀ ∧ ∀ P δ η ε : ℝ, 0 < δ → 0 < η → 0 < ε → ∀ T b, 0 ≤ T →
+      ∃ q p M c A, ∃ K₀, 1 ≤ K₀ ∧ ∀ K, K₀ ≤ K → ∀ (Ψ : (X × Pair → ℝ) → W) (Ψ₁ : X × Pair → (X × Pair → ℝ) → W), w.Obeyed K Ψ → (∀ i, ContinuousOn (Ψ₁ i) (U X)) → (∀ i, SlopeOn (U X) (along i) Ψ (Ψ₁ i)) →
+        ∑ i, ∫ q in Metric.cthickening R k₀, ‖(K : ℂ)⁻¹ • Ψ₁ i q‖ ^ 2 ≤ P ^ 2 * ∫ q in Metric.cthickening R k₀, ‖Ψ q‖ ^ 2 → ∀ a₀ b₀ : X × Pair → ℝ,
+          (∀ F : Finset ((X × Pair → ℤ) × (X × Pair → ℤ)), (∀ x ∈ F, spot K a₀ x.1 ∈ k₀ ∧ ¬Good w N S k₀ B M₀ δ T R η q p M c A K Ψ (start K R a₀ b₀ x) ∧ ¬Leaves w N S k T b (start K R a₀ b₀ x)) → ∑ x ∈ F, heft K R M₀ Ψ (start K R a₀ b₀ x) ≤ ε * ∫ q in B, ‖Ψ q‖ ^ 2) ∧
+          ∀ Q : Set (X × Pair → ℝ), IsCompact Q → (∀ q ∈ Q, ∀ a, far (q - a) ≤ Fintype.card (X × Pair) / K → a ∈ k₀) →
+            ∃ G V : Finset ((X × Pair → ℤ) × (X × Pair → ℤ)), (∀ x ∈ G, Good w N S k₀ B M₀ δ T R η q p M c A K Ψ (start K R a₀ b₀ x)) ∧ (∀ x ∈ V, spot K a₀ x.1 ∈ k₀ ∧ Leaves w N S k T b (start K R a₀ b₀ x)) ∧
+              c₀ * ∫ q in Q, ‖Ψ q‖ ^ 2 ≤ ∑ x ∈ G, heft K R M₀ Ψ (start K R a₀ b₀ x) + ∑ x ∈ V, heft K R M₀ Ψ (start K R a₀ b₀ x) + ε * ∫ q in B, ‖Ψ q‖ ^ 2 := by
+  obtain ⟨self, sb, e⟩ := parts o sN sS
+  obtain ⟨R, B, c₀, R0, cB, BU, c0, h⟩ := most_always (C := w.laws) (N := fun y q => 2 * both N S y q) U_open many (laws_smooth o) self sb hk₀ hk sub within even₀ wide
+  refine ⟨R, B, c₀, R0, cB, BU, c0, fun P δ η ε δ0 η0 ε0 T b T0 => ?_⟩
+  obtain ⟨ρ, h⟩ := h P δ η ε δ0 η0 ε0
+  obtain ⟨q, p, M, c, A, good, be, K₀, K1, h⟩ := h T b T0
+  refine ⟨q, p, M, c, A, K₀, K1, fun K hK Ψ Ψ₁ so cΨ₁ slope hP a₀ b₀ => ?_⟩
+  obtain ⟨cΨ, ob⟩ := both_ways o so cB BU
+  obtain ⟨h₁, h₂⟩ := h K hK Ψ Ψ₁ cΨ cΨ₁ slope ob hP a₀ b₀
+  simp only [e] at h₁ h₂
+  have is : ∀ z ∈ Near w.laws k₀ ρ δ ∩ Lasts (w.law N S) T k b, Schrodinger (fun s => ∑ x, N x (q z s) • w.E x (q z s) + ∑ y, S y (q z s) • w.P y (q z s)) T η (answer K R q p M c A Ψ z) → Good w N S k₀ B M₀ δ T R η q p M c A K Ψ z := fun z near follows => by
+    obtain ⟨m, g, t⟩ := good z near
+    obtain ⟨e₁, e₂, e₃, e₄, e₅⟩ := be z near
+    exact ⟨near.1.1, fun x => by rw [← ham_inl]; exact near.1.2.2 (.inl x), fun y => by rw [← ham_inr]; exact near.1.2.2 (.inr y), m, ⟨e₁, e₂⟩, t, g, ⟨e₃, e₄, e₅⟩, follows⟩
+  refine ⟨fun F hF => h₁ F fun x hx => ⟨(hF x hx).1, fun _ => not_not.mp (hF x hx).2.2, fun b => (hF x hx).2.1 (is _ b.1 b.2)⟩, fun Q cQ inside => ?_⟩
+  obtain ⟨G, V, hG, hV, sum⟩ := h₂ Q cQ inside
+  exact ⟨G, V, fun x hx => is _ (hG x hx).1 (hG x hx).2, fun x hx => ⟨(hV x hx).1.1, (hV x hx).2⟩, sum⟩
+
 #print axioms parts
 #print axioms both_ways
 #print axioms gravity_sum
@@ -153,4 +185,5 @@ theorem gravity_follow [Nonempty X] [CompleteSpace W] {w : World X W} {n : ℕ} 
 #print axioms gravity_near
 #print axioms lattice_few
 #print axioms gravity_follow
+#print axioms gravity_always
 end Mostgravity
