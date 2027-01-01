@@ -1,0 +1,359 @@
+\section{Reading a low-energy field}\label{sec:readingproof}
+
+\subsection{Reduction to a classical observation}
+
+Write $\mathcal N$ for the total instantaneous number in all
+doublets, and $P_0$ for the product ground projection. Each
+quantum in the scaled Hamiltonian costs at least $we^{-U}/2$.
+By \eqref{eq:lowH},
+\begin{equation}\label{eq:smallN}
+     \mathbb E\,\langle 1-P_0\rangle
+        \le\mathbb E\,\langle\mathcal N\rangle=o(1).
+\end{equation}
+All readings with nonzero probability can be considered as
+pure conditional vectors with auxiliary system. Project onto
+the ground and normalize, choosing an arbitrary spectator if
+the projection vanishes. The mean squared norm of the change
+is at most twice the left side. Thus the mean change of any
+probability is $o(1)$ uniformly over all measurements and gains.
+In the transported frame normalize the phases by the projections.
+The mean change of the moduli of adjacent overlaps in a uniform
+list is also $o(1)$ by the triangle inequality, since each
+vector occurs at most twice.
+
+For the projected vectors the largest adjacent overlap is the
+product \eqref{eq:localproduct}, attained simultaneously with
+a common spectator. For gaps $h$ with $\sqrt w h$ bounded,
+the log of that product is
+$-w h^2 A_{u_i}/2+o(1)=-\kappa d_i^2+o(1)$ uniformly by
+\eqref{eq:Dlocal} and \eqref{eq:Dbound}. For $\sqrt w h\to\infty$
+it tends to $-\infty$ because $D(x,h)\gtrsim h^2$ on a fixed
+interval next to zero. This proves \eqref{eq:listcoherence}.
+
+In the ground experiment the gain averaging argument of
+Appendix~\ref{sec:spreadproof} applies to every effect in a
+finite-outcome measurement at once. Its limit is a classical
+randomized decision given the dilations $Z_j=-D_j$.
+For continuous estimates on $[0,U]$ first round to a finite
+mesh. Any bounded loss uniformly continuous in the estimate
+at fixed $w$ is covered by making that mesh arbitrarily fine.
+The argument also works for integrated losses, since integration
+of the input density operators against the prior times bounded
+costs gives trace-class operators. In particular it applies
+to the truncated squared loss used below. This is a minimax
+argument over unknown gains, even when the reader knows all
+conditional states. The ground observation under a given mark
+consists of independent samples with \eqref{eq:earlylaw} at
+\[
+     x_j=je^u/w,\qquad \chi_j=(1+4x_j^2)^{-1/2},\qquad
+                \theta_j=\arctan\chi_j .
+\]
+Here $\chi_j$ is the \emph{instantaneous} vacuum value of
+\eqref{eq:cross}. It has a different derivative from the
+single-orbit center in \eqref{eq:centerresponse}.
+
+The information at one harmonic is
+$(\partial_u\chi_j)^2/(1+\chi_j^2)$, the integrand $i_0(x_j)$
+of \eqref{eq:vacinfo}. Thus $\sum_{j\le N}i_0(x_j)=wJ(u)+o(w)$
+uniformly on the window by integrable tail comparison and
+ordinary Riemann sums. With $v=2x$ the integrand decomposes
+as $-3/(1+v^2)+1/(1+v^2)^2+4/(2+v^2)$, giving $J_0$.
+The first three derivatives of $\theta_j$ are bounded by
+$C\min(1,w/j)$. The natural parameter stays in $[0,\pi/4]$
+so moments through order four are uniformly bounded.
+For a bounded sequence of scaled gaps $d_i\to d$ the
+log likelihood ratio of the later to the earlier mark has
+mean $\mp d^2/2+o(1)$ and variance $d^2+o(1)$ under the
+two marks. Indeed $\sum(\Delta\theta_j)^2(1+\chi_j^2)$
+has limit $d^2$ by Taylor's formula, and
+$\sum|\Delta\theta_j|^3=O(w h^3)=o(1)$.
+For $0<d<\infty$ the Lyapunov limit gives variation distance
+$G(d)+o(1)$ by testing the sign. At $d=0$ use the vanishing
+relative entropy. For diverging $d_i$ the upper bound by
+$G(d_i)+o(1)$ is automatic. The error is uniform by applying
+this reasoning on subsequences.
+
+\subsection{An efficient reading statistic and its stability}
+
+We give details of a construction that also controls the
+unbounded rescaling of the squared loss in
+Theorem~\ref{thm:readres}. On any fixed band $l\le j/w\le R$,
+$0<l<R<\infty$, partition the scaled frequencies into finitely
+many intervals of positive width. Clip $Z_j$ to $[-b,b]$,
+$b>0$. In bin $i$ let $n_i$ be its count, $Y_i$ the mean
+clipped outcome, $m_i(v)$ its vacuum mean and $V_i(v)$ the
+average of individual vacuum variances at candidate $v$.
+Fit on the extended interval $[-1,U+1]$ by minimizing
+\[
+       \sum_i \frac{n_i}{w}\,
+                    \frac{(Y_i-m_i(v))^2}{V_i(v)} .
+\]
+Use the smallest minimizer. All the functions are smooth there
+with bounded derivatives through order three, uniformly for this
+fixed design. The variances and $-m_i'$ are bounded below by
+positive constants. For the latter use strict positive covariance
+of clipping with its argument under the positive density
+\eqref{eq:earlylaw}, and strict decrease of $\theta_j$ on
+this compact band. All bin fractions $n_i/w$ are bounded away
+from zero eventually.
+
+Writing $\Delta_i=Y_i-m_i(u)$, comparison with $v=u$ bounds
+$|\hat u-u|$ by $C\|\Delta\|$ for every observation. The derivative
+of the objective at the minimizer therefore gives, uniformly,
+\[
+   \hat u-u=\frac{\sum_i (n_i/w)m_i'(u)\Delta_i/V_i(u)}{J_w^*(u)}
+                 +O(\|\Delta\|^2),\qquad
+   J_w^*(u)=\sum_i \frac{n_i\,m_i'(u)^2}{w V_i(u)} .
+\]
+Use an interior minimum for small $\|\Delta\|$ and enlarge the
+remainder constant otherwise. In the vacuum experiment,
+$\mathbb E\|\Delta\|^4=O(w^{-2})$ by independence.
+The linear term has variance $1/(wJ_w^*)$. Its standardized
+law tends uniformly to the standard normal by boundedness and
+the triangular-array central limit theorem. At fixed design
+$J_w^*$ has a uniform integral limit by Riemann sums. Refine
+the bins, then let $b$ grow and exhaust the band. Continuity
+on compact sets and the uniform exponential tails of
+\eqref{eq:earlylaw} give the uniform limit $J$ since
+$\partial_u\chi_j$ and $1+\chi_j^2$ are the unclipped
+mean derivative and variance. A sufficiently slow diagonal
+choice gives both
+\begin{equation}\label{eq:readstat}
+      \sqrt w\,[S(\hat u)-S(u)]\ \Longrightarrow\ \mathcal N(0,1),
+       \qquad w\,\mathbb E(\hat u-u)^2=1/J(u)+o(1)
+\end{equation}
+uniformly in the vacuum experiment. The fit uses the extended
+$S$ before any endpoint clipping.
+
+For a general input it is insufficient to multiply an $o(1)$
+probability error by $w$. At a fixed design, let $T_j$ be the
+bounded centered clipped observable at a true reading, and
+$P_j$ the instantaneous vacuum projection on that doublet.
+Then $P_jT_jP_j=0$ and $\|T_j\|\le2b$.
+For a bin of $n_i$ sites and any vector $\psi$,
+\[
+     \left\|\sum_{j\in i}T_j\psi\right\|^2
+          \le C_b n_i\left(\|\psi\|^2+
+                     \sum_{j\in i}\|(1-P_j)\psi\|^2\right).
+\]
+In fact the sum of $T_j(1-P_j)$ obeys this by Cauchy--Schwarz,
+as does the sum of $P_j T_j$ since it kills the vacuum.
+The sum of $T_jP_j$ differs in squared norm from the latter
+by expectation of a commutator with only $n_i$ bounded
+single-site terms. This proves the estimate.
+
+The fit's deterministic error bound now shows that its squared
+error operator times $w$ is at most $C(1+\mathcal N)$ as
+a quadratic form. On the component orthogonal to the full vacuum
+its mean contribution is $o(1)$ by \eqref{eq:smallN}. The cross
+term is $o(1)$ by Cauchy--Schwarz for the positive loss operator.
+The vacuum component gives at most the full vacuum mean.
+Pass through fixed designs as above. Thus the upper precision
+bound for a fixed law holds uniformly given the mean budget
+in \eqref{eq:lowH}, even in the presence of arbitrary field
+correlations. None of these statistics uses the gains.
+
+\subsection{Deciding among readings}
+
+Let $P_i$ denote the law of a decision at mark $i$ and let
+$F_i(k)$ be the probability of an answer at most $k$.
+The diagonal sum satisfies the exact identity
+\[
+      \sum_{i=0}^{m-1}P_i(i)=1+
+                  \sum_{i=0}^{m-2}[F_i(i)-F_{i+1}(i)] .
+\]
+In the averaged ground experiment each bracket is bounded by
+the variation distance of the two dilation laws. Conversely use
+the nearest mark to $S(\hat u)$ in the $S$ coordinate.
+By \eqref{eq:readstat} each bracket equals $G(d_i)+o(1)$
+uniformly, because the two standardized boundary distances are
+$d_i/2$ and $-d_i/2$. Equation \eqref{eq:smallN} now gives
+\eqref{eq:listsuccess} for arbitrary allowed states. This proves
+Theorem~\ref{thm:list}.
+
+The derivative $G'(d)=e^{-d^2/8}/\sqrt{2\pi}$ is decreasing
+on the half-line. Applying concavity to the spacings gives the
+length bound in \eqref{eq:spacing}. Under the neighboring constraint,
+for every fixed $\epsilon>0$ the fraction of edges with
+$C(d_i)<\rho-\epsilon$ vanishes by \eqref{eq:listcoherence}.
+Cap those gaps at $D_{\rho-\epsilon}$ when $\rho>\epsilon$,
+losing $o(1)$ of the mean success, and apply concavity again.
+This proves \eqref{eq:spacing} on letting $\epsilon\downarrow0$.
+The construction stated after that formula uses the common
+spectator and saturates the overlap bound uniformly.
+
+\paragraph{Average coherence.}
+The empirical gap laws are probabilities on the compactified
+half-line. Every weak limit satisfies the conditions in
+\eqref{eq:spacingopt} by lower semicontinuity of length,
+continuity of $C$ and \eqref{eq:listcoherence}. The limiting
+objective is the integral of $G$. Conversely finite mixtures
+can be realized by assigning the indicated proportions of
+successive gaps in $\sqrt w S$, starting at zero. Round
+counts and shrink distances by a factor tending to one if
+necessary, replacing zero distances by small positive ones.
+At infinite $L$ let infinite gaps increase sufficiently slowly.
+At zero $L$ use the whole interval with equal gaps.
+These constructions suffice because the maximizing distributions
+below have at most two support points.
+
+Here is the optimization for $L=\infty$. Consider $F(r)=G(D_r)$
+on $[0,1]$. Put $\beta=\kappa-1/8>0$ by $J_0<4A_0$.
+For $d>0$,
+\[
+ F'(C(d))=-\frac{\exp(\beta d^2)}{2\kappa d\sqrt{2\pi}}.
+\]
+Hence $F$ is strictly convex near zero and then strictly
+concave up to one, with the unique inflection at
+$C((2\beta)^{-1/2})$. The expression $F(r)-rF'(r)$
+starts at one, decreases strictly to the inflection and then
+increases strictly to infinity. The other solution of
+$F-rF'=1$ is therefore unique, given by $\rho_*$. The least
+concave majorant joins $(0,1)$ to this point by the tangent
+and then follows $F$. This proves the criterion and the mixture
+rule for unlimited length. For finite $L$, if $\rho\ge\rho_*$
+use this bound together with Jensen's length bound.
+If $\rho\le C(L)$ the length bound alone is attainable.
+
+In the remaining case $C(L)<\rho<\rho_*$ the infinite-length
+chord strictly improves on the uniform gap $D_\rho$.
+Replacing its infinite end by a sufficiently large finite gap
+and adjusting the proportions to keep exactly $\rho$ preserves
+a strict improvement. Combine a small fraction of that mixture
+with $D_\rho<L$. This proves strict improvement even at the
+given finite length. It remains to bound the number of spacings.
+The value in \eqref{eq:spacingopt} is a bounded concave function
+of $(L,\rho)$ on the open strip $L>0$, $0<\rho<1$.
+An interior supporting plane and monotonicity give maximizing
+contacts of the form
+\[
+              \max_{d\ge0}\{G(d)+bC(d)-a d\},\qquad a,b\ge0 .
+\]
+Indeed apply the supporting inequality to individual spacings,
+with endpoint values obtained by limits, and integrate.
+Both multipliers must be positive here. With $b=0$ a single
+spacing suffices by strict concavity. With $a=0$ the optimizer
+would attain the infinite-length chord, which requires positive
+mass at infinity. Thus both constraints are tight.
+
+For positive multipliers the second derivative is
+$-dG'(d)/4+b(4\kappa^2 d^2-2\kappa)C(d)$.
+It can be positive only for $d>(2\kappa)^{-1/2}$. There the
+ratio of the positive to the negative magnitude is proportional
+to $(d-1/(2\kappa d))e^{-\beta d^2}$, strictly log concave.
+So the second derivative is positive on at most one interval,
+and the function has at most two maxima. Zero can only be a
+maximum if $a\ge G'(0)$, in which case the function decreases
+strictly thereafter. This proves Theorem~\ref{thm:meanspacing}.
+
+The numerical check \texttt{vacuum\_readout.py} integrates the
+finite-band log likelihood ratio by Fourier inversion using
+the characteristic function of \eqref{eq:earlylaw}. It also
+checks a two-contact supporting line on an independent mesh.
+At $w=512$, $N=48w$, first mark $0.2$ and $d=D_{1/2}$ the
+computed variation distance is $0.65610$, compared with
+$0.66004$ in the full-band limit. Finite bandwidth and finite
+$w$ both matter. The numbers are quadrature checks.
+
+\subsection{The precision bound under a residual allowance}
+
+Let $r=r_h$ and $K_w=\int |r'|^2$. Under the hypotheses of
+Theorem~\ref{thm:readres}, Theorem~\ref{thm:following} gives
+$\limsup K_w/w\le B$. For a fixed law this last left side
+is zero regardless of the residual. We prove a lower bound
+using just this derivative control. We use a weighted form of
+the Bayesian information inequality. Compare \cite{AT} for
+weight selection in Bayesian bounds.
+
+Work along a subsequence with bounded $wR_w$ and use
+asymptotically optimal clipped estimates in $[0,U]$.
+For fixed $T>0$ first use the loss
+$\min(w(\hat u-u)^2,T^2)$. The ground replacement error
+is $o(1)$ at this fixed $T$. The worst original scaled risk
+therefore dominates the mean truncated risk of a classical
+dilation rule, up to $o(1)$, by the averaging argument.
+In particular the probability for that rule of
+$|\hat u-u|\ge T/\sqrt w$ is $O(1/T^2)+o(1)$ with the leading
+constant independent of $T$.
+
+Write $p_u$ for the density of the dilation data and include
+any independent randomization in the base measure. Let $g$
+be any fixed nonnegative Lipschitz function on the window and
+$e$ the error $\hat u-u$ clipped to $[-T/\sqrt w,T/\sqrt w]$.
+Integration by parts in $u$ gives
+\[
+      \int e\,\partial_u(g r^2 p_u)
+        = \mathbb E[g\,\mathbf1_{\{|\hat u-u|<T/\sqrt w\}}] .
+\]
+The estimate is a function of the data, held fixed in this
+derivative. The boundary term vanishes and clipping is
+absolutely continuous. The conditional score has mean zero
+and variance $\mathcal I_w(u)=\sum_{j\le N}i_0(x_j)$.
+By the nonnegativity of the square of $\sqrt w e$ minus
+the weighted score divided by $\sqrt w$,
+\begin{align*}
+ w\mathbb E e^2 \ \ge\ &
+    2\mathbb E[g\,\mathbf1_{\{|\hat u-u|<T/\sqrt w\}}]\\
+ &-\frac1w\int \left[(g'r+2gr')^2+g^2r^2\mathcal I_w\right]du .
+\end{align*}
+This can equivalently be obtained by completing the square
+with $\sqrt w e\, r\sqrt{p_u}$, avoiding division at zeros
+of $r$. The terms containing $g'$ in the integral divided by
+$w$ are $o(1)$ by $K_w=O(w)$. Take $w\to\infty$ along the
+subsequence and then $T\to\infty$ to obtain
+\begin{equation}\label{eq:readtest}
+ \liminf w R_w\ge
+     \int (2g-Jg^2)\,d\lambda -4B\|g\|_\infty^2 .
+\end{equation}
+
+If $B>0$, the continuous function $\int(z-J)_+\,d\lambda$
+increases strictly from zero once positive and tends to infinity.
+Use $g=1/\max(J,z)$. The last penalty in \eqref{eq:readtest}
+is at most $\int (z-J)_+g^2\,d\lambda$. This gives
+\eqref{eq:readres}. If $B=0$ take $g=1/J$. In particular for
+a fixed law this and \eqref{eq:readstat} with its stability
+bound give the sharp limit. For the free law, Jensen gives
+\[
+   \int\frac{d\lambda}{\max(J,z)}
+       \ge\frac1{\int J\,d\lambda+4B}
+       =\frac1{4D+(J_0-4A_0)\int e^{-u}d\lambda}
+       \ge \frac1{J(U)+4(D-A_U)} .
+\]
+
+\paragraph{Attainment for a prescribed weak limit.}
+First take finitely many distinct interior locations $u_i$
+with probabilities $\pi_i$. Use disjoint smooth real envelopes
+around them and follow the exact instantaneous vacuum with
+parallel phase. Write $b_i=(z-J(u_i))_+/4$.
+For $b_i>0$ use a Gaussian density of variance $1/(4w b_i)$
+about $u_i$, cut off by a smooth amplitude inside a fixed
+neighborhood and renormalized. Its square-root derivative
+cost divided by $w$ tends to $b_i$. Under the variable
+$x=\sqrt w (u-u_i)$ its law tends with second moments to
+$\mathcal N(0,1/(4b_i))$. For $b_i=0$ use a smooth packet of
+width $w^{-1/4}$ with derivative cost $o(w)$. Combine the
+amplitudes with coefficients $\sqrt{\pi_i}$. By
+\eqref{eq:groundmetric} the total squared residual divided by
+$w$ tends to $\sum_i\pi_i(A_{u_i}+b_i)$.
+
+Use the fit of \eqref{eq:readstat} in the $u$ coordinate.
+Identify the packet by the nearest center, with supports within
+one quarter of the minimum separation. The error probability
+is $O(w^{-2})$ at each fixed design by the fourth moment bound.
+Within packet $i$ use
+\[
+       u_i+\frac{J(u_i)}{J(u_i)+4b_i}(\hat u-u_i)
+\]
+and finally clip to the allowed interval. The uniform expansion
+of the fit gives a bias $O(w^{-1})$ at a fixed design and
+variance approaching $1/(wJ(u_i))$ to the indicated accuracy
+as the design is refined. The mean scaled loss thus tends to
+$\sum_i\pi_i/(J(u_i)+4b_i)$. The case of one packet needs
+no identification step.
+
+Approximate any desired $\lambda$ weakly by such interior
+atomic laws, evaluating the continuous functions $A_u,J(u)$
+and $(z-J(u))_+$ at their centers, with $z$ from the target
+law. A diagonal sequence gives the claimed residual allowance
+and risk. For \eqref{eq:readfree} take the limiting mass at
+$U$ from the interior. This completes Theorem~\ref{thm:readres}.

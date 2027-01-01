@@ -1,0 +1,201 @@
+\section{How many readings can one field distinguish?}\label{sec:reading}
+
+A clock can have many distinct labels even when the field
+cannot tell them apart. We now combine a restriction on
+clock--field correlations with an actual reading experiment.
+We give the observer the list of possible log areas and one
+field at one of them. The observer has no access to the clock
+register, the preparation flags or the transported frame.
+The task is to choose the correct label.
+
+Use the early window $t=e^u/w$ of Section~\ref{sec:early}
+and the raw canonical pair with arbitrary independent reciprocal
+gains. The gains are fixed across possible readings. All harmonics
+through $N$ can be used, with $N/w\to\infty$. Allow arbitrary
+quantum measurements on that band. We impose the physical
+restriction
+\begin{equation}\label{eq:lowH}
+             \mathbb E\,\mathcal E(t)=o(w)
+\end{equation}
+on the mean scaled-field Hamiltonian above its instantaneous
+ground, with the same normalization as in \eqref{eq:scaledoccupation}.
+In particular this includes a fixed energy budget.
+Conditional states can have arbitrary correlations and need not
+follow a common orbit.
+
+\subsection{The observation coordinate}
+
+Define constants and a distance coordinate by
+\begin{align}
+  A_0&=\frac{\pi}{32},&
+  J_0&=\int_0^\infty\frac{(2x)^4\,dx}{(1+(2x)^2)^2(2+(2x)^2)}
+      =\frac{\pi(4\sqrt2-5)}8,\nonumber\\
+  J(u)&=J_0 e^{-u},&
+  S(u)&=\int_0^u\sqrt{J(v)}\,dv=2\sqrt{J_0}(1-e^{-u/2}).
+   \label{eq:vacinfo}
+\end{align}
+The vacuum overlap is controlled by $A_u=A_0e^{-u}$.
+The dilation information is governed by $J(u)$. The same
+change of coordinate therefore makes both comparisons independent
+of the location to leading order. For a separation $d$ in units
+of $\sqrt w\,S$, put
+\begin{equation}\label{eq:spacingcurves}
+  C(d)=\exp(-\kappa d^2),\qquad
+  \kappa=\frac{A_0}{2J_0},\qquad
+  G(d)=2\Phi(d/2)-1 .
+\end{equation}
+Use $C(\infty)=0$, $G(\infty)=1$.
+For two equally likely readings, $C$ is the largest possible
+limiting normalized coherence of the transported clock, and
+$(1-G)/2$ is the least limiting error using the field.
+
+\begin{theorem}[A list of readings]\label{thm:list}
+Let $u_0<\cdots<u_{m-1}$ in $[0,U]$ have equal prior weights.
+Both the list and $m\ge2$ may depend on $w$. Define
+\[
+ d_i=\sqrt w\,[S(u_{i+1})-S(u_i)],\qquad
+ r_i=m|\Gamma_{i,i+1}|,\quad 0\le i<m-1 ,
+\]
+where $\Gamma$ is given by \eqref{eq:transportedclock}.
+Then
+\begin{equation}\label{eq:listcoherence}
+       \frac1{m-1}\sum_i(r_i-C(d_i))_+=o(1).
+\end{equation}
+All the upper values can be attained together to $o(1)$
+by following the instantaneous vacua. The best mean success
+probability in the worst case over gains is
+\begin{equation}\label{eq:listsuccess}
+         \frac{1+\sum_i G(d_i)}{m}+o(1) .
+\end{equation}
+This holds even for a reader told the conditional states.
+One reader using dilations attains it without knowing these states.
+The errors are uniform given a common bound in \eqref{eq:lowH}.
+\end{theorem}
+
+Thus a growing list can be read with vanishing mean error
+exactly when its fraction of gaps below any fixed multiple
+of $1/\sqrt w$ in log area tends to zero. This forces
+the mean neighboring coherence to vanish. Its vanishing alone
+is insufficient. For example, orthogonal auxiliary flags can
+destroy all coherence even when the readings are too close
+to distinguish. The result concerns discrimination on one slice.
+Ticking clocks record successive events, a different experiment
+\cite{SNW}. The comparison of coherence with information about
+alternatives also has precedents in interferometry
+\cite{BBCH,ZCPB}. Here the observer has unknown gains and the
+coherence is evaluated after undoing the dynamics.
+
+\subsection{A minimum coherence between neighbors}
+
+For $0\le\rho\le1$ set $D_\rho=\sqrt{\log(1/\rho)/\kappa}$
+with $D_0=\infty$. Require $r_i\ge\rho-o(1)$ for every adjacent
+pair, uniformly. Let $L_w=\sqrt w\,S(U)/(m-1)$.
+For any list the best success is at most
+\begin{equation}\label{eq:spacing}
+      \frac{1+(m-1)G(\min(L_w,D_\rho))}{m}+o(1).
+\end{equation}
+This bound is attained by equal spacing in $S$ with the
+smaller of these two allowed spacings in $\sqrt w\,S$.
+For $\rho=1$ take positive spacings tending to zero.
+Without a coherence requirement one can therefore read
+$m$ labels with vanishing error exactly when $m=o(\sqrt w)$.
+At any fixed positive $\rho$ even arbitrarily long available
+intervals in the scaled coordinate cannot give vanishing error.
+For example, as $m\to\infty$ the error is at least $0.33995$
+for $\rho=1/2$ and $0.70986$ for $\rho=0.9$ in the limit
+(numbers rounded down). The two-label error bounds are half
+these values.
+
+\subsection{A constraint on the average instead}
+
+Suppose $m\to\infty$, $L_w\to L\in[0,\infty]$, and require
+only the mean of the $r_i$ to be at least $\rho-o(1)$.
+This mean is accessible \emph{on the transported clock} as
+$m/(m-1)$ times the maximum real expectation of the one-step
+shift over choices of diagonal phases. Along an open chain the
+phases can be aligned one by one. It is not a measurement
+required of the observer using the field.
+
+\begin{theorem}[Optimal spacings at mean coherence]\label{thm:meanspacing}
+The sharp limiting success is
+\begin{equation}\label{eq:spacingopt}
+ \max_{\mu}\left\{\int G(d)\,d\mu:
+        \int d\,d\mu\le L,\qquad \int C(d)\,d\mu\ge\rho\right\}.
+\end{equation}
+Here $\mu$ is a probability law on $[0,\infty]$, and the first
+constraint is dropped when $L=\infty$. Let $d_*>0$ be the unique
+solution
+\[
+  2\kappa d_*[1-G(d_*)]=G'(d_*),\qquad
+  \rho_*=C(d_*)\simeq0.46442 .
+\]
+If $\rho\le C(L)$ or $\rho\ge\rho_*$, a single spacing
+$\min(L,D_\rho)$ is optimal. If $C(L)<\rho<\rho_*$, two distinct
+spacings are optimal and strictly improve on every single spacing.
+For finite $L$ both constraints then hold with equality.
+At $L=\infty$ use $d_*$ in fraction $\rho/\rho_*$ of the gaps
+and let the remaining gaps diverge.
+\end{theorem}
+
+For example, at $L\simeq3.59435$ and $\rho\simeq0.18030$ the
+two spacings $2.44426$ and $5$ in proportions $0.55,0.45$
+give success about $0.87250$. A single spacing gives at most
+$0.86643$. The two values were evaluated numerically. The
+criterion for a strict improvement is analytic.
+
+\subsection{Precision with a normalized continuous clock}
+
+Return to a normalized vector on $[0,U]$ as in
+Section~\ref{sec:follow}, with reading law $\lambda_h$ and squared
+constraint residual $\delta^2$. Let $R_w$ be the infimum of
+mean squared error in $u$ in the worst case over gains for one
+field. In defining this infimum the state may be known. The next
+result separates accuracy supplied by the prior and by the field.
+
+\begin{theorem}[Residual and single-field precision]\label{thm:readres}
+Assume \eqref{eq:lowH}, $\lambda_h\Rightarrow\lambda$ and
+$\limsup\delta^2/w\le D<\infty$. Then
+$B=D-\int A_u\,d\lambda\ge0$. Choose $z\ge0$ such that
+$\int (z-J(u))_+\,d\lambda=4B$, taking $z=0$ if $B=0$.
+The sharp lower bound is
+\begin{equation}\label{eq:readres}
+     \liminf wR_w\ \ge\
+       \int\frac{d\lambda(u)}{\max(J(u),z)} .
+\end{equation}
+Equality can be realized at zero excitation for every feasible
+weak limit and allowance. If the actual reading law is fixed
+at $r^2\,du$ with $r\in H^1_0$, the sharp limit instead is
+$\int J(u)^{-1}r(u)^2\,du$, even if larger residuals are allowed.
+That precision can be attained without knowing the conditional
+field states.
+
+If the limiting law can be chosen too, $D\ge A_U$ is necessary
+and the optimal value of $wR_w$ in the limit is
+\begin{equation}\label{eq:readfree}
+         \frac1{J(U)+4(D-A_U)} .
+\end{equation}
+\end{theorem}
+
+With a fixed law, extra freedom in the constraint cannot improve
+the leading precision at these energies. With only a weak limit
+specified, a law may concentrate in narrow packets that supply
+additional prior information. In \eqref{eq:readfree} the clock
+can put that information near the latest area. Moving toward
+earlier area would raise the field information, but raises the
+required field part of the squared residual at a faster rate,
+since $J_0<4A_0$. No consequence here applies to an unrestricted
+change of the clock parametrization.
+
+\paragraph{Why the energy convention matters.}
+A bound on $\sum j e_{I,j}$ alone does not imply the universal
+known-state conclusion of Theorem~\ref{thm:list}. Two marks can
+be encoded in the angular sectors of the first two doublets.
+Use vacuum at one mark. At the other place two positive quanta
+at $j=1$ and one negative quantum at $j=2$. The total translation
+charge is zero and the occupation price is $8$. Angular charge
+is invariant under all the reciprocal gains and distinguishes
+the marks exactly, even as their separation tends to zero.
+The Hamiltonian cost grows proportionally to $w$, violating
+\eqref{eq:lowH}. This is an explicit preparation carrying a
+record of the mark. A reader unaware of such an encoding has
+no general guarantee of benefiting from it.
