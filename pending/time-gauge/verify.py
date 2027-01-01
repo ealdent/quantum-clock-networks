@@ -857,7 +857,11 @@ EXPECTED = {
     "light/Spincourse.lean": 8,
     "light/Spinhistory.lean": 5,
     "light/Spinstates.lean": 8,
-    "light/Spinclock.lean": 10,
+    "light/Spinclock.lean": 11,
+    "light/Anystrength.lean": 10,
+    "light/Sizedial.lean": 5,
+    "light/Sizelife.lean": 12,
+    "light/Sizeclock.lean": 18,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1609,6 +1613,10 @@ IMPORTS = {
     "light/Spinhistory.lean": ("light/Spincourse.lean", "light/Exactmarks.lean"),
     "light/Spinstates.lean": ("light/Spinnumber.lean",),
     "light/Spinclock.lean": ("light/Spinhistory.lean", "light/Spinstates.lean"),
+    "light/Anystrength.lean": ("light/Spinstates.lean", "light/Nearnumber.lean"),
+    "light/Sizedial.lean": ("light/Wavedial.lean", "light/Anystrength.lean"),
+    "light/Sizelife.lean": ("light/Sizedial.lean", "light/Exactmarks.lean"),
+    "light/Sizeclock.lean": ("light/Sizelife.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1623,7 +1631,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
-          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py",
+          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py",
           "holes/lifetimes.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"

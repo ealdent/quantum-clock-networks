@@ -3,10 +3,11 @@ import Spinstates
 
 /- **An ordinary turning body is a clock in a state that never changes.** A rigid body can turn about one axis. Its angular momentum is a whole number `n` of units, and its energy of turning is `f n ^ 2 / (2 N)`. So with `N` units it turns with the frequency `f`, and its moment of inertia is `N / f`. It acts on matter with finitely many levels through its angle `θ`, by `2 cos θ` times a quantity `d`. Nothing is left out of the interaction, and no light and no other field is needed.
 
-Take any state of both with one exact energy near that of `N` units. Ask the body for the direction in which it turns and for one of `2 J` marks of its angle. These answers exclude each other. **For each direction all marks have nearly the same chance, and the states of the matter at the marks are the moments of one solution of Schrödinger's equation** (`every_state`). If no state of the matter is left alone both by `h` and by `d`, the matter changes from mark to mark (`every_change`). There are such states for every large enough `N`, and the errors are as small as one likes (`body_clock`, `atom_clock`). In the two directions the marks are passed in the opposite order, and the state does not say which of them is the real one. -/
+Take any state of both with one exact energy near that of `N` units. Ask the body for the direction in which it turns and for one of `2 J` marks of its angle. These answers exclude each other (`Wavedial.exclusive`, `strangers`). **For each direction all marks have nearly the same chance, and the states of the matter at the marks are the moments of one solution of Schrödinger's equation** (`every_state`). If no state of the matter is left alone both by `h` and by `d`, the matter changes from mark to mark (`every_change`). There are such states for every large enough `N`, and the errors are as small as one likes (`body_clock`, `atom_clock`). In the two directions the marks are passed in the opposite order, and the state does not say which of them is the real one. -/
 namespace Spinclock
 open ContinuousLinearMap Nearnumber Wavedial Mustturn Spinnumber Spincourse Spinhistory
 open OneTime (turn turn_norm)
+open scoped ComplexConjugate
 open Bodycourse Drifting Onedipole
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W]
@@ -112,9 +113,29 @@ theorem every_change [FiniteDimensional ℂ W] {f a H : ℝ} (f0 : 0 < f) (a0 : 
     linarith
   exact ⟨one φ s, one (mirror φ) (mirrored body.alike s)⟩
 
+/-- The mark `b` for a body that turns forward, as a state of the body on all angular momenta. -/
+noncomputable def forward (N J b : ℕ) (n : ℤ) : ℂ := if 0 ≤ n then mark N J b n.toNat else 0
+
+/-- The mark `b` for a body that turns backward. -/
+noncomputable def backward (N J b : ℕ) (n : ℤ) : ℂ := forward N J b (-n)
+
+/-- **The marks of the two directions exclude each other**, because they never share an angular momentum. Within one direction this is `Wavedial.exclusive`. -/
+theorem strangers {N J : ℕ} (le : J < N) (b c : ℕ) (n : ℤ) : conj (forward N J b n) * backward N J c n = 0 := by
+  unfold backward forward
+  by_cases h1 : 0 ≤ n
+  · by_cases h2 : 0 ≤ -n
+    · have n0 : n = 0 := by omega
+      subst n0
+      have out : (0 : ℕ) ∉ block (N : ℝ) J := by
+        rw [block_nat, Finset.mem_Ico]
+        omega
+      simp [mark, out]
+    · rw [if_neg h2, mul_zero]
+  · rw [if_neg h1, map_zero, zero_mul]
+
 /-- **The body is a clock.** `φ` is the state of matter and body.
 * `most`, `all`: the body turns forward or backward with one of the `2 J` angular momenta around `N`, up to the chance `δ`.
-* `tells`, `tells_back`: in each direction the `2 J` marks tell the time of the matter up to `δ`.
+* `tells`, `tells_back`: in each direction the `2 J` marks tell the time of the matter up to `δ`. The error is for the whole state, so for a direction with a small chance it says little.
 * `moves`, `moves_back`: in each direction the matter at some mark differs from the matter at the first mark by at least the part `y` of the chance of this direction, up to `δ`. -/
 structure Clock (f : ℝ) (h d : W →L[ℂ] W) (N J : ℕ) (w : ℝ) (φ : ℤ → W) (y δ : ℝ) : Prop where
   most : share N J (ahead φ) + share N J (ahead (mirror φ)) ≤ 1
@@ -158,8 +179,8 @@ theorem apart_times {h d : W →L[ℂ] W} (apart : Apart h d) {g : ℝ} (g0 : g 
   refine apart q one e1 ⟨(g : ℂ)⁻¹ * c, ?_⟩
   rw [mul_smul, ← hc, ContinuousLinearMap.smul_apply, smul_smul, inv_mul_cancel₀ g1, one_smul]
 
-/-- **A turning rigid body tells the time of matter in a state that never changes.** The body turns with the frequency `f`. The number `y > 0` depends only on the matter, on its interaction with the body and on `f`. For every error `δ` and every large enough angular momentum `N` there is a state with one exact energy in which the marks of the body tell the time of the matter up to `δ`, with marks closer than the share `δ` of a round. -/
-theorem body_clock [FiniteDimensional ℂ W] [Nontrivial W] {f : ℝ} (f0 : 0 < f) {h d : W →L[ℂ] W} (self : adjoint h = h) (sym : adjoint d = d) (apart : Apart h d) : ∃ y : ℝ, 0 < y ∧ ∀ δ : ℝ, 0 < δ → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ (E : ℝ) (φ : ℤ → W) (J : ℕ) (w : ℝ), 0 < J ∧ 1 / (2 * J : ℝ) ≤ δ ∧ Quiet (spin f N) h d E φ ∧ Clock f h d N J w φ y δ := by
+/-- **A turning rigid body tells the time of matter in a state that never changes.** The body turns with the frequency `f`. The number `y > 0` depends only on the matter, on its interaction with the body and on `f`. For every error `δ` and every large enough angular momentum `N` there is a state with one exact energy, near that of `N` units of angular momentum, in which the marks of the body tell the time of the matter up to `δ`, with marks closer than the share `δ` of a round. -/
+theorem body_clock [FiniteDimensional ℂ W] [Nontrivial W] {f : ℝ} (f0 : 0 < f) {h d : W →L[ℂ] W} (self : adjoint h = h) (sym : adjoint d = d) (apart : Apart h d) : ∃ y : ℝ, 0 < y ∧ ∀ δ : ℝ, 0 < δ → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ (E : ℝ) (φ : ℤ → W) (J : ℕ), 0 < J ∧ 1 / (2 * J : ℝ) ≤ δ ∧ |E - spin f N N| ≤ ‖h‖ + 2 * ‖d‖ ∧ Quiet (spin f N) h d E φ ∧ Clock f h d N J (E - spin f N N + f * N) φ y δ := by
   have H0 : 0 ≤ ‖h‖ + 2 * ‖d‖ := by positivity
   have a0 : 0 < f / 2 := by positivity
   obtain ⟨Q, Q0, tell⟩ := every_state (W := W) f0 a0 (norm_nonneg h) (norm_nonneg d) H0
@@ -182,10 +203,10 @@ theorem body_clock [FiniteDimensional ℂ W] [Nontrivial W] {f : ℝ} (f0 : 0 < 
   obtain ⟨hi, lo, t1, t2⟩ := tell _ _ N J h d E φ body κ0 self sym le_rfl le_rfl hE s (by omega) le
   obtain ⟨⟨b, hb, m1⟩, c, hc, m2⟩ := change _ _ N J E φ body κ0 hE s (by omega) le
   obtain ⟨q1, q2, q3⟩ := enough f0 Q0 Q0' j1 (by exact_mod_cast le.le : (J : ℝ) ≤ N) mJ
-  exact ⟨E, φ, J, _, by omega, q3, s, ⟨hi, by linarith, Shows.worse t1 q1, Shows.worse t2 q1, ⟨b, hb, by linarith⟩, c, hc, by linarith⟩⟩
+  exact ⟨E, φ, J, by omega, q3, hE, s, ⟨hi, by linarith, Shows.worse t1 q1, Shows.worse t2 q1, ⟨b, hb, by linarith⟩, c, hc, by linarith⟩⟩
 
 /-- **An atom with two levels beside a turning body.** Its levels have the distance `ω`, and it feels the angle of the body by its dipole. Nothing is left out of the interaction. For every error `δ` and every large enough angular momentum there is a state of both that never changes, in which the exclusive marks of the body tell the time of the atom up to `δ`, and the atom changes from mark to mark. -/
-theorem atom_clock {f ω : ℝ} (f0 : 0 < f) (ω0 : ω ≠ 0) {g : ℝ} (g0 : g ≠ 0) : ∃ y : ℝ, 0 < y ∧ ∀ δ : ℝ, 0 < δ → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ (E : ℝ) (φ : ℤ → Lawstands.Two) (J : ℕ) (w : ℝ), 0 < J ∧ 1 / (2 * J : ℝ) ≤ δ ∧ Quiet (spin f N) ((ω : ℂ) • Movedatom.upper) ((g : ℂ) • Inquanta.flip 1) E φ ∧ Clock f ((ω : ℂ) • Movedatom.upper) ((g : ℂ) • Inquanta.flip 1) N J w φ y δ := by
+theorem atom_clock {f ω : ℝ} (f0 : 0 < f) (ω0 : ω ≠ 0) {g : ℝ} (g0 : g ≠ 0) : ∃ y : ℝ, 0 < y ∧ ∀ δ : ℝ, 0 < δ → ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ (E : ℝ) (φ : ℤ → Lawstands.Two) (J : ℕ), 0 < J ∧ 1 / (2 * J : ℝ) ≤ δ ∧ |E - spin f N N| ≤ ‖(ω : ℂ) • Movedatom.upper‖ + 2 * ‖(g : ℂ) • Inquanta.flip 1‖ ∧ Quiet (spin f N) ((ω : ℂ) • Movedatom.upper) ((g : ℂ) • Inquanta.flip 1) E φ ∧ Clock f ((ω : ℂ) • Movedatom.upper) ((g : ℂ) • Inquanta.flip 1) N J (E - spin f N N + f * N) φ y δ := by
   haveI : FiniteDimensional ℂ Lawstands.Two := Evenatom.two_fin
   haveI : Nontrivial Lawstands.Two := Evenchance.two_more
   exact body_clock f0 (by rw [LinearIsometryEquiv.map_smulₛₗ, Inquanta.upper_sym, Complex.conj_ofReal]) (by rw [LinearIsometryEquiv.map_smulₛₗ, Inquanta.flip_sym, Complex.conj_ofReal]) (apart_times (Atomintime.atom_apart ω0) g0)
@@ -195,6 +216,7 @@ theorem atom_clock {f ω : ℝ} (f0 : 0 < f) (ω0 : ω ≠ 0) {g : ℝ} (g0 : g 
 #print axioms one_direction
 #print axioms every_state
 #print axioms every_change
+#print axioms strangers
 #print axioms Shows.worse
 #print axioms enough
 #print axioms apart_times

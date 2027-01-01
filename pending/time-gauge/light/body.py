@@ -45,6 +45,9 @@ def state(size):    # an exact energy near that of N units, and the state: {n: a
         v = solved(v)
         length = math.sqrt(sum(x * x for x in v))
         v = [x / length for x in v]
+    v = [x + y for x, y in zip(v, reversed(v))]    # two exact energies lie closer together than the computer can tell; this is the state that is alike in both directions
+    length = math.sqrt(sum(x * x for x in v))
+    v = [x / length for x in v]
     wrong = max(abs((own[i] - e) * v[i] + (G * v[i - 1] if i else 0) + (G * v[i + 1] if i < len(v) - 1 else 0)) for i in range(len(v)))
     assert wrong < 1e-10 and max(abs(v[0]), abs(v[-1])) < 1e-12
     return e, dict(zip(numbers, v))

@@ -175,7 +175,7 @@ theorem changes {f w r V G y : ℝ} {h d : W →L[ℂ] W} (self : adjoint h = h)
   linarith
 
 omit [CompleteSpace W] in
-/-- **The two directions together have nearly the chance one**, and they exclude each other. -/
+/-- **The two directions together have nearly the chance one.** -/
 theorem both {e : ℤ → ℝ} {E C S : ℝ} {h d : W →L[ℂ] W} {φ : ℤ → W} (s : Quiet e h d E φ) {N J : ℕ} (sharp : Sharp N C φ) (J2 : 2 ≤ J) (le : J < N) (hS : ∀ T : Finset ℤ, ∑ n ∈ T, (off N n ^ 2)⁻¹ ≤ S) :
     1 - 4 * C ^ 2 * S * (1 / (J : ℝ) ^ 2) ≤ share N J (ahead φ) + share N J (ahead (mirror φ)) ∧ share N J (ahead φ) + share N J (ahead (mirror φ)) ≤ 1 := by
   classical
