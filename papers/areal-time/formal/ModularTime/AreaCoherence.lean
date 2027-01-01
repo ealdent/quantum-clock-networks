@@ -13,12 +13,10 @@ variable {ι : Type*} [Fintype ι] {m T B R A : ℝ} {j x z γ : ι → ℝ}
 def overhead (B : ℝ) (j : ι → ℝ) (i : ι) := 1+j i/B
 def fee (B : ℝ) (j : ι → ℝ) (i : ι) := j i/overhead B j i
 
-theorem effective (hb : 0 < B) (hr : 0 ≤ R) (ht : R ≤ T) (hj : ∀ i, 0 < j i)
+theorem lift_counts (hb : 0 < B) (hr : 0 ≤ R) (ht : R ≤ T) (hj : ∀ i, 0 < j i)
     (hz : z ∈ feasible m T) (hm : ∀ i, j i*z i ≤ m*B)
     (hcost : ∑ i, j i*z i ≤ R*B)
-    (hmax : ∀ n ∈ allowed m T (R*B) (fee B j),
-      ∑ i, n i*(γ i^2/overhead B j i) ≤ A) :
-    ∑ i, z i*γ i^2 ≤ 2*A := by
+    : (fun i => overhead B j i*z i/2) ∈ allowed m T (R*B) (fee B j) := by
   let n (i : ι) := overhead B j i*z i/2
   have hp (i : ι) : 0 < overhead B j i := by unfold overhead; have := hj i; positivity
   have he (i : ι) : n i = (z i + j i*z i/B)/2 := by unfold n overhead; ring
@@ -39,6 +37,17 @@ theorem effective (hb : 0 < B) (hr : 0 ≤ R) (ht : R ≤ T) (hj : ∀ i, 0 < j 
       simp_rw [hf]
       rw [← sum_div]
       linarith only [hcost,mul_nonneg hr hb.le]
+  exact hn
+
+theorem effective (hb : 0 < B) (hr : 0 ≤ R) (ht : R ≤ T) (hj : ∀ i, 0 < j i)
+    (hz : z ∈ feasible m T) (hm : ∀ i, j i*z i ≤ m*B)
+    (hcost : ∑ i, j i*z i ≤ R*B)
+    (hmax : ∀ n ∈ allowed m T (R*B) (fee B j),
+      ∑ i, n i*(γ i^2/overhead B j i) ≤ A) :
+    ∑ i, z i*γ i^2 ≤ 2*A := by
+  let n (i : ι) := overhead B j i*z i/2
+  have hp (i : ι) : 0 < overhead B j i := by unfold overhead; have := hj i; positivity
+  have hn := lift_counts hb hr ht hj hz hm hcost
   apply le_trans _ (mul_le_mul_of_nonneg_left (hmax n hn) (by norm_num : (0:ℝ) ≤ 2))
   rw [mul_sum]
   apply le_of_eq
