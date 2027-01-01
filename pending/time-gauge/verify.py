@@ -984,6 +984,8 @@ EXPECTED = {
     "cosmos/Anygoes.lean": 24,
     "cosmos/Anylapse.lean": 28,
     "cosmos/Wholestory.lean": 4,
+    "cosmos/Placegravity.lean": 50,
+    "cosmos/Gravitytime.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1858,6 +1860,8 @@ IMPORTS = {
     "cosmos/Anygoes.lean": ("cosmos/Anytime.lean", "cosmos/Strongweak.lean"),
     "cosmos/Anylapse.lean": ("cosmos/Anytime.lean", "cosmos/Strongweak.lean"),
     "cosmos/Wholestory.lean": ("cosmos/Anytrue.lean", "cosmos/Anygoes.lean", "cosmos/Anylapse.lean"),
+    "cosmos/Placegravity.lean": ("cosmos/Strongweak.lean", "cosmos/Anyhistory.lean"),
+    "cosmos/Gravitytime.lean": ("cosmos/Placegravity.lean", "cosmos/Wholestory.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

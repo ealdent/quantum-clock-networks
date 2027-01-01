@@ -96,6 +96,20 @@ The last point can also be read as a warning. If only few histories keep all the
 
 **What is put in by hand.** The packet turns with the classical action of gravity. So the parameter $s$ of the history is put in with the packet, as the marks of the clock are in the method of Page and Wootters. What is derived is that the content changes with it by Schrödinger's equation. That a body at rest has the energy $N_x$ times its own energy comes from relativity. And the content does not act back on the history in this order of $1/K$.
 
+## The equations of gravity at every place
+
+The theorem above is about any equations. Here are the ones of general relativity. Space has finitely many places. The heavy variables are the six numbers $g_{ab}$ of the metric of space at each place. At each place there is Hamilton's rule
+
+$$\frac1{\sqrt g}\Bigl(\pi^{ab}\pi_{ab}-\tfrac12\pi^2\Bigr)-\sqrt g\,(R-2\Lambda)+\frac EK=0$$
+
+and three rules for the momentum. $R$ is the curvature of space and $E$ the energy of the content. In the quantum equation each $\pi$ becomes a slope with the factor $-i/K$.
+
+> **Time in every state of gravity.** Let a state obey all these equations wherever space has a positive metric. Choose any lapse $N$ and any shift $S$, as functions of the metric, and any history that the equations of Arnowitt, Deser and Misner give for them. Along it the content follows Schrödinger's equation with the energy $\sum N E+\sum S P$, in the coordinate time that belongs to $N$ and $S$ ([Gravitytime](Gravitytime.lean) `gravity_time`, `gravity_ham`). A body at rest at the place $x$ gets older by $\int N_x\,dt$ (`gravity_ages`). If one of the rules is broken at one place and at one moment, the answer is small at all moments.
+
+DeWitt's metric is written out and put into the theorem ([Placegravity](Placegravity.lean) `six_form`, `place_fine`, `place_ham`). It is negative in the direction of the size and positive in directions of the shape (`two_signs`). For a space that is the same in all directions, the rule is Friedmann's equation (`friedmann`).
+
+On finitely many places the curvature has to be made from differences between neighbours, and there are many ways to do it. The theorem holds for each of them, because $R$ can be any smooth function of the metrics at all places. So it does not use that $R$ is a curvature.
+
 ## Three remarks
 
 A state has one answer for each history, each with its own content, and the theorem does not say how likely a history is. And the error is no longer about $(E/E_P)^2$ but about $E/E_P$ while the universe grows by a factor of about three, where $E$ is how far apart the energies of the body are. For a hydrogen atom this is about $10^{-27}$. The first power cannot be avoided for a state that lies a little beside the history.
@@ -253,6 +267,8 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Anygoes.lean](Anygoes.lean) | There is a packet along every history, and the theorem for the usual equation. Twenty-four reports |
 | [Anylapse.lean](Anylapse.lean) | Any lapse, one equation for each place, and the age at each place. Twenty-eight reports |
 | [Wholestory.lean](Wholestory.lean) | A state that obeys all equations contains only whole histories. Four reports |
+| [Placegravity.lean](Placegravity.lean) | The equations of gravity at finitely many places, with DeWitt's metric. Fifty reports |
+| [Gravitytime.lean](Gravitytime.lean) | Time in every state that obeys the equations of gravity at every place. Eight reports |
 | [packets.py](packets.py) | The answers along many histories, computed for random states with two to four heavy variables. Floating point |
 | [gravity.py](gravity.py) | The waves of gravity and the uneven space, computed and compared with Einstein's equations. Floating point |
 | [onestory.py](onestory.py) | A clock and a body in such a state, computed and compared with one history. Floating point |
