@@ -8,6 +8,7 @@
 - **The light moves.** Take a state of light in a room of any shape that never changes. It is a mixture of histories. In each of them the light has nearly a sharp value at every place and time, and these values follow the classical wave equation.
 - **Matter in the light has a time.** Let matter and light act on each other, with the strength of real light and with an energy between them that does not depend on time. Take any state of both that never changes. In its histories the matter follows Schrödinger's equation with a moving classical wave, on average over the histories, for as long as one likes and up to an error as small as one likes, if a single quantum acts weakly enough. There is an example in which an atom goes up and down for ever, although the state as a whole stands still. If one asks all waves for amplitude and phase at once, there is a bound for the error that holds for every solution of the equation without time. It does not depend on the number of quanta, and on the waves only through the strengths of their single quanta.
 - **Time and change come out of a universe that stands still.** There are closed universes with a size, light and matter whose state solves the constraint exactly, so the whole never changes. Ask the light in them for amplitude and phase. From one classical light to the next, the matter follows Schrödinger's equation, and within a fixed time this equation changes the matter by a fixed amount. For every error one allows there is such a universe. An atom with two levels is an example. No state is put in: that such states exist is a part of the theorem, and every solution whose light keeps a fixed strength at the matter does the same. The size has one sharp value of its energy in these universes. It does not swing and acts on nothing. For given matter the state also fixes the rate of every wave that acts on the matter: if one of them runs too fast or too slowly, Schrödinger's equation fails, and the rest grows with the error of the rate. Amplitude and phase are not answers that exclude each other. A single wave can be asked in a way in which the answers do, and they tell the time of the matter as well, within one round of the wave.
+- **Every strong wave of light is a clock for everything else.** Here nothing is asked of the rest of the world. It can be atoms with infinitely many levels, all other waves, and the size of space, with any energy. Take any state of a wave and this rest with one exact energy. The wave then shows the rest a time, with answers that exclude each other, and the rest follows Schrödinger's equation in it. If there is energy between the wave and the rest, the rest also changes. The errors vanish if single quanta get weak and the strength of the wave stays the same.
 - **A turning body does it as well.** No quantum field is needed. Take any state of matter and a turning rigid body with one exact energy near that of very many units of angular momentum. The angle of the body tells the matter a time, with answers that exclude each other, and the matter changes in it. The state contains both directions of turning and does not prefer one.
 - **The size of the universe does it too, and here gravity sets the energy between clock and matter.** Take a closed universe with radiation and waves of a massive field with spin one half. General relativity gives an equation without time for it. In every solution the marks of the size tell one story of the matter, from the big bang to the big crunch, by Schrödinger's equation in a universe of this size. The matter changes in it: particles and antiparticles come and go. The error is as small as one likes, for every largest size in units of the Compton wavelength, if the mass is small enough compared with the mass of Planck.
 - **Where light and matter have interaction energy, matter must move.** The energy of an unchanging state tells how much happens in its histories. The only other condition is that the waves are never empty.
@@ -328,7 +329,17 @@ A script tries it with one wave ([marks.py](marks.py)). A law is then a sum of s
 
 Only one law fits, and the gap to all others does not close as the quanta get weaker. If one also allows the field by itself as an eighth part, which acts alike on both levels, there is still only one law in this example (next one 0.71 and 0.93). The theorem does not cover this part. The form of the law matters. If the other part of each field, $i\,(a^*-a)$, may act on the atom as well, a second law nearly fits in a computation with weak coupling.
 
-What has to be given is the division into atom and waves, what it means to put in or take out a quantum, the form of the law, and the question to the light. The theorem is for an atom with two levels. For matter with more levels the proof does not work, and there are exceptions: if two equal atoms act on the light in the same way, their common spin can be a second conserved quantity. A level of the matter that stays empty gives a second law in the same way.
+> **The state fixes the law of matter with any finite number of levels.** Let matter with the energy $h$ act on one wave by the quantity $d$. Two things are asked of the matter. The values of $d$ are all different. And nothing is conserved by $h$ and $d$ together: only numbers commute with both. Let the strength of the wave lie between two fixed bounds. Then there are a number $N_0$ and a number $C$ with the following property. Take *any* state with one exact energy $E$ and with $E/f\ge N_0$. Suppose a second law of the same form, with the frequency $f'$, the energy $h'$ and the coupling $d'$, also gives this state one exact energy $E'$, up to a rest of the length $\Delta$. Then, with $t=f'/f$,
+>
+> $$\lVert h'-t\,h-(E'-tE)\rVert\le C\,\Delta,\qquad \lVert d'-t\,d\rVert\le C\,\Delta$$
+>
+> ([Stronglaw](Stronglaw.lean) `strong_law`). If the second law holds exactly, it is exactly $t$ times the true one, up to a number in the energy (`exact_law`). There are such states for every small enough $l$ (`states_with_one_law`).
+
+Here $l$ makes no error of its own, and nothing is assumed about the size of the second law. The reason is a theorem on Schrödinger's equation in one classical wave. Under the two conditions, the numbers that describe a solution have no linear relation between them whose coefficients are made of overtones of the wave, not even for a short time ([Levelslaw](Levelslaw.lean) `no_relation`). A second law for the same course would be such a relation. To see this, take all relations at one time and project on them. This projection follows Schrödinger's equation as well, and its numbers are fractions of sums of overtones. The equation allows no poles, so they are sums of overtones. The highest overtone commutes with $d$, and its square is zero, so it is zero. What is left does not move and is conserved by $h$ and $d$. So it is zero ([Steadypart](Steadypart.lean) `steady`).
+
+**The conditions are needed.** There is matter with four different levels for which $h$ and $d$ conserve nothing, and a state in which every level occurs, which obeys many laws exactly, with any number of quanta. Here $d$ has the value zero twice ([Darkstate](Darkstate.lean) `many_laws`). And there is matter with three levels that fulfils both conditions, with a state of at most one quantum that obeys many laws ([Faintlaws](Faintlaws.lean) `many_laws`). So enough quanta are needed as well. How many is not computed. A script looks for second laws along the course ([manylevels.py](manylevels.py)). For laws chosen at random with two, three and four levels it finds none.
+
+What has to be given is the division into matter and waves, what it means to put in or take out a quantum, the form of the law, and the question to the light. For matter with more than two levels the theorem is for one wave. With several waves it is open. Exceptions are known there too: if two equal atoms act on the light in the same way, their common spin can be a second conserved quantity.
 
 **What this does not do.** The course $z(t)$ is not a movement in the state. The state contains all $z$ at once, and nothing in it goes along the course. Coherent states of different classical light are not exclusive answers. This question to the light gives a small additional noise, as large as that of empty light. For a single wave the next section has a question with exclusive answers. If the matter consists of several bodies, $\psi(z)$ is a state of all of them together, and a single body need not have a state of its own. For matter with infinitely many levels it is not proved here that there are solutions with strong light. If the matter can fly apart, like an atom that can lose its electron, they are not to be expected.
 
@@ -387,6 +398,43 @@ The script computes one exact state for an atom with two levels ([rounds.py](rou
 At these sizes the error is still about as large as the effect. It falls slowly, because something is lost at the edges of every block. That it can be made as small as one likes is what the theorem says. The table does not show it.
 
 States of a wave with a sharp phase on finitely many numbers of quanta are known from Pegg and Barnett. That an exact energy and a clock that is asked give Schrödinger's equation is the idea of Page and Wootters. The picture of a driven atom in the phase of the wave is from Shirley, Białynicki-Birula and Guérin and others. Added here are the bound at every single mark for all solutions, with the clock acting on the matter, the change, and the proof in Lean.
+
+### Every strong wave is a clock for the rest of the world
+
+So far the matter had finitely many levels or at least a bounded energy. Here this is dropped. One wave has the frequency $f$. Everything else is called the rest: bodies with any number of levels, all other waves of the light, the size of space. The rest has a space of states and a law of its own, which does not depend on the time. Its energy need not have a bound, neither above nor below. The wave acts on the rest by $l\,(a\,d^*+a^*d)$, where $d$ is any bounded quantity of the rest and $l$ is the strength of a single quantum. The whole state has one exact energy $E$, so it never changes. $E$ may also be zero, as general relativity demands for a closed universe.
+
+The number of quanta may now be spread widely. So the numbers are cut into blocks of $L$ neighbours, and the question is for a block and for one of its $L$ marks. All answers exclude each other, and none is missing ([Blocks](Blocks.lean) `exclusive`, `strangers`, [Anyrest](Anyrest.lean) `all_answers`).
+
+> **Every strong wave shows the rest of the world a time.** Take *any* state of the wave and the rest with one exact energy and a finite mean number of quanta. Let $T$ be this mean plus one, and let $G^2$ be a bound for $l^2T$. Then the blocks can be cut so that for each block there is *one* solution of Schrödinger's equation for the rest, with its own law and the force of a classical wave, which has the following property. The states in which the marks of the block leave the rest are the moments of this solution, up to a phase. The squares of all errors, over all answers, add up to at most
+>
+> $$16\,\Bigl(\frac{2\pi}f\Bigr)^2\lVert d\rVert^2\,(G+l)\,l$$
+>
+> while the squares of all states add up to one. With $G$ fixed this goes to zero with $l$ ([Anyrest](Anyrest.lean) `every_rest`, [Restmoves](Restmoves.lean) `clock_and_change`).
+
+> **And the rest changes.** Let $J$ be the mean energy between the wave and the rest. Compare the answer of the rest to $l\,d$ at each mark with the answer at the first mark of the block, and multiply each change with the strength of the wave. All of this together is at least $\lvert J\rvert$, up to an error of at most $\lVert d\rVert\sqrt{32\,(G+l)\,l}$ ([Restmoves](Restmoves.lean) `rest_moves`, `clock_and_change`).
+
+Both statements have all their numbers written out. So a field such as light does not only contain some clock for some matter. Each of its strong waves is a clock for everything that there is beside it, in every state that never changes.
+
+**Why it works.** The difference between true light and a classical wave has two parts. Inside a block the roots of the numbers of quanta are nearly equal. At the edge of a block a neighbour is missing. There are $L$ ways to cut, and no number of quanta is at an edge in more than two of them. So for one of them little is lost ([Blockforce](Blockforce.lean) `good_cut`, `rest_eq`). The energy of the rest does not enter, because the equation without time takes care of it exactly. That the rest must change has the reason that was used before: the force of the wave adds up to zero over a round. If the answers to $d$ stayed the same, there could be no energy between the two.
+
+The script computes one exact state of two waves and an atom, with the first wave as the clock and the atom and the second wave as the rest ([anyrest.py](anyrest.py)). The second wave has the frequency 0.77, acts on the atom with the strength 0.15 per quantum and is cut off at 12 quanta. There are 24 marks.
+
+| Strength $l$ of a quantum | Energy | Sum of the squares of all errors | Bound of the theorem | Energy $J$ between clock and rest | Changes of the rest |
+|---|---|---|---|---|---|
+| 0.05 | 100 | 0.0094 | 13 | 0.316 | 0.65 |
+| 0.025 | 400 | 0.00055 | 5.7 | 0.319 | 0.69 |
+| 0.0125 | 1,600 | 0.000034 | 3.9 | 0.320 | 0.70 |
+| 0.00625 | 6,400 | 0.0000021 | 3.4 | 0.320 | 0.71 |
+
+The bound is far too large here. As long as it is above one it says nothing. It is made for the worst case, a number of quanta that is spread widely, and with the best number of marks it falls only like $l$. In the example the number of quanta is nearly sharp, and for this case the theorem of the section before is much better.
+
+**What this does not say.**
+
+- **One history for each block.** The state contains many histories, one for each block. They belong to different strengths of the wave. Nothing in the state picks one of them.
+- **Only one round, as before.** Each history is a movement that comes back with the wave, up to the error. Which movement it is cannot be chosen.
+- **A wave that acts on nothing shows a time as well.** For $d=0$ the first theorem is true and the error is zero. The rest then moves by its own law alone. It may also have one exact energy itself, and then nothing happens in it. Only the second theorem excludes this, and only if $J$ is not zero.
+- **Only two things are assumed of the rest:** that it has a law that does not depend on the time, and that the wave acts on it by a bounded quantity and in proportion to its field. For the size of space this holds if the wave is there in conformal time and has no mass.
+- **What is the clock and what is the rest is given.** So is the question to the wave.
 
 ### A turning body instead of a wave
 
@@ -957,6 +1005,21 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Handclock](Handclock.lean) | What the two waves show, in one statement, for every state whose blocks are good. Two machine-checked statements |
 | [Strongcells](Strongcells.lean) | Most answers belong to light with a strength between fixed bounds. Five machine-checked statements |
 | [Roundcount](Roundcount.lean) | There are unchanging states in which a slow wave counts the rounds of a fast one. Eight machine-checked statements |
+| [Blocks](Blocks.lean) | Exclusive marks of one wave on blocks of any length, which together leave nothing out. Ten machine-checked statements |
+| [Blockforce](Blockforce.lean) | How much light differs from a classical wave on a block, and where to cut so that little is lost. Fifteen machine-checked statements |
+| [Anyrest](Anyrest.lean) | One wave shows a time to any rest of the world, in every state with one exact energy. Nine machine-checked statements |
+| [Restmoves](Restmoves.lean) | The rest changes in this time if there is energy between it and the wave. Eight machine-checked statements |
+| [Steadypart](Steadypart.lean) | A projection made of overtones that follows Schrödinger's equation does not move. Eight machine-checked statements |
+| [Wavesums](Wavesums.lean) | Finite sums of overtones, and that they are zero if they are zero for a short time. Sixteen machine-checked statements |
+| [Norelation](Norelation.lean) | Relations between the numbers that describe a solution. Ten machine-checked statements |
+| [Ontorows](Ontorows.lean) | The projection on all relations follows Schrödinger's equation. Eight machine-checked statements |
+| [Levelslaw](Levelslaw.lean) | The course of matter in one wave has no such relation and only one law. Two machine-checked statements |
+| [Levelscourse](Levelscourse.lean) | The same for operators, and the conditions on the matter. Thirteen machine-checked statements |
+| [Coursefixes](Coursefixes.lean) | The same with errors. Two machine-checked statements |
+| [Seconddial](Seconddial.lean) | A second law for the same unchanging state, seen at the marks of the wave. Seven machine-checked statements |
+| [Stronglaw](Stronglaw.lean) | In strong light the unchanging state fixes the law of matter with any finite number of levels. Six machine-checked statements |
+| [Darkstate](Darkstate.lean) | Four levels and one state that obeys many laws. Twenty-two machine-checked statements |
+| [Faintlaws](Faintlaws.lean) | Three levels and a state with at most one quantum that obeys many laws. Eighteen machine-checked statements |
 | [Softly](Softly.lean) | A state is divided by the positions of hands, with weights that rise and fall step by step. Seventeen machine-checked statements |
 | [Fewquanta](Fewquanta.lean) | How many quanta are enough for matter to obey Schrödinger's equation with a moving classical wave, in numbers, and why no finite number makes it exact. Seventeen machine-checked statements |
 | [Warmtime](Warmtime.lean) | Matter in ordinary equilibrium changes in strong light also if only the waves have positions, if none of its quantities is conserved. Eleven machine-checked statements |
