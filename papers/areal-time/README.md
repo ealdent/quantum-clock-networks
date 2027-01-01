@@ -21,6 +21,8 @@ Section 15 withholds an auxiliary clock record until the estimate is made. For a
 
 Section 16 and Appendix D impose a single orbit of the reduced dynamics. The minimum occupation budget for a probability law of clock readings leaves an exact residual budget for the unknown state. For the instantaneous convention at $p=4$, equal readings at $1$ and $1+h$ cost $\pi h/128+O(h^2)$ as $h$ decreases to zero. With the transported Hankel reference the minimum is zero. The single-orbit assumption removes the rare-mark penalty below the propagation threshold.
 
+The end of Section 16 treats average heating on a known clock law. The raw result is unchanged. At unknown shift and $5<p<p_{\rm c}$ a fixed multiple of $B_0$ in (16.7) can attain the leading precision exactly when the mean of $(v-l)^{-1}$ is finite. In the finite case the necessary and sufficient multipliers agree up to constants. The interaction can use a preliminary reading, including when the two groups of systems are entangled.
+
 Section 17 and Appendix E quantify imperfect evolution. In the transported frame the mean excitation is bounded by $E$ and the integrated squared speed with weight $(1+K)^a$ by $\delta^2$. For raw momentum at finite energy, put $S=1+\log(1+\min(N,m,m\mathcal B,R\mathcal B))$ and omit heat entries for unrestricted measurements. The minimax worst-mark mean squared error has order $\min(1,S^{-1}+\delta S^{-(1+a)/2})$. Thus even a bounded nonzero state-norm residual can slow the RMS rate. The exact leading constant also requires control of the residual at the scale in (17.5). All of this concerns a prescribed clock law and a family of conditional states.
 
 Section 17.3 gives a common test for all four readouts. The resource limits determine an occupation scale $Y$ in (17.6). The chance of $K\ge\epsilon Y$ must vanish uniformly over conditional states for every fixed $\epsilon>0$. Sufficiency uses the mean budget and access assumptions. Necessity requires separated labels and the freedom (17.8) to spend part of the excitation on a different state. Exact histories, the imperfect histories above and finite linked clocks allow this replacement. At each critical exponent the worst conditional mean squared error is of order $\sup\langle\min(1,K/Y)\rangle$. The two powers above the critical exponent are both attainable. The test places no condition on the phases of the conditional states.
@@ -52,6 +54,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Simultaneous limits | AreaSharpScore, AreaSharpAverage, AreaSharpFit, AreaResource, AreaFourLabel | Unit leading coefficient, sharp scalar fitting, count caps, four-label cost and risk for the limiting linear model. The asymptotic expansions and physical construction are in the manuscript. |
 | Clock record | AreaMark, AreaMarkBudget, AreaMarkHeat, AreaMarkSeparation | Two-pair reduction, conditional budgets, first-input heating comparison and three-risk example given the price bounds. |
 | Common history | AreaHistoryCenter, AreaHistoryTail, AreaHistoryPhase, AreaSineBand, AreaSineSum, AreaHistoryWindow, AreaHistoryInstant | Optimal finite weighted covariance, comparisons on a tail, whole-band phase bound and the exact linear slope from the specified amplitude and phase bounds. Analytic Bessel inputs remain in the paper. |
+| Averaging the heat | AreaClockSlope, AreaClockPilot, AreaClockAverage | Secant sensitivity, pilot error, centered pointer variance, weighted loads and the two limiting averages conditional on the local comparison. |
 | Departures from evolution | AreaClockTrace, AreaClockExtend, AreaClockFlag, AreaClockScale, AreaClockRate, AreaClockTruncate, AreaClockMixture | Point estimate and exponential extension, flag normalization, spectral truncation, rate exponents and strict four-label penalty. The extension to Hilbert-space paths is in the text. |
 | Conditional probability test | AreaClockDiagnostic, AreaClockReliability, AreaClockReplace, AreaClockResolution, AreaClockExtremes | Equivalence for families of probability measures, error bounds conditional on the reader and two-input comparison, compression and replacement of amplitudes, resource exponents and the two extreme classes. |
 | Finite clocks | AreaClockCapacity, AreaClockNetwork, AreaClockGreen, AreaClockSpectral, AreaClockPopulation | Finite variational minimum, normalized extension, price scaling, spectral cutoff, population-only trace and its implication from bounds on vectors. |
@@ -64,7 +67,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history defect diagnostic clock_graph aperture
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

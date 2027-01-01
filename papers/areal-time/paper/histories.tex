@@ -214,3 +214,48 @@ Section~\ref{sec:marks} requires extra freedom beyond one field
 history. The condition \eqref{eq:onehistory} gives uniform control
 without requiring weak clock--field correlations or independence
 of the preparations.
+
+\subsection{When does an average heating allowance help?}
+
+Keep the fixed law and the conditions of
+Corollary~\ref{cor:historyrisk}. Suppose now that each history
+only has to obey the heating allowance averaged over that law.
+The reader knows the law and the true mark remains hidden.
+The precision target is still the worst conditional root mean
+squared error. Let $\lambda_v$ be the law of $v$, with full
+support on $[l,H]$. Define
+\begin{equation}\label{eq:inversemark}
+ I_\lambda=\int_{[l,H]}\frac{d\lambda_v(v)}{v-l},\qquad
+ B_0=\frac{N^{p+1}}{m}+\frac{N^{p+2}}{R}.
+\end{equation}
+An atom at $l$ gives $I_\lambda=\infty$.
+
+\begin{theorem}[Effect of averaging the heat]\label{thm:avheat}
+For raw momentum and for unknown shift at $p=5$, the sharp
+criterion of Corollary~\ref{cor:historyrisk} remains unchanged.
+For unknown shift at $p>5$ the two count conditions remain necessary.
+Suppose they hold.
+\begin{enumerate}
+\item If $I_\lambda=\infty$, sharp precision holds exactly when
+$\mathcal B/B_0\to\infty$, as with a separate allowance per mark.
+\item If $I_\lambda<\infty$, there are constants $0<c<C<\infty$
+such that sharp precision requires
+$\liminf\mathcal B/B_0\ge c I_\lambda$ and holds if
+$\liminf\mathcal B/B_0>C I_\lambda$.
+\end{enumerate}
+The constants may depend on the parameter ranges, reference, $p$,
+$E$ and $E_{\rm free}$. The finite boundary constant is undetermined.
+\end{theorem}
+
+Thus an average allowance can change the criterion at the level of
+a leading constant. For example a uniform distribution of inverse
+areas requires the divergent ratio. The density
+$2(v-l)/(H-l)^2$ has $I_\lambda=2/(H-l)$, so a sufficiently large
+fixed ratio works. The reason is that the hardest nuisance value
+occurs at the lower endpoint. Further inside the interval there
+is room for additional meter noise. The construction in
+Appendix~\ref{sec:avproof} uses a preliminary reading to set
+the meter strengths. Two-stage estimation and cost-aware adaptive
+sensing have precedents in \cite{GB,KM}. Here the preliminary and
+final groups can be entangled, and only their joint preparation
+has an occupation budget.

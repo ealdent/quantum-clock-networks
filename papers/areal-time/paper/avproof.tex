@@ -1,0 +1,189 @@
+\subsection{Proof of Theorem~\ref{thm:avheat}}\label{sec:avproof}
+
+\paragraph{A product whose heat can be charged.}
+The unrestricted lower bounds imply the count conditions. For the
+heat bounds use the product with the transported center $C_j(t)$
+in every copy. This is a single valid history. At a fixed shift
+write $h_N(v)$ for its conditional heat. It is nonnegative by
+\eqref{eq:heating} and its integral is at most $\mathcal B$.
+This uses independence of unused doublets on this particular input.
+The entire charged experiment is independent of reciprocal gains.
+
+In the momentum alternatives of Appendix~\ref{sec:sharp} we can
+use the observed center in place of the observed reference, with
+budget $E_{\rm free}$. Indeed the change in the negative cross
+vector is continuous in weighted $\ell^2(j^p)$ on the compact
+parameter set. The tail is uniformly $O(j^{-d})$ coordinatewise
+by Corollary~\ref{cor:historyrisk}, \eqref{eq:gap} and the uniform
+bounds on the covariances. Recall $p<2d-1$. With Hankel it is zero.
+Thus differences of this correction between nearby labels have
+weighted norm $o(1)$. Normalize each measured center precision to
+one and add the prescribed perturbations to its base cross vector.
+The factors $b_j$ of \eqref{eq:residual} change the resulting
+local quadratic cost by $o(1)$, since the norm stays bounded
+and the perturbation vanishes on each fixed initial band.
+Equation~\eqref{eq:localprice} follows with the same slopes.
+For logarithmic tests, the changed tail above the hidden band
+$k$ still differs from the base by $O(Dj^{-\nu})$, since
+$d>\nu$ and $D\asymp(\log k)^{-1/2}$. All alternatives are
+extended to histories from their tested marks. Their heating
+need not be controlled separately in the comparison.
+
+For raw momentum take a fixed closed interior interval of positive
+probability. There exists a base mark there with $h_N$ at most
+$\mathcal B$ divided by its probability. In the four-label
+construction each observed product agrees with the base through
+$k$ and differs from it by $O(\varepsilon D j^{-\nu})$ above.
+Compare each to the base, charging only its heat in the proof of
+\eqref{eq:fourcaps}, then use the triangle inequality. The fixed
+factor in the heat changes only the choice of $\varepsilon$.
+For a logarithmic test do the same with the tail bound just proved.
+The estimates are uniform in the base mark on the selected interval.
+With unknown shift and $p=5$ use a fixed interior interval arbitrarily
+close to $l$ and a fixed interior shift arbitrarily close to $\mu_-$.
+The probability factor is constant before taking the bandwidth
+limit, so it does not affect vanishing total variation. These
+arguments prove the first assertion of the theorem.
+
+\paragraph{Necessary average heat above $p=5$.}
+Only $\kappa=1$ is possible here under $p<p_{\rm c}$.
+We first give a uniform coarse lower bound. Use any fixed interior
+shift. At a base $v$ compare to a label at distance $4D_N^*$ toward
+the longer side, keeping $M$ fixed. Take the second observation
+equal to the base through $k=\lfloor bN\rfloor$, using its own
+center above. Its cost is $O(b^{p-5})+o(1)$ by the power sums
+and weighted continuity. Choose $b>0$ small and fixed. Above $k$
+the differences are $O(D_N^* j^{-3})$, since $d>(p+1)/2$.
+The heat terms in \eqref{eq:fourcaps} give
+\begin{equation}\label{eq:relativeheat}
+ (D_N^*)^2
+   \min\{m h_N(v) k^{-6},R h_N(v) k^{-7}\}
+          \ \lesssim\ h_N(v)/B_0 .
+\end{equation}
+If the right side were sufficiently small the total variation
+would be at most $1/2$, giving squared risk at least
+$2(D_N^*)^2$. Sharp precision therefore requires
+$\liminf h_N(v)/B_0\gtrsim 1$, also at the upper endpoint.
+In taking lower bounds consider a sequence of readers with
+normalized worst root mean squared error tending to one.
+
+Now take a fixed small $\xi>0$, shift $\mu_0=\mu_-+\xi$ and
+an interior $v=l+x$ with $x>0$ small. Use the four alternatives
+centered here with
+\[
+  \varepsilon^2=L(x+\xi).
+\]
+Indeed $s_0^2/s_*^2\le1+C_1(x+\xi)$, so choose $L>4C_1$
+and then restrict $x+\xi$ to be sufficiently small. The penalty
+$1+\varepsilon^2/4$ in squared risk then exceeds the loss in
+changing slopes. The comparison of each observation to the
+base has its $X$ in Appendix~\ref{sec:sharp} bounded by
+$C_2\varepsilon^2 h_N(v)/B_0$ by \eqref{eq:relativeheat}.
+If this is sufficiently small the two output laws have total
+variation at most $1/4$. The strict penalty contradicts sharpness.
+It follows, for the heat on this fixed shift, that
+\[
+           \liminf_N h_N(v)/B_0\gtrsim 1/(x+\xi).
+\]
+Constants are uniform near the endpoint. The bandwidth from
+which the comparison is admissible can depend on the fixed positive
+$x,\xi$. The coarse bound for larger $x$ also applies at the new
+fixed shift with uniform constants, since eventually the label
+perturbation fits inside its available shift interval. Integrate
+using Fatou's lemma, then send $\xi\downarrow0$. This gives the
+required integral away from the atom at $l$.
+
+If $l$ has positive mass and $\mathcal B/B_0$ stays bounded on a
+subsequence, make $l$ itself the leftmost of the four alternatives.
+For fixed small $\varepsilon$ put the base at
+$l+(\tau+\varepsilon)D$ using the limiting slope at $(l,\mu_0)$
+to define $D$. The slopes differ by $o(1)$. At $l$ the first
+alternative is a valid product, and its heat is bounded by
+$\mathcal B/\lambda_v(\{l\})$. Compare its observation directly
+to the other possible product. For sufficiently small $\varepsilon$
+the total variation is at most $1/4$ uniformly for interior $\mu_0$
+near $\mu_-$. Choose $\mu_0$ close enough for the strict penalty
+to persist, then take $N$ large. This excludes a bounded subsequence.
+
+\paragraph{An attaining allocation for $I_\lambda<\infty$.}
+It remains to prove sufficiency for a finite ratio. Split a uniform
+random permutation of the systems into three groups of comparable
+size before observing them. Use the first group for a preliminary
+estimate $\tilde v$ clipped to $[l,H]$, with allowance $B_0$.
+Truncate the allowed coherence in each group to its available
+number of requests, retaining at least a constant fraction of $R$.
+The corresponding occupation per system in each group is uniformly
+bounded, by \eqref{eq:residual}, \eqref{eq:tailtransfer} and bounded
+comparison on the low modes. Thus Theorem~\ref{thm:heating} gives
+$e_N=\sup\mathbb E|\tilde v-v|\to0$, since
+$\min(m,R)B_0\to\infty$. Write $x=v-l$, $\tilde x=\tilde v-l$.
+Choose $\tau_N\downarrow0$ so slowly that
+$e_N/\tau_N^2\to0$ and $\tau_N(\log N)^p\to\infty$.
+
+Use the other groups for the $A,F$ scores of Appendix~\ref{sec:sharp}
+at $N$ with their original fixed address schedules, cutting off
+below $\lceil\log N\rceil$. Set their total nominal allowance to
+\[
+       B'=\frac{L B_0}{\tau_N+\tilde x},
+       \qquad L>0\ \text{fixed}.
+\]
+The estimates
+\[
+ \mathbb E_v B'\le L B_0\left[(\tau_N+x)^{-1}+e_N/\tau_N^2\right],
+ \qquad
+ B_0\mathbb E_v(1/B')\le(\tau_N+x+e_N)/L
+\]
+follow by the Lipschitz bound on the reciprocal and by linearity.
+
+For clarity, adapt only the pointer strengths after the preliminary
+measurement. With the sorted groups $G$ of Section~\ref{sec:backaction},
+$j_i\lambda_G^2\alpha_i^2$ is bounded by $C B'$ times a fixed
+weight proportional within $G$ to $j_i\alpha_i^2$ and apportioned
+among groups by $\sqrt{L_G}/S_*$. These weights sum to one and
+are fixed before the permutation. By \eqref{eq:heating} the
+constant load costs $O(\mathbb E B')$. For the occupation part
+use $B'\le L B_0/\tau_N$. After averaging preliminary outcomes,
+the reduced state of the other groups is unchanged. Averaging
+the permutation then gives occupation $O((\log N)^{-p})$ per
+selected address. Thus even with correlated groups the extra
+load costs $o(B_0)$. Including the preliminary reading, total
+expected heat is $O(B_0(1+L I_\lambda))$ uniformly for all histories.
+
+The ideal field scores on the last two groups likewise have
+unchanged marginal laws. Conditional on the preliminary reading
+and the ideal joint spectral values, pointer noise is centered
+with the variance in Appendix~\ref{sec:sharp} using $B'$.
+For any fixed $z$ and centered noise $W$,
+\[
+ \mathbb E\min\{a^2,(z+W)^2\}
+        \le\min\{a^2,z^2\}+\mathbb E W^2
+\]
+by the two separate bounds. Thus noise adds at most its variance
+even to the clipped loss. In the second score use
+$V=V_N^\perp$ on the restricted band. By \eqref{eq:unit} and
+the noise bound there, the clipped mean squared error of $F$,
+multiplied by $V$, is at most
+\[
+          E_{\rm free}+C_3 x/L+o(1).
+\]
+Indeed $N^p/\min(m,T/N)=o(1)$ by the count conditions and the
+remaining noise terms are $O(B_0\mathbb E_v(1/B'))$. The first
+score has clipped mean squared error $O(1/Z_N)=o(1/V)$.
+
+Finally, fit the transformed target
+$g(v)=s_*(v-l)+3l(v-l)^2/8$. For fixed $M\ge\mu_-l$,
+$\partial_v C(v,M)\ge g'(v)$ by \eqref{eq:cross}.
+The inverse argument for the two scores therefore gives
+$|\Delta g|\le (1+o(1))|\Delta F|+O(1)|\Delta A|$.
+Use the same scalar extension for $g$, clip to its interval and
+invert. The secant slope from the true label to any other is at
+least $s_*+3lx/8$. The two score contributions can again be
+clipped separately. Consequently
+\[
+   V\,\mathbb E_v(\widehat v-v)^2
+       \le \frac{E_{\rm free}+C_3 x/L}{(s_*+3lx/8)^2}+o(1)
+       \le \frac{E_{\rm free}}{s_*^2}+o(1)
+\]
+for sufficiently large fixed $L$. This proves sufficiency, since
+$I_\lambda\ge1/(H-l)$. The construction needs no external
+information about the realized mark.
