@@ -10085,6 +10085,20 @@ EXPECTED = {
     "gravity/GowdyVolumeUVFieldLaw.lean": 6,
     "gravity/GowdyVolumeUVFieldRecord.lean": 6,
     "gravity/GowdyVolumeUVFieldDecode.lean": 6,
+    "gravity/GowdyVolumeUVFieldContBase.lean": 3,
+    "gravity/GowdyVolumeUVFieldClock.lean": 6,
+    "gravity/GowdyVolumeUVFieldBranchBase.lean": 6,
+    "gravity/GowdyVolumeUVFieldCont.lean": 7,
+    "gravity/GowdyBinaryKernel.lean": 4,
+    "gravity/GowdyVolumeUVFieldBranch.lean": 2,
+    "gravity/GowdyVolumeUVFieldReadout.lean": 6,
+    "gravity/GowdyVolumeUVFieldMeter.lean": 7,
+    "gravity/GowdyVolumeUVFieldGauge.lean": 6,
+    "gravity/GowdyBinaryOrder.lean": 5,
+    "gravity/GowdyVolumeUVFieldCenter.lean": 6,
+    "gravity/GowdyVolumeUVFieldDecision.lean": 4,
+    "gravity/GowdySingleSelection.lean": 12,
+    "gravity/GowdyVolumeUVFieldSharp.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -20025,6 +20039,20 @@ IMPORTS = {
     "gravity/GowdyVolumeUVFieldLaw.lean": ("gravity/GowdyVolumeUVFieldDense.lean", "gravity/GowdyVolumeUVFieldEstimate.lean", "gravity/GowdyBinaryLaw.lean", "gravity/GowdyBitsLimit.lean", "gravity/GowdyBinaryExt.lean"),
     "gravity/GowdyVolumeUVFieldRecord.lean": ("gravity/GowdyVolumeUVFieldLaw.lean",),
     "gravity/GowdyVolumeUVFieldDecode.lean": ("gravity/GowdyVolumeUVFieldRecord.lean", "gravity/GowdyVolumeUVFieldPropagation.lean"),
+    "gravity/GowdyVolumeUVFieldContBase.lean": ("gravity/GowdyVolumeUVFieldMean.lean",),
+    "gravity/GowdyVolumeUVFieldClock.lean": ("gravity/GowdyVolumeUVFieldDecode.lean", "gravity/GowdyVolumeUVFieldContBase.lean", "gravity/GowdyVolumeUVCohSpin.lean", "gravity/GowdyHistoryObservable.lean"),
+    "gravity/GowdyVolumeUVFieldBranchBase.lean": ("gravity/GowdyVolumeUVFieldClock.lean",),
+    "gravity/GowdyVolumeUVFieldCont.lean": ("gravity/GowdyVolumeUVFieldContBase.lean", "gravity/GowdyVolumeUVFieldLaw.lean"),
+    "gravity/GowdyBinaryKernel.lean": ("gravity/GowdyBinaryExt.lean",),
+    "gravity/GowdyVolumeUVFieldBranch.lean": ("gravity/GowdyVolumeUVFieldBranchBase.lean", "gravity/GowdyVolumeUVFieldCont.lean", "gravity/GowdyBinaryKernel.lean"),
+    "gravity/GowdyVolumeUVFieldReadout.lean": ("gravity/GowdyVolumeUVFieldBranch.lean", "gravity/GowdyArealWindow.lean"),
+    "gravity/GowdyVolumeUVFieldMeter.lean": ("gravity/GowdyVolumeUVFieldClock.lean",),
+    "gravity/GowdyVolumeUVFieldGauge.lean": ("gravity/GowdyVolumeUVFieldMeter.lean",),
+    "gravity/GowdyBinaryOrder.lean": ("gravity/GowdyBinaryExt.lean", "gravity/GowdyBinaryLaw.lean"),
+    "gravity/GowdyVolumeUVFieldCenter.lean": ("gravity/GowdyVolumeUVFieldReadout.lean", "gravity/GowdyVolumeUVFieldGauge.lean", "gravity/GowdyBinaryOrder.lean"),
+    "gravity/GowdyVolumeUVFieldDecision.lean": ("gravity/GowdyVolumeUVFieldCenter.lean",),
+    "gravity/GowdySingleSelection.lean": ("gravity/GowdySinglePOVM.lean",),
+    "gravity/GowdyVolumeUVFieldSharp.lean": ("gravity/GowdyVolumeUVFieldDecision.lean", "gravity/GowdySingleSelection.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
