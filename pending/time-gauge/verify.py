@@ -9819,6 +9819,15 @@ EXPECTED = {
     "gravity/GowdyVolumeUVShortLow.lean": 2,
     "gravity/GowdyVolumeUVShort.lean": 5,
     "gravity/GowdyVolumeUVSum.lean": 6,
+    "gravity/GowdyVolumeUVDirectBase.lean": 9,
+    "gravity/GowdyVolumeUVDirect.lean": 7,
+    "gravity/GowdyVolumeUVCdf.lean": 12,
+    "gravity/GowdyVolumeUVFlowBase.lean": 9,
+    "gravity/GowdyVolumeUVFlowCut.lean": 7,
+    "gravity/GowdyVolumeUVRigidBase.lean": 7,
+    "gravity/GowdyVolumeUVRigid.lean": 8,
+    "gravity/GowdyVolumeUVFlow.lean": 7,
+    "gravity/GowdyVolumeUVFlowEscape.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -19497,6 +19506,15 @@ IMPORTS = {
     "gravity/GowdyVolumeUVShortLow.lean": ("gravity/GowdyVolumeUVPhaseCalc.lean",),
     "gravity/GowdyVolumeUVShort.lean": ("gravity/GowdyVolumeUVShortProduct.lean", "gravity/GowdyVolumeUVShortLow.lean", "gravity/GowdyVolumeUVPhase.lean", "gravity/GowdyVolumeUVOde.lean"),
     "gravity/GowdyVolumeUVSum.lean": ("gravity/GowdyVolumeUVSumTower.lean", "gravity/GowdyVolumeUVSumCut.lean", "gravity/GowdyVolumeUVShort.lean"),
+    "gravity/GowdyVolumeUVDirectBase.lean": ("gravity/GowdyProductKernel.lean", "gravity/GowdyVolumePropLimit.lean"),
+    "gravity/GowdyVolumeUVDirect.lean": ("gravity/GowdyVolumeUVDirectBase.lean",),
+    "gravity/GowdyVolumeUVCdf.lean": ("gravity/GowdyVolumeFlow.lean",),
+    "gravity/GowdyVolumeUVFlowBase.lean": ("gravity/GowdyVolumeUVSum.lean", "gravity/GowdyVolumeUVDirect.lean", "gravity/GowdyVolumeUVCdf.lean"),
+    "gravity/GowdyVolumeUVFlowCut.lean": ("gravity/GowdyVolumeUVFlowBase.lean",),
+    "gravity/GowdyVolumeUVRigidBase.lean": ("gravity/GowdyVolumeUVCdf.lean",),
+    "gravity/GowdyVolumeUVRigid.lean": ("gravity/GowdyVolumeUVRigidBase.lean",),
+    "gravity/GowdyVolumeUVFlow.lean": ("gravity/GowdyVolumeUVFlowCut.lean", "gravity/GowdyVolumeUVRigid.lean"),
+    "gravity/GowdyVolumeUVFlowEscape.lean": ("gravity/GowdyVolumeUVFlow.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
