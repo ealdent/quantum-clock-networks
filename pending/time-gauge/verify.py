@@ -9876,6 +9876,15 @@ EXPECTED = {
     "gravity/GowdyVolumeUVOnly.lean": 4,
     "gravity/GowdyVolumeUVInferNorm.lean": 3,
     "gravity/GowdyVolumeUVInfer.lean": 6,
+    "gravity/GowdyVolumeUVSpeedBase.lean": 4,
+    "gravity/GowdyVolumeUVSpeedProject.lean": 1,
+    "gravity/GowdyVolumeUVLog.lean": 7,
+    "gravity/GowdyVolumeUVSpeedLaw.lean": 4,
+    "gravity/GowdyVolumeUVSpeedDelta.lean": 5,
+    "gravity/GowdyVolumeUVSpeedLimit.lean": 2,
+    "gravity/GowdyVolumeUVDensityBase.lean": 3,
+    "gravity/GowdyVolumeUVDensity.lean": 1,
+    "gravity/GowdyVolumeUVSpeed.lean": 7,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -19611,6 +19620,15 @@ IMPORTS = {
     "gravity/GowdyVolumeUVOnly.lean": ("gravity/GowdyArealFourierBase.lean", "gravity/GowdyProductKernel.lean", "gravity/GowdyWeylGaussian.lean"),
     "gravity/GowdyVolumeUVInferNorm.lean": ("gravity/GowdyVolumeUVInferRead.lean", "gravity/GowdyVolumeUVLaw.lean", "gravity/GowdyVolumeUVOnly.lean"),
     "gravity/GowdyVolumeUVInfer.lean": ("gravity/GowdyVolumeUVInferNorm.lean", "gravity/GowdyVolumeUVHighOpposite.lean"),
+    "gravity/GowdyVolumeUVSpeedBase.lean": ("gravity/GowdyVolumeUVReverseBase.lean", "gravity/GowdyVolumeDetectPhase.lean"),
+    "gravity/GowdyVolumeUVSpeedProject.lean": ("gravity/GowdyVolumeUVSpeedBase.lean",),
+    "gravity/GowdyVolumeUVLog.lean": ("gravity/GowdyVolumeUVShortProduct.lean",),
+    "gravity/GowdyVolumeUVSpeedLaw.lean": ("gravity/GowdyVolumeUVSpeedProject.lean", "gravity/GowdyVolumeUVLog.lean"),
+    "gravity/GowdyVolumeUVSpeedDelta.lean": ("gravity/GowdyVolumeUVSpeedLaw.lean",),
+    "gravity/GowdyVolumeUVSpeedLimit.lean": ("gravity/GowdyVolumeUVSpeedDelta.lean",),
+    "gravity/GowdyVolumeUVDensityBase.lean": ("gravity/GowdyVolumeUVCdf.lean", "gravity/GowdyVolumeTraceDerivative.lean"),
+    "gravity/GowdyVolumeUVDensity.lean": ("gravity/GowdyVolumeUVDensityBase.lean", "gravity/GowdyVolumeUVReverseBand.lean"),
+    "gravity/GowdyVolumeUVSpeed.lean": ("gravity/GowdyVolumeUVSpeedLimit.lean", "gravity/GowdyVolumeUVDensity.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
