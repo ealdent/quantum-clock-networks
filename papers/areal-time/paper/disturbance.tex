@@ -193,9 +193,11 @@ record, including any joint processing at the boundary, is at most
 This weight allows us to count each nonnegative term under either
 input law, even for very different history probabilities.
 
-Let $a_j,e'_j$ be the averages over the two inputs of the expected
-visits and heating at $j$. We have $\sum e'_j\le\mathcal B$ since
-each conditional heating term is nonnegative on these alternatives.
+Let $a_j$ be the average of the two expected visit counts at $j$.
+Use for $e'_j$ the expected heating under the \emph{first} input
+alone. This input is an exact reference and $\sum e'_j\le\mathcal B$.
+Each conditional heating term on it is nonnegative. We will use this
+one-sided comparison again in Section~\ref{sec:marks}.
 Put
 \[
  u_j=\min(a_j,R e'_j/j),\qquad z_j=\min(u_j,m\mathcal B/j).
@@ -230,7 +232,8 @@ at most $(1+1/R)^R\le \exp(1)$. The loss of $\mathcal A$ adds
 across blocks. The first two cases together cost at most
 $C\sum z_j\gamma_j^2$ by \eqref{eq:heating}. In the third case apply
 Cauchy--Schwarz over records and steps, using the weight bound once
-for each input law. Its cost is at most
+for each input law. The factor with $x$ uses only the first heat
+and the factor with $y$ uses at most $2a_j$ visits. Its cost is at most
 \[
  C\sum_{z_j<u_j}\gamma_j\sqrt{e'_j a_j/j}
  \le C\sqrt{\mathcal B\sum_{z_j<u_j}a_j\gamma_j^2/j}

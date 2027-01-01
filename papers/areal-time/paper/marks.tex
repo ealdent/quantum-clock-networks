@@ -1,0 +1,208 @@
+\section{Reliable on average or at every clock reading?}\label{sec:marks}
+
+Suppose another clock records the area. The reader estimates the
+area from the field before that record is revealed. A bound on the
+mean excitation over the experiment allows rare readings to occur
+with unusually excited fields. We quantify exactly what this freedom
+can cost. We then ask which correlations a single history allows.
+
+\subsection{One budget across a clock record}
+
+Consider a finite record with probabilities $p_a$, label $\alpha(a)$
+at mark $a$, and conditional joint field state $\rho_a$ on $m$
+systems. Include nuisance parameters in the label. They may vary
+between marks but are fixed within a mark. The record law is unknown.
+The field readout uses the same rule in the observed coordinates
+throughout. Define the conditional excitation per system and require
+\begin{equation}\label{eq:population}
+ E_a=m^{-1}\sum_{\ell,j}j^p e_{\alpha(a),\ell j}(\rho_a),
+ \qquad \sum_a p_a E_a\le E .
+\end{equation}
+For balanced meters impose the heating allowance on the same average.
+
+This model includes an orthogonal clock register coherently correlated
+with the systems. More generally, with a fixed clock measurement
+$\{F_a\}$ on an auxiliary register in a joint state $\rho$,
+$p_a\rho_a=\operatorname{Tr}_{\rm clock}[(F_a\otimes I)\rho]$.
+The clock and field measurements commute. Their joint statistics
+depend only on these unnormalized states. Conversely any such family
+is realized by a diagonal record, also by purifying that construction
+with a spectator. The converse permits an unrestricted auxiliary
+register. No gravitational constraint is imposed on this register.
+Constructing an internal clock and justifying its conditional states
+would require additional input as in \cite[Eqs.~(35)--(37)]{HSL}. For periodic
+clocks even the conditioning prescription requires care \cite{CHLM}.
+
+Write $u_\alpha$ for the target $v$ or $\theta$,
+$G_{\alpha\beta}=(u_\alpha-u_\beta)^2/4$, and $P_{\alpha\beta}$
+for the equal-cost midpoint price in Section~\ref{sec:shared}.
+For positions use the actual gains of the pair before minimizing
+over gains. Let $D_E$ denote the independent-preparation radius in
+the experiment under discussion.
+
+\begin{theorem}[Mean risk across clock readings]\label{thm:population}
+In the fixed-bandwidth limits of Theorems~\ref{thm:shared}
+and~\ref{thm:radial}, the minimax mean squared error under
+\eqref{eq:population} is
+\begin{equation}\label{eq:pairlaw}
+ \widehat V_E =
+ \sup \left\{\sum_{i=1}^2 t_i G_{\alpha_i\beta_i}:
+  t_i\ge0,\quad \sum t_i=1,\quad \sum t_i P_{\alpha_i\beta_i}\le E\right\}.
+\end{equation}
+It is the least concave nondecreasing majorant of $D_E^2$ as a
+function of $E$. In particular $D_E^2\le V_E\le\widehat V_E$.
+The exact interval values of Corollary~\ref{cor:whole}
+and Theorem~\ref{thm:radial} are unchanged.
+\end{theorem}
+
+\begin{proof}
+Draw the pair with probabilities $t_i$, then choose its endpoints
+equiprobably. Prepare their common measured Gaussian law as in
+Section~\ref{sec:shared}. At most four marks suffice. Even given
+the pair, the reader incurs squared error at least $G_{\alpha_i\beta_i}$
+on average. The mean cost is exactly the one in \eqref{eq:pairlaw}.
+Closure endpoints are understood by a limit as before. For $E>0$
+one can first mix in an arbitrarily small zero-cost component for slack.
+
+For the converse take $r\ge\widehat V_E$, $E>0$. Apply the two-point
+argument of Section~\ref{sec:shared} to the \emph{pairs}, using cost
+$P$ and loss $G$. A diagonal pair has zero price. Thus some
+$b\in[0,r/E]$ satisfies $G\le r+b(P-E)$ for every pair.
+This proves the concave majorant assertion, since every such line
+bounds all mixtures and every concave nondecreasing majorant does too.
+By \eqref{eq:support} and its matrix version there is a single rule
+with loss at most $r+b(C_\alpha(x)-E)$ at every label and observation.
+
+The proxy estimates in Section~\ref{sec:shared} apply after averaging
+over marks. In Lemma~\ref{lem:proxy} the pre-measurement cost contributes
+$E_a$, the increase contributes at most $C_N\lambda^2(2+E_a)$
+and the pointer noise contributes $O_N(1/Z)$. Choose the coupling
+using $E$ to enforce average heating. The radial bounds are affine
+in $E_a$ as well. Thus the rule has mean loss at most $r+o(1)$.
+At zero budget each positive-mass mark has zero cost, so the original
+zero-budget result applies. A single supporting line was already
+constructed for the indicated intervals.
+\end{proof}
+
+\paragraph{All three errors can differ.}
+Take one harmonic, instantaneous reference, and unknown momentum
+shift. Use four labels with $(v,\xi)$ equal to
+\[
+ (2,s),\quad (3,s),\quad (1,7s),\quad (4,8s),\qquad s=1/20 .
+\]
+Indeed $\mu=\sinh(\xi)\sqrt{1+v^2/4}/v$ lies in $(0,1/2)$ in
+each case. The two within-pair prices are zero and
+$P=4\sinh^2(s/4)$. Cross prices are at least $36P$ by convexity.
+For $E=P/9$,
+\[
+ D_E^2=\tfrac14 \ <\ V_E\ \le\ \tfrac{37}{144}
+ \ <\ \widehat V_E=\tfrac{17}{36}.
+\]
+Only the first pair is ambiguous at cost $E$. Mixing the two pairs
+with weights $8/9,1/9$ attains the last value. The line
+$G\le 1/4+2P_{\alpha\beta}/P$ proves its optimality.
+
+For the upper bound on $V_E$ use slopes $1/(16P)$ for the first
+pair and $9/(4P)$ for the second in \eqref{eq:envelope}.
+The within-pair tests follow from \eqref{eq:support} on each pair.
+Across pairs the sum of the two widths is at least
+$2\sqrt{36P/(16P)}=3$ by the root comparison with zero offset.
+For strictness, a rule of risk at most one must give $g(8s)\ge3$
+at the last label's reference. Let each of the first two labels
+produce $8s$ with probability $t=\min(1,E/C_1(8s))>0$ and its
+own reference otherwise. Their average loss is at least
+$1/4+t/4$ by completing the square around $5/2$.
+This example uses a specified four-element label set. It makes no
+assertion about strictness for an unrestricted interval of shifts.
+
+\subsection{Rare marks}
+
+Now require small conditional root mean squared error at every
+mark with $p_a\ge q$, $0<q\le1$. The reader knows $q$ but receives
+no indication of which mark will be scored. The maximum ranges over
+all record laws satisfying \eqref{eq:population}.
+
+\begin{theorem}[Conditional precision]\label{thm:rare}
+Without a heating constraint, the conditional minimax error is
+exactly the ordinary joint-input error with
+\begin{equation}\label{eq:effectiveE}
+ E'=E/q
+\end{equation}
+for every $m,N$. For balanced meters under the assumptions of
+Theorem~\ref{thm:heating}, with fixed $E>0$, the error is of order
+$\min\{H-l,J(E')^{-1/2}\}$ uniformly in $q$. Here $J(E')$ uses
+$E'$ in \eqref{eq:heatdesign} and retains the original $\mathcal B$.
+
+Without a positive lower bound on mark probability, and with $E>0$,
+the worst conditional error is exactly half the target range at
+every finite $m,N$, even with unrestricted measurements.
+\end{theorem}
+
+\begin{proof}
+Every scored mark has $E_a\le E/q$. Conversely give any preparation
+at that cost probability $q$ and put the remaining mass on a
+zero-cost reference at another mark. For each fixed strategy the
+conditional risks tested are exactly the ordinary ones. Distinct
+alternatives may use different populations, even when $q>1/2$.
+Without a probability floor any two labels can use the same observed
+Gaussian at finite band cost by taking sufficiently small $q$.
+Approach the extreme labels. The constant midpoint rule matches the
+lower bound without interacting with the field.
+
+For balanced meters use the two alternatives of
+Theorem~\ref{thm:heating} at $E'$. The first reference alone is an
+allowed population. The second embeds with mass $q$. The one-sided
+comparison in that proof uses the heating constraint only on the
+first. Both visit constraints hold pathwise. The altered cross
+parameters stay between the same bounded reference values, so all
+constants are uniform in $E'$.
+
+For the upper bound allocate with $d_j=E'j^{-p}$. In the cutoff
+and slot estimates only $\sum d_j w_j^2\le J$ and $d_j w_j\le c_j$
+are needed to absorb the excitation. They hold for every $E'$.
+The only dependence on an upper bound for $E'$ would be in choosing
+$C_*$ for the pointers. After the random shift the expected load
+of a sampled address, now also averaged over marks, is bounded
+by $C(2+E)$. Choose $C_*$ using that bound. The same pointer noise
+estimate holds at each mark, which gives the asserted order.
+\end{proof}
+
+The elementary reduction also specifies how to strengthen a
+preparation assumption. If $\sum_a p_a E_a^r\le E^r$ for $r\ge1$,
+the exact uncharged replacement is $E q^{-1/r}$.
+A uniform conditional bound removes this dependence entirely.
+If scoring the mean squared error over an arbitrary withheld
+\emph{event} of probability at least $q$, possibly containing
+several marks, the uncharged experiment is the population problem
+at $E/q$. Condition for the upper bound and append a zero-cost
+unscored mark for the converse. Its fixed-bandwidth limit is
+$\widehat V_{E/q}$.
+
+For balanced meters let $p\ge 2\nu-1$, take $N,m\to\infty$,
+and allow $q$ to vary. By \eqref{eq:chargedcut} consistency requires
+and suffices that
+\[
+ q S_{\lfloor K_*(E/q)\rfloor}\longrightarrow\infty .
+\]
+Indeed on $E'A<1$ both the information and this expression are
+bounded. At the critical exponent the condition reduces to
+\begin{equation}\label{eq:logmark}
+ q\log\big(1+\min(N,A)\big)\longrightarrow\infty .
+\end{equation}
+All four resources under the roots in \eqref{eq:scales}, before
+multiplication by $E'$, are at least $A$ and one equals $A$.
+Use $q\log(1/q)\le1$. For $d=p-2\nu+1>0$, raising the corresponding
+powers of $q K_*^d$ gives the equivalent requirement that all five
+quantities
+\[
+ q N^d,\quad m^d q^{2\nu-1},\quad T^d q^{2\nu},\quad
+ (m\mathcal B)^d q^{2\nu},\quad (R\mathcal B)^d q^{2\nu+1}
+\]
+diverge. For example at finite energy with raw momentum, even
+unlimited copies cannot give uniform accuracy down to marks of
+mass $1/\log N$ under the mean constraint alone. For $v=1,2$ the
+instantaneous price in \eqref{eq:orbit} is $(\log N)/16+O(1)$,
+since the rapidity gap is $1/(2j)+O(j^{-3})$. At $E=1/8$ either
+label can therefore produce the common Gaussian at a scored mark.
+The worst conditional error on $[1,2]$ is then exactly $1/2$ for
+large $N$.
