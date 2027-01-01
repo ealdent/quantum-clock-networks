@@ -185,3 +185,276 @@ by its simple pole at $\Lambda_s$. The same holds at $\beta$.
 Consequently $A_s(\alpha-tz^2)/A_s(\beta)=1+o(1)$ uniformly
 there. Apply the spatial comparison again and let $\eta\downarrow0$.
 This proves \eqref{eq:abslower} and Theorem~\ref{thm:frontier}.
+
+\subsection{An exact moment problem on an interval}\label{sec:momentproof}
+
+Write $\gamma=1+\alpha$, $0<\alpha\le1$. For
+$0<r<2^{-\gamma}$ the parameter in \eqref{eq:partmove} satisfies
+\[
+ r=\frac{z^\alpha(1-z)^\alpha}{z^\alpha+(1-z)^\alpha}
+   =R_\alpha(b).
+\]
+The reciprocal $z^{-\alpha}+(1-z)^{-\alpha}$ decreases strictly
+on $(0,1/2)$, with range $(2^\gamma,\infty)$. Thus $z$ and $b$
+are uniquely specified. The two endpoint laws give the lower bound
+$b(1-b)$ by the earlier two-decision argument. For $r\ge2^{-\gamma}$
+both can give the common observation $1/2$. For $r=0$ use $y$
+directly.
+
+To prove the matching upper bound set
+\[
+ P_a(y)=(1-y)^a+y^a,\qquad Q_a(y)=(1-y)^a-y^a,\qquad
+ \lambda=\frac{Q_\alpha(z)}{P_\alpha(z) Q_\gamma(z)} .
+\]
+The function
+\begin{equation}\label{eq:offset}
+       J_\lambda(y)=
+       \big(1+\lambda^2 Q_\gamma(y)^2-2\lambda P_\gamma(y)\big)/4
+\end{equation}
+has a maximum at $z$. Here is a derivative check. Its derivative
+on $(0,1/2)$ has the sign of
+$Q_\alpha(y)-\lambda P_\alpha(y)Q_\gamma(y)$.
+It suffices to see that the quotient defining $\lambda$ decreases
+weakly with its argument. Put $x=1-y$, $U=x^\alpha$, $V=y^\alpha$.
+After clearing positive denominators this is
+\[
+ \gamma xy(U-V)(U+V)^2
+       \le 2\alpha UV(x+y)(xU-yV).
+\]
+Indeed $h=\sqrt{xy/(UV)}$ obeys $h(U+V)\le x+y$ by
+$(xU-yV)(xV-yU)\ge0$. Also
+$\gamma h(U^2-V^2)\le2\alpha(xU-yV)$. To verify this put
+$w=\frac12\log(x/y)$ and cancel the common geometric mean
+factor on both sides. The inequality becomes
+$\gamma\sinh(2\alpha w)\le2\alpha\sinh(\gamma w)$, which
+follows by comparing derivatives since $2\alpha\le\gamma$.
+Multiply these inequalities and use $h^2UV=xy$. Symmetry and
+continuity extend the maximum assertion to $[0,1]$.
+
+Now set $A=J_\lambda(z)\ge J_\lambda(0)\ge0$ and
+$H(t)=\sqrt{A+\lambda t^\gamma}$. Expanding
+\eqref{eq:offset} gives
+\[
+ \left(\frac{1-\lambda Q_\gamma(y)}2\right)^2\le H(y)^2,\qquad
+ \left(\frac{1+\lambda Q_\gamma(y)}2\right)^2\le H(1-y)^2 .
+\]
+Consequently $H(y)+H(1-y)\ge1$. For any $x,x',y\in[0,1]$,
+\[
+                    |x-x'|\le H(|x-y|)+H(|x'-y|).
+\]
+If the two distances sum to at least one use monotonicity.
+If their sum is $s\in(0,1)$, divide them by $s$ and use
+$H(st)\ge sH(t)$, since $\gamma\le2$. Thus the intervals of
+admissible answers centered at $x$ with radius $H(|x-y|)$
+intersect for every $y$. Take
+$f(y)=\sup_{0\le x\le1}(x-H(|x-y|))$, clipped to $[0,1]$.
+It is continuous by uniform continuity on the compact square.
+The squared loss is at most $A+\lambda |x-y|^\gamma$.
+Since $b=(1-\lambda Q_\gamma(z))/2$, one has
+$A+\lambda r=b(1-b)$. This proves the asserted minimax value.
+The same upper certificate allows an additive $\lambda\eta$
+when the moment bound is relaxed by $\eta$.
+
+\subsection{Prescribed density}\label{sec:fixedproof}
+
+We prove Theorem~\ref{thm:fixedlaw}. All risks below are divided
+by $D^2$. For the upper bounds fix a tested reading $x$ as in
+\eqref{eq:sharpform}. Even for the population constraint, the
+calculation can use a path of purifications satisfying
+\eqref{eq:defect} which gives exactly the tested state there.
+Indeed, purify that state, fix its normalized projections onto
+the $K$ eigenspaces, and use those directions at all other marks
+with the specified square roots of the populations as amplitudes.
+Choose any unit direction in each unused eigenspace. Orthogonality
+and the summable squared derivative bounds give an absolutely
+continuous lift. The lift is used only to evaluate the effect
+at $x$. The heating guarantee is for the actual state averaged
+over the clock.
+
+\paragraph{Transferring a weighted speed to the data.}
+Bin $|y-x|$ downwards with mesh $o(\epsilon)$ and denote the bin
+values and effects by $z_i$ and $M_i$. Set
+\[
+ f_i(u)=\|M_i^{1/2}\phi(u)\|,\qquad
+ w_i=\left(\frac{1+B_*z_i^2}{1+B_*}\right)^a,\qquad
+ V=\sum_i w_i |f_i'|^2,\qquad m_2=\sum_i z_i^2 f_i^2 .
+\]
+Then $\sum_i f_i^2=1$ and, on $[0,1]$,
+\begin{equation}\label{eq:momentspeed}
+    \int m_2\le(1+o(1))\epsilon,\qquad
+    \int V\le(1+o(1))c_n\delta^2 .
+\end{equation}
+The first bound follows from \eqref{eq:sharpform}. The second uses
+an operator concavity inequality (compare \cite{HPop}) and the
+reverse triangle inequality applied to each derivative. We give
+the form argument because $K$ can be unbounded and the effects
+need not commute with it.
+
+Put $l_i=1+B_*z_i^2$ and $L=(1+\xi_n)(I+K)$. By
+\eqref{eq:sharpform}, $\sum_i l_i M_i\le L$. For any $t>0$,
+vector $\psi$ and $v$ in the form domain of $L$, completing a
+square in each output gives
+\[
+ \sum_i\frac{l_i}{l_i+t}\|M_i^{1/2}\psi\|^2
+ \le\sum_i\frac{l_i}{t}\|M_i^{1/2}(\psi-v)\|^2+\|v\|^2 .
+\]
+For $\psi$ in the same domain, bound the right side by the
+corresponding $L$ form and take $v=L(L+t)^{-1}\psi$. The result
+is $\langle\psi,L(L+t)^{-1}\psi\rangle$ and the resulting
+bounded inequality extends by density. Integrate against
+$t^{a-1}dt$ for $0<a<1$. Spectral integration and the substitution
+$t=\lambda r$ at scalar eigenvalue $\lambda$ give
+$\sum_i l_i^a M_i\le L^a$ after canceling the same finite
+positive integral on both sides. The endpoints $a=0,1$ hold
+directly. This proves \eqref{eq:momentspeed}.
+
+\paragraph{The reliable regime.}
+Since $w_i\ge z_i^2$, $f=\sqrt{m_2}$ has $|f'|^2\le V$.
+For any real absolutely continuous $f$ and $k>0$,
+\begin{equation}\label{eq:coshtrace}
+ \int_0^1(f'^2+k^2 f^2)\ge k\tanh(k)\, f(u)^2 .
+\end{equation}
+Indeed on each side of $u$ take distance $r$ from the respective
+outer endpoint, and integrate $(\partial_r f-k\tanh(kr)f)^2$.
+The two boundary coefficients add to at least $k\tanh k$ by the
+addition formula. This is the free endpoint form of a sharp
+point evaluation inequality (see also \cite{IZ,TK}).
+
+With allowances $\int f^2\le1$, $\int f'^2\le t^2$, the largest
+possible squared height is $U(t)$. At $t=0$ use a constant.
+Otherwise take
+\[
+       f(u)=\cosh(ku)/\sqrt{m_k},\qquad
+       m_k=\frac{\sinh k\cosh k+k}{2k},\qquad
+       k^2\frac{m_k-1}{m_k}=t^2 .
+\]
+Such a $k$ exists by continuity and divergence at infinity.
+Both allowances are exhausted and equality holds at $u=1$ in
+\eqref{eq:coshtrace}. The quotient defining $U$ is at least $2t$,
+and starting at a point with $f^2\le1$ and integrating
+$2|ff'|$ gives the upper bound $1+2t$.
+
+Now $\epsilon T_n^2=\delta^2/B_*^a$, so
+\eqref{eq:momentspeed} bounds the squared height of $\sqrt{m_2}$
+by $(1+o(1))\epsilon U(T_n)$. Restoring the mesh costs
+$o(\epsilon)$. This bound tends to zero when $\kappa_n\to0$.
+For a matching history use the two products of \eqref{eq:farprice}
+at each end, pulled back from that end with orthogonal flags.
+Give the farther product amplitude
+$g=\sqrt{(1-\eta_n)\epsilon}\,f$, with the optimizing profile
+oriented toward the tested end and $t=T_n$. Give the other
+amplitude $\sqrt{1-g^2}$. The squared derivative weight of the
+first product is at most $(1+o(1))B_*^a$ by scalar concavity
+in its spectral distribution. The other's is $1+o(1)$ and
+its integrated squared amplitude derivative is bounded by
+$\|g\|_\infty^2/(1-\|g\|_\infty^2)$ times that of $g$. Hence
+$\eta_n\downarrow0$ sufficiently slowly fits both allowances,
+also at $\delta=0$. The conditional farther probability is
+asymptotic to $\epsilon U(T_n)$. The two endpoint lower bound
+after \eqref{eq:farprice} gives the claim.
+
+\paragraph{Nonvanishing error.}
+Write
+\[
+   g_i=z_i\sqrt{w_i},\qquad m=\sum_i g_i f_i^2,\qquad C=1/c_n .
+\]
+Here $z_i^2\le g_i\le z_i$. When $a\to\alpha$ the function
+$g(z)$ converges uniformly to $z^{1+\alpha}$, including
+$\alpha=0$, by first restricting away from zero. At some point
+$m\le\sqrt{m_2}=o(1)$. Cauchy--Schwarz gives
+$|m'|\le2\sqrt{m_2V}$, hence uniformly
+\begin{equation}\label{eq:binnedmoment}
+ m\le o(1)+2(1+o(1))\kappa_n .
+\end{equation}
+For $a\to\alpha>0$, this is already the required upper bound on
+the $(1+\alpha)$ moment up to $o(1)$ when $\kappa$ is finite.
+Use the decision from Section~\ref{sec:momentproof} for $r=2\kappa$,
+or the midpoint at or above saturation.
+
+\paragraph{The normalization correction when $a\to0$.}
+The bound improves when the weight of ordinary motion remains
+appreciable. Since $\sum_i f_i f_i'=0$, we can subtract a common
+constant from $g_i$ before applying Cauchy--Schwarz, as in bounds
+on observable speeds \cite{Bring}. Minimizing the result gives
+\[
+ \frac{|m'|^2}{4}\le V\left(m_2-
+       \frac{(\sum_i g_i f_i^2/w_i)^2}{\sum_i f_i^2/w_i}\right).
+\]
+The numerator is at least $m^2$. By convexity of the inverse
+power, $1/w_i\le d(z_i^2)$ with $d(v)=C-(C-1)v$, so the
+denominator is at most $d(m_2)$. For $m\le1/2$,
+$m_2d(m_2)\le m d(m)$ since $m_2\le m$ and $v d(v)$ is
+increasing there. Consequently
+\[
+ \frac{|m'|^2}{4}\le V m_2\left(1-\frac{m}{d(m)}\right),
+ \qquad
+ 4F'_{c_n}(m)^2\left(1-\frac{m}{d(m)}\right)=1.
+\]
+From the small-$m$ point integrate up to any tested point or
+the first crossing of $1/2$. By \eqref{eq:momentspeed} we get
+\[
+  F_{c_n}(\min(m,1/2))\le o(1)+(1+o(1))\kappa_n .
+\]
+If $\kappa<F_c(1/2)$ this bounds the conditional first absolute
+moment by $F_c^{-1}(\kappa)+o(1)$ since $a\to0$. Apply
+\eqref{eq:shrinkrule}. For larger $\kappa$, including equality,
+use the midpoint.
+
+For attainment take $0<b<1/2$ with $F_c(b)<\kappa$.
+Choose $F_c(b)<\kappa'<\kappa$, finite, and $k=\kappa'/\epsilon$.
+Writing $u$ for distance from the tested end, take the farther
+probability and the two amplitudes to be
+\[
+ P(0)=b,\qquad P'=-k P/F'_c(P),\qquad
+          \sqrt P,\quad \sqrt{1-P}.
+\]
+This decreasing profile stays positive since
+$\int_0^b F'_c(v)\,dv/v$ diverges. It satisfies
+\[
+ k\int P=F_c(b)-F_c(P(1)),\qquad
+ \int\left(|(\sqrt P)'|^2+c|(\sqrt{1-P})'|^2\right)=k^2\int P .
+\]
+In units of $C$ the two squared derivative weights from
+\eqref{eq:farprice} are at most $1+o(1)$ and $c+o(1)$.
+The derivative of the second amplitude is bounded by that of the
+first in absolute value. Thus the integrated mean is at most
+$(1+o(1))B_* F_c(b)/k+o(1)$ and the integrated speed cost at
+most $(1+o(1))C k F_c(b)$. Both fit with slack. The endpoint
+lower bound and $b\uparrow F_c^{-1}(\kappa)$ give part two.
+
+\paragraph{Two partially displaced products when $\alpha>0$.}
+Fix $0<r'<\min(2\kappa,2^{-1-\alpha})$ and take $b,z$ from
+\eqref{eq:partmove} with $r=r'$. At each endpoint use products
+imitating $z$ and $1-z$. Write $h_i=z,1-z$ for the distances
+in order of proximity and $p_i=1-b,b$ for the corresponding
+probabilities. The proof of \eqref{eq:farprice} gives costs
+$(1+o(1))B_*h_i^2$ and pairwise distances $o(1)$ in total
+variation between imitations of each common law. In detail,
+at $p=q$ select the two comparison references within $O(1/Y)$
+of these interior labels by the same heat argument. At $p>q$
+and unknown position gain, choose the log power gain at every
+target, including the two comparison targets, affine in the
+target so as to subtract the weighted mean slope as in
+\eqref{eq:localprice}. This uses one gain per explanation,
+independent of the branch. Both displacements are fixed and
+positive, so the same relative expansions apply.
+
+Fix $0<\eta<1$, $r'/2<\kappa'<\kappa$, $\kappa'$ finite, and
+$k=\kappa'/\epsilon$. Use the two flagged amplitudes
+\[
+       f_i(u)=\sqrt{(1-\eta)p_i}\exp(-k h_i^{1-a}u)
+\]
+from the tested endpoint, filling out the unit norm with a
+separately flagged vacuum. Integration gives the following
+upper bounds on the mean and derivative costs, respectively,
+\[
+  (1+o(1))\frac{B_*}{2k}\sum_i p_i h_i^{1+a},\qquad
+  (1+o(1))\frac{k B_*^a}{2}\sum_i p_i h_i^{1+a}+O_\eta(k).
+\]
+For the second use concavity for the two products and the lower
+bound $\sqrt\eta$ on the vacuum amplitude. The last term is
+negligible since $B_*^a\to\infty$. The sum tends to $r'$,
+so both allowances hold. Discarding the vacuum contribution
+gives normalized risk at least $(1-\eta)(1-o(1))b(1-b)$.
+Let $\eta\downarrow0$ and $r'\uparrow\min(2\kappa,2^{-1-\alpha})$.
+This proves part three, including saturation.

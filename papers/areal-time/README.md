@@ -35,6 +35,8 @@ Section 20 and Appendix H add a clock coordinate to the reduced theory. In a fix
 
 Section 21 and Appendix I give the sharp limiting risk for all three experiments with known momentum convention or position measurements, at the critical exponent for arbitrary growing effective bandwidth and above it under the sharp resource conditions. Write $D$ for the scored diameter and $B_*$ for the leading occupation cost of imitating the opposite endpoint. In Section 20 let $r=P_s(E/B_*,d)$, capped at $1/2$. The minimax mean squared error is asymptotic to $D^2r(1-r)$. The maximum is reached in the limit as soon as the endpoints can imitate each other half the time.
 
+For a prescribed uniform clock law define $\epsilon=E/B_*$, $\kappa=\delta\sqrt E/B_*^{(1+a)/2}$ and $T=\kappa/\epsilon$, with the derivative cost of Section 17. If $\kappa\to0$, the sharp mean squared error is asymptotic to $D^2\epsilon U(T)$ where $U(0)=1$ and $U(T)=\min_{k>0}(T^2+k^2)/(k\tanh k)$ otherwise. If $\kappa$ tends to a positive limit, the normalized error reaches $1/4$ at $1-1/\sqrt2$ for $a=0$ and at $2^{-2-a}$ for fixed $a>0$. Theorem 39 gives the whole risk curve, including exponents tending to zero. The result still holds with unconstrained phases when only the evolution of the occupation probabilities is bounded.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -66,6 +68,10 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Spatial packets | AreaArcHeat, AreaArcMask, AreaArcPrice, AreaArcTail, AreaArcRows, AreaArcRotor, AreaArcProjection, AreaArcScore | Heating and invisible-kernel algebra, finite sums, row and projection bounds, averaging and score estimates. Fourier asymptotics, Gaussian purification and the infinite-dimensional realization remain in the paper. |
 | Normalized window | AreaWindowPrimitive, AreaWindowAction, AreaWindowModes, AreaWindowExact, AreaWindowLaw | Actual integrals of real arcs, sharp Dirichlet bound, dual maximization, attaining profiles, worst retained reading and exact node threshold. The order estimates, field and clock realization and asymptotic risk arguments are in the text. |
 | Sharp clock risk | AreaWindowScale, AreaWindowBins, AreaWindowAverage, AreaWindowDecision, AreaWindowStability | Finite bins with integrated error and kinetic budgets, first and second moment bounds, the endpoint decision and stability in the allowance. The passage to the limiting statistical experiment is in the text. |
+| Prescribed clock law | AreaFreeEnds, AreaFreeParameter, AreaFreeAttain, AreaFreeCenter, AreaFreeCorrection, AreaFreeWeights | Sharp point evaluation, extremizing profile and correction for the normalization of conditional states. |
+| Evolution of measurement probabilities | AreaSpectralSplit, AreaSpectralPower, AreaSpectralMeasure, AreaSpectralSpeed | Integrated derivative cost for finitely many outputs from spectral decompositions, given the ordinary norm and first weighted bounds on finite superpositions. |
+| Attaining the probability bound | AreaClockChain, AreaClockChainRule, AreaFreeAction, AreaFreeIntegrated, AreaFreeOutcomes, AreaFreeInverse, AreaFreeBranch, AreaFreeSaturate | Chain rule with integrable velocity, integrated speed inequality for normalized bins and the attaining two-amplitude profile. |
+| Estimation under a moment bound | AreaMomentPowers, AreaMomentSlope, AreaMomentSupport, AreaMomentWidth, AreaMomentPair, AreaMomentDecision | Exact interval decision problem, compatible answers and matching two-observation obstruction at the specified parameter. The asymptotic realization by field alternatives remains in the text. |
 | Entangled systems | AreaOccupation, AreaCutoff, AreaShared, AreaRotation, AreaSharedRisk | Clipped bound given the ladder and spectral inputs, cyclic randomization, actual random schedule and risk given the conditional score bounds. |
 
 The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. For example, the passage from continuous meter outcomes to conditional sector integrals needs human mathematical review.
@@ -73,7 +79,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

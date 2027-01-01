@@ -53,3 +53,92 @@ by returning $r+(1-2r)y$. At larger limiting probabilities return
 the midpoint. The proof must control the whole distribution of
 errors to justify this prescription. Controlling only the mean
 square before moving the answer would give a different bound.
+
+\subsection{Fixed clock density and a weighted evolution error}
+
+Return to the uniform clock of Section~\ref{sec:defect}, including
+both versions of its derivative constraint. Use the full target
+diameter $D$. In this subsection the occupation exponent $a$ in
+the speed cost can itself vary in $[0,1]$. Define
+\begin{equation}\label{eq:fixedkappa}
+ \kappa_n=\frac{\delta\sqrt E}{B_*^{(1+a)/2}},\qquad
+ T_n=\frac{\kappa_n}{\epsilon},\qquad c_n=(1+B_*)^{-a}.
+\end{equation}
+The first parameter controls consistency. The second compares
+the propagation error with the ambiguity that remains for exact
+evolution. The third is the ratio of the derivative weights on
+the vacuum and a component that can hide a full displacement.
+
+Define $U(0)=1$ and for $t>0$ put
+\[
+ U(t)=\min_{k>0}\frac{t^2+k^2}{k\tanh k}.
+\]
+Also define two increasing functions of an error probability
+$0\le b\le1/2$,
+\begin{align}
+ F_c(b)&=\frac12\int_0^b\sqrt{1+\frac{c v}{1-v}}\,dv,
+             &&0\le c\le1,\nonumber\\
+ R_\alpha(b)&=\left(b^{-1/\alpha}+(1-b)^{-1/\alpha}\right)^{-\alpha},
+             &&0<\alpha\le1,\quad R_\alpha(0)=0 .
+ \label{eq:twofunctions}
+\end{align}
+Inverting either function above its range means returning $1/2$.
+
+\begin{theorem}[Prescribed clock density]\label{thm:fixedlaw}
+Under the access and bandwidth assumptions of \eqref{eq:lever}
+the following limits hold for the worst conditional mean squared
+error $\mathcal R$ in Section~\ref{sec:defect}.
+\begin{enumerate}
+\item If $\kappa_n\to0$ then
+\[
+          \mathcal R\sim D^2\epsilon U(T_n),
+          \qquad 2t\le U(t)\le 1+2t .
+\]
+\item If $\kappa_n\to\kappa\in(0,\infty]$, $a\to0$ and
+$c_n\to c$, then $\mathcal R/D^2\to b(1-b)$ with
+$b=F_c^{-1}(\kappa)$.
+\item If $\kappa_n\to\kappa\in(0,\infty]$ and
+$a\to\alpha\in(0,1]$, then $\mathcal R/D^2\to b(1-b)$ with
+$b=R_\alpha^{-1}(2\kappa)$.
+\end{enumerate}
+\end{theorem}
+
+For the ordinary norm residual $a=0$, one has
+$F_1(b)=1-\sqrt{1-b}$. The worst error reaches the midpoint
+limit at $\kappa=1-1/\sqrt2$. For a fixed positive exponent
+$\alpha$ it reaches the same limit at $\kappa=2^{-2-\alpha}$.
+These thresholds have different limits as the exponent decreases.
+The transition between them depends on $a\log(1+B_*)$.
+If that product tends to $\lambda$, then $c=e^{-\lambda}$.
+For example $F_0(b)=b/2$. A very small power can have a finite
+effect because the excitation needed to hide a reading grows
+with the available observations.
+
+When $a=1$ the limiting relative error in part three is simply
+$\min(2\kappa,1/4)$. For $a=0$ and raw momentum at finite energy,
+fixed $\delta>0$ gives the more precise statement
+\[
+             \mathcal R\sim 4D\delta\sqrt{E/Z_n}.
+\]
+The dependence on the diameter comes from a rare displacement
+across the entire interval. As $\delta$ decreases, part one
+also resolves the change back to $4E/Z_n$.
+
+\paragraph{A scalar decision problem.}
+Part three uses an exact result that is independent of the field
+theory. For each $x\in[0,1]$ let an observation $y$ have any
+probability law on $[0,1]$ with
+$\mathbb E |y-x|^{1+\alpha}\le r$, where $0<\alpha\le1$.
+Under squared loss the minimax risk from one observation is
+$b(1-b)$, $b=R_\alpha^{-1}(r)$. For $0<r<2^{-1-\alpha}$ the
+two hardest inputs can use $x=0,1$ and two common observations
+$z,1-z$, with $0<z<1/2$. Each input uses the farther observation
+with probability $b$. Here
+\begin{equation}\label{eq:partmove}
+ b=\frac{z^\alpha}{z^\alpha+(1-z)^\alpha},\qquad
+ r=(1-b)z^{1+\alpha}+b(1-z)^{1+\alpha}.
+\end{equation}
+The cost is a moment about the true value. The noise law may
+depend on $x$ and need not be unbiased. For related formulations
+of robust estimation see \cite{CDrob,Nguyen}. Appendix~\ref{sec:frontproof}
+derives the decision rule and the physical alternatives.
