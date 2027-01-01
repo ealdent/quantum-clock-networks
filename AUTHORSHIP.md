@@ -18,4 +18,6 @@ Jason supplied the [later collections](studies/frontiers/README.md) from ChatGPT
 
 The [areal-time working draft](papers/areal-time/AUTHORSHIP.md) records Jason’s research direction and the AI-assisted derivations, proofs, manuscript and literature review separately.
 
+Jason directed the investigation in [Clock flow (originally numbered 26)](studies/clock-flow/README.md) and provided the starting clock-record questions and research. OpenAI’s Codex developed the new models, counterexamples, mathematical arguments, literature comparisons, Lean proofs, computational checks, verification tooling and study text. The scope notes distinguish formal results, written deductions and physical interpretations. The new work awaits independent human review.
+
 The manuscripts are working drafts for verification. Neither the AI assistance nor the finite checks establish priority or independent peer review.
