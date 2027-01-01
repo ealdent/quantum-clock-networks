@@ -15,6 +15,8 @@ Section 13 derives an exact many-copy risk under the joint allowance at fixed ba
 
 For position readings and calibrated collective measurements the same section gives an explicit finite-copy upper bound by measuring groups of $M$ doublets. Appendix B uses Hardy's inequality for recorded power and a radial wavelet measurement for canonical data. For the instantaneous vacuum the exact limiting values on the full interval survive arbitrary correlations, including the calibration penalty at $p=4$.
 
+Section 14 and Appendix C characterize when the exact constants hold as bandwidth and sample size increase together. Above the critical exponent $2\nu-1$ every available scale in (14.1) must grow faster than $N$. At equality only their logarithms need keep up. With one pair per system and $p=4$, reaching the leading position constant requires $m/N^5\to\infty$ at fixed positive $E$.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -35,6 +37,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Adaptive lower bound | AreaAffinity, AreaRecords, AreaCapped, AreaBlockRisk | Finite records, refinement and risk given the local physical comparisons. |
 | Shared errors | AreaProxy, AreaProxyEnergy, AreaTwoPoint, AreaEnvelope, AreaSupport, AreaBinary, AreaInterval | Posterior inequalities for finite sums and exact minimax risk in the classical problem for two labels and the raw instantaneous interval. |
 | Radial and calibration bounds | AreaRadial, AreaMatrixRoot, AreaMatrixRisk, AreaPowerLine, AreaPowerRisk | Finite algebra after Hardy and Plancherel inputs, general covariance criterion and exact position value in the classical experiment. |
+| Simultaneous limits | AreaSharpScore, AreaSharpAverage, AreaSharpFit, AreaResource, AreaFourLabel | Unit leading coefficient, sharp scalar fitting, count caps, four-label cost and risk for the limiting linear model. The asymptotic expansions and physical construction are in the manuscript. |
 | Entangled systems | AreaOccupation, AreaCutoff, AreaShared, AreaRotation, AreaSharedRisk | Clipped bound given the ladder and spectral inputs, cyclic randomization, actual random schedule and risk given the conditional score bounds. |
 
 The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. For example, the passage from continuous meter outcomes to conditional sector integrals needs human mathematical review.
@@ -42,7 +45,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

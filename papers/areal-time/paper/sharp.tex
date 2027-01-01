@@ -1,0 +1,284 @@
+\section{Proof of Theorem~\ref{thm:simultaneous}}\label{sec:sharp}
+
+\subsection{An upper bound with unit leading coefficient}
+
+First suppose each available scale divided by $N$ diverges.
+Use harmonics $j\ge J_0=\lceil\log N\rceil$. Dropping lower terms
+changes each leading sum by a factor $1+o(1)$, including at a logarithmic
+threshold. In the following upper bound all sums use this restricted
+band. Write $w_j=j^p$ and $S=\sum w_j j^{-2\nu}$.
+
+For each scalar score below assign $M_0\asymp\min(m,T/N)$
+systems per harmonic so that at most $2B$ harmonics are used per
+system. For example, list the systems cyclically and assign
+consecutive slots in groups of $M_0$ to successive harmonics,
+using $M_0\le m$ and $NM_0\le 2mB$. For two scores first split
+the available systems into comparable groups. Apply a uniform
+permutation of all copy labels after fixing the schedule and groups.
+Each score has expected average weighted excess at most $E$, even
+if the excitation of a single system is very large.
+
+For a real sequence $\alpha_j$ with
+$|\alpha_j|\le C w_j j^{-\nu}$ let $q_i=\alpha_j/M_0$ on each
+assigned doublet $i$ of frequency $j$. Use the centered local
+observable $O_i=\rho_j |X_i|^2-1$ for positions or
+$O_i=-D_i-\chi_j$ for momenta. Centering here is for analysis.
+Put $Z=\sum q_i O_i$, $S_\alpha=\sum\alpha_j^2/w_j$. For each
+fixed $c>0$ we claim
+\begin{equation}\label{eq:unit}
+ \left(\mathbb E\min(cS,|Z|)^2\right)^{1/2}
+ \le \sqrt{E S_\alpha}+o(\sqrt S).
+\end{equation}
+The expectation includes the random assignment. The same estimate
+holds after adding the actual pointer noise for momentum readings.
+
+To prove this, repeat the number cutoff in Section~\ref{sec:backaction}
+at $J=cS$ with $K=C_0\sum |q_i| N_i$. The terms from the excited
+rows and the discarded tail together cost at most
+$(1+\sqrt3)\sqrt{J\langle K\rangle}$ in norm. Their squared
+contribution averaged over schedules is $o(S)$ because
+$\mathbb E\langle K\rangle\le C E J_0^{-\nu}$.
+The position identity in the reference frame is
+$\rho_j|X_i|^2-1=N_i+a_+^\dagger a_-^\dagger+a_+a_-$,
+so the same estimate applies to both observables.
+
+For the remaining vacuum transitions use $a_i=|q_i|$ for
+positions, $a_i=|q_i|\sqrt{1+\chi_j^2}$ for momenta.
+Now take $Q_i$ to be the projection onto $|1,1\rangle$ alone.
+The transition and its adjoint vanish on all other excited levels,
+and $4\|Q_i\psi_0\|^2\le e_i$. The creation part has squared norm
+at most $\sum a_i^2+(\sum a_i\|Q_i\psi_0\|)^2$ by the cross-term
+estimate before \eqref{eq:second}. The reverse part has norm at
+most $\sum a_i\|Q_i\psi_0\|$. Therefore their combined norm is
+at most
+\[
+ \sqrt{\sum_i a_i^2}+\sum_i a_i\sqrt{e_i}.
+\]
+Here $\sum a_i^2=O(N^p S/M_0)=o(S)$, and
+\[
+ \mathbb E\left(\sum_i a_i\sqrt{e_i}\right)^2
+ \le \left(\sum_i\frac{M_0a_i^2}{w_{j_i}}\right)
+      \mathbb E\sum_i\frac{w_{j_i}e_i}{M_0}
+ \le (1+o(1))S_\alpha E .
+\]
+The last estimate uses $\sup_{j\ge J_0}|\chi_j|\to0$.
+The triangle inequality in mean square proves \eqref{eq:unit}.
+
+For balanced meters split the heating allowance equally between
+scores if necessary. Order by $\sqrt{j_i}|q_i|$ and use the
+pointer allocation of Section~\ref{sec:backaction}. The expected
+load is bounded uniformly at each address by the random permutation.
+The added noise variance is
+\[
+ O\left(\sum_i q_i^2+
+ \frac1{\mathcal B}\left[\sum_i j_i q_i^2+
+            \frac1R\Big(\sum_i\sqrt{j_i}|q_i|\Big)^2\right]\right)
+ =O\left(S\left[\frac{N^p}{M_0}
+   +\frac{N^{p+1}}{M_0\mathcal B}+\frac{N^{p+2}}{R\mathcal B}\right]\right).
+\]
+Use weighted Cauchy--Schwarz and $\sum j w_j=O(N^{p+2})$.
+Since $R\le T$, each term in brackets tends to zero.
+The absolute clipping function is $1$-Lipschitz. For unrestricted
+canonical data one may simply measure the commuting generators.
+
+\subsection{Inverting the scores}
+
+For calibrated positions let $u_j=j^{-2}$. With one unknown common
+gain subtract the weighted mean of $j^{-2}$ from $u_j$.
+Write $\alpha_j=w_j u_j$,
+$W=\sum w_j u_j^2=\sum \alpha_j j^{-2}\asymp S$.
+The mean subtracted is $O(N^{-2})$. Let $U_j$ be the average
+power recorded in the assigned systems, including the common
+power gain $G$ ($G=1$ when calibrated). Use the score
+\[
+ T(x)=\sum_j\alpha_j(\rho_j(x)U_j-1).
+\]
+If $T(0)\ge0$ return zero. Otherwise if $T(L)\le0$ return $L$.
+In the remaining case take the smallest zero. This measurable choice
+satisfies $(\widehat\theta-\theta)T(\widehat\theta)\le0$.
+
+At the true $\theta$, $T(\theta)/G=Z$, since either $G=1$ or
+$\sum\alpha_j=0$. Write $P_j^*=\rho_j(\theta)U_j/G$.
+By \eqref{eq:unit} with coefficients $\alpha_j j^{-2}$ and
+$|\alpha_j|j^{-4}$, both with squared weighted norm $o(S)$, we have
+\[
+ \sum \alpha_j j^{-2}P_j^*=W+o(W),\qquad
+ \sum|\alpha_j|j^{-4}P_j^*=o(W)
+\]
+outside a set of probability $o(1/W)$. Indeed use the clipped
+second-moment bound at $S$, then a relative tolerance tending to
+zero sufficiently slowly. The deterministic sum in the second
+estimate is at most $C J_0^{-2} S$.
+For all $x\ne\theta$, uniformly,
+\[
+ \frac{\rho_j(x)/\rho_j(\theta)-1}{x-\theta}
+       =1/(8j^2)+O(j^{-4}).
+\]
+Thus on the good event the secant slope of $T/G$ from the true
+label is at least $(1-o(1))W/8$. The sign condition bounds the
+error there by $(8+o(1))|Z|/W$, and it never exceeds $L$.
+Apply \eqref{eq:unit} with a large fixed clipping multiple.
+This yields the first two benchmark constants.
+
+For raw momentum the score with $\alpha_j=w_j/j$, divided by
+$Z_N=\sum w_j j^{-2}$, estimates the reference response
+$Z_N^{-1}\sum\alpha_j\chi_j$. The latter has derivative $1/2+o(1)$
+uniformly. Invert on its interval, projecting to the interval first.
+Equation~\eqref{eq:unit} gives the third constant.
+
+For unknown shift the symbols $M,C$ have the meanings of
+\eqref{eq:cross}. Estimate the two reference responses
+\[
+ A=\frac{\sum w_j j^{-1}\chi_j}{Z_N},\qquad
+ F=-\frac{\sum w_j u_j\chi_j}{V_N^\perp},\qquad
+ u_j=j^{-3}-j^{-1}\frac{\sum w_i i^{-4}}{Z_N}.
+\]
+Here $V_N^\perp=\sum w_j u_j^2$ and the subtracted coefficient
+is $O(N^{-2})$. On the parameter rectangle in Section~\ref{sec:two}
+we have $A=M+o(1)$ and $F=C(v,M)+o(1)$ in $C^1$ by
+\eqref{eq:cross}. The first response bounds $|\Delta M|$ by
+$(1+o(1))|\Delta A|+o(1)|\Delta v|$. Substituting into the
+second and using $\partial_v C\ge s_*$ gives
+\[
+ |\Delta v|\le (1/s_*+o(1))|\Delta F|+O(1)|\Delta A|.
+\]
+Use the scalar extension from Section~\ref{sec:shared}, taking
+the infimum of $v$ plus this weighted distance to the observed
+responses, and clip to $[l,H]$. Each contribution to the error
+can separately be capped at $H-l$. By \eqref{eq:unit} with
+$\nu=1$ and $3$ the first score costs $O(1/\sqrt{Z_N})$, negligible
+compared to the second, whose root mean squared contribution is at
+most $(1/s_*+o(1))\sqrt{E/V_N^\perp}$.
+
+At $p=2\nu-1$ with $\log K_*\sim\log N$, use instead bandwidth
+$\lfloor K_*/\log K_*\rfloor$. Each scale divided by this new
+bandwidth diverges, and the benchmark changes by a factor $1+o(1)$.
+This completes sufficiency, since the infinite-data lower bounds
+apply at every finite $m$.
+
+\subsection{Local product alternatives}
+
+We give the common local calculation for necessity. Work near an
+interior value $x_0$ of the target $\theta$ or $v$. In the last
+row choose an interior $(v_0,\mu_0)$, $M_0'=\mu_0 v_0$,
+$s_0=\partial_v C(v_0,M_0')$. In this subsection all sums start
+at one. On a band ending at $n$, use the following slopes $d_j$
+in the observed coordinates.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Experiment & $d_j$\\
+\midrule
+Calibrated $(X,Y)$ & $j^{-2}/8$\\
+Positions with one unknown gain &
+$(j^{-2}-\sum_i w_i i^{-2}/\sum_i w_i)/8$\\
+Raw momentum & $j^{-1}/2$\\
+Unknown shift & $-s_0(j^{-3}-a_n j^{-1})$,
+\quad $a_n=\sum_i w_i i^{-4}/Z_n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $\|d\|_w^2=\sum_{j\le n}w_j d_j^2$,
+$D=\sqrt E/\|d\|_w$. This is the benchmark at $n$, with $s_0$
+in place of $s_*$ in the last row. In particular $D\to0$.
+For any bounded scalar $z$, change the target to $x_0+zD$.
+For a vector $r$ of proposed changes in the observed coordinate
+from its base value, with $\|r\|_w=O(1)$ and $\max|r_j|=o(1)$,
+the product preparation below has cost
+\begin{equation}\label{eq:localprice}
+ \|r-zD d\|_w^2+o(1).
+\end{equation}
+
+For the first two rows use log precision. In the calibrated row
+keep the shear at its base value. Its weighted squared change in
+the reference is $O(D^2\sum j^{p-6})=o(1)$. For positions set the
+common log power gain at the new label to $zD$ times the subtracted
+mean divided by eight and use the minimizing shear from
+\eqref{eq:floor}. Thus the observed position law is fixed by $r$.
+In both rows the log precision changes by
+$zD d_j+O(D j^{-4})$ on the high modes and by $O(D)$ on each
+fixed low mode. Use the uniform quadratic expansion of
+$2(\cosh u-1)$ at zero and \eqref{eq:gap}.
+For the two momentum rows set measured reference precision to one
+by the allowed gains. Use the negative cross moment as coordinate
+and keep the prepared precision at one. In the unknown-shift case
+take $M=M_0'+s_0 a_n zD$ and $\mu=M/v$. These remain admissible
+for large $n$. Equation~\eqref{eq:cross} gives the listed slopes
+with errors of weighted norm $o(1)$, since
+$a_n=O(n^{-2})$, $\sum j^{p-10}=o(V_n)$ and
+$D\sqrt{V_n}=O(1)$ in that row. The cost is exactly quadratic
+in the cross difference. This proves \eqref{eq:localprice}.
+All unspecified modes are at the true reference.
+
+We will also use a distinguishability bound. Suppose two such
+observed products coincide up to frequency $k$ and the remaining
+coordinate differences are at most $C\delta j^{-\nu}$.
+For unrestricted or position observations, the squared distance
+between the final purifications is bounded by a constant times
+$\delta^2$ times \eqref{eq:fourcaps} with just the first two entries.
+This follows from the proof of Lemma~\ref{lem:adaptive} and
+\eqref{eq:jointF}. For positions use zero-phase representatives
+of the observed laws. For the balanced reader the loss
+$1-\mathcal A$ is bounded by $C'(X+\sqrt X)$, where $X$ is
+$\delta^2$ times \eqref{eq:fourcaps} with all four entries.
+Indeed the argument of Section~\ref{sec:backaction} up to
+\eqref{eq:effgap} only needs to bound $\sum z_j\gamma_j^2$ for
+effective counts. In both experiments the total variation distance
+of final estimate laws tends to zero with $X$. For the balanced
+reader use
+\[
+ \mathrm{TV}^2\le \sum_h\frac{(p_h-q_h)^2}{2(p_h+q_h)}
+ \le 1-\mathcal A
+\]
+by Cauchy--Schwarz and $|z_h|^2\le p_hq_h$.
+
+\subsection{A strict finite-resource penalty}
+
+First let $p>2\nu-1$. On a subsequence suppose one available
+scale is bounded by a fixed multiple of $N$. Take $n=N$.
+Choose a fixed small $b>0$ so that the harmonics $j>k=\lfloor bN\rfloor$
+carry a fraction $U\ge4/5$ of $\|d\|_w^2$ for all sufficiently
+large $N$. This follows from the power sums, since each slope is
+$O(j^{-\nu})$ and $\|d\|_w^2\asymp N^{p+1-2\nu}$.
+Let $r'_j=d_j\mathbf1_{j>k}/U$. Then $r'-d$ is orthogonal to
+$d$ in the weighted inner product and
+$\|r'-d\|_w^2\le\|d\|_w^2/4$.
+
+For two signs $s,t\in\{-1,1\}$ choose
+\[
+ z=s\varepsilon+t\tau,\qquad \tau^2=1-\varepsilon^2/2,\qquad
+ r=s\varepsilon D r' .
+\]
+Take $\tau>0$ and $\varepsilon>0$ small and fixed. By orthogonality
+and \eqref{eq:localprice}, the four costs are at most
+$E(1-\varepsilon^2/4)+o(1)$. The observed input depends only on
+$s$. For these two possible observations $X=O(\varepsilon^2)$
+by \eqref{eq:fourcaps} with $\delta$ proportional to $\varepsilon D$.
+Take $\varepsilon$ small enough that $\mathrm{TV}\le 1/4$.
+For each $s$ the average over $t$ of the squared risk, in units
+of $D^2$, equals $\tau^2$ plus the risk for estimating the center
+$s\varepsilon$. The common part of the two output laws has mass
+at least $3/4$. Averaging over $s$ therefore costs at least
+\[
+ \tau^2+\tfrac34\varepsilon^2=1+\varepsilon^2/4 .
+\]
+This is a strict penalty. In the last row the bounds used to choose
+$b,\varepsilon$ are uniform in a compact neighborhood of $(l,\mu_-)$
+within the rectangle since $s_*>0$. Choose the interior point
+close enough that this penalty persists after replacing $s_0$ by
+$s_*$ in the benchmark, and then let $N$ grow.
+
+Finally let $p=2\nu-1$ and suppose $K_*\le N^{1-\delta_0}$ on
+a subsequence for some $0<\delta_0<1$. Use
+$n=k=\lfloor N^{1-\delta_0/2}\rfloor$. The subtracted projections
+in the second and fourth rows are unnecessary here. Set the gain
+to one or keep $M$ fixed, respectively. The omitted projection
+costs only $O(1)$ in squared slope norm compared with a divergent
+logarithm. For $z=\pm(1-\varepsilon)$ use $r=0$ up to $k$, then
+the true references. Costs are below $E$ and the high-mode
+differences are $O(D j^{-\nu})$. The active entry of
+\eqref{eq:fourcaps} tends to zero since $K_*/k\to0$. Thus the
+root mean squared error is at least $(1-\varepsilon)(1-o(1))D$.
+Relative to the full benchmark this gives a factor approaching
+$(1-\delta_0/2)^{-1/2}$ as $\varepsilon\downarrow0$ and, when
+needed, $s_0\downarrow s_*$. This proves necessity.

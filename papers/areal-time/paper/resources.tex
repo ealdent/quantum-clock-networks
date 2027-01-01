@@ -1,0 +1,103 @@
+\section{How many preparations attain the limiting precision?}\label{sec:resources}
+
+Taking infinitely many preparations at each bandwidth can conceal
+a large resource requirement. We now give necessary and sufficient
+conditions for the same leading constant when all resources vary
+together. Let $E>0$ be fixed. Consider the following cases, with
+perfect relative position calibration in the first two rows. The
+last two rows allow arbitrary reciprocal gains and either unrestricted
+measurements or the balanced dilation experiment.
+\begin{center}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Experiment & Target & $\nu$ & Benchmark $D_N^*$\\
+\midrule
+Calibrated $(X,Y)$ & $\theta$ & 2 & $8\sqrt{E/W_N}$\\
+Positions with one unknown gain & $\theta$ & 2 & $8\sqrt{E/W_N^\perp}$\\
+Raw momentum & $v$ & 1 & $2\sqrt{E/Z_N}$\\
+Unknown common momentum shift & $v$ & 3 & $\sqrt{E/V_N^\perp}/s_*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sums and $s_*$ are those of Corollaries~\ref{cor:cost}
+and~\ref{cor:shiftcost}. The last row requires the same nondegenerate
+shift interval and positive $s_*$ as before. Use fixed conventions
+with the expansions and differentiated remainders established above.
+The copy is the system on which several harmonics may be read. Let
+$T=2mB$ be the total access cap. Form the list of available scales
+\begin{equation}\label{eq:scales}
+ (Em)^{1/p},\qquad (ET)^{1/(p+1)},\qquad
+ (Em\mathcal B)^{1/(p+1)},\qquad (ER\mathcal B)^{1/(p+2)} .
+\end{equation}
+Include the last two entries only when using balanced dilation meters.
+Let $K_*$ be the smallest available scale clipped to $[1,N]$.
+
+\begin{theorem}[Simultaneous sharp precision]\label{thm:simultaneous}
+Take $p\ge 2\nu-1$, $N\to\infty$. For either independent identical
+preparations or arbitrary joint inputs under the allowance $mE$,
+the minimax root mean squared error divided by $D_N^*$ tends to one
+if and only if the following condition holds.
+\begin{enumerate}
+\item For $p>2\nu-1$, each available scale divided by $N$ tends
+to infinity.
+\item For $p=2\nu-1$, $\log K_*/\log N\to1$.
+\end{enumerate}
+\end{theorem}
+
+For example, at $p=4$ and $B=1$, $m$ of order $N^5$ achieves
+the correct power of $N$ for position readings. A bounded ratio
+$m/N^5$ still costs a strictly positive fraction in the error.
+With $m/N^5\to\infty$ the unknown-gain penalty approaches exactly
+$50\%$. For raw momentum at finite energy ($p=1$), take $B=1$,
+$m=R=N^4$ and $\mathcal B=N^{-1}$. Then $K_*=N$ for $E=1$.
+The full leading precision is compatible with vanishing total
+field heating in this model. This example requires an increasing
+number of coherent interactions.
+
+As a finite check take instantaneous position data with one unknown
+gain, $L=4$, $p=4$, $E=1/8$, $N=2048$, $B=1$ and
+$m=3\,602\,879$. The four alternatives in Appendix~\ref{sec:sharp},
+with $x_0=2$, $k=N/16$ and $\varepsilon=0.28$, cost less than
+$0.974E$ each. Numerical evaluation bounds the total variation
+between the two possible data laws by $0.00086$. The resulting
+lower bound is about $1.018$ times the exact infinite-copy radius.
+The calculation uses Gaussian overlaps and the two largest per-mode
+overlap losses, without simulating millions of copies.
+
+\paragraph{Rates below these resource levels.}
+Write $S_n=\sum_{j\le n}j^{p-2\nu}$,
+$A=\min(m,m\mathcal B,R\mathcal B)$ for balanced dilations
+and $A=m$ otherwise. The information coefficient $J$ of
+\eqref{eq:heatdesign}, or the corresponding zero-gain-error
+coefficient in \eqref{eq:design}, satisfies
+\begin{equation}\label{eq:chargedcut}
+ J\asymp
+ \begin{cases}
+ A,&EA<1,\\
+ S_{\lfloor K_*\rfloor}/E,&EA\ge1 .
+ \end{cases}
+\end{equation}
+For $E=0$ use just the first case.
+Indeed effective counts $z_j=n_j/h_j$ obey \eqref{eq:effective},
+and half of any such vector is attainable. Omit the two heat
+bounds and use $h_j=1$ without a heating constraint.
+If $EA<1$, sum the bounds with weights $j^{-2\nu}$ for the upper
+estimate, and use the first harmonic for the lower one. Otherwise
+take effective counts $j^p/(2E)$ up to $k=\lfloor K_*\rfloor$,
+zero above. They obey all four bounds by \eqref{eq:scales}
+and give $S_k/(3E)$. Conversely the first $k$ terms contribute at
+most $S_k/E$. For $k<N$ the tail is bounded by a constant times
+\begin{equation}\label{eq:fourcaps}
+ \min\{m k^{1-2\nu},\ T k^{-2\nu},\
+       m\mathcal B k^{-2\nu},\ R\mathcal B k^{-2\nu-1}\}.
+\end{equation}
+Each entry follows from the corresponding count constraint by
+summing or bounding $j^{-2\nu}$ or $j^{-2\nu-1}$. The active
+scale gives $O(k^{p+1-2\nu}/E)$, proving \eqref{eq:chargedcut}.
+
+For the sharp result the constants lost in these comparisons matter.
+Appendix~\ref{sec:sharp} keeps the coefficient of the occupation
+error in a collective score. Conversely, it uses a pair of
+indistinguishable explanations within each of two nearly
+indistinguishable experiments. This makes a finite sampling penalty
+visible even when the infinite-data ambiguity is already large.
