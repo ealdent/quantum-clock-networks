@@ -1,0 +1,163 @@
+\section{How often a single history can be read}\label{sec:accuracy}
+
+In the regime $h\sqrt w\to0$ the high vacuum cannot separate a
+fixed number of neighboring readings. There can still be enough
+information to locate the right neighborhood. How well can the
+reader identify the \emph{individual mark} in a growing list?
+
+\begin{theorem}[Success below the vacuum resolution]\label{th:success}
+Use the growing grid of Section~\ref{sec:long}, $h\sqrt w\to0$,
+a known single exact history and $\limsup E_H/\Lambda\le e$.
+The limit superior of the worst-gain mean success probability
+is at most $F(e/4)$. One can attain this limit even for minimum
+success over all marks and gains. Here
+\begin{align}
+ F(0)&=0,\qquad F(s)=1\quad(s\ge\pi/\sqrt3),\nonumber\\
+ F(s)&=\inf_{b>0}(b^2+s^2)J(b),\qquad
+ J(b)=\frac{\arctan(\pi/b)}{\pi b}\quad(0<s<\pi/\sqrt3).
+ \label{eq:fcurve}
+\end{align}
+For interior $s$ one can equivalently use the parametrization
+\begin{equation}\label{eq:profile}
+ T(b)=\frac{J(b)+(b^2+\pi^2)^{-1}}{2b^2},\qquad
+ s^2=J(b)/T(b)-b^2,\qquad F(s)=J(b)^2/T(b).
+\end{equation}
+The curve is increasing and strictly concave up to its plateau.
+\end{theorem}
+
+For scale, at $e=2\pi$ one can identify two possible marks with
+limiting probability one. With a long list and the same cost per
+history the optimum falls to about $0.97837$.
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Scaled cost $e$ & 1 & 2 & 4 & 6 & $2\pi$ & $4\pi/\sqrt3$\\
+\midrule
+Limiting success & .23701 & .44667 & .77501 & .96429 & .97837 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A finite measurement bound}
+
+Take $n$ vectors $f_j$ in a Hilbert space with
+$\sum_j\|f_j\|^2=n$, and effects $M_j$ summing to the identity.
+Neither equal norms nor translation symmetry is required in this step.
+Define
+\[
+  \rho(\phi)=\frac1n\left\|\sum_{j=0}^{n-1}e^{ij\phi}f_j\right\|^2,
+  \qquad S=\frac1n\sum_i\|\sqrt{M_i} f_i\|^2 .
+\]
+Use the angular probability $dH=d\phi/(2\pi)$ on $[-\pi,\pi]$.
+For any positive continuous $q$ on this interval,
+\begin{equation}\label{eq:testq}
+    S\ \le\ \left(\int\sqrt\rho\,dH\right)^2
+        \ \le\ \int q^{-1}dH\int q\rho\,dH .
+\end{equation}
+Indeed the vector in the direct sum with components
+$n^{-1/2}\sqrt{M_i}\sum_j e^{i(j-i)\phi} f_j$ has squared norm
+$\rho(\phi)$. Its integral has squared norm $S$. Apply the triangle
+inequality and Cauchy--Schwarz. This argument covers any finite
+measurement without assuming the optimality of a particular test.
+For antecedents see the square-root measurement for finite
+abelian orbits \cite[Theorem~4]{EF}, change-point discrimination
+\cite{Sentis} and the Toeplitz limits in \cite[Theorem~3.1]{ChenMa}.
+
+Now consider $n$ consecutive marks for fixed $n$. Apply
+Sections~\ref{sec:motion}--\ref{sec:fibers} with a common input.
+The measurement argument there applies simultaneously to all $n$
+effects by taking their matrix elements on the same countable span.
+The high vacuum has asymptotically identical laws on this block.
+It can be used as independent randomness, with vanishing change
+in mean success. Condition on $X$. The remaining vectors $f_j$
+have the scalar representation $e^{-ij\vartheta}$ in the
+conditional probability space, with any common unit vector retained.
+In particular
+\[
+ \rho(\phi)=\langle K_n(\phi-\vartheta)\rangle_X,\qquad
+ K_n(u)=\frac1n\left|\sum_{j=0}^{n-1}e^{iju}\right|^2 .
+\]
+The Fejér density $K_n$ is even and integrates to one. Its
+second moment on the principal interval is at most $\pi^2/(2n)$
+since $(1-\cos u)K_n(u)=(1-\cos(nu))/n$ and
+$u^2\le\pi^2(1-\cos u)/2$ there. Add an independent variable
+of this density to $\vartheta$ and wrap. The squared angle cannot
+increase under wrapping, so
+\begin{equation}\label{eq:fejer}
+  \int\phi^2\rho\,dH\le\langle\vartheta^2\rangle_X+\frac{\pi^2}{2n}
+                  \le (E/4)^2+\frac{\pi^2}{2n}.
+\end{equation}
+This estimate is independent of the regularity of the phase law.
+
+\subsection{Optimizing the angular profile}
+
+With $\int\phi^2\rho\,dH\le s^2$ take $q=b^2+\phi^2$ in
+\eqref{eq:testq}. The integrals of $q^{-1}$ and $q^{-2}$ are
+respectively $J(b)$ and $T(b)$, by elementary integration.
+The normalized amplitude
+\begin{equation}\label{eq:amp}
+                 B_b(\phi)=\frac1{\sqrt{T(b)}(b^2+\phi^2)}
+\end{equation}
+has squared norm one and second moment $J/T-b^2$ in the density
+$B_b^2$. It attains the second inequality in \eqref{eq:testq}.
+These widths increase continuously from zero to $\pi/\sqrt3$.
+Indeed the ratio of densities at a larger and a smaller $b$
+increases strictly with $|\phi|$. The moment is less than $b^2$
+by \eqref{eq:profile}, and the density tends uniformly to one
+as $b\to\infty$. This proves the parametrization and shows that
+the infimum in \eqref{eq:fcurve} works also on the plateau
+and at zero by taking limits.
+
+To see why a \emph{mean} price suffices, set $b=\lambda s$.
+Each function in the infimum becomes
+\[
+  \frac{\lambda+\lambda^{-1}}{\pi}\,
+  s\,\arctan\!\left(\frac{\pi}{\lambda s}\right)
+     \qquad(\lambda>0).
+\]
+It extends continuously by zero, is strictly increasing and
+strictly concave, by differentiation. Taking the infimum gives a
+concave nondecreasing function. Evaluating at the finite minimizing
+$\lambda$ of an interior point gives strict concavity for chords
+through it. Continuity at zero follows by taking $\lambda=1$,
+which gives $F(s)\le s$. At an interior point the tangent has
+slope $2sJ(b)$, by differentiation at the contact in
+\eqref{eq:fcurve}. This is also the slope of the scaled test there.
+
+Use \eqref{eq:fejer} and average over $X$. Concavity gives the
+upper bound $F(e/4+\pi/\sqrt{2n})$ on limiting block success.
+For rigor on the long list, first average over gains on the full
+experiment. Grant the identity of the block to the reader.
+Each start is in a compact set and the one-history energy is
+the same at every start. Consequently the bound has uniform
+$o(1)$ slack at fixed $n$, by extracting a subsequence of any
+violating starts. The incomplete block has vanishing weight.
+Let $n$ tend to infinity.
+
+\subsection{A measurement attaining the curve}
+
+At an interior cost use Section~\ref{sec:longattain} with
+$\theta(\phi)=\phi$, $A=2s$ and multiply the coefficients in
+\eqref{eq:longinput} by $B_b(\phi_l)$, renormalizing the vector.
+The input is the same for every mark. Riemann sums give the
+limiting cost $A+4s^2/A=4s$. The packet approximation in norm
+still holds because its error is uniform in the angular index.
+
+Keep the measurement computed for \emph{flat} coefficients.
+In the notation after \eqref{eq:angsum}, let $v_i$ be the polar
+measurement column for $u_i$. Its distance from $u_i$ tends to
+zero uniformly, since
+$\|v_i-u_i\|^2\le[(\sqrt G-I)^2]_{ii}$.
+At each relevant dilation outcome the inner product between the
+flat and the weighted angular vectors for mark $i$ equals
+\[
+       \frac{\sum_l B_b(\phi_l)}
+                 {\sqrt{M'\sum_l B_b(\phi_l)^2}}
+           \ \longrightarrow\ \int B_b\,dH .
+\]
+The phases cancel, even when their drift across the list is
+large. The probability of correct identification is therefore
+at least $J^2/T-o(1)$ for every mark. The flat construction
+itself gives the plateau. At zero cost the upper bound is zero.
+This completes the proof of Theorem~\ref{th:success}.

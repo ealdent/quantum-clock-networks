@@ -6,6 +6,8 @@
 
 For a growing grid in a bounded log-area window, Theorem 8 in the short paper gives the sharp cost $4(2\sum_{k\ge1}|c_k|^2/k^2)^{1/2}$ for prescribed limits $c_k$ of the mean complex transported overlaps $k$ steps apart. The phase convention matters. Theorem 8 also covers a single exact history, with cost $4\pi/\sqrt3$. If only the mean modulus $r$ at one step is prescribed, Corollary 9 gives $4\sqrt2\,r$ up to $r=1/2$, followed by a strictly convex increase. At $r=1/2$ two clocks can cost $2\sqrt2$ and $4\pi/3$ depending on their longer correlations. The [grid check](checks/long_grid.py) compares the transport cost with the Fourier series and tests the angular phases using the classical Bessel flow. It checks terms in the semiclassical argument. The full propagation estimate is analytic. The [figure check](checks/clock_curves.py) regenerates the two plots in memory and compares them to the LaTeX source.
 
+When $h\sqrt w\to0$, Theorem 11 gives the optimum probability of identifying the exact mark on a growing grid for one known history. In the same scaled units as above, cost $2\pi$ suffices for two marks. It buys about $97.84\%$ success on a long list. The [success check](checks/history_success.py) tests the profile by independent quadrature and compares exact finite Gram matrices with the Fourier bound in Section 10. These calculations use the limiting angular states.
+
 The long draft studies what remains possible for **unknown** preparations and for different physical restrictions. A mean cost ceiling allows the vacuum, so it cannot by itself guarantee the accuracy of a deliberately engineered record. Both manuscripts are local working drafts for human review.
 
 ## Technical companion
@@ -83,6 +85,8 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 
 | Part | Formal entry points under [ModularTime](formal/ModularTime/) | Boundary |
 | --- | --- | --- |
+| Long-list accuracy | [AreaReadMixture](formal/ModularTime/AreaReadMixture.lean), [AreaReadOptimum](formal/ModularTime/AreaReadOptimum.lean), AreaReadDecision, AreaReadRange, AreaReadSupport, AreaReadWidth, AreaReadProfile | Interior and upper endpoint angular optima, explicit amplitude, supporting line in conditional price, finite-block bounds under arbitrary mixing and vanishing block remainder. The field limit, packet measurement and strict concavity argument remain in the text. |
+| Spectral bound for a finite measurement | [AreaReadOrbit](formal/ModularTime/AreaReadOrbit.lean), [AreaReadWeight](formal/ModularTime/AreaReadWeight.lean), AreaReadBlur, AreaReadFejer, AreaReadSpectrum, AreaReadCircle | Weighted bound in (10.3) for Hilbert vectors indexed by outcome and input, their spectral density, and (10.4) under the single-history Gram condition. |
 | Rigidity for a fixed grid | [AreaGridGeometry](formal/ModularTime/AreaGridGeometry.lean), [AreaGridUniform](formal/ModularTime/AreaGridUniform.lean), AreaGridSupport, AreaGridStability, AreaGridCoefficient, AreaGridRemainder | The lower bound in (7.4), all four nonnegative contributions in (7.5), equal mass at every grid point and equality of the quadrature bounds at threshold. The exact radial integral in (7.4) is in the paper. |
 | Fixed grid of readings | [AreaGridAttain](formal/ModularTime/AreaGridAttain.lean), [AreaGridLimit](formal/ModularTime/AreaGridLimit.lean), AreaGridTurn, AreaGridRectangle, AreaGridLog, AreaGridAverage, AreaGridKernel, AreaGridCenter, AreaGridOrthogonal, AreaGridRay | Sharp second moment of an arbitrary real phase law with vanishing low cosines. Conditional energy bound for a single history and attaining finite law with the required complex cancellations. This uses a finite geometric sum and two integrations over the radius. |
 | Binary phase law | [AreaPhasePair](formal/ModularTime/AreaPhasePair.lean), [AreaPhaseRisk](formal/ModularTime/AreaPhaseRisk.lean), AreaPhaseMean, AreaPhaseFiber, AreaPhaseAngle, AreaPhaseTest, AreaPhaseCosine | Short paper equations (4.7)–(4.8), the lower cost at zero final overlap, the error curve without normal side information for arbitrary mixtures, and an attaining two-atom law. The physical reduction to these laws and the angular preparation in the field are analytic. |
@@ -137,7 +141,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response vacuum_readout known_history long_grid clock_curves
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response vacuum_readout known_history long_grid clock_curves history_success
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done
