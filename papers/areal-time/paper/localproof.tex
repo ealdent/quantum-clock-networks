@@ -1,0 +1,549 @@
+\section{Displaced oscillators at neighboring readings}\label{sec:localproof}
+
+\subsection{Reduction on a compact band}
+
+Use the instantaneous basis transported from $u=a$ and take
+$l\le y=j/w\le R$ with $0<l<R<\infty$. All error constants in
+this step can depend on the band and the bounded range of $\xi$.
+The circular annihilators at $\xi$ have the form
+$A_j a_\pm+B_j a_\mp^*$ in the fixed basis. Equation
+\eqref{eq:logflow} and the calculation before
+\eqref{eq:radialder} give $|A_j|^2-|B_j|^2=1$ and, uniformly,
+\begin{align*}
+ |B_j|^2&=\tfrac14 D(ye^a,\xi/\sqrt w)
+   =\xi^2 f(y)^2/w+O(w^{-3/2}),\\
+ A_j\overline{B_j}&=-\xi f(y)/\sqrt w+O(w^{-1}).
+\end{align*}
+The pulled-back half-number form is
+\[
+       (1+2|B_j|^2) N_j/2+|B_j|^2
+         +2\Re(A_j\overline{B_j}\,a_+a_-) .
+\]
+Here $N_j$ uses the fixed basis. A fixed vacuum gives a uniformly
+bounded band trial for every $\Gamma$. Conversely, a bounded
+band price implies bounded $\sum\langle N_j\rangle$ by the inverse
+transformation, using $\|a^*\psi\|^2=\|a\psi\|^2+\|\psi\|^2$
+and $\sum |B_j|^2=O(1)$. Expectations include the clock.
+The compact-band weight can therefore be frozen at $a$ to $o(1)$.
+
+Replace $a_+a_-$ by $L_j=|0,0\rangle\langle1,1|$ in the
+linear term. The discarded matrix elements between
+$(n,m)$ and $(n-1,m-1)$ have both levels nonvacuum, and
+$\sqrt{nm}\le(n+m)/2\le 3(n+m-2)/2$ for $n+m\ge3$.
+Twice the product bound on their two amplitudes gives a
+form error $O(\langle N_j\rangle)$ before multiplication by
+$O(w^{-1/2})$. The retained expectations sum in absolute value
+to $O(\sqrt w)$ by Cauchy--Schwarz. Thus the total cost on
+the band equals, to a uniform $o(1)$,
+\begin{equation}\label{eq:localband}
+ \sum_j k(j/w)
+ \left\langle N_j/2-2\frac{f(j/w)}{\sqrt w}X\Re L_j
+                     +\frac{f(j/w)^2}{w}X^2\right\rangle .
+\end{equation}
+The same calculation applies to any trials with bounded
+$\sum\langle N_j\rangle$.
+
+For a lower bound embed the two designated levels as the zero
+and first levels of an oscillator with one common spectator
+vector. Map every other level to the oscillator vacuum with
+its own orthogonal spectator. Compression of the lowering is
+$L_j$ and compression of the number is the one-pair projection,
+bounded by $N_j/2$. The embedding is independent of $\xi$ and
+leaves $\Gamma$ unchanged. This gives a lower bound by the
+corresponding oscillator minimum. We can drop all translation
+restrictions for this direction.
+
+Partition $[l,R]$ into finitely many positive-length intervals
+of maximum width $\epsilon$. Freeze $k,f$ at one point per bin
+in \eqref{eq:localband} and in the continuum oscillator problem.
+The error is $O(\epsilon)$ for bounded number by Cauchy--Schwarz,
+uniformly for sufficiently small $\epsilon$. The oscillator
+cost splits into the contribution from the constant direction
+of each bin and nonnegative numbers in its orthogonal complement.
+The complement can be placed among the spectators, or filled
+with vacuum. The displacements of the constant directions are
+$\xi f_i\sqrt{m_i/w}$ in the discrete problem with $m_i$ sites
+and $\xi f_i\sqrt{|I_i|}$ in the continuum. Their differences
+go to zero for the fixed partition.
+
+For the reverse direction, the finitely many bin oscillators
+can first be restricted to total occupation at most $n$.
+Indeed keep this subspace and send every higher number vector
+to the vacuum with a separate flag. This is another isometry
+preserving the clock state. It can only reduce the number term.
+The lost linear term is $O(n^{-1/2})$ by pairing the lowering
+of the tail with the projection onto levels at least $n$,
+of norm $O(n^{-1/2})$ by the mean number bound. The latter
+bound is uniform by positivity of the weights on this band
+and boundedness of the displacements. Now use the uniform subset
+embedding of Appendix~\ref{sec:followproof}, at $a$, independent
+of $\xi$. Its half-number is exact and the lowering coefficients
+$\sqrt{q(1-(q-1)/m_i)}$ converge to $\sqrt q$ at fixed $n$.
+All embedded states have zero total translation charge.
+The limits $w\to\infty$, $n\to\infty$, $\epsilon\downarrow0$
+prove uniform convergence on this band.
+
+For $p<3$ and the Hamiltonian we may ignore the complement for
+a lower bound, and fill it with the fixed vacuum for an upper
+bound. The extra cost is bounded by a constant times
+\[
+     \frac1w\sum_{j/w\notin[l,R]}
+             k(j/w)(1+j/w)^{-4}
+\]
+by \eqref{eq:Dbound}, and by the analogous integral for the
+oscillators. They tend uniformly to zero in the iterated limit
+$l\downarrow0$, $R\uparrow\infty$. This proves the first assertion
+of Theorem~\ref{thm:localT}.
+
+\subsection{Products of vacua and the finite-support issue}
+
+In the finite-$w$ problem, zero cost requires each conditional
+field to lie in its instantaneous vacuum ray. For two marks
+of separation $h$ in log area, let $u_0$ be the earlier one.
+The modulus of the transported ground overlap is exactly
+\begin{equation}\label{eq:localproduct}
+          c_w=\prod_{j\ge1}
+          (1+D(je^{u_0}/w,h)/4)^{-1/2}.
+\end{equation}
+Indeed the radial vacuum of a transformation with coefficients
+$A,B$ has geometric amplitudes of modulus $|B/A|^n/|A|$
+by its two annihilation equations. Each factor is $1/|A|$.
+The product is positive by \eqref{eq:Dbound}. It is the exact
+threshold on $r$ because auxiliary vector overlaps can take
+any modulus in $[0,1]$. Zero infimum is also attained at fixed
+$w$ for these marks by the gap above the field vacuum.
+With $h=(\xi_1-\xi_0)/\sqrt w$, the logarithm tends to
+$-d^2/2$ by the compact-band expansion and the summable tail
+bound above with weight one.
+
+In the oscillator problem the cost at a prescribed marginal
+splits exactly on any band $I$ into
+\begin{equation}\label{eq:localsupport}
+   \left(\int_I k f^2\right)\operatorname{Tr}(\Gamma V)
+       +\int_I k(y)\|(b(y)-f(y)Y)\psi\|^2\,dy.
+\end{equation}
+This is orthogonal projection onto $S$ in the clock coordinate.
+For any bounded self-adjoint reading $Y$, the second term can
+approach zero on all compact bands simultaneously only if
+$\Gamma=\mathcal D_Y(R)$ on $S$. To see this, conjugate by
+the displacement controlled by $Y$ on a compact band $I$.
+The squared norm outside its vacuum is bounded by the cost
+there divided by $\inf_I k$. After projection and normalization
+the marginal in the original frame is a phase average of some
+state $R_I$ with variance parameter $A_I=\int_I f^2$. This follows
+from the coherent overlap, first for simple spectral functions
+of $Y$ and then by the spectral theorem. The error in trace norm
+can be made arbitrarily small for each $I$ by closeness of the
+vectors. The average acts as $\exp(-A_I[Y,[Y,\cdot]]/2)$.
+Its inverse is bounded on trace class and varies in operator
+norm up to $A_I=A$, by the power series for the bounded
+double commutator. Consequently the inverse at $A$ applied
+to $\Gamma$ is a limit of states, hence a state. Conversely a
+purification of $R$ and the controlled displacement give zero
+in the second term. Taking $Y=X$ on the original clock proves
+\eqref{eq:localzero}, including cases without a spectral gap.
+This argument also applies to the infima of just the band costs.
+
+For $p\ge3$ and a finite set of marks, the first term in
+\eqref{eq:localsupport} diverges as $I$ exhausts $(0,\infty)$
+if $(1-\Pi)X\Pi\ne0$. Otherwise $S$ is a coordinate subspace
+because the marks are distinct. Discard absent marks. On the
+remaining finite clock the state is strictly positive.
+Use the conditional instantaneous vacuum outside $I$ in the
+field problem and the conditional displaced vacuum there in
+the oscillator problem. The two respective Gram matrices $G$
+of these tails converge entrywise to the all-ones matrix as
+the band is exhausted, uniformly for large $w$. Indeed choose
+the phase at each mark relative to the tail vacuum at $a$ and
+use \eqref{eq:localproduct} or the coherent overlap. The tail
+cost is zero. Tensoring on these vectors multiplies a clock
+kernel entrywise by $G$, so the inside problem should be given
+the marginal $\Gamma_{ij}/G_{ij}$, still positive and close
+to $\Gamma$.
+
+For precision, the band prices are convex and uniformly bounded
+on a fixed neighborhood of $\Gamma$ for all sufficiently large
+bands. Choose a fixed smaller band with exterior Gram matrices
+close enough to one for the same division on this neighborhood,
+even when the exterior is only a subset of the tail. Use a
+fixed vacuum on the smaller band, purifying the divided state
+with flags. This bounds all the larger-band prices. Bounded
+convex functions on this finite-dimensional ball are uniformly
+Lipschitz on a smaller ball, by extending each secant to its
+boundary. Thus the marginal corrections cost $o(1)$ as the
+band is exhausted. Together with the lower bound by restriction
+this proves the remaining limit and finiteness assertion.
+
+\subsection{Ordering the three costs}
+
+For $k=k_H$ or any positive constant the infimum in
+\eqref{eq:localT} is attained with an auxiliary system.
+Here are details to handle the continuous frequency variable.
+A minimizing sequence has bounded total mean number since
+$k$ is bounded below and $\int k f^2<\infty$. Trace out the
+auxiliary system. On the clock and each increasing finite set
+of orthonormal modes the reduced states have a trace-norm
+convergent subsequence. Indeed a fixed finite clock projection
+captures arbitrarily high probability by the prescribed
+marginal, and so does a finite number cutoff by the mean bound.
+The joint projection has finite rank. The trace-norm error of
+compression is at most twice the square root of the omitted
+probability, by purification. Take a diagonal limit over a
+basis of modes. The limiting reductions are consistent and
+the sum of their single-mode mean numbers is finite by
+lower semicontinuity. They define a normal state on the full
+Fock space. In fact extending each finite reduction by the
+vacuum gives a Cauchy sequence in trace norm, by the same
+projection estimate and the vanishing tail of that sum.
+To see the cost bound, express the form as a sum of squares
+of contractions against a complete orthonormal family of tests
+$g$ of bounded frequency support, using
+$b(\sqrt k\,g)-\langle\sqrt k\,g,f\rangle X$.
+Take the family complete separately on successive compact
+annuli. Choose the mode basis above by orthogonalizing these
+$\sqrt k\,g$. Each finite sum is lower semicontinuous on the
+corresponding reduction by spectral truncation. The full bound
+follows by increasing sums. Purify the limiting state.
+
+Pass unitarily to one-particle measure $\mu(dy)=f^2\,dy/A$,
+so the displacement profile is the constant $\sqrt A$.
+Compare a weight $m(x)$ with $k(y)$, using a joint probability
+$\pi(dx,dy)$ of two copies of $\mu$ such that
+\begin{equation}\label{eq:localmart}
+      \mathbb E_\pi[k(y)\mid x]=m(x),
+       \qquad k(y)\ \text{is not conditionally constant for a.e. }x .
+\end{equation}
+Such comparisons are martingale couplings of weights
+\cite{JM}. For $m=\bar k$, $k=k_H$, use independent draws.
+For $m=k_H$, $k(y)=y$, set $D(x)=m(x)-x$. The function
+changes sign from positive to negative at $e^{-a}/\sqrt{12}$.
+Let $M=\int D_+\,d\mu=\int D_-\,d\mu>0$. Between $x$ below
+and $y$ above this point assign the symmetric exchange of mass
+\begin{equation}\label{eq:localswap}
+        \frac{D_+(x)D_-(y)}{M(y-x)}\,\mu(dx)\mu(dy)
+\end{equation}
+in both directions. Keep the rest on the diagonal.
+Since $m$ is strictly increasing and fixes the crossing,
+$y-x$ exceeds each relevant $|D|$. Thus each row has strictly
+positive mass left and the conditional mean changes by $D(x)$,
+as required.
+
+Enlarge the one-particle space to $L^2(\pi)$. Embed the
+$x$ modes by pullback, with vacuum on the orthogonal complement.
+The cost at weight $k(y)$ of any such vector is its old cost
+at weight $m(x)$ by \eqref{eq:localmart}. On the other hand the
+minimum in the enlarged problem equals $T_k$. Indeed multiplication
+by $k(y)$ preserves the $y$ subspace and its orthogonal complement,
+and the displacement lies in the former. The complement can only
+add nonnegative cost and may be treated as auxiliary. This proves
+the two comparisons on the right of \eqref{eq:localorder}.
+
+Suppose equality holds in one comparison. Embed a minimizer for
+$m$ as just described and denote its original purification by
+$\psi$. It is optimal in the enlarged space. Test variations
+into a single excitation in a mode $v(x,y)$ orthogonal to all
+$x$ modes, with bounded $k(y)$ and $m(x)$ on its support.
+More explicitly, in the field plus auxiliary space rotate one
+unit vector $u$ in the original space into a vector $z$ there
+tensored with the single excitation $v$ in the complement.
+Use finite-energy $u,z$ from a dense form core. These
+finite-rank unitary rotations act identically at every clock
+coordinate, preserving $\Gamma$. Both real and imaginary
+first variations vanish. Only the term annihilating the new
+excitation pairs with the unvaried vector. Therefore for
+$g(x)=\mathbb E_\pi[k(y)v(x,y)\mid x]$ the vector
+\[
+ \int \overline{g(x)}\,[b(x)-\sqrt A X]\psi\,\mu(dx)
+\]
+is orthogonal to every vector
+$(1\otimes |z\rangle\langle u|)\psi$.
+Their span is dense in $S$ tensored with the original field
+and auxiliary space, by the Schmidt expansion and density of
+the test vectors. Projection on that space replaces $X$ by $Y$.
+
+These tests suffice pointwise. On $\{m\le n\}$ choose $v$ to
+be any bounded function of $x$ times
+$\mathbf1_{\{k\le n\}}(k-\mathbb E[k\mid x,k\le n])$,
+taking zero on empty rows. This gives the corresponding
+conditional variance times the retained probability in $g$.
+As $n$ increases this multiplier is positive eventually for
+almost every $x$ by \eqref{eq:localmart}. Hence
+$(b(x)-\sqrt A Y)\psi=0$ almost everywhere.
+Equation \eqref{eq:localsupport} and the phase-average argument
+prove the required equality condition. The first comparison
+in \eqref{eq:localorder} and its equality criterion follow
+directly from \eqref{eq:localsupport}. This proves
+Theorem~\ref{thm:localorder}.
+
+\subsection{The two-vector problem and translated parity}
+
+For a pure clock with probabilities $q,1-q$, completing the
+square after its common displacement gives exactly $q(1-q)J_k$.
+Convexity in the off-diagonal entry and the construction of
+Section~\ref{sec:binaryroof} therefore give $PQ r^2J_k$ for
+the mixture problem. If $J_k=\infty$ any coherent component
+has infinite cost. For finite $J_k$ and $0<r<1$ decompose a
+clock with the same diagonal and off-diagonal modulus
+$z'=\sqrt{PQ}\,r\exp(t^2d^2/2)$ at constant off-diagonal entry,
+where $t>0$ is sufficiently small. In each pure component
+with probabilities $q,1-q$ use the two coherent vectors in
+Section~\ref{sec:local} with $P,Q$ replaced by $q,1-q$ and
+$\Delta=t\alpha$. The resulting marginal is exactly the one
+prescribed and the cost is $(1-t)^2(z')^2 J_k<PQr^2J_k$.
+When $J_k=\infty$ and $r<1$, follow the prescribed vacuum on
+a sufficiently far tail, keeping overlap greater than $r$,
+and use a common state on the rest with suitable auxiliary flags.
+
+For $k=1$ suppress the directions orthogonal to $\alpha$.
+With equal probabilities, identify the two diagonal forms as
+$N$ and $P_dNP_d$. Every admissible pair has mean cost bounded
+below by $\eta r$ plus the bottom of the block operator
+with these diagonal entries and off-diagonal $-\eta$.
+For $\eta>0$ the ground is simple with positive components
+in position coordinates. This follows from the strictly
+positive oscillator heat kernels and the convergent expansion
+in the bounded off-diagonal coupling, which also gives
+strict positivity between components for positive time.
+The resolvent is compact by bounded perturbation.
+See also \cite[proof of Theorem~3.19]{BCD}.
+Reflection about the midpoint exchanges the two wells, so the
+positive ground vector has the form $(v,P_dv)/\sqrt2$. Its
+energy is the lowest eigenvalue of $N-\eta P_d$.
+
+The overlap $\langle v,P_dv\rangle$ is continuous for $\eta>0$
+by simplicity. It tends to $c$ at zero by the oscillator gap
+and to one at infinity by a trial at displacement $d/2$.
+It therefore reaches all $c<r<1$, yielding equality in the
+lower bound. At $r\le c$ take $\eta=0$. At $r=1$ the limiting
+dual value is $d^2/4$ because the same trial bounds
+$\langle N\rangle+\eta(1-\langle P_d\rangle)$, so compactness
+gives a limiting reflection-invariant vector. Its energy is
+at least $d^2/4$ by completing the square with its reflection.
+This proves \eqref{eq:localparity}.
+
+For a numerical check, \texttt{local\_response.py} generates
+the translated parity matrix by $P_d b^*=(d-b^*)P_d$.
+With $m$ levels let $e_0,e_1$ be the two lowest compressed
+eigenvalues and $v$ the normalized first vector. The second
+level of the full operator is at least
+$\min(e_1-\eta^2/t,m-\eta-t)$ for $t>0$, by bounding the
+off-diagonal block across the truncation. If this exceeds
+$e_0$, the Temple bound subtracts from $e_0$ at most the
+residual variance $\eta^2(1-\|\Pi_m P_d v\|^2)$ divided by
+the gap to that lower estimate. The full trial pair is
+$v,P_d v$. The script checks the cost with 36 and 64 levels
+and the overlap at the chosen multiplier. Arithmetic and
+root tolerances are numerical, without interval certification.
+
+\subsection{Approaching the ground threshold}
+
+Write $E_i$ for the costs of the two unit vectors, $i=0,1$,
+and $E=P E_0+Q E_1$. Phases are chosen for positive overlap.
+On the band $y\ge b$ let $c_b$ be the vacuum overlap,
+$\kappa_b=\inf_{y\ge b} k(y)>0$, and define
+\[
+ R_b(t)=\int_b^\infty \alpha^2 e^{-tk}\,dy,\qquad
+ H_b=c_b^2\int_0^\infty(e^{R_b(t)}-1)\,dt .
+\]
+We use $b=0$ when there is a gap. For the two translated number
+operators $K_i$ on this band and their respective vacua $v_i$,
+\[
+       \langle v_{1-i},K_i^+v_{1-i}\rangle=H_b .
+\]
+Here the inverse is zero on the vacuum. Indeed the $n$-particle
+term of a coherent vector gives
+$c_b^2 R_b(t)^n/n!$ in the expectation of the undisplaced heat
+operator. Remove the vacuum and integrate the positive sum.
+
+Decompose $\psi_i=v_i\otimes u_i+\chi_i$ by projection onto
+the corresponding band vacuum, leaving the low modes and
+auxiliary system in $u_i$. Since $\|\chi_i\|^2\le E_i/\kappa_b$,
+form Cauchy--Schwarz for the two cross terms gives
+\begin{equation}\label{eq:localhard}
+ r\le c_b\Re\langle u_0,u_1\rangle
+          +\sqrt{H_b E/(PQ)}+ E/(2\sqrt{PQ}\,\kappa_b).
+\end{equation}
+We used $\sqrt{E_0}+\sqrt{E_1}\le\sqrt{E/(PQ)}$.
+For $p>0$, $R_b(t)\le C(1+t)^{-1/p}$ by the power substitution.
+If $p<1$ or the weight has a gap, $H_b$ tends to the finite
+$H$ in \eqref{eq:localH} by monotone convergence of the integral.
+For $p\ge1$ we have
+\[
+ H_b\sim c^2\int_b^\infty k^{-1}\alpha^2\,dy\sim
+ c^2 b_0\begin{cases}\log(1/b)&p=1,\\
+                      b^{1-p}/(p-1)&p>1.\end{cases}
+\]
+Indeed on any fixed time interval the integral stays bounded.
+On its complement the ratio of $e^{R_b}-1$ to $R_b$ is uniformly
+arbitrarily close to one by taking that interval large.
+
+For the gapped cases use $b=0$. For $0<p<1$ choose
+$b=s^\gamma$ with $1<\gamma<1/p$, and for $p=1$ take
+$b=s/\sqrt{\log(1/s)}$. Then $c_b-c=o(s)$ and
+$s^2/(H_b\kappa_b)=o(s)$. Formula \eqref{eq:localhard}
+implies $E\ge(1-o(1))PQ s^2/H_b$ since it suffices to consider
+$E=O(s^2/H_b)$. For the reverse bound use the respective
+vacua on the low modes and on the band normalize
+\[
+ v_0+\frac{t}{P}K_0^+v_1,\qquad
+ v_1+\frac{t}{Q}K_1^+v_0,\qquad
+ t=(1+\epsilon)PQ s/H_b .
+\]
+The band overlap increases by
+$t H_b/(PQ)+O(t^2 H_b/\kappa_b)$ because the squared norms of
+the two inverse vectors are bounded by $H_b/\kappa_b$.
+The remaining low-mode overlap tends to one and the original
+total overlap is $c$. At fixed $\epsilon>0$ the resulting
+overlap exceeds $r$ for small $s$, and can be reduced to $r$
+using auxiliary vectors. The energy is at most $t^2H_b/(PQ)$.
+Let $\epsilon\downarrow0$. This proves \eqref{eq:localH}
+and \eqref{eq:localp1}.
+
+\paragraph{Low frequencies for $p>1$.}
+For the upper bound take coherent vectors as in
+Section~\ref{sec:local} with relative displacement
+\[
+          \Delta_\lambda=\frac{k\alpha}{k+\lambda} .
+\]
+Its squared norm decreases continuously from $d^2$ to zero.
+Choose the unique $\lambda>0$ making
+$\exp(-\|\Delta_\lambda\|^2/2)=c+s$. Substitution
+$y=\lambda^{1/p}x$ and dominated convergence give
+\begin{align*}
+ d^2-\|\Delta_\lambda\|^2
+      &\sim b_0(1+1/p)I_p\lambda^{1/p},\\
+ \int k|\alpha-\Delta_\lambda|^2
+      &\sim b_0(I_p/p)\lambda^{1+1/p}.
+\end{align*}
+Here $\int_0^\infty x^p/(1+x^p)^2\,dx=I_p/p$ by parts.
+Therefore $\lambda\sim\ell s^p$ and the trial cost gives
+\eqref{eq:localplarge} from above.
+
+For the converse assume $E=O(s^{p+1})$, take $b=Ls$ for
+large fixed $L$ and normalize the projected $u_i$ of
+\eqref{eq:localhard} to $z_i$. Their squared norms before
+normalization differ from one by $O(s/L^p)$. We obtain
+\[
+  c+s\le c_{Ls}(1-\|z_1-z_0\|^2/2)
+                   +O(s/L^{(p-1)/2}),\qquad
+ c_{Ls}=c(1+b_0 Ls/2+o_L(s)).
+\]
+In this paragraph $L$ denotes a frequency cutoff factor.
+Restrict attention to $I=[\epsilon s,Ls]$ with
+$0<\epsilon<1$. The unshifted mean numbers there in either
+$z_i$ are $O_{\epsilon,L}(s)$ by the cost divided by
+$(\epsilon s)^p$ and the squared displacement on $I$.
+Let $m_i(y)=\langle z_i,b(y)z_i\rangle$ on $I$.
+Then
+\[
+ \|m_1-m_0\|_{L^2(I)}
+       \le(1+O_{\epsilon,L}(\sqrt s))\,\|z_1-z_0\| .
+\]
+Indeed test with any unit function $g$ and use
+$\|b(g)z_1\|+\|b(g)^* z_0\|$ for the Lipschitz factor.
+Consequently, for $\delta=m_1-m_0$,
+\[
+  \int_I(\alpha^2-|\delta|^2)\,dy
+  \ge 2s/c-O(\epsilon s+s/L^{(p-1)/2})-o_{\epsilon,L}(s).
+\]
+The cost on $I$ commutes with projection onto each respective
+high-band vacuum. Keeping only that component, using the mean
+amplitudes and completing the two squares gives
+$E\ge (1-O(s/L^p))PQ\int_I k|\alpha-\delta|^2$.
+For any $\lambda>0$ we have the pointwise inequality
+\[
+      k|\alpha-\delta|^2\ge
+          \lambda(\alpha^2-|\delta|^2)
+                          -\frac{\lambda^2\alpha^2}{k+\lambda}.
+\]
+Use $\lambda=\ell s^p$ and extend the subtracted integral to
+all positive $y$. It is asymptotic to
+$b_0 I_p\lambda^{1+1/p}$.
+Taking $s\downarrow0$, then $\epsilon\downarrow0$, $L\uparrow\infty$
+gives
+$\liminf T/(PQ s^{p+1})\ge 2\ell/c-b_0 I_p\ell^{1+1/p}$.
+This is \eqref{eq:localplarge} and completes the proof of
+Theorem~\ref{thm:localonset}.
+
+\subsection{Approaching purity}
+
+We give an error bound for the coherent-vector calculation.
+With notation \eqref{eq:localmult} put
+\[
+        g=\frac{\lambda k}{k+\lambda}\alpha,\qquad
+        I=\langle g,\alpha\rangle=J(\lambda)+\lambda\tau^2 .
+\]
+Then $\|g\|=\lambda\tau$, $\|g/\sqrt k\|^2=J(\lambda)$.
+For coherent states the separation of the two amplitudes has
+norm at most $\tau$ to give overlap at least $r$. Completing the
+square as in the low-frequency bound proves that
+$\Delta_\lambda=k\alpha/(k+\lambda)$ is optimal, with cost
+$PQJ(\lambda)$ attained at overlap exactly $r$.
+
+For general unit vectors put $m_i(y)=\langle\psi_i,b(y)\psi_i\rangle$.
+It suffices to consider $E\le PQJ(\lambda)$.
+Their vector distance is $\sqrt{2(1-r)}\le\tau$.
+Completing squares with the test function $g$ gives
+\begin{equation}\label{eq:localdual}
+ \frac E{PQ}\ge\int k|\alpha-(m_1-m_0)|^2
+     \ge 2I-J(\lambda)-2\Re\langle g,m_1-m_0\rangle .
+\end{equation}
+Terms with the means can first be tested on compact bands.
+By Cauchy--Schwarz in the translated form domains,
+$\|b(g)\psi_i\|\le\sqrt{J(\lambda)E_i}+I$ for either $i$. The adjoint norm is
+bounded by this plus $\|g\|$ by the canonical commutator.
+Thus
+\[
+ \Re\langle g,m_1-m_0\rangle
+ \le \tau(\|b(g)\psi_1\|+\|b(g)^*\psi_0\|)
+ \le \lambda\tau^2+O(\tau I).
+\]
+Passing from compact bands is justified by the two finite
+norms of $g$ and $g/\sqrt k$, and $\alpha\in L^2$. It follows that
+\begin{equation}\label{eq:localdualerr}
+        J(\lambda)-O(\tau I)\le T/(PQ)\le J(\lambda).
+\end{equation}
+
+For $\|k\alpha\|<\infty$ a sharper estimate is needed. Translate
+both states by $-Q\alpha$, denoting the new vectors by $\phi_i$,
+and let $S$ be their weighted mean \emph{unshifted} energy
+in this frame. Denote their means by $m_i'$.
+Expansion gives
+\[
+ E=PQJ_k+ S-2PQ\Re\langle k\alpha,m_1'-m_0'\rangle .
+\]
+The last inner product is bounded above in real part by
+$\tau(\|k\alpha\|+C\sqrt S)$, by the same norm estimate.
+Minimizing the resulting quadratic in $\sqrt S$ proves
+$J_k-E/(PQ)\le 2\tau\|k\alpha\|+O(\tau^2)$.
+On the coherent trial, dominated convergence in
+\eqref{eq:localmult} gives $\lambda\tau\to\|k\alpha\|$ and
+$\lambda(J_k-J(\lambda))\to 2\|k\alpha\|^2$.
+This proves the first case.
+
+For the remaining powers put $R_0=\lambda^{1/p}$.
+At $p=3/2$, integrate up to $R_0$, using
+$\alpha^2=b_\infty y^{-4}+O(y^{-6})$ for $y\ge1$.
+The two integrals $\lambda^2\tau^2$ and
+$\lambda(J_k-J(\lambda))$ equal
+$b_\infty\log R_0$ and $2b_\infty\log R_0$ respectively
+up to $O(1)$. Indeed the multipliers of $k^2\alpha^2$
+differ from $1$ and $2$ by $O((y/R_0)^p)$ up to $R_0$
+and decay at least as $(R_0/y)^p$ above it. Therefore
+$\log R_0\sim(2/3)\log(1/\tau)$, and the error in
+\eqref{eq:localdualerr} is lower order.
+
+For $p>3/2$ substitution $y=R_0 x$ gives
+$\tau^2\sim b_\infty C_p R_0^{-3}$, by domination with the
+integrand of $C_p$ times a constant. Hence $R_0\sim R$.
+For $p<3$ the same substitution in $J_k-J(\lambda)$ gives
+$b_\infty R_0^{p-3}$ times the limiting integral of
+$x^{p-4}[1-(1+x^p)^{-2}]$. For $p>3$ use $J(\lambda)$ and
+$x^{p-4}(1+x^p)^{-2}$ instead. The limiting integrands are
+integrable majorants up to constants since $y^4\alpha^2$
+is bounded. The integrals are $3 C_p/|p-3|$ by integration
+by parts, or by the beta integral. At $p=3$ the logarithmic
+calculation gives $J(\lambda)=b_\infty\log R_0+O(1)$.
+In every case $\tau I$ is negligible compared with the
+stated saving or divergence. This proves
+Theorem~\ref{thm:localpure}.

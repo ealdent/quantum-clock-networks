@@ -59,6 +59,8 @@ Section 28 and Appendix P vary the conditional states themselves and minimize th
 
 Section 29 and Appendix Q fix the clock density operator after undoing evolution. The leading cost is the minimum average single-history cost over its pure decompositions. A vanishing energy fraction is equivalent to vanishing Wigner–Yanase skew information for the reading coordinate in that frame. This is a model-specific criterion. The unknown-area experiment itself uses raw dilation bits. The [qubit check](checks/clock_roof.py) compares shared and separate minimization over clock decompositions for the Hamiltonian.
 
+Section 30 and Appendix R resolve separations of order $1/\sqrt w$ in log area. The conditional ground states then have finite overlap. The criterion for zero cost tests the entire matrix or kernel, and a three-reading example passes every pair separately but fails jointly. Theorem 62 compares three weights at the same pure-state price. Theorems 63–64 give the cost near the zero threshold and near purity, with the field limit taken first. The [local check](checks/local_response.py) evaluates Bessel overlaps, a displaced parity spectrum and the coherent trial asymptotics. The spectral estimates use floating-point arithmetic.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -71,6 +73,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 
 | Part | Formal entry points under [ModularTime](formal/ModularTime/) | Boundary |
 | --- | --- | --- |
+| Three readings | [AreaLocalTriple](formal/ModularTime/AreaLocalTriple.lean) | Exact quadratic-form conditions and the strict counterexample for the divided overlap matrix. The oscillator limit and energy comparisons in Appendix R are analytic. |
 | Common two-reading ensemble | [AreaClockRoofTail](formal/ModularTime/AreaClockRoofTail.lean), AreaClockRoofIntegral, AreaClockRoofGap, AreaClockRoofAttain, AreaClockRoofMix, AreaClockRoof | Each frequency admits a two-component optimizer. Every common finite ensemble at strictly mixed positive coherence incurs a strict integrated penalty for the two Hamiltonian weights. Assumes a continuous nonnegative transfer with positive value at zero and at least cubic decay. The compact-hull argument, two-contact range and large-band reduction are analytic. |
 | Constraint near zero | [AreaFollowEnergy](formal/ModularTime/AreaFollowEnergy.lean), AreaFollowClock, AreaFollowRadial, AreaFollowFloor | Limiting lower bound for the total squared residual at fixed mean Hamiltonian or bounded pair number on a growing band. The latest area is $t=e^U/w$. Tests may omit $j\le J$ with $Jt\to0$ and stop at $Nt\to\infty$ with $\sqrt{t}Nt\to0$. The formal path is continuously differentiable with zero endpoints. It assumes the adjoint transitions, differentiated radial matrix elements and occupation control. |
 | Pair tests | AreaFollowModes, AreaFollowIntegral, AreaFollowAction, AreaFollowBand | Finite sums of lowering operators, adjoint bound, integrated derivative and nonasymptotic action inequality. The Fock realization, envelope subtraction, general weighted limit, and recovery sequences are in Appendix P. |
@@ -118,7 +121,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

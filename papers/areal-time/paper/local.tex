@@ -1,0 +1,239 @@
+\section{When the conditional vacua still overlap}\label{sec:local}
+
+Two distinct early readings held at fixed log separation have
+asymptotically orthogonal instantaneous grounds after transport.
+A different experiment resolves separations of order $w^{-1/2}$.
+This is the scale of the single-field log error in
+Section~\ref{sec:early} with sufficiently many accessible harmonics.
+At this scale the overlap has a nonzero limit. We ask how much
+excitation is needed to support a given clock state. The state is
+specified in the transported frame of \eqref{eq:transportedclock}.
+No conditional field measurement is assumed.
+
+\subsection{A limiting field of oscillators}
+
+Fix $a\ge0$ and use marks
+\[
+        u=a+\xi/\sqrt w,\qquad 0\le\xi\le L,\qquad
+        f(y)=f_a(y)=\frac{1}{2(1+4e^{2a}y^2)},\qquad
+        A=\|f\|_2^2=\frac{\pi e^{-a}}{32}.
+\]
+A continuous clock is expressed unitarily in $\xi$, including
+the square root of the Jacobian. Write $X$ for multiplication
+by $\xi$, $k(y)=k(a,y)$ and $\Gamma$ for the prescribed clock
+density operator. In this section the price is $B_w$ itself,
+one power of $w$ finer than the normalization in
+Section~\ref{sec:clockstate}.
+
+Let $b(y)$ be the annihilation field on the symmetric Fock space
+of $L^2(0,\infty;dy)$, with vacuum variance one for a normalized
+quadrature $b+b^*$. Define
+\begin{equation}\label{eq:localT}
+ T_k(\Gamma)=\inf_{\psi}
+    \int_0^\infty k(y)\|(b(y)-f(y)X)\psi\|^2\,dy,
+ \qquad \operatorname{Tr}_{\rm osc,aux}|\psi\rangle\langle\psi|=\Gamma .
+\end{equation}
+Here and below auxiliary dimensions are free. This is the
+positive number form translated by the displacement $\xi f$
+in each clock fiber. It can be defined first on compact frequency
+bands and then by increasing limits. The vector $b(y)\psi$
+is notation for the usual contraction of each particle component
+at $y$ with factor $\sqrt n$ at level $n$.
+
+\begin{theorem}[Local clock price]\label{thm:localT}
+For the Hamiltonian or $0\le p<3$,
+\begin{equation}\label{eq:localconvergence}
+          \inf_{\Gamma\ \mathrm{fixed}} B_w=T_k(\Gamma)+o(1)
+\end{equation}
+uniformly over clock states, both continuous and on any finite
+set of marks. For a fixed finite clock with distinct $\xi$ the
+limit also holds in $[0,\infty]$ for every $p\ge3$.
+In this last range the limit is finite exactly when the support
+of $\Gamma$ is spanned by individual reading vectors.
+\end{theorem}
+
+In \eqref{eq:localconvergence} the infimum is over realizations of
+the stated marginal. The oscillator quanta in \eqref{eq:localT}
+are collective radial pairs. Gaussian limits of repeated
+quantum experiments have a substantial literature
+\cite{GKlocal,BGNlocal}. Here the unknown field may already be
+entangled across all frequencies. The reduction must preserve the
+entire clock state and bound an unbounded energy in both directions.
+Appendix~\ref{sec:localproof} does this by embedding the vacuum
+and a single radial pair at each harmonic.
+
+\subsection{What a zero budget permits}
+
+For a bounded reading operator $Y$ define a random phase average
+\[
+ \mathcal D_Y(R)=\mathbb E\,[e^{i Z Y}R e^{-i ZY}],
+                 \qquad Z\sim\mathcal N(0,A).
+\]
+In reading coordinates $\mathcal D_X$ multiplies the kernel
+by $\exp[-A(\xi-\xi')^2/2]$. This is the Gram kernel of the
+displaced oscillator vacua. For any of the above weights
+\begin{equation}\label{eq:localzero}
+     T_k(\Gamma)=0\quad\Longleftrightarrow\quad
+     \Gamma=\mathcal D_X(R)\ \text{for some clock state }R .
+\end{equation}
+Thus the off-diagonal entries need not vanish when the field
+excitation vanishes. For several marks the \emph{whole} kernel
+after division by the overlaps must remain positive.
+For example take three equally spaced marks with
+$\sqrt A\,(\xi_1-\xi_0)=1$ and equal probabilities.
+Let $3\Gamma$ have ones on the diagonal, adjacent entries
+$0.9e^{-1/2}$ and zero in the two corners. Its least eigenvalue
+is $1-0.9\sqrt{2/e}>0$. All pairs pass, yet division by the
+overlaps gives least eigenvalue $1-0.9\sqrt2<0$, so the
+joint state needs excitation.
+
+The distinction between the Hamiltonian and a linear occupation
+weight is particularly instructive. Put
+$k_H(y)=\tfrac12\sqrt{y^2+e^{-2a}/4}$,
+$\bar k=e^{-a}/\pi$, and denote constant weight one by $1$.
+The three weights $y,k_H,\bar k$ have the same integral against
+$f^2$, namely $J=e^{-2a}/32$.
+Let $\Pi$ project onto the support $S$ of $\Gamma$, $Y=\Pi X|_S$
+and $V=\Pi X^2|_S-Y^2$.
+
+\begin{theorem}[Comparing the energy conventions]\label{thm:localorder}
+For every local clock,
+\begin{equation}\label{eq:localorder}
+       J\,\operatorname{Tr}(\Gamma V)
+             \ \le\ T_y(\Gamma)\ \le\ T_{k_H}(\Gamma)\
+             \le\ \bar k\, T_1(\Gamma).
+\end{equation}
+If $\Gamma=\mathcal D_Y(R)$ for a state on $S$, all three
+inequalities are equalities. Otherwise all three are strict.
+\end{theorem}
+
+In particular the costs agree on pure clocks, where $V$ gives
+the variance of the reading. On a full-support clock they only
+agree at zero cost. The comparison involves the distribution of
+frequencies with measure $f^2\,dy$. The linear weight permits
+especially cheap adjustments of the low harmonics. The proof
+uses a coupling with a specified conditional mean, followed by
+a variation that keeps the marginal exactly fixed.
+
+\subsection{Two readings}
+
+Take probabilities $P,Q>0$ with $P+Q=1$, and define
+\[
+   r=\frac{|\Gamma_{01}|}{\sqrt{PQ}},\quad
+   \alpha=(\xi_1-\xi_0)f,\quad d=\|\alpha\|_2>0,\quad
+   c=e^{-d^2/2},\qquad J_k=\int k\alpha^2 .
+\]
+Only $0\le r\le1$ is possible. A clock phase and a common
+displacement reduce the problem to two unit vectors $\psi_0,\psi_1$
+of real overlap $r$, measured relative to vacua at $0,\alpha$.
+The cost is zero for $r\le c$, strictly positive for $r>c$,
+and $PQJ_k$ for $r=1$.
+
+For $0<r<1$ the cost is strictly below the price $PQ r^2 J_k$
+for mixtures of single histories in this limit. Indeed, for
+$c<r<1$ choose coherent vectors at $Q(\alpha-\Delta)$ and
+$\alpha-P(\alpha-\Delta)$, with $\Delta=t\alpha$ and
+$t=\sqrt{-2\log r}/d$. Their overlap is $r$ and their cost
+is $PQ(1-t)^2J_k$. This last comparison alone need not be
+strict for every $d$. A uniform strict improvement follows by
+starting with a decomposition at slightly higher coherence and
+decreasing each component's overlap, as proved in the appendix.
+For $J_k=\infty$ the comparison uses finite-cost high-frequency
+tracking. These statements concern the limiting problem.
+They explain why the absolute $o(1)$ in \eqref{eq:clockrooflimit}
+cannot in general be replaced by $o(1/w)$.
+
+For constant weight one, only the oscillator in the direction
+of $\alpha$ matters. At $P=Q=1/2$ there is the scalar formula
+\begin{equation}\label{eq:localparity}
+       T_1=\sup_{\eta\ge0}
+       \left\{\eta r+\inf\operatorname{spec}(N-\eta P_d)\right\},
+ \qquad P_d=W(d)(-1)^N ,
+\end{equation}
+where $N=b^*b$ and $W(d)$ translates the vacuum to the coherent
+state of amplitude $d$. This is a parity sector of a Rabi
+Hamiltonian. Related constrained searches fix spin polarization
+and field displacement \cite{BCD,BRabi}. Here the spin coherence
+is specified. At $d=1$, $r=0.85$ the one-oscillator calculation
+gives approximately $0.04231$, compared with $0.04620$ for the
+best pair of coherent vectors and $0.180625$ for the mixture
+of single histories.
+
+\subsection{The onset of excitation}
+
+Keep $P,Q,\alpha$ fixed. Put $s=r-c$ and $b_0=\alpha(0)^2$.
+The next result concerns the limit $s\downarrow0$ in the
+oscillator problem, after taking $w\to\infty$.
+Write $T$ for $T_k(\Gamma)$.
+\begin{theorem}[First cost above the ground overlap]\label{thm:localonset}
+For the Hamiltonian and for $0\le p<1$,
+\begin{equation}\label{eq:localH}
+  T\sim PQ\,s^2/H,\qquad
+  H=c^2\int_0^\infty
+  \left[\exp\left(\int_0^\infty \alpha(y)^2 e^{-t k(y)}\,dy\right)-1\right]dt .
+\end{equation}
+For the powers $k=y^p$ at and above one,
+\begin{align}
+ p=1:\quad & T\sim\frac{PQ\,s^2}{c^2 b_0\log(1/s)},\label{eq:localp1}\\
+ p>1:\quad & T\sim PQ\frac{2\ell}{(p+1)c}\,s^{p+1},
+ \qquad
+ \ell^{1/p}=\frac{2p}{(p+1)c b_0 I_p},\quad
+ I_p=\int_0^\infty\frac{dx}{1+x^p} .\label{eq:localplarge}
+\end{align}
+\end{theorem}
+
+The two energy conventions thus differ even in the order of the
+first positive price. At $p=0$,
+$H=c^2\sum_{n\ge1}d^{2n}/(n!\,n)$.
+Every rung contributes. Retaining just the first radial excitation
+in the limiting oscillator would give an incorrect coefficient.
+For $p>1$ the optimum to leading order can be obtained with
+coherent displacements confined mainly to $y$ of order $s$.
+Displacements with this frequency dependence occur already
+in variational treatments of the spin-boson model \cite{Bera}.
+The lower bound here allows arbitrary oscillator states.
+
+\subsection{Approaching a pure clock}
+
+There is also a singularity at the other end of the interval.
+Write $\tau=\sqrt{-2\log r}$, $b_\infty=\lim_{y\to\infty}y^4\alpha(y)^2$
+and let $\lambda>0$ be the unique solution of
+\begin{equation}\label{eq:localmult}
+   \int\frac{k^2\alpha^2}{(k+\lambda)^2}=\tau^2,\qquad
+   J(\lambda)=\int\frac{k\lambda^2\alpha^2}{(k+\lambda)^2}.
+\end{equation}
+This notation is for $c<r<1$.
+The least coherent-vector cost is $PQJ(\lambda)$ by a quadratic
+minimization. It need not be the exact optimum at an interior
+point, as the parity calculation shows.
+
+\begin{theorem}[Cost near purity]\label{thm:localpure}
+As $r\uparrow1$ the coherent-vector cost gives the leading
+divergence, or the leading \emph{saving} relative to the pure
+price when the latter is finite. More precisely, for the
+Hamiltonian and for powers $0\le p<3/2$,
+\[
+               J_k-T/(PQ)\sim 2\tau\,\|k\alpha\|_2 .
+\]
+For $p=3/2$ this equivalent becomes
+$2\tau\sqrt{(2b_\infty/3)\log(1/\tau)}$.
+For $p>3/2$ define
+\[
+   C_p=\int_0^\infty\frac{x^{2p-4}}{(1+x^p)^2}\,dx,\qquad
+   R=(b_\infty C_p/\tau^2)^{1/3}.
+\]
+Then
+\begin{align}
+  J_k-T/(PQ)&\sim 3R^p\tau^2/(3-p) && (3/2<p<3),\nonumber\\
+  T/(PQ)&\sim b_\infty\log R            && (p=3),\label{eq:localpure}\\
+  T/(PQ)&\sim 3R^p\tau^2/(p-3)          && (p>3).\nonumber
+\end{align}
+\end{theorem}
+
+In particular arbitrarily small mixing regularizes an infinite
+pure cost for two readings. The magnitude of the cost still
+depends on how close the two conditional vectors must be. The
+orders above refer to taking the local field limit first. At
+finite $w$ the transfer starts to oscillate at another scale,
+$y$ of order $\sqrt w$, so uniformity out to $r=1$ for large
+powers would require a different argument.
