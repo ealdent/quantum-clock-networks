@@ -3,12 +3,12 @@
 A letter (z, a, b) stands for the operator T+^{ab} at the point w = i z. The rule of Korotkin and Samtleben moves an
 operator T-^{ab}(y) through a letter. With s = y + z and the factor that makes the determinant one, it is
   T-^{ab} T+^{cd} = [s (s-1) T+^{cd} T-^{ab} + s T+^{ad} T-^{cb} + d_{bd} sum_m ((s-1) T+^{cm} T-^{am} + T+^{am} T-^{cm})] / (s^2 - 1).
-The formula printed in their letter of 1997 has s^2 in the place of s^2 - 1.
+The formula in the 1997 preprint of their letter has s^2 in the place of s^2 - 1.
 
 1. For large s the commutator is the classical bracket of the letter.
 2. The order of two letters, the determinant and the symmetry of the matrix hold as overlaps with other states.
 3. No combination of the tested states with points to the right of 1/2 has a negative length.
-4. With the printed formula, a combination of six states with two letters has a negative length.
+4. With the preprint formula (printed=True), a combination of six states with two letters has a negative length.
 5. With the right formula and a point to the left of 1/2, one letter has a negative length. So 1/2 is the bound.
 6. The metric on the axis has real, symmetric and positive definite mean values. For flat space plus one quantum of
    the second polarization, its off-diagonal part is (x-1)/((x-1)^2+w^2) + (x+1)/((x+1)^2+w^2).

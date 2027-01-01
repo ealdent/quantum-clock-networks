@@ -53,7 +53,7 @@ The last three commands compare generated inventories with the saved reports by 
 | Material | Exact revision used |
 |---|---|
 | Working checkout before pending changes | `01ccee523acad76481bcf2617b2b307c47420775` |
-| Clock-flow archive in the census | `496c6793424de8084957450ffa1762e59ae6d61a` |
+| Clock-flow archive in the original 30 December census | `496c6793424de8084957450ffa1762e59ae6d61a` |
 | Earlier time-gauge snapshot | `0c71d66906becf76f88ad89c69a85f1a6df14b62` |
 | Gravity dependency closure | `4642c45e8534ef6c0f799bedee2c5fdfa71a30d9` |
 | Later gravity comparison, documentation only | `693bfd51c1a619846ad63d6de4800afab5653a40` |
@@ -93,7 +93,7 @@ The program verifies the log-noise integrals by independent quadrature, varies t
 
 ## Wider project census
 
-[The census](verification/census.py) compares locations in eight existing inventories with source text and classifies duplicate copies. This is a source and table check. It does not recompile that whole archive.
+[The census](verification/census.py) reads nine inventories and the time-gauge manifest from the current checkout. The following counts are from the 1 January 2027 reconciliation. It checks source locations, names and reported axiom lists without invoking Lean. The earlier pinned kernel replays above retain their own scopes.
 
 | Inventory | Source files | Entries |
 |---|---:|---:|
@@ -103,10 +103,13 @@ The program verifies the log-noise integrals by independent quadrature, varies t
 | Paper III formal package | 31 | 1,126 |
 | Paper IV formal package | 5 | 199 |
 | Paper V formal package | 150 | 744 |
-| Pinned clock-flow study | 1,053 | 5,063 |
+| [Clock-flow study](../clock-flow/lean.tsv) | 1,053 | 5,063 |
 | Emergence study | 750 | 3,399 |
+| [Areal-time paper](../../papers/areal-time/checks/lean.tsv) including study dependencies | 555 | 2,591 |
 
-There are 32,735 entries and 30,241 different displayed names across 5,857 indexed files. Names repeat across packages. Some entries are structure fields. There are 1,353 byte-identical standalone copies and 123 Paper V authoring copies with import or namespace changes identified by the census. No deduplicated count of mathematical results follows. The gauge and gravity snapshots above have their own scopes.
+**The 35,326 rows identify 35,121 distinct source locations in 6,371 files.** The areal-time table repeats 205 rows across 41 emergence files. The census requires every field in those rows to match before counting each location once. This leaves 514 additional files and 2,386 additional locations for the paper. The tables contain 32,627 distinct displayed names. Names repeat across packages, and some entries are structure fields. A further 1,353 standalone copies are byte-identical to indexed files and 123 Paper V authoring copies differ by imports or namespaces.
+
+**Time-gauge uses a different unit.** Its [current manifest](../../pending/time-gauge/verify.py) requests 52,844 `#print axioms` reports in 10,888 Lean files. Of these, 100 files with 927 requests are byte-identical to files under [processed/time-gauge](../../processed/time-gauge/), leaving 10,788 additional files with 51,917 requests. A request can inspect a helper or a definition. Adding requests to inventory locations or counting either as independent mathematical results would misstate the evidence.
 
 ## Scientific review
 

@@ -13,6 +13,7 @@ from runpy import run_path
 import subprocess
 
 import frontier_reader
+import program_reader
 from verify import ROOT, AUDIT, STANDALONE, checks, integrity, proofs, reference
 
 OUT = ROOT / "explainer"
@@ -507,6 +508,7 @@ def main():
     integrity()
     data = archive()
     frontier_reader.include(data)
+    program_reader.build(data, check=args.check)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", r"<\/")
     src = OUT / "src"
     document = (src / "index.html.in").read_text()

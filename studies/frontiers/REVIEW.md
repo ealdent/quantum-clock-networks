@@ -96,6 +96,8 @@ Loss of interference alone does not tell us whether an observer learned the answ
 
 ## Did we answer another field’s open problem?
 
+**January 2027 update.** [Higuchi, Theorems 1–2 and Corollary 3](https://doi.org/10.5281/zenodo.25407325) already state the fixed-dimension exponents for binary projectors, labelled projective orbits and arbitrary binary measurements. The [program comparison](../../explainer/program.html#review/paper-iv-and-a-priority-correction) explains the error conventions and distinguishes the Lean proofs from priority.
+
 Here are the closest matches ranked by how directly they follow from the existing work. A documented question and an answer to its mathematical formulation do not establish that we are the first to answer it.
 
 **An exact negative result already in Lean.** [Lu and colleagues, Eq. (20) of arXiv v2](https://arxiv.org/pdf/2403.17345v2#page=4) give a numerically suggested Fourier entropy estimate. Put masses $q/2,1-q,q/2$ at $-1,0,1$ with $q=e^{-20}$. Their second moment is $q$. Entropy exceeds $20q$, while the proposed ceiling is at most $\pi e q<16q$. Even the entropy maximizer at that moment must beat the proposed ceiling. [FourierTest.counterexample](../../explainer/index.html#proof/FourierTest.counterexample) verifies the scalar contradiction. The [written note](../../processed/curve-information/Phase.md) realizes the masses using a single deterministic outcome and a suitable prior. That outcome transmits zero information. The paper’s separate information bound (16) survives this example. This was a numerical suggestion, and the counterexample was already identified in the archive.

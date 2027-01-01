@@ -1,5 +1,7 @@
 # How much memory does a programmable quantum detector need?
 
+**January 2027 update.** [Higuchi, Theorems 1–2 and Corollary 3](https://doi.org/10.5281/zenodo.25407325) already state the fixed-dimension exponents for binary projectors, labelled projective orbits and arbitrary binary measurements. The [program comparison](../../explainer/program.html#review/paper-iv-and-a-priority-correction) explains the error conventions and distinguishes the Lean proofs from priority.
+
 A single detector should be able to measure along any chosen set of axes. The only way to tell it which measurement to make is to give it a program state. How small can that state be if the detector must be accurate on every input?
 
 **Answer for projective measurements.** Fix system dimension $d$ and the ordered list of nonnegative outcome ranks $r_1,\ldots,r_m$ summing to $d$. For error at most $\delta$ in total variation, the minimum program dimension is

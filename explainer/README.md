@@ -1,5 +1,9 @@
 # Quantum clock networks · Research guide
 
+Open [program.html](program.html) for the **whole research program**. The [index](program.html#inventory) includes the reader experiments, current notes, scripts, proof inventories and time-gauge sources. Search by theorem name or filename, or filter by topic and evidence. The URL stores your search. [Papers](program.html#papers) distinguishes current copies from tagged releases. [Open problems](program.html#review) compares the actual statements and the literature, including later priority corrections.
+
+The overview and paper list come from [PROGRAM.md](../PROGRAM.md), the research comparison from [DISCOVERIES.md](../DISCOVERIES.md), and the offline catalog from [program_reader.py](../tools/program_reader.py). The commands below build and check both pages. Keep the repository alongside the HTML to open cited files offline. Source links open the local text, which some browsers download. GitHub releases and external papers require a connection.
+
 Open [index.html](index.html) from a local copy in a modern browser with JavaScript and MathML. The guide covers three papers and eleven companion manuscripts. It includes private working drafts. The [study map](../studies/README.md) records their sources and what each result establishes.
 
 - Start with [the lamp and its log](index.html#overview). A clock can reveal an apparent change simply by selecting different photos. [What looks new?](index.html#review) ranks the clock findings and distinguishes an observable test from a claim about the origin of time.
@@ -44,14 +48,17 @@ For the later collections, edit the [study descriptions](../studies/frontiers/) 
 
 Edit [src/](src/), the [literature review](../studies/formal/RELATED_WORK.md), the [ring derivation](../studies/formal/RING_COST.md) or the [clock derivation](../studies/formal/EMERGENCE.md), then regenerate `index.html`. Both derivations use consecutive numbered headings. Each `**Files**` line assigns the listed Lean sources and checks to one section. Include every new ring and stationary clock file exactly once and add its row to the corresponding table in `src/`. The [Lean inventory](../studies/lean-audit.tsv) must match the sources. Recheck it with the [combined verifier](../studies/README.md#verification) after changes to Lean. The reader build used Python 3.12, Pandoc 3.15 and Poppler 26.12 (`pdfinfo`, `pdftotext` and `pdftoppm`). Other versions can produce different markup or image bytes.
 
-From the repository root, use the following commands in the project virtual environment. The last two steps are optional browser tests using an installed Google Chrome.
+From the repository root, use the following commands in the project virtual environment. The Playwright steps use an installed Google Chrome. The program test exercises saved filters, finding a theorem or calculation, expanding the result and returning to the reader offline at three screen widths.
 
 ```sh
 python3 tools/build_explainer.py
 python3 tools/build_explainer.py --check
 python3 -m pip install playwright==1.66.1
+python3 tools/test_program.py
 python3 tools/test_explainer.py --channel chrome --all
 ```
+
+The [later calculations](src/calculations.json) contain the output and SHA-256 of each of 207 scripts. Run `python3 -B tools/record_calculations.py` to compare with a new run. Small floating-point differences are possible across versions. Use `--write` to refresh the archive after reviewing any changes. The [78 clock-flow outputs](../studies/clock-flow/checks.json) have a [separate verifier](../tools/verify_clock_flow.py). The page builder checks coverage and reads the saved outputs. It does not run experiments or Lean. The [full census](../studies/emergence-research/verification/census.py) extends the original four-table scan to all nine inventories.
 
 The browser test checks navigation, search, filters, playback, captions, both embedded explorers, the 64 combinations of geometry, cell and input mode, all 21 cutoff values, nine depths of an infinite record and phone-sized layouts. It exercises the clock and intervention controls, altered states, thresholds and hit rates. The `--all` option checks all 680 three-pair placements and all 6,144 input and history combinations in the six-site decoder. It also compares every proof, program, output and manuscript page with its embedded source, verifies local files and proof links in both directions, and checks for overflow. Use `--screenshots /path/to/folder` to save previews. For the direction paper it checks all dimensions on the control, the cited bibliography entries and navigation between the article, computation and Lean results. The [theorem map](../studies/direction-window/lean/theorems.tsv) supplies the paper links. The [proof](src/proofs.tsv), [program](src/checks.tsv) and [figure](src/figures.tsv) tables are editorial links between the original sources and the reader.
 

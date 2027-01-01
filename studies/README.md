@@ -4,6 +4,8 @@
 
 These are private research drafts. They include eleven companion manuscripts and a new paper on direction. Chapter 14 follows the earlier study draft. See [Paper III](../papers/direction-window/) for the released version and its separate Lean audit. Each imported folder preserves the supplied sources, checks, logs and original checksum manifest. The chapter numbers below refer to the guide. The manuscript links go to the local PDFs.
 
+[Full research program](../PROGRAM.md) · [Later gravity and clock results](emergence-research/TOPICS.md) · [Constraint calculations](../pending/time-gauge/gravity/CHECKPOINT.md) · [All manuscripts](../PROGRAM.md#manuscripts) · [Updated proof census](emergence-research/VERIFICATION.md)
+
 ## Follow-up studies
 
 The [research map](frontiers/README.md) reconciles sixteen later collections, numbered 15–30 in the [guide](../explainer/index.html#frontiers). It connects the order and intervention experiments to the earlier chapters, separates finite clocks from the gravitational models and treats signal geometry as an independent study. Each investigation states what follows from Lean, what depends on a written argument and which physical assumptions are still needed.

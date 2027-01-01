@@ -12,8 +12,11 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-FLOW = "496c6793424de8084957450ffa1762e59ae6d61a"
+# Historical replays import GAUGE and snapshot. The census itself uses the checkout.
 GAUGE = "0c71d66906becf76f88ad89c69a85f1a6df14b62"
+EMERGENCE = "studies/emergence-research/lean.tsv"
+AREAL = "papers/areal-time/checks/lean.tsv"
+GAUGE_DIR = "pending/time-gauge/"
 TABLES = [
     "studies/lean-audit.tsv",
     "studies/frontiers/lean.tsv",
@@ -22,7 +25,8 @@ TABLES = [
     "papers/programmable-measurements/formal/inventory.tsv",
     "papers/signal-information/formal/inventory.tsv",
     "studies/clock-flow/lean.tsv",
-    "studies/emergence-research/lean.tsv",
+    EMERGENCE,
+    AREAL,
 ]
 PATTERN = re.compile(r'^\s*(?:@\[.*?\]\s*)?(?:noncomputable )?(?:protected )?(?:theorem|lemma)\s+')
 AXIOMS = {"-", "", "Classical.choice", "Quot.sound", "propext"}
@@ -44,36 +48,49 @@ def entries(path, data):
             file = row["source"]
             start, end = row["start"], row["end"]
         assert set(row["axioms"].split(",")) <= AXIOMS, (file, row["axioms"])
-        yield file, int(start), int(end), row["declaration"]
+        yield file, int(start), int(end), row
 
 
 def survey():
-    flow = snapshot(FLOW, "studies/clock-flow")
-    gauge = snapshot(GAUGE, "pending/time-gauge")
+    if not __debug__:
+        raise SystemExit("Run without optimization to enable the census checks")
     files = {p.relative_to(ROOT).as_posix(): p.read_bytes()
              for top in ("papers", "studies", "processed", "pending", "tools")
              for p in (ROOT/top).rglob("*.lean")
              if not any(k.startswith(".") for k in p.relative_to(ROOT).parts)}
     disk = set(files)
-    files.update({p: v for p, v in flow.items() if p.endswith(".lean")})
+    gauge = {p: files.pop(p) for p in disk if p.startswith(GAUGE_DIR)}
     source = {path: value.decode().splitlines() for path, value in files.items()}
     where = defaultdict(set)
+    shared = {}
     digest = set()
     names = set()
     areas = defaultdict(Counter)
     table_rows = []
     for table in TABLES:
-        rows, fresh = 0, 0
-        paths = set()
-        body = flow[table] if table in flow else (ROOT/table).read_bytes()
-        for path, i, j, name in entries(table, body):
+        rows, fresh, repeats = 0, 0, 0
+        paths, local = set(), set()
+        for path, i, j, row in entries(table, (ROOT/table).read_bytes()):
+            name = row["declaration"]
             lines = source[path]
-            assert 1 <= i <= j <= len(lines) and i not in where[path], (path, i, j)
+            assert 1 <= i <= j <= len(lines) and (path, i) not in local, (path, i, j)
+            local.add((path, i))
+            paths.add(path)
+            rows += 1
+            # The paper indexes part of the study as dependencies. Count the
+            # location once, and require the entire repeated record to agree.
+            if i in where[path]:
+                assert table == AREAL and shared.get((path, i)) == row, (table, path, i)
+                repeats += 1
+                continue
+            if table == EMERGENCE:
+                shared[path, i] = row
+            if table == AREAL:
+                assert path.startswith("papers/areal-time/"), (table, path, i)
             field = name.startswith("ProgMeas.QueryCircuit.") and name.split(".")[-1] in {
                 "K_iso", "init_norm", "K_end_iso"}
             assert name.split(".")[-1] in lines[i-1] and (field or re.search(
                 r"\b(theorem|lemma)\b", "\n".join(lines[i-1:j]))), (path, i, j, name)
-            paths.add(path)
             where[path].add(i)
             digest.add(hashlib.sha256(files[path]).digest())
             area = "/".join(path.split("/")[:2])
@@ -83,10 +100,9 @@ def survey():
             areas[area]["files"] += len(where[path]) == 1
             areas[area]["statements"] += 1
             areas[area]["first_name"] += name not in names
-            rows += 1
             fresh += name not in names
             names.add(name)
-        table_rows.append([table, len(paths), rows, fresh])
+        table_rows.append([table, len(paths), rows, repeats, fresh])
     # Map secondary copies to the actual files in Paper V's inventory.
     copies = set()
     for p in files:
@@ -112,30 +128,36 @@ def survey():
     if gaps:
         print("Public theorem lines to investigate", len(gaps))
         print(*gaps[:10], sep="\n")
-    print("Theorem tables | files | source declarations | first occurrence of name")
+    print("Theorem tables | files | rows | shared locations | first occurrence of name")
     for r in table_rows:
         print(*r)
-    print("Total", sum(len(v)>0 for v in where.values()), sum(len(v) for v in where.values()), len(names))
-    print("Disk Lean files", len(disk), "plus pinned flow", len(files)-len(disk))
+    print("Total table rows", sum(r[2] for r in table_rows))
+    print("Distinct indexed files, locations and names",
+          sum(bool(v) for v in where.values()), sum(len(v) for v in where.values()), len(names))
+    print("Checkout Lean files outside standalone", len(disk))
     print("Distinct SHA256 on indexed files", len(digest))
-    # Parse the manifest as data. Never execute the other branch's verifier.
-    tree = ast.parse(gauge["pending/time-gauge/verify.py"].decode())
+    # Requests have no inventory rows. Read their manifest as data, not code.
+    tree = ast.parse((ROOT/GAUGE_DIR/"verify.py").read_text())
     expected, = (ast.literal_eval(node.value) for node in tree.body
                  if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name)
                  and t.id == "EXPECTED" for t in node.targets))
-    assert {p for p in gauge if p.endswith(".lean")} == {
-        "pending/time-gauge/"+p for p in expected}
+    assert set(gauge) == {GAUGE_DIR + p for p in expected}, "Time-gauge files differ from manifest"
     known = set(files.values())
     groups = defaultdict(Counter)
     for rel, n in expected.items():
-        raw = gauge["pending/time-gauge/"+rel]
+        raw = gauge[GAUGE_DIR + rel]
         text = raw.decode()
         assert text.count("#print axioms ") == n, rel
         kind = "duplicate" if raw in known else "additional"
+        known.add(raw)
         groups[kind]["files"] += 1
         groups[kind]["requests"] += n
-        groups[kind]["statements"] += sum(bool(PATTERN.match(l)) for l in text.splitlines())
-    print("Pinned time-gauge manifest, counted separately", dict(groups))
+        groups[kind]["theorem/lemma lines (text scan only)"] += sum(
+            bool(PATTERN.match(l)) for l in text.splitlines())
+    print("Time-gauge manifest, counted separately", len(expected), "files,",
+          sum(expected.values()), "requests")
+    for kind, counts in sorted(groups.items()):
+        print(kind, dict(counts))
     print("Area | files | statements | first occurrence")
     for area, count in sorted(areas.items()):
         print(area, count["files"], count["statements"], count["first_name"])

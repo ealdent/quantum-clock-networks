@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Quantum clock networks · Research program</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#172f34;font:17px/1.62 system-ui,sans-serif}
+a{color:#006357;text-underline-offset:.17em;text-decoration-thickness:1px}
+a:hover{color:#953a1f}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c36835;outline-offset:3px}
+header{background:#103e3e;color:white}nav,.banner,main{width:min(1160px,92%);margin:auto}
+.banner,nav{display:flex;align-items:center;gap:1.75em;flex-wrap:wrap}
+.banner{justify-content:space-between;padding:24px 0;font-size:15px}
+.banner strong{display:flex;align-items:center;gap:12px;font:600 23px Georgia,serif}
+header a{color:#e4f2eb;text-decoration:none}header a:hover{color:#ffd0a3}
+nav a{border-bottom:4px solid transparent;padding:10px 0;font-weight:600;font-size:15px}
+nav a[aria-current]{color:#ffd0a3;border-color:#ffbc84}
+main{padding:42px 0 88px;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:7%}
+main.wide{display:block}article{min-width:0;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.14;letter-spacing:-.02em;font-weight:500;text-wrap:balance}
+h1,#papers>h2:first-child{font-size:clamp(38px,5vw,62px);margin:0 0 23px}
+h2{font-size:35px;margin:1.6em 0 .5em}h3{font-size:26px;margin:1.35em 0 .5em}
+h1+p{font:22px/1.52 Georgia,serif}p,ul{margin:.8em 0}li+li{margin-top:.55em}
+aside{font-size:14px;line-height:1.4}#contents{position:sticky;top:22px;max-height:90vh;overflow:auto;border-top:2px solid #205754}
+#contents a{display:block;text-decoration:none;padding:.63em 0;border-bottom:1px solid #cbd8d1}
+#contents a.minor{padding-left:12px;font-size:13px}
+.eyebrow{color:#8a4320;letter-spacing:.11em;font-size:12px;font-weight:700;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:.94em}td,th{text-align:left;vertical-align:top;padding:13px 10px 13px 0;border-bottom:1px solid #cbd8d1}
+th{font-size:14px;color:#385955}col{width:auto!important}code{font-size:.88em}math[display=block]{display:block;max-width:100%;overflow-x:auto;padding:8px 0}
+#inventory>p{max-width:780px;font-size:17px;font-family:inherit}
+form{display:grid;grid-template-columns:2fr 1fr 1.2fr auto;align-items:end;gap:16px;background:#e9efea;padding:20px;margin:24px 0}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+input,select,button{padding:10px 12px;border:1px solid #92aca6;background:white;color:#173e40;font:16px system-ui;min-width:0;width:100%;height:46px;border-radius:4px}
+button{background:#105954;color:white;border:0;cursor:pointer;width:auto;font-weight:600;padding:10px 20px}
+button:hover{background:#073b3b}
+#results{list-style:none;padding:0}#results li{padding:18px 0;border-top:1px solid #bfd0c9;display:grid;grid-template-columns:220px 1fr;gap:18px}
+#results p{margin:3px 0;max-width:76ch}#results small{display:block;color:#43615e}
+#results a{font:600 21px/1.2 Georgia,serif}#results details{font-size:14px;margin-top:6px}
+summary{cursor:pointer}#results code{display:block;white-space:pre-wrap;word-break:break-word}
+@media(max-width:820px){main{display:flex;flex-direction:column;padding-top:22px}aside{order:-1;margin-bottom:24px}#contents{position:static;max-height:35vh}
+.banner,nav{gap:8px 18px}.banner{padding:16px 0}.banner strong{font-size:20px}nav a{font-size:14px;padding:5px 0}form{grid-template-columns:1fr 1fr;padding:13px;gap:10px}label{min-width:0}label:first-child,form button{grid-column:1/-1}
+#results li{display:block}#results small{margin:4px 0}body{font-size:16px}h1+p{font-size:19px}table{font-size:14px}td,th{padding:9px 6px 9px 0}h2{font-size:30px}}
+@media(max-width:620px){form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="banner"><strong><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="#eafff5"/><path d="M18 6 7 24h22ZM18 6v18" fill="none" stroke="#eafff5"/><circle cx="29" cy="24" r="3" fill="#ffc693"/></svg>Quantum clock networks</strong><a href="index.html#overview">Interactive reader ↗</a></div>
+<nav aria-label="Research program"><a href="#program">Overview</a><a href="#inventory">Experiment &amp; proof index</a><a href="#papers">Papers</a><a href="#review">Open problems &amp; prior work</a></nav>
+</header>
+<main>
+<article id="program"><p class="eyebrow">Research program · January 2027</p>{{OVERVIEW}}</article>
+<article hidden id="papers">{{PAPERS}}</article>
+<article hidden id="review">{{REVIEW}}</article>
+<article hidden id="inventory">
+<h1>Experiment &amp; proof index</h1>
+<p>Search by question, file or Lean name. Browse <a href="#inventory?type=Experiment">148 experiments with findings and limits</a> or expand the output of <a href="#inventory?type=Recorded+calculation">285 later calculations</a>. These tests use mathematical models and synthetic data. Notes show excerpts from working drafts. Axiom requests count instructions in the source. See <a href="../RECONCILIATION.md">what ran</a>.</p>
+<form role="search">
+<label>Search the program<input id="query" type="search" placeholder="Try normal_no_limit or orbit" autocomplete="off"></label>
+<label>Material<select id="type"><option value="">All material</option></select></label>
+<label>Research area<select id="area"><option value="">All areas</option></select></label>
+<button id="clear" type="reset">Clear</button>
+</form>
+<div id="count" role="status"></div>
+<ul id="results"></ul>
+<button hidden id="more">Show more</button>
+</article>
+<aside><details id="contents" open><summary class="eyebrow">On this page</summary></details></aside>
+</main>
+<script type="application/json" id="records">{{RECORDS}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const rows=JSON.parse($("records").textContent), keys=rows.map(row=>row.join(" ").toLowerCase());
+const controls=[$("query"),$("type"),$("area")];
+for(const [i,el] of [[0,$("type")],[1,$("area")]]){
+  for(const name of [...new Set(rows.map(row=>row[i]))].sort()) el.add(new Option(name,name));
+}
+function element(tag,content,parent){
+  const item=document.createElement(tag);
+  item.textContent=content;
+  parent.append(item);
+  return item;
+}
+let matches=[],shown=0;
+function more(){
+  for(const [kind,family,title,body,url,ids] of matches.slice(shown,shown+25)){
+    const item=element("li","",$("results")), meta=element("div","",item), detail=element("div","",item);
+    element("div",kind,meta).className="eyebrow";
+    element("small",family,meta);
+    element("a",title,detail).href=url;
+    if(body) element("p",body,detail);
+    if(url.startsWith("../")) element("small",url.slice(3),detail);
+    if(ids && ids!==url.slice(3)){
+      const extra=element("details","",detail);
+      const caption=["Recorded calculation","Paper check"].includes(kind)?"Recorded output":kind==="Lean"?"Names and namespaces":"Evidence and sources";
+      element("summary",caption,extra);
+      element("code",ids,extra);
+    }
+  }
+  shown=Math.min(matches.length,shown+25);
+  $("more").hidden=shown===matches.length;
+  $("count").textContent=matches.length===1?"1 match":matches.length?"Showing "+shown+" of "+matches.length.toLocaleString("en-US")+" matches":"No matches. Clear a filter or try a shorter name.";
+}
+function search(){
+  const [q,type,area]=controls.map(el=>el.value);
+  const words=q.toLowerCase().trim().split(/[.\s]+/);
+  matches=rows.filter((row,i)=>(!type||row[0]===type)&&(!area||row[1]===area)&&words.every(w=>keys[i].includes(w)));
+  $("results").replaceChildren();shown=0;more();
+}
+function update(){
+  const params=new URLSearchParams();
+  for(const el of controls) if(el.value)params.set(el.id,el.value);
+  history.replaceState(null,"","#inventory"+(params.size?"?"+params:""));
+  search();
+}
+$("more").onclick=more;
+document.querySelector("form").onsubmit=e=>e.preventDefault();
+document.querySelector("form").onreset=()=>setTimeout(update,0);
+for(const el of controls) el.oninput=update;
+function show(){
+  const [route,query]=location.hash.slice(1).split("?");
+  const [view,anchor]=route.split("/");
+  const page=["inventory","papers","review"].includes(view)?view:"program";
+  for(const el of document.querySelectorAll("article")) el.hidden=el.id!==page;
+  for(const el of document.querySelectorAll("nav a")){
+    if(el.hash==="#"+page)el.setAttribute("aria-current","page");
+    else el.removeAttribute("aria-current");
+  }
+  const index=page==="inventory";
+  document.querySelector("main").classList.toggle("wide",index);
+  document.querySelector("aside").hidden=index;
+  if(index){
+    const params=new URLSearchParams(query);
+    for(const el of controls)el.value=params.get(el.id)||"";
+    search();
+  }else{
+    const contents=$("contents");
+    contents.querySelectorAll("a").forEach(a=>a.remove());
+    contents.open=innerWidth>820;
+    $(page).querySelectorAll("h2,h3").forEach(h=>{
+      const link=element("a",h.textContent,contents);
+      link.href="#"+page+"/"+h.id;
+      if(h.tagName==="H3")link.className="minor";
+    });
+  }
+  if(anchor && $(anchor) && $(page).contains($(anchor)))$(anchor).scrollIntoView();
+  else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);
+show();
+</script>
+</body>
+</html>

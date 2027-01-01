@@ -1,6 +1,12 @@
 # Quantum clock networks
 
-Working drafts by [Jason Adams](https://github.com/ealdent) on quantum networks, clocks, records, measurements and signal information. Each paper includes its manuscript, source, reproducible checks, partial Lean proofs and [contribution statement](AUTHORSHIP.md). Independent human verification is pending.
+**[Read the full research program](PROGRAM.md)** · [Papers and releases](PROGRAM.md#manuscripts) · [Open problems and prior work](DISCOVERIES.md) · [Branch and verification record](RECONCILIATION.md)
+
+What can observers infer from a clock if nobody supplies the dates? The experiments move from shared phase measurements to the order of records, the cost of reading them and the information carried by gravitational waves. A stationary state can give an ordered history. Establishing that a particular transition occurred requires more information about the observer's controls.
+
+**[Open the program index locally](explainer/program.html)** to search experiments, derivations, notes, calculation scripts and Lean sources across the repository. It includes [Clock flow](studies/clock-flow/README.md), [clock choice and cosmology](pending/time-gauge/README.md), [gravitational constraints](pending/time-gauge/gravity/CHECKPOINT.md), [emergence and reconstruction](studies/emergence-research/TOPICS.md) and the [areal-time drafts](papers/areal-time/README.md). See the [proof census](studies/emergence-research/VERIFICATION.md) for source coverage and overlapping copies.
+
+**What looks new?** [Paper IV’s scaling laws overlap an earlier preprint](DISCOVERIES.md#paper-iv-and-a-priority-correction). Two [written consequences of Paper V](DISCOVERIES.md#two-further-consequences-of-paper-v) concern average fidelity and the entropy cost of erasing coherence. The [gravitational-wave positivity proof](DISCOVERIES.md#which-two-polarization-representation-has-a-positive-inner-product) depends on a sign convention. Jason Adams directed this [AI-assisted research](AUTHORSHIP.md). Independent human review and priority assessment remain open.
 
 **[Open the searchable research guide](explainer/index.html)** in a browser from a local copy of this checkout. It connects 14 manuscripts with their derivations, figures, Lean statements and proofs, check programs, reference outputs, interactive experiments and three captioned films. Press `/` to search. The [reader instructions](explainer/README.md) include offline use and rebuild steps.
 
@@ -35,6 +41,8 @@ The [new study map](explainer/index.html#frontiers) connects sixteen collections
 **[Clock flow · How much time can quantum clocks determine?](studies/clock-flow/)** The same state and first clock allow an exact return in one model and no return off the vacuum in another. [One mixed experiment](studies/clock-flow/Curvature.md) distinguishes these choices. With stronger [compatibility and access assumptions](studies/clock-flow/Square.md), two clocks determine a [relativistic duration](studies/clock-flow/LightCone.md). [One lasting bit](studies/clock-flow/Latch.md) forces a perfect clock under a fixed unitary step. [An arbitrarily small error](studies/clock-flow/DateGuess.md) can erase this implication. [Two readers](studies/clock-flow/Reader.md) give identical immediate local states, yet only one reliably starts the writer. A phase change without a reported outcome also suffices. [What can an observer tell from inside?](studies/clock-flow/Inside.md) Two disagreeing records can have the same complete quantum state as a single reading.
 
 ## Papers
+
+[GitHub releases III](https://github.com/ealdent/quantum-clock-networks/releases/tag/direction-window-v0.1.0) · [IV](https://github.com/ealdent/quantum-clock-networks/releases/tag/programmable-measurements-v0.1.0) · [V](https://github.com/ealdent/quantum-clock-networks/releases/tag/signal-information-v0.1.0). The table uses current copies, including the later Paper V revision. [Areal-time manuscripts and all companion PDFs](PROGRAM.md#manuscripts) are listed separately.
 
 | Paper | Question | Files |
 | --- | --- | --- |
@@ -89,7 +97,7 @@ Can one state show a lamp getting brighter and getting dimmer? [Choose different
 
 ## Reproduce the results
 
-Each paper directory has its own README with the commands to run the checks and rebuild the manuscript. Before rebuilding, verify the distributed files from the repository root with `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Each paper also includes a local checksum manifest. A rebuilt PDF can have a different hash because of build metadata and TeX versions.
+Each paper directory has its own README with the commands to run the checks and rebuild the manuscript. Before rebuilding, verify the distributed files from the repository root with `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Papers I–V also include local checksum manifests. A rebuilt PDF can have a different hash because of build metadata and TeX versions.
 
 After [installing the verification dependencies](studies/README.md#verification), run `python3 tools/verify.py` for the earlier studies and network papers. It replays the computational checks, compiles their modules together and compares axiom dependencies, proof links and named results with the [inventory](studies/lean-audit.tsv). Run `python3 tools/verify_frontiers.py` for the [sixteen later collections](studies/frontiers/README.md#verification). Run `python3 -B tools/verify_clock_flow.py` for [Clock flow](studies/clock-flow/README.md#verification). These inventories include intermediate lemmas. Papers [III](papers/direction-window/formal/README.md), [IV](papers/programmable-measurements/formal/README.md) and [V](papers/signal-information/formal/README.md) have separate Lean verifiers. The main verifier checks all three release distributions. To verify every Paper V proof, extract its Lean ZIP and run `python3 verify.py --cache --fresh` inside `signal-information-lean/`. Run `python3 -W error papers/signal-information/verification/check_signal_information.py` separately for [Paper V’s numerical and rational checks](papers/signal-information/verification/). Each chapter explains which claims still rely on the manuscript.
 

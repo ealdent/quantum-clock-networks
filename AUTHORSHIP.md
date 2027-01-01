@@ -20,4 +20,6 @@ The [areal-time working draft](papers/areal-time/AUTHORSHIP.md) records Jason’
 
 Jason directed the investigation in [Clock flow (originally numbered 26)](studies/clock-flow/README.md) and provided the starting clock-record questions and research. OpenAI’s Codex developed the new models, counterexamples, mathematical arguments, literature comparisons, Lean proofs, computational checks, verification tooling and study text. The scope notes distinguish formal results, written deductions and physical interpretations. The new work awaits independent human review.
 
+The [program guide](PROGRAM.md) and [open-problem comparison](DISCOVERIES.md) were prepared by Codex at Jason’s request. Jason directed the questions and did not derive the proofs. AI systems supplied the mathematical work, including the two further written consequences of Paper V and the comparison of sign conventions. The gravitational-constraint and clock-choice notes are AI-assisted working studies.
+
 The manuscripts are working drafts for verification. Neither the AI assistance nor the finite checks establish priority or independent peer review.

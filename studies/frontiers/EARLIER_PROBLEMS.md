@@ -1,5 +1,7 @@
 # Which earlier results answer questions from other papers?
 
+**January 2027 update.** [Higuchi, Theorems 1–2 and Corollary 3](https://doi.org/10.5281/zenodo.25407325) already state the fixed-dimension exponents for binary projectors, labelled projective orbits and arbitrary binary measurements. The [program comparison](../../explainer/program.html#review/paper-iv-and-a-priority-correction) explains the error conventions and distinguishes the Lean proofs from priority.
+
 The strongest matches are a conjecture about programming measurements and a question about the energy needed to implement a gate. The programming exponent now has a Lean proof. The battery argument is a separate written deduction. A third match, the largest possible multiplicative index of a quantum channel, has an earlier preprint answer.
 
 ## How much memory does a programmable detector need?
