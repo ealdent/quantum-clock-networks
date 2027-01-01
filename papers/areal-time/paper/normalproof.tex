@@ -1,0 +1,222 @@
+\section{A normalized clock on a finite interval}\label{sec:normalproof}
+
+\subsection{A sharp inequality at a reading}
+
+Fix $0<x\le1/2$, let $\Lambda_x=\pi^2/(1-x)^2$ and take
+$c<\Lambda_x$. On each of the two intervals from the outside
+ends up to $x$, use the coordinate $r$ increasing from the
+outside end, with length $T=x$ or $1-x$. Define $U_{x,c}$
+there by $\mathcal S_c(r)/\mathcal S_c(T)$. These functions agree at the reading.
+For $f\in H^1_0(0,1)$ set
+$B_c(f)=\int(f'^2-cf^2)$. Integration by parts and the Dirichlet
+inequality on each piece give
+\begin{align}
+ B_c(f)&=A_x(c)f(x)^2+B_c(f-f(x)U_{x,c}),\nonumber\\
+ B_c(f-f(x)U_{x,c})&\ge
+       (\Lambda_x-c)\|f-f(x)U_{x,c}\|_2^2 .
+ \label{eq:sharpedge}
+\end{align}
+Indeed $A_x(c)=w_c(x)+w_c(1-x)$ where $w_c=\mathcal S_c'/\mathcal S_c$, by the
+addition rule. This is the Green function method for sharp point
+evaluation \cite[Sec.~2]{IZ}, here with two arcs meeting at the
+reading. The full form can be indefinite. Its restriction to paths
+vanishing at the reading is positive.
+
+Put $m_x(c)=\int U_{x,c}^2$. Then $A_x'(c)=-m_x(c)$.
+For example for $c+h<\Lambda_x$ one has
+\[
+ 0\le A_x(c)-h m_x(c)-A_x(c+h)
+      \le h^2 m_x(c)/(\Lambda_x-c-h).
+\]
+For the first inequality use $U_{x,c}$ at $c+h$.
+For the second write the competitor as $U_{x,c}+j$ with $j(x)=0$.
+By \eqref{eq:sharpedge} the possible saving is at most
+$2|h|\sqrt{m_x(c)}\|j\|_2-(\Lambda_x-c-h)\|j\|_2^2$.
+
+At $d=0$ both branches are first modes, so their relative share is
+constant. For $d\ge(1-e)d_s$ use the two first modes described
+after Theorem~\ref{thm:normalwindow}. Suppose now $0<d<(1-e)d_s$.
+For $t$ in \eqref{eq:windowdual} let
+\[
+  \alpha=L+et,\qquad \beta=L-(1-e)t,\qquad
+  F_x(t)=\frac{A_x(\beta)}{-A_x(\alpha)} .
+\]
+For $s\le x\le1/2$ we have
+$\beta<\pi^2<\alpha<\Lambda_s\le\Lambda_x$,
+$A_x(\alpha)<0<A_x(\beta)$. The two budgets give
+\[
+  A_x(\alpha)a(x)^2+A_x(\beta)b(x)^2
+    \le B_\alpha(a)+B_\beta(b)
+    =\int(a'^2+b'^2)-L+t\left(\int b^2-e\right)\le0 .
+\]
+Thus the conditional share is at most $1/(1+F_x(t))$.
+At $x=s$ the positive quotient extends continuously by zero to
+both ends of the $t$ interval. At the lower end the numerator
+vanishes. At the upper end $A_s(\alpha)\to-\infty$.
+At an interior maximum the derivative equation reads
+\[
+           (1-e)m_s(\beta)= e F_s(t)m_s(\alpha).
+\]
+Take $a=\sqrt{F_s(t)}\,U_{s,\alpha}$ and $b=U_{s,\beta}$, then
+normalize both by the same factor. The equation gives $\int b^2=e$.
+The two form values sum to zero, giving $\int(a'^2+b'^2)=L$.
+This proves equality at $s$ and strict inequality from one below
+the stated threshold.
+
+To see that no other retained point is worse, first compare the
+two waves on $0<r\le1-s$. There
+$0<\mathcal S_\alpha(r)\le \mathcal S_\beta(r)$ by comparing the derivatives.
+Indeed $\sqrt\alpha\,r<\pi$, cosine is decreasing on $[0,\pi]$
+and $\cosh\ge1$. The identity $\mathcal S_c'^2+c\mathcal S_c^2=1$ gives
+$w_c'=-1/\mathcal S_c^2$. Hence $w_\beta-w_\alpha$ is increasing and
+\[
+ \frac{d}{dx}\log F_x(t)=
+  (w_\beta-w_\alpha)(1-x)-(w_\beta-w_\alpha)(x)\ge0
+ \qquad (s\le x\le1/2).
+\]
+Use the same maximizing $t$ as at $s$ and reflect for the other
+half. This also proves the upper bound at the midpoint.
+
+\subsection{Uniform estimates and the transition}
+
+The ground modes give $P_s\ge\min(e,1)$. It suffices for the
+order estimates to treat $e<1/16$. Write $g=(1-e)d_s-d$.
+For $g>0,d>0$ change variables to
+$z=\pi^2-\beta\in(0,g/e)$, so $\alpha=\pi^2+u$ with
+$u=(d+ez)/(1-e)$. Uniformly for $0<s\le1/4$ one has
+\begin{align*}
+ -A_s(\pi^2+u)&\asymp\frac{u}{s(d_s-u)}
+                         &&(0<u<d_s),\\
+ A_s(\pi^2-z)&\asymp\frac{z(1+s\sqrt z)}{s(s+z)}
+                         &&(z>0).
+\end{align*}
+In the first line the numerator in \eqref{eq:pointprice} has
+absolute value comparable to $u$ and the two denominator factors
+are comparable to $s$ and $d_s-u$. This follows by the simple
+sine zeros at zero and $\pi$, since the full phase is at most
+$4\pi/3$. For $0<z\le2\pi^2$ the corresponding factors in the
+second line are comparable to $z,s,s+z$ by the same argument
+and continuity away from the zeros, including $c=0$.
+For $z>2\pi^2$ use $\coth r\asymp1+1/r$ in the slope sum.
+Consequently
+\begin{equation}\label{eq:zinf}
+ P_s\asymp\min\left(1,\inf_{0<z<g/e}
+     \frac{d+ez}{g-ez}\,\frac{1+s/z}{1+s\sqrt z}\right).
+\end{equation}
+
+If $d\le d_s/2$ then $g\asymp d_s\asymp s$.
+For $z\le s^{-2}$ the expression is bounded below by a constant
+times $e+d/s$ and for $z\ge s^{-2}$ by a constant times
+$\sqrt{de}/s^2$, using $d+ez\ge2\sqrt{dez}$. Also $P_s\ge e$.
+For the reverse bound test $z=s$, and when $d/e\ge s^{-2}$
+test also $z=d/(4e)$. Both tests leave $g-ez\gtrsim s$.
+
+If $d>d_s/2$, put $\Delta=d_s-d$. Since $z<\Delta/e$, the
+expression is at least a constant times
+$s/[\Delta(1+s\sqrt{\Delta/e})]$. This suffices for the lower
+bound, since $\Delta\lesssim s$. For $\Delta>2e d_s$ test
+$z=\Delta/(4e)$ for the upper bound, using $s/z\lesssim1$.
+For $0<\Delta\le2e d_s$ the proposed upper estimate is already
+bounded below by a positive constant. If $g\le0$ the exact
+value one likewise has the claimed order. This proves
+\eqref{eq:windoworder}, including $d=0$ by direct substitution.
+
+For the limit at fixed $s$ the first pole is simple, with
+$-1/A_s(\Lambda_s-\epsilon)=\epsilon/D_s+O_s(\epsilon^2)$
+by \eqref{eq:pointprice}. Write $r=et/\Delta$. Then
+$\Lambda_s-\alpha=\Delta(1-r)$ and
+$A_s(\beta)=2\sqrt{(1-e)t}+O_s(1)$ uniformly, by the hyperbolic
+formula at large $t$ and continuity on the remaining interval.
+For $e/\Delta^3\to\chi$ this gives
+\[
+ F_s(t)=\frac{2}{D_s\sqrt\chi}\sqrt r(1-r)+o(1)
+\]
+uniformly. The lower endpoint for $r$ tends to zero and the upper
+one is one. The maximum is attained in the limit at $r=1/3$.
+This proves \eqref{eq:windowlimit}.
+
+\subsection{From a branch to a risk}
+
+Apply the two-norm reduction to $Q=H_Y=\min(1,K/Y)$. Its integrated
+expectation is at most $E/Y$. Thus $b_u\le P$ at every present
+retained reading in \eqref{eq:boundedtest}. The upper proof of
+Theorem~\ref{thm:diagnostic} uses just this inequality, $P\gtrsim1/Y$
+and the global mean budget. Use $y=\max(1,YP)$ in
+\eqref{eq:testupper}. Neither the schedule nor the heat bound needs
+the unknown clock density. This gives the stated upper bounds.
+
+For the converse, first take a reference field with ground envelope
+$\sqrt2\sin(\pi u)$. For a comparison to $u=s$ choose a second
+reading slightly to its right, in a subinterval of fixed positive
+length at fixed positive distance. The subinterval can be chosen
+uniformly inside $[s,1-s]$ with the shift overlap of
+Theorem~\ref{thm:diagnostic} and with ground probability bounded
+below. Select a reference reading there of heat $O(\mathcal B)$
+when charged. As in that theorem the state at $s$ that imitates
+this reference through $\min(N,\lceil c k_0\rceil)$ costs
+at most $C Y$. The sum of the two conditional squared errors
+on the compared products is bounded below by a constant.
+
+Pull this imitating product back from $s$ to a unit vector $\psi$.
+Use $h=a|0\rangle\oplus b\psi$ with orthogonal unobserved flags,
+taking the maximizing profiles for
+$e'=\min(1/2,E/(C Y))$. This is an allowed history with conditional
+weight $P_s(e',d)$ on the imitating product at $s$. The weight
+is comparable to $P$ by \eqref{eq:windoworder}. At the tested
+readings the density is positive and the conditional risks on these
+histories are continuous for fixed calibrations. Hence the essential
+supremum detects the same lower bound. This proves
+\eqref{eq:normalrisk} without a replacement assumption on the density.
+
+When $d\ge d_s$, compare the two extreme retained targets. Copy the
+entire measured reference at one end onto the other through $N$,
+using the actual calibration coordinates there. The finite cost is
+allowed on a sufficiently rare branch. The node construction gives
+it conditional weight one. Identical observations give the midpoint
+lower bound, and the constant midpoint rule attains it without heat.
+For an untrimmed window and any $d>0$, let $s\downarrow0$,
+using $d_s\to0$. Only finite $m,N$ are needed at each step.
+
+\subsection{The leading raw constant}
+
+Let $S=S_N$, $g(u)=\sqrt2\sin(\pi u)$ and decompose
+$h=g\psi+z$ by orthogonal projection onto the first mode in $u$.
+By the gap to $4\pi^2$ and the endpoint conditions,
+\[
+ \int\|z'\|^2\le4d/3,\qquad
+ \|\psi\|^2\ge1-d/(3\pi^2),\qquad
+ \sup_{[s,1-s]}\|z(u)\|/g(u)\lesssim\sqrt{d/s}.
+\]
+For the last bound integrate from the nearer end. The projection
+also gives $\|K^{1/2}\psi\|^2\le E$ by Cauchy--Schwarz with
+spectral truncation. Under \eqref{eq:normalsharp} the normalized
+conditional vectors in this frame are within $o(1/\sqrt S)$ of
+$\psi/\|\psi\|$. Apply the sharp strategy to the latter vector
+using $E+o(1)$, then use the triangle inequality after the square
+root of the bounded loss effect. Its heat is charged on the actual
+history, as in Appendix~\ref{sec:defproof}.
+
+For the reverse direction, the ground envelope allows every
+constant vector of mean occupation at most $E$. The ordinary
+lower bound and strict resource penalties apply on a fixed
+interior subinterval of $[1/4,3/4]$, choosing the base reference
+with bounded average heat as above. For the residual penalty
+assume $dS/s\ge c_0>0$ on a subsequence. Repeat the three-reading
+argument of Appendix~\ref{sec:graphproof} at $u=s$, with the other
+two labels inside the retained interval. Its available length
+in $v$ is bounded below uniformly. Use the function $f=1$ up
+to $s$, decreasing linearly to zero at $2s$, and zero thereafter.
+Then $\int g^2 f^2\le1/2$ and $\int g^2 f'^2\lesssim s$.
+Take the two flagged unit vectors of that argument and set
+\[
+ h(u)=g(u)\left(\sqrt{1-\gamma f(u)^2/S}\,\psi_0
+              \ \oplus\ \sqrt{\gamma/S}\, f(u)\psi_1\right).
+\]
+Its mean cost is within $E$ by the same calculation with $B=1/2$.
+The expression in parentheses has norm one, so the excess
+Dirichlet cost is at most $C\gamma s/S$. Take $\gamma$ small
+enough for the residual bound. At the other two tested labels
+use ground envelopes. The three conditional laws are exactly those
+in the earlier lower bound, giving a fixed strict excess over
+$4E/S$ in the leading coefficient. This proves
+\eqref{eq:normalsharp}.

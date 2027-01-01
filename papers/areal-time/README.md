@@ -31,6 +31,8 @@ Section 18 and Appendix F treat a finite register with arbitrary probabilities a
 
 Section 19 and Appendix G restrict the raw reading to one real wave packet per system in an angular arc of length $\ell$. A rotor supplies the spatial reference. At finite energy put $K=\min(\sqrt m,(R\mathcal B)^{1/3})$, omitting the heat term for unrestricted access to each packet. Consistency is equivalent to $\ell K\to\infty$ and the leading RMS error is $2\sqrt{E/\log(\ell K)}$. The coupling is on a single slice. The theorem does not model causal switching or the preparation cost of the reference.
 
+Section 20 and Appendix H add a clock coordinate to the reduced theory. In a fixed log-area window the clock distribution can vary. The squared residual in window units has a floor of $\pi^2$. Let $d$ be the excess allowed above the floor, and retain $[s,1-s]$ with $0<s\le1/4$. A branch of integrated probability $0<e<1$ can become certain at a retained reading exactly when $d\ge(1-e)d_s$, where $d_s=\pi^2((1-s)^{-2}-1)$. The sharp probability below the transition follows from a scalar maximization. For fixed $s$, reliability is equivalent to $Y(d_s-d)_+^3\to\infty$. Without trimming, any positive excess allows the maximum conditional error. The normalized vectors have finite constraint residual. The group-averaged exact solutions belong to a separate Hilbert space.
+
 ## Checking the draft
 
 Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
@@ -60,6 +62,7 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 | Finite clocks | AreaClockCapacity, AreaClockNetwork, AreaClockGreen, AreaClockSpectral, AreaClockPopulation | Finite variational minimum, normalized extension, price scaling, spectral cutoff, population-only trace and its implication from bounds on vectors. |
 | Clock comparison | AreaClockPath, AreaClockEndpoint, AreaClockGap, AreaClockSpectrum, AreaClockThree | Path bounds, gap inequality and equality case, projected resolvent comparison, single-mark substitution costs and the three-label strict risk penalty. The spectral decomposition and asymptotic transfer are in the paper. |
 | Spatial packets | AreaArcHeat, AreaArcMask, AreaArcPrice, AreaArcTail, AreaArcRows, AreaArcRotor, AreaArcProjection, AreaArcScore | Heating and invisible-kernel algebra, finite sums, row and projection bounds, averaging and score estimates. Fourier asymptotics, Gaussian purification and the infinite-dimensional realization remain in the paper. |
+| Normalized window | AreaWindowPrimitive, AreaWindowAction, AreaWindowModes, AreaWindowExact, AreaWindowLaw | Actual integrals of real arcs, sharp Dirichlet bound, dual maximization, attaining profiles, worst retained reading and exact node threshold. The order estimates, field and clock realization and asymptotic risk arguments are in the text. |
 | Entangled systems | AreaOccupation, AreaCutoff, AreaShared, AreaRotation, AreaSharedRisk | Clipped bound given the ladder and spectral inputs, cyclic randomization, actual random schedule and risk given the conditional score bounds. |
 
 The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. For example, the passage from continuous meter outcomes to conditional sector integrals needs human mathematical review.
@@ -67,7 +70,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done

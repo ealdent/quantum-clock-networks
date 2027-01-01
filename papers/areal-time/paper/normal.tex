@@ -1,0 +1,180 @@
+\section{A normalized clock with an unknown reading distribution}\label{sec:normal}
+
+What does a small constraint residual tell us about the reliability
+of a clock? The answer depends on the parts of the reading range we
+want to use. Near a zero of the clock amplitude a small component
+can carry nearly all the conditional probability. Here the reading
+distribution itself is free to change, and we can locate and quantify
+the transition exactly.
+
+\subsection{Exact and approximate histories}
+
+Fix a unit of area and use $\tau=\log t$. Let
+$\mathcal V(\tau)=U(e^\tau)^{\otimes m}\otimes I$ with the last
+factor an unobserved auxiliary system. Use the same symbol for
+multiplication on $L^2(\mathbb R,d\tau;\mathcal H)$, where
+$\mathcal H$ is the joint field and auxiliary Hilbert space.
+The operator
+\begin{equation}\label{eq:transportC}
+ C=\mathcal V(-i\partial_\tau)\mathcal V^*,\qquad
+ \mathop{\rm Dom} C=\mathcal V H^1(\mathbb R;\mathcal H)
+\end{equation}
+is self-adjoint by unitary equivalence. Where differentiation of
+the propagator is justified its expression is
+$-i\partial_\tau+tH_{\rm tot}(t)$, with $H_{\rm tot}$ generating
+the chosen field propagation. This parametrizes the \emph{already
+reduced} oscillator theory. It adds a clock coordinate and one
+constraint. No equivalence to quantizing the unreduced Einstein
+constraints is assumed.
+
+The zero modes $\mathcal V(\tau)\psi$ are distributional. The only
+square integrable one is zero. For test vectors $\mathcal V f$,
+$\mathcal V g$ with smooth compactly supported $f,g$, group
+averaging gives, with translation measure $dr$,
+\[
+ \int_{\mathbb R}\langle\mathcal V f,e^{-irC}\mathcal V g\rangle\,dr
+ =\left\langle\int f(\tau)\,d\tau,\int g(\tau)\,d\tau\right\rangle .
+\]
+Indeed in the moving frame the group just translates the argument.
+The completed quotient by the null vectors is $\mathcal H$.
+A bounded field effect $Q$ at a prescribed $\tau_*$ is represented
+there by $\mathcal V(\tau_*)^* Q\mathcal V(\tau_*)$. Its constant
+action in the moving frame commutes with translations. The clock
+coordinate's own projections do not. This distinction matters when
+assigning a probability law to the readings. For related conditional
+dynamics, normalizable approximants and group averaging see
+\cite{GLM,SA,HSL}.
+
+We now score \emph{normalized vectors on the original tensor product}.
+Fix $\tau_0$ and a log-area width $W>0$. Write
+$u=(\tau-\tau_0)/W$ and take
+\[
+ \Psi(\tau)=W^{-1/2}\mathcal V(\tau) h(u),\qquad
+ h\in H^1_0([0,1];\mathcal H),
+\]
+extended by zero. Use the transported Hankel reference, $K$ of
+Section~\ref{sec:defect} and the constraints
+\begin{equation}\label{eq:windowC}
+ \int_0^1\|h\|^2=1,\qquad \int_0^1\|K^{1/2}h\|^2\le E,\qquad
+ W^2\|C\Psi\|^2=\int_0^1\|h'\|^2\le\pi^2+d .
+\end{equation}
+Here $E>0$ and $d\ge0$. The zero boundary values express confinement
+to the window with finite residual. The additive $\pi^2$ is necessary
+by the Dirichlet inequality. At $d=0$, $h(u)=\sqrt2\sin(\pi u)\psi$
+for one unit vector $\psi$. It gives exact conditional dynamics
+with a nonzero residual due entirely to the envelope.
+Where $h=g\phi$ with $g=\|h\|>0$ and $\|\phi\|=1$,
+$\|h'\|^2=|g'|^2+g^2\|\phi'\|^2$. The allowance $d$ can change
+the density as well as the conditional field.
+
+The clock measurement has probability $\|h(u)\|^2\,du$.
+The field law at a present reading is that of
+$\mathcal V(\tau) h(u)/\|h(u)\|$, after ignoring the auxiliary
+system. Use one reader, ignorant of both $u$ and the density.
+Charge heat on the whole law for each allowed history. Score the
+worst conditional mean squared error $\mathcal R_s$ on
+$[s,1-s]$, where $0<s\le1/4$ may vary. Take the essential supremum
+with respect to the reading law, with no loss assigned to absent
+readings. This is a one-time measurement model. The normalized
+vectors are approximate histories, outside the physical quotient
+used above.
+
+\subsection{How large can a rare component become?}
+
+For a branch with integrated probability at most $e$, $0<e<1$,
+let $P_s(e,d)$ be the largest conditional probability at any
+present reading in $[s,1-s]$. In defining this scalar problem use
+only the norm and residual in \eqref{eq:windowC}. More explicitly,
+take real $a,b\in H^1_0(0,1)$ with
+\[
+ \int(a^2+b^2)=1,\qquad \int b^2\le e,\qquad
+ \int(a'^2+b'^2)\le L=\pi^2+d
+\]
+and maximize $b(x)^2/(a(x)^2+b(x)^2)$ where the denominator
+is positive. This includes the probability of any fixed effect
+$0\le Q\le I$ in the moving frame with integrated expectation
+at most $e$. Take $a=\|(I-Q)^{1/2}h\|$, $b=\|Q^{1/2}h\|$.
+The two norms can only reduce the total derivative cost by the
+reverse triangle inequality. Conversely two orthogonal flags realize
+the scalar problem. Set $P_s(e,d)=1$ for $e\ge1$.
+
+For a real parameter $c$ let $\mathcal S_c$ solve $\mathcal S_c''+c\mathcal S_c=0$,
+$\mathcal S_c(0)=0$, $\mathcal S_c'(0)=1$. Thus $\mathcal S_c(r)$ is
+$\sin(\sqrt c\,r)/\sqrt c$ for $c>0$, $r$ at zero, and
+$\sinh(\sqrt{-c}\,r)/\sqrt{-c}$ for $c<0$. Write
+\begin{equation}\label{eq:pointprice}
+ d_s=\pi^2\big((1-s)^{-2}-1\big),\qquad
+ A_x(c)=\frac{\mathcal S_c(1)}{\mathcal S_c(x)\mathcal S_c(1-x)} .
+\end{equation}
+
+\begin{theorem}[Conditional probability on a clock window]\label{thm:normalwindow}
+The maximum is attained at $x=s$. For $0<e<1$,
+\[
+ P_s(e,0)=e,\qquad
+ P_s(e,d)=1\ \Longleftrightarrow\ d\ge (1-e)d_s .
+\]
+For $0<d<(1-e)d_s$ one has
+\begin{equation}\label{eq:windowdual}
+ P_s(e,d)=\left(1+\max_{d/(1-e)<t<(d_s-d)/e}
+     \frac{A_s(L-(1-e)t)}{-A_s(L+et)}\right)^{-1}.
+\end{equation}
+Uniformly over the indicated range of $s$ and all $e>0,d\ge0$,
+\begin{equation}\label{eq:windoworder}
+ P_s(e,d)\asymp
+ \begin{cases}
+ \min\{1,\,e+\min(d/s,\sqrt{de}/s^2)\},& d\le d_s/2,\\[2pt]
+ \min\{1,\,\sqrt e/(d_s-d)_+^{3/2}\},& d>d_s/2 .
+ \end{cases}
+\end{equation}
+A zero denominator in this order estimate gives one after clipping.
+For fixed $s$ let $\Delta=d_s-d\downarrow0$ and
+$e/\Delta^3\to\chi\in(0,\infty)$. Then
+\begin{equation}\label{eq:windowlimit}
+ P_s(e,d)\longrightarrow
+ \left(1+\frac{4}{3\sqrt3\,D_s\sqrt\chi}\right)^{-1},
+ \qquad D_s=\frac{2\pi^2}{(1-s)^3}.
+\end{equation}
+\end{theorem}
+
+At the transition the more common branch can be zero at $s$.
+Put it on the longer interval $[s,1]$ in the first Dirichlet mode
+there, with mass $1-e$. Give the rare branch the first mode on
+$[0,1]$ with mass $e$. The mode on the shorter support costs
+$d_s$ more per unit mass. The total excess is exactly $(1-e)d_s$.
+Even below this threshold the amplification can be large.
+For $s=0.1$ and $e=10^{-6}$ one has $d_s\simeq2.31509$.
+At $d/d_s=0.5,0.9,0.99$ the largest conditional probabilities
+are $0.0180,0.2279,0.9085$, respectively.
+
+\subsection{Consequences for dating the field}
+
+\begin{theorem}[Residual and reliable readings]\label{thm:normal}
+Use any row of Section~\ref{sec:resources}, $p\ge q=2\nu-1$,
+the scale $Y$ of \eqref{eq:hidescale} and fixed $\tau_0,W,E$.
+Put $P=P_s(E/Y,d)$. Then
+\begin{equation}\label{eq:normalrisk}
+ P\ \lesssim\ \mathcal R_s\ \lesssim\ P^{q/p}.
+\end{equation}
+At $p=q$ or when $J(1)\asymp S_N$, $\mathcal R_s\asymp P$.
+Thus reliability is equivalent to $P\to0$. At $d\ge d_s$ the
+risk is exactly one quarter of the squared diameter of the retained
+target interval for every finite $m,N$. Without any trimming,
+every $d>0$ gives this maximum on the full interval.
+
+For raw momentum with $N\to\infty$, the leading precision
+$\sqrt{\mathcal R_s}/D_N^*\to1$ holds if and only if the resource
+condition of Theorem~\ref{thm:simultaneous} holds and
+\begin{equation}\label{eq:normalsharp}
+                       d S_N/s\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+For fixed $s$ the consistency condition is simply
+$Y(d_s-d)_+^3\to\infty$. At fixed $0<d<d_s$ and $p=q$ the
+root mean squared error is of order $Y^{-1/4}$, compared with
+$Y^{-1/2}$ for $d=0$. At finite energy for raw momentum $Y$ is
+a harmonic sum. To reach a small root mean squared error $\epsilon$,
+the required $\log k_0$ then grows as $\epsilon^{-4}$ instead
+of $\epsilon^{-2}$. The endpoint failure concerns
+conditional guarantees. It need not produce large mean error.
+Appendix~\ref{sec:normalproof} gives the proofs.
