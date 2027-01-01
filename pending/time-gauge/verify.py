@@ -840,6 +840,12 @@ EXPECTED = {
     "light/Mustswing.lean": 16,
     "light/Sizepaths.lean": 12,
     "light/Sizeswings.lean": 14,
+    "light/Threeways.lean": 16,
+    "light/Lawsteps.lean": 26,
+    "light/Onlylaw.lean": 24,
+    "light/Lawcourse.lean": 5,
+    "light/Ownlaw.lean": 9,
+    "light/Atomlaw.lean": 7,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1574,6 +1580,12 @@ IMPORTS = {
     "light/Mustswing.lean": ("light/Lightpaths.lean",),
     "light/Sizepaths.lean": ("light/Mustswing.lean", "light/Windowapart.lean"),
     "light/Sizeswings.lean": ("light/Sizepaths.lean",),
+    "light/Threeways.lean": ("light/Fieldrules.lean",),
+    "light/Lawsteps.lean": ("light/Threeways.lean",),
+    "light/Onlylaw.lean": ("light/Lawsteps.lean",),
+    "light/Lawcourse.lean": ("light/Onlylaw.lean", "light/Everyrate.lean"),
+    "light/Ownlaw.lean": ("light/Lawcourse.lean",),
+    "light/Atomlaw.lean": ("light/Ownlaw.lean", "light/Atomintime.lean", "light/Sizepaths.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1588,7 +1600,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
-          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py",
+          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py",
           "holes/lifetimes.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
