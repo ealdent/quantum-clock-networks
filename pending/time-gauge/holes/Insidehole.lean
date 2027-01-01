@@ -2,7 +2,7 @@ import Lawstands
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 
-/- **Inside a black hole the size of the sphere is an exact clock for everything.**
+/- **Inside a black hole the size of the sphere is an exact clock for every content whose energy depends only on this size.**
 
 Behind the horizon of a black hole without rotation, space is a tube. Its cross-section is a sphere with the radius `b`, and lengths along the tube are multiplied by `a`. Both change with time. Use `b` and `c = a ^ 2 * b`. In the pace in which the sphere shrinks evenly, the energy of this space is `-(p_b p_c) / κ - κ`. The number `κ` is the length of the tube divided by `2 G`. The theory of relativity asks that the whole energy is zero. With a charge this gives the known inside, `a ^ 2 = 2 m / b - 1 - q ^ 2 / b ^ 2` (`classical`).
 
@@ -10,9 +10,9 @@ Now let the inside have a quantum content. It has any states `W` and the energy 
 
 `∂_b ∂_c Ψ = κ (κ - h b) Ψ`   (`Solves`).
 
-It contains no time, and it is linear in the momentum that belongs to the size of the sphere. Take any solution that fades for very large positive and negative `c` (`Fades`), and ask for the size `b` of the sphere and for the momentum `k` that belongs to `c`. Then for each `k ≠ 0` the content has exactly one story. It follows Schrödinger's equation in the size `b` (`moves`, `story`), its law is unique and does not know the state (`one_law_inside`), and the size `b` runs over all numbers. There is no error term, and nothing has to be large or weak. All sizes have the same weight (`same_weight`). For `k = κ` this is Schrödinger's equation with the energy `h` while the sphere shrinks evenly (`falls`). In this pace the proper time goes on by `1 / a` in a unit, and `h` is the proper energy divided by `a`, so the content goes on as it does in its proper time. Other `k > 0` are the same black hole with another unit of length along the tube, and `k < 0` belongs to a sphere that grows. If the energy of the content stays finite at the centre, the content has a last state there, and it still contains everything (`last`).
+It contains no time, and it is linear in the momentum that belongs to the size of the sphere. Take any solution that fades for very large positive and negative `c` (`Fades`), and ask for the size `b` of the sphere and for the momentum `k` that belongs to `c`. Then for each `k ≠ 0` the content has exactly one story. It follows Schrödinger's equation in the size `b` (`moves`, `story`), its law is unique and does not know the state (`one_law_inside`), and the size `b` runs over every bounded interval, and so over all numbers. There is no error term, and nothing has to be large or weak. For every weight of the momenta all sizes have the same weight (`same_weight`). For `k = κ` this is Schrödinger's equation with the energy `h` while the sphere shrinks evenly (`falls`). In this pace the proper time goes on by `1 / a` in a unit, and `h` is the proper energy divided by `a`, so the content goes on as it does in its proper time. Other `k > 0` are the same black hole with another unit of length along the tube, and `k < 0` belongs to a sphere that grows. If the energy of the content stays finite at the centre, the content has a last state there, and it still contains everything (`last`).
 
-That the empty inside contains such a clock is known (Fragolino and Rastgoo 2026, who use `c` as the clock). Here the clock is `b`, and there is a content.
+That the empty inside contains such a clock is known (Fragolino and Rastgoo 2026, with the variables of D'Ambrosio and Rovelli 2018). Without a content the two sizes can be exchanged. New here is the content, which makes the size of the sphere the variable that must be the clock, and that every fading solution is treated.
 
 What this does not show. Space has only the two sizes `a` and `b`. The order of the factors is the simplest one. Energies that depend on `a`, such as those of particles at rest or of light that moves, are not included. An energy without `a` means a pressure along the tube that is minus the density of the energy. The known things of this kind keep their levels, so only the phases between the levels change. `c` may be negative, which is the outside of the black hole, where `b` is a radius and not a time. Fading solutions are found in `Holepacket`, for contents with finitely many fixed levels whose energies may depend on `b`. For all others there are the waves with one momentum (`waves`), which do not fade. -/
 namespace Insidehole
@@ -22,7 +22,7 @@ open MeasureTheory Filter Topology Set OneTime Inlight Lawstands ContinuousLinea
 /-- The whole energy of the inside, for the pace in which the sphere shrinks evenly. The content has the energy `e b`. -/
 noncomputable def balance (κ : ℝ) (e : ℝ → ℝ) (b pb pc : ℝ) : ℝ := -(pb * pc) / κ - κ + e b
 
-/-- **The classical inside comes out.** Let the content be a charge, with the energy `κ q ^ 2 / b ^ 2`. Take `p_c = κ`. Then the whole energy is zero, `b` and `c` move as the energy says (`b' = - p_c / κ`, `c' = - p_b / κ`), and `c / b = a ^ 2` is the known `2 m / b - 1 - q ^ 2 / b ^ 2`. -/
+/-- **The classical inside comes out.** Let the content be a charge, with the energy `κ q ^ 2 / b ^ 2`. Take `p_c = κ`. Then the whole energy is zero, the sizes move as the energy says (`b' = - p_c / κ`, `c' = - p_b / κ`), and `c / b = a ^ 2` is the known `2 m / b - 1 - q ^ 2 / b ^ 2`. -/
 theorem classical {κ : ℝ} (κ0 : κ ≠ 0) (m q r : ℝ) {t : ℝ} (ht : r - t ≠ 0) :
     balance κ (fun b => κ * q ^ 2 / b ^ 2) (r - t) (κ * (q ^ 2 / (r - t) ^ 2 - 1)) κ = 0 ∧
       HasDerivAt (fun t => r - t) (-κ / κ) t ∧

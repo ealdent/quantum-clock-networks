@@ -99,13 +99,13 @@ Behind the horizon of a black hole without rotation, space is a tube. Its cross-
 
 $$-\frac{p_b\,p_c}\kappa-\kappa$$
 
-where $\kappa$ is the length of the tube divided by $2G$. This energy has no lowest value, because the energy of space can be negative. If the whole energy is zero, the known inside $a^2=\frac{2m}b-1-\frac{q^2}{b^2}$ comes out ([Insidehole](Insidehole.lean) `classical`).
+where $\kappa$ is the length of the tube divided by $2G$. This energy has no lowest value, because the energy of space can be negative. The two variables and this energy are known ([arXiv:1803.05015](https://arxiv.org/abs/1803.05015)). With a charge, whose energy is $\kappa q^2/b^2$, the known inside $a^2=\frac{2m}b-1-\frac{q^2}{b^2}$ comes out if the whole energy is zero ([Insidehole](Insidehole.lean) `classical`).
 
-Now let the inside have a quantum content with any states and the energy $h(b)$. The energy may depend on the size of the sphere, but not on $a$. This is so for things that are spread evenly along the tube and have a fixed energy for each length: electric and magnetic fields along the tube, strings along it, the energy of empty space. The theorems allow levels that pass into each other. The equation without time is then
+Now let the inside have a quantum content with any states and the energy $h(b)$. The energy may depend on the size of the sphere, but not on $a$. This is so for things that are spread evenly along the tube and have a fixed energy for each length: electric and magnetic fields along the tube, strings along it, the energy of empty space. The theorems allow levels that pass into each other. They ask for an energy that is continuous in $b$ on the whole line. An energy like $\kappa q^2/b^2$ meets this after it is changed outside of the sizes that are looked at. The equation without time is then
 
 $$\partial_b\,\partial_c\,\Psi=\kappa\,\bigl(\kappa-h(b)\bigr)\,\Psi$$
 
-> **The size of the sphere is a time for everything inside, without any error.** Take *any* solution that fades for very large $c$ of both signs. Ask for the size $b$ of the sphere and for the momentum $k\ne0$ that belongs to $c$. For each $k$ the content has exactly one story, and the size $b$ leaves it exactly in the state that this story has at $b$. The story follows Schrödinger's equation in $b$, with a law that does not depend on the state. Nothing has to be large or weak for this (`moves`, `story`, `one_law_inside`, `from_size`).
+> **The size of the sphere is a time for every content whose energy does not depend on $a$, without any error.** Take *any* solution that fades for very large $c$ of both signs. Ask for the size $b$ of the sphere and for the momentum $k\ne0$ that belongs to $c$. For each $k$ the content has exactly one story, and the size $b$ leaves it exactly in the state that this story has at $b$. The story follows Schrödinger's equation in $b$, with a law that does not depend on the state. Nothing has to be large or weak for this (`moves`, `story`, `one_law_inside`, `from_size`). For each $k$ this is the equation itself after a Fourier transform in $c$. The proof shows that this step is allowed for every solution that fades.
 
 > **It is the time in which the content changes by itself.** For $k=\kappa$ the law is Schrödinger's equation with the energy $h$ of the content, while the sphere shrinks evenly (`falls`).
 
@@ -113,13 +113,13 @@ This even pace is not the proper time. In one unit of it the proper time goes on
 
 > **Such states exist.** Let the content have finitely many fixed levels, whose energies may depend on the size of the sphere. Then there are solutions that fade. Every part with $k>0$ is there, at every size of the sphere. If two levels have different energies at some size, the content is in another state at every other size near it ([Holepacket](Holepacket.lean) `there_are`, `not_empty`, `changes`, `two_levels`).
 
-> **No time is preferred.** All sizes of the sphere have the same weight in the state (`same_weight`).
+> **No time is preferred.** For every weight of the momenta $k$, all sizes of the sphere have the same weight in the state (`same_weight`).
 
-> **The content has a last state.** If its energy stays finite where the sphere has the size zero, the content goes to one definite state there. This state still contains everything: all earlier ones can be computed from it (`last`).
+> **The content has a last state.** If its energy stays finite where the sphere has the size zero, the content goes to one definite state there. This state still contains everything: all earlier ones can be computed from it (`last`). This leaves out electric and magnetic fields along the tube, whose energy grows without limit there. That nothing stops at the centre in these variables is known for the empty inside ([arXiv:1803.05015](https://arxiv.org/abs/1803.05015)).
 
 **Why it is exact.** The equation is of first order in the momentum of $b$. In a universe with only one size the momentum appears squared, and then the size is a clock only approximately ([light](../light/README.md)). Here the two sizes together give one product $p_b\,p_c$. For a fixed $k$ this is a clock energy that takes all values, positive and negative.
 
-> **A clock of matter or light is never exact.** Let the energy of a clock have a lowest value, as for all matter and light. If a mark is surely not shown during some interval of time, however short, then it is not shown at any time. So there is no state in which one mark is sure for a while and later another one that excludes it ([Neverexact](Neverexact.lean) `never_seen`, `never_exact`, `no_marks`, `has_floor`).
+> **A clock of matter or light is never exact.** Let the energy of a clock have a lowest value, as for all matter and light. If a mark is surely not shown during some interval of time, however short, then it is not shown at any time. So there is no state in which one mark is sure for a while and later another one that excludes it ([Neverexact](Neverexact.lean) `never_seen`, `never_exact`, `no_marks`). That an energy with a lowest value meets the condition of these theorems is proved for energies with levels (`has_floor`).
 
 This second statement is known in several forms. It explains why the clocks of light in this study always have an error, and why it can be small but not zero.
 
@@ -142,7 +142,7 @@ The largest error is $9\cdot10^{-5}$ of the length of the state. It falls by a f
 - **The momentum $k$ is part of the question.** Without it the stories for different $k$ are mixed. They differ only in the pace, by the factor $\kappa/k$.
 - **$c$ can be negative.** This is the space outside of the horizon. There $b$ is a radius and not a time. The equation does not separate the two.
 - **An exact clock can be described away.** For a clock with exact marks one can choose a description in which the content stands still (the frame that freezes an ideal clock, [overview](../README.md)). What is exact here is the law for a fixed description, in which the content is what it is at each size.
-- **The order of the factors and the pace are choices.** With another pace the quantum theory is a different one.
+- **The order of the factors is a choice.** With the usual rule, the wave operator for the two sizes, every pace gives the same equation. Other rules add terms that are smaller by a factor of about $1/\kappa$.
 
 ### Inside, every content has a time, and a body at rest shows the proper time
 
@@ -172,14 +172,55 @@ A script solves the equation without time for a body with two levels that pass i
 
 The error of the state is 0.059 for $\kappa=50$, 0.031 for 100, 0.016 for 200 and 0.008 for 400. So it falls like $1/\kappa$, as in the theorem. A grid that is twice as fine gives the same.
 
-**How large is $\kappa$?** It is the length of the tube divided by twice the square of the Planck length. For one metre it is about $2\cdot10^{69}$ per metre. So for bodies that are light compared with the hole the error is very small.
+#### In every state, not only in chosen ones
+
+The states above were built from the stories. Their values on the edges were chosen with the solution in hand, so one can say that the time was put in. The next theorem answers this. Here the state is *any* solution of the equation without time, and nothing is asked of its edges.
+
+Take a known black hole in which the sphere shrinks, with the momentum $\kappa/q$ along the tube. The number $q$ is the unit of length along the tube. Let $\varphi$ be the story of the content in it. At each size $s$ of the sphere ask one question: are the sizes of space in the wave of this black hole, and is the content at the place of the story that belongs to $s$? The amplitude for yes is
+
+$$A(s)=\int\bigl\langle e^{i\kappa(c/q+qs)}\varphi(s,c),\,\Psi(s,c)\bigr\rangle\,dc$$
+
+> **The content has one time in every state.** For every solution $\Psi$ of the equation without time, every $q\ne0$ and every story that stays away from the edges, $A(s)$ is the same at every size of the sphere, up to an error of at most $CB/\kappa$. Here $B$ is the largest length of $\Psi$, and $C$ depends neither on $\kappa$ nor on $\Psi$. So if the content is in the story at one size, it is in it at every other size. For $q>0$ and a body at rest the story is what the body does in the proper time of relativity, for the black hole with $2m=r+n/q^2$ ([Everyinside](Everyinside.lean) `kept`, `every`, `every_shows_proper_time`).
+
+So the order that relativity gives is in every state without time. What can differ from state to state is how much of each story it contains.
+
+The script also solves the equation with edges that were written down without any thought of a story: waves with several momenta in both directions, and edges that do not fit them. It gives the size of $A$ at four sizes of the sphere for $\kappa=200$. The last column asks for a body that does not change at all, for comparison.
+
+| Unit of length $q$ | $b=1$ | $0.7$ | $0.4$ | $0.1$ | Largest change of $A$ | The same for a body that does not change |
+|---|---|---|---|---|---|---|
+| 1.0 | 0.1858 | 0.1848 | 0.1838 | 0.1831 | 0.0030 | 0.257 |
+| 0.7 | 0.1901 | 0.1901 | 0.1904 | 0.1908 | 0.0031 | 0.187 |
+| $-0.8$ | 0.0336 | 0.0342 | 0.0347 | 0.0353 | 0.0017 | 0.037 |
+
+For $\kappa=50$ the largest changes are 0.034, 0.012 and 0.006.
+
+#### A moving clock falls behind
+
+Now the body moves along the tube with the momentum $P$, and it has inner levels with the masses $M_j$. Relativity gives it the energy $\sqrt{M_j^2+P^2/a^2}$. The clock shows the phase between two levels, divided by the difference of their masses.
+
+> **The moving clock shows its own proper time.** In the states without time it goes on by a rate that lies between $\sqrt{1-v^2}/a$ for the one mass and for the other, where $v$ is its speed. A clock at rest goes on by $1/a$. So the moving clock falls behind, by the factor that relativity gives ([Movinginside](Movinginside.lean) `shows_own_time`, `between`, `as_relativity`, `behind`).
+
+For $\kappa=400$, the masses 3.2 and 3.0 and $P=4$, the script finds from the equation without time:
+
+| Size of the sphere | Time shown by the moving clock | Its proper time, for the two masses | Proper time of a clock at rest |
+|---|---|---|---|
+| 0.70 | 0.1912 | 0.1878 and 0.1963 | 0.3461 |
+| 0.40 | 0.3517 | 0.3474 and 0.3611 | 0.5752 |
+| 0.10 | 0.4642 | 0.4604 and 0.4760 | 0.7083 |
+
+So the state without time contains more than an order of events. Each body in it shows the time that relativity gives for its own path.
+
+#### How large the error is
+
+$\kappa$ is the length of the tube divided by twice the square of the Planck length. For one metre of tube it is about $1.9\cdot10^{69}$ per metre. For one hydrogen atom in each metre of a black hole with ten times the mass of the sun, while the sphere shrinks from 20 to 15 km, the error is about $5\cdot10^{-35}$. It grows with the square of the energy in the tube, and reaches one at about $2\cdot10^{-10}$ kg for each metre. For more matter its mean energy must first be put into the path of the black hole. That is not done here. These numbers were estimated by hand from the leading term of the bound.
 
 **What this does not show.**
 
-- **It holds for many states, not for all.** The states of the content on the two edges are put in, as one puts in a start. A general solution is a sum of such waves and of others that belong to spheres that grow.
+- **The question is given.** One asks for a wave with one unit of length $q$ and for a packet of masses that stays away from the edges. For a state that contains almost nothing of the story the theorem for every state says little, because the error is compared with the size of the whole state.
 - **The energy $H/a$ is taken from relativity.** The theorem shows that the state without time then contains the right time. It does not derive this energy.
 - **Everything is even along the tube.** A body is spread over the tube, and there are no waves of gravity and no rotation. Near the centre this is not expected to hold.
-- **The energy is bounded**, and smaller than $\kappa$.
+- **The energy is bounded** for each pair of sizes. In `Within.time` it is also smaller than $\kappa$.
+- **The tube has little matter.** The matter does not change the path of the black hole. See the numbers above.
 - **There is no direction.** Nothing here says that the time runs towards the centre and not away from it.
 
 ## Numbers
@@ -237,10 +278,13 @@ For the question whether time emerges from black holes this means: from a black 
 | Salecker and Wigner 1958; Barrow 1996, [Phys. Rev. D 54, 6563](https://doi.org/10.1103/PhysRevD.54.6563) | Limits on the size and the running time of clocks, applied to a black hole. | They ask how good a clock of a given mass can be. Here the error of the hand made from the emission is computed. |
 | Gambini, Porto and Pullin 2005, [arXiv:gr-qc/0501027](https://arxiv.org/abs/gr-qc/0501027) | The best possible clock is a black hole, read by its own oscillations. | Another hand, which is much finer. Here the hand is what comes out. |
 | [Coppo, Pranzini and Verrucchi 2026](https://consensus.app/papers/details/w:f84f5497-044b-4576-af5b-57c76db7a170/?utm_source=claude_desktop), [arXiv:2601.07437](https://arxiv.org/abs/2601.07437), preprint | A quantum model of a black hole in an unchanging state with a test particle. The hole has all properties of a perfect clock for the particle. | Near `Itself`. There the clock is perfect and time is what belongs to the energy of the hole. In the parts that were read, the quanta are not the hand and no error is computed. |
-| [Fragolino and Rastgoo 2026](https://consensus.app/papers/details/w:a416aa45-755c-4992-a19d-26d7e761fd10/?utm_source=claude_desktop) | The empty inside of a black hole contains an ideal clock. They read $c$ and follow the size of the sphere, and find that the area of the sphere has a smallest value. | The nearest work to `Insidehole`. New here are the content, the size of the sphere as the clock, and that every solution is treated. |
+| [Fragolino and Rastgoo 2026](https://consensus.app/papers/details/w:a416aa45-755c-4992-a19d-26d7e761fd10/?utm_source=claude_desktop) | The empty inside of a black hole contains an ideal clock. They read $c$ and follow the size of the sphere, and find that the area of the sphere has a smallest value. | The nearest work to `Insidehole`. Without a content the equation does not change if the two sizes are exchanged, so the size of the sphere as the clock is not new for the empty inside. New here is the content, which makes the size of the sphere the variable that must be the clock, and that every fading solution is treated. |
+| D'Ambrosio and Rovelli 2018, [arXiv:1803.05015](https://arxiv.org/abs/1803.05015) | The energy of the inside in two variables in which nothing stops at the centre. | The variables of `Insidehole`. There is no content. |
 | [Hartnoll 2023](https://consensus.app/papers/details/w:55e15b3f-036e-4c31-a262-7d47268d9a80/?utm_source=claude_desktop) | Solutions of the equation without time for an inside with flat cross-sections, with a free choice of the clock. | The same kind of equation, without a content. |
 | [Chiba, Matsui and Murata 2026](https://consensus.app/papers/details/w:68bbf725-f1fe-4624-8e5a-9e434b229011/?utm_source=claude_desktop) | The equation in the same two variables, solved for wave packets, also with the energy of empty space. | The energy there depends only on the size of the sphere, as here. |
 | [Gielen and Ried 2025](https://consensus.app/papers/details/w:c0f5c81e-6e0c-4dcb-80ce-80a6a7092363/?utm_source=claude_desktop) | An exact Schrödinger equation for the inside and outside, in a time that belongs to the energy of empty space. | Another clock. |
+| [arXiv:1802.01422](https://arxiv.org/abs/1802.01422), [arXiv:gr-qc/9604011](https://arxiv.org/abs/gr-qc/9604011), [arXiv:2205.09147](https://arxiv.org/abs/2205.09147); for a black hole with fields [arXiv:hep-th/9511147](https://arxiv.org/abs/hep-th/9511147) | Schrödinger's equation for matter from the equation without time, as a series in the strength of gravity. | The idea behind `Timeinside`. These works give no bound for the error. |
+| [arXiv:1504.08156](https://arxiv.org/abs/1504.08156) | Bounds for the error of approximate solutions for a universe with one size. | Bounds of the same kind, without a content and not for the inside of a black hole. No work was found with a proved bound for matter inside. |
 | Pauli 1933; Unruh and Wald 1989, [Phys. Rev. D 40, 2598](https://doi.org/10.1103/PhysRevD.40.2598); Hegerfeldt 1998, [arXiv:quant-ph/9809030](https://arxiv.org/abs/quant-ph/9809030) | No exact clock has an energy with a lowest value. With such an energy a particle either stays in one region for ever or spreads at once. | `Neverexact`. |
 | Zurek 1982; Bekenstein and Mayo 2001 | The entropy that a hole loses and gives off. | Near `clock`. |
 
@@ -283,5 +327,7 @@ The parts are known. No paper was found that puts them together as a statement o
 | [Smoothstory.lean](Smoothstory.lean) | What a content does depends smoothly on the mass of the hole. Seventeen. |
 | [Timeinside.lean](Timeinside.lean) | Every content has a time inside. Twenty. |
 | [Bodyinside.lean](Bodyinside.lean) | A body at rest shows the proper time of relativity. Nine. |
+| [Movinginside.lean](Movinginside.lean) | A moving clock inside falls behind, as relativity says. Twenty. |
+| [Everyinside.lean](Everyinside.lean) | In every state without time the content has the time of relativity. Twenty. |
 | [Neverexact.lean](Neverexact.lean) | No clock whose energy has a lowest value is exact. Eight. |
-| [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py), [body.py](body.py) | Examples with fractions, the model with random energies, the hole as a clock, the inside, and a body at rest inside. |
+| [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py), [inside.py](inside.py), [body.py](body.py) | Examples with fractions, the model with random energies, the hole as a clock, the inside, and bodies inside: at rest, moving, and in any state. |

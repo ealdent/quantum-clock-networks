@@ -918,6 +918,8 @@ EXPECTED = {
     "holes/Twoedges.lean": 21,
     "holes/Timeinside.lean": 20,
     "holes/Bodyinside.lean": 9,
+    "holes/Movinginside.lean": 20,
+    "holes/Everyinside.lean": 20,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1726,6 +1728,8 @@ IMPORTS = {
     "holes/Smoothstory.lean": ("questions/Solve.lean",),
     "holes/Timeinside.lean": ("holes/Anyinside.lean", "holes/Smoothstory.lean", "holes/Twoedges.lean"),
     "holes/Bodyinside.lean": ("holes/Timeinside.lean",),
+    "holes/Movinginside.lean": ("holes/Bodyinside.lean",),
+    "holes/Everyinside.lean": ("holes/Movinginside.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

@@ -183,7 +183,7 @@ structure Content (h h' : ℝ → ℝ → W →L[ℂ] W) (T c₀ c₁ M M' : ℝ
 structure Timeless (κ : ℝ) (h : ℝ → ℝ → W →L[ℂ] W) (T c₀ c₁ : ℝ) (Ψ G : ℝ → ℝ → W) : Prop where
   whole : Continuous fun p : ℝ × ℝ => Ψ p.1 p.2
   whole' : Continuous fun p : ℝ × ℝ => G p.1 p.2
-  along : ∀ s ∈ Ioo 0 T, ∀ c ∈ Ioo c₀ c₁, HasDerivAt (Ψ s) (G s c) c
+  along : ∀ s ∈ Icc 0 T, ∀ c ∈ Ioo c₀ c₁, HasDerivAt (Ψ s) (G s c) c
   inward : ∀ s ∈ Ioo 0 T, ∀ c ∈ Ioo c₀ c₁, HasDerivAt (fun s => G s c) (-((κ : ℂ) • ((κ : ℂ) • Ψ s c - h s c (Ψ s c)))) s
 
 /-- **What Schrödinger's equation says for the known black holes.** The known inside with the mass `m` has `b = r - s` and `c = 2 m - b = n + s`. Along each of these paths `φ` follows Schrödinger's equation with the energy `h`. So `φ s c` is the state of the content in the black hole that passes through the sizes `s` and `c`. The other three are the slopes of `φ`. -/
@@ -275,7 +275,7 @@ theorem shows {κ T c₀ c₁ M M' : ℝ} (T0 : 0 < T) (c01 : c₀ ≤ c₁) (κ
         _ = M' / (κ - M) * (κ * (κ - M) * ‖x‖ ^ 2) := by field_simp
         _ ≤ _ := mul_le_mul_of_nonneg_left (low s hs c hc x) (div_nonneg ct.nonneg d0.le))
     (so.whole.sub wc) (so.whole'.sub wc') (tc.smul st.wholecs)
-    (fun s hs c hc => (so.along s hs c hc).sub (wave_slope κ st s c))
+    (fun s hs c hc => (so.along s (Ioo_subset_Icc_self hs) c hc).sub (wave_slope κ st s c))
     (fun s hs c hc => ((so.inward s hs c hc).sub (wave_inward κ st s c)).congr_deriv (by
       rw [Vv, map_sub]
       module))
