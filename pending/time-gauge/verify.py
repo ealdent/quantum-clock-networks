@@ -9931,6 +9931,15 @@ EXPECTED = {
     "gravity/GowdyVolumeUVShearGenerator.lean": 4,
     "gravity/GowdyVolumeUVDress.lean": 11,
     "gravity/GowdyVolumeUVShearTower.lean": 7,
+    "gravity/GowdyVolumeUVFiniteDeriv.lean": 4,
+    "gravity/GowdyVolumeUVTailDeriv.lean": 2,
+    "gravity/GowdyVolumeUVDerivativeLimit.lean": 2,
+    "gravity/GowdyVolumeUVDerivativeProduct.lean": 1,
+    "gravity/GowdyVolumeUVSmoothBoundBase.lean": 1,
+    "gravity/GowdyVolumeUVSmoothBound.lean": 2,
+    "gravity/GowdyVolumeUVDerivativeWord.lean": 3,
+    "gravity/GowdyVolumeUVDerivative.lean": 6,
+    "gravity/GowdyVolumeUVDerivativeNorm.lean": 7,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -19719,6 +19728,15 @@ IMPORTS = {
     "gravity/GowdyVolumeUVShearGenerator.lean": ("gravity/GowdyVolumeUVShearLocal.lean", "gravity/GowdyVolumeUVSmoothJac.lean", "gravity/GowdyVolumeUVChart.lean"),
     "gravity/GowdyVolumeUVDress.lean": ("gravity/GowdyVolumeUVDressBase.lean",),
     "gravity/GowdyVolumeUVShearTower.lean": ("gravity/GowdyVolumeUVShearGenerator.lean", "gravity/GowdyVolumeUVDress.lean"),
+    "gravity/GowdyVolumeUVFiniteDeriv.lean": ("gravity/GowdyVolumeUVProductComp.lean", "gravity/GowdyProductSlot.lean", "gravity/GowdyVolumeUVSumCut.lean", "gravity/GowdyVolumeFlowProduct.lean"),
+    "gravity/GowdyVolumeUVTailDeriv.lean": ("gravity/GowdyVolumeUVProductComp.lean",),
+    "gravity/GowdyVolumeUVDerivativeLimit.lean": ("gravity/GowdyVolumeUVFiniteDeriv.lean", "gravity/GowdyVolumeUVTailDeriv.lean"),
+    "gravity/GowdyVolumeUVDerivativeProduct.lean": ("gravity/GowdyVolumeUVDerivativeLimit.lean",),
+    "gravity/GowdyVolumeUVSmoothBoundBase.lean": ("gravity/GowdyVolumeUVShearLocal.lean",),
+    "gravity/GowdyVolumeUVSmoothBound.lean": ("gravity/GowdyVolumeUVSmoothBoundBase.lean",),
+    "gravity/GowdyVolumeUVDerivativeWord.lean": ("gravity/GowdyVolumeUVDerivativeProduct.lean", "gravity/GowdyVolumeUVSmoothBound.lean", "gravity/GowdyVolumeUVShearTower.lean", "gravity/GowdyVolumeUVRiemannTail.lean"),
+    "gravity/GowdyVolumeUVDerivative.lean": ("gravity/GowdyVolumeUVDerivativeWord.lean",),
+    "gravity/GowdyVolumeUVDerivativeNorm.lean": ("gravity/GowdyVolumeUVDerivative.lean", "gravity/GowdyVolumeUVIsolateBase.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
