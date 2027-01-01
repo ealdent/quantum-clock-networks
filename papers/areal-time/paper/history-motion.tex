@@ -1,0 +1,113 @@
+\section{How closely must the field follow one history?}\label{sec:depart}
+
+We have so far allowed the conditional field to be specified only
+at proposed marks. We now put a restriction on the entire path
+between them. This also lets us remove the assumption that the
+true reading lies on an announced grid.
+
+Measure time in units of one desired step by writing
+$u=a_w+hx$. Write the conditional state as $V(u)v(x)$, where
+$V(u)$ propagates from $a_w$ and may include an identity on a
+purifying system. The transported path $v$ is a unit vector in
+the translation-invariant subspace and belongs to $H^1$ on
+$0\le x\le T$. Set
+\begin{align}
+ B_w^2&=\frac1T\int_0^T
+       \left(\|v'\|^2-|\langle v,v'\rangle|^2\right)dx ,
+                  \label{eq:departure}\\
+ e^{\rm int}_w&=\frac1{T\Lambda}\int_0^T E_H(v(x))\,dx .
+                  \label{eq:intcost}
+\end{align}
+The prime here is a derivative in $x$. The first resource is the
+root mean square speed of the ray \emph{after transport}, in the
+projective metric with distance $\arccos|\langle v_1,v_2\rangle|$
+\cite{AA}. On an interval we can choose a parallel phase so that
+$\langle v,v'\rangle=0$ almost everywhere, by integrating the
+purely imaginary connection. This minimizes the ordinary derivative
+cost without changing any field probability. One exact history
+has $B_w=0$.
+
+For interpretation, in the parametrized reduced theory take
+$C=V(-i\partial_u)V^*$ on the transported Sobolev domain
+\cite[Sec.~20]{Comp}. Where a scalar clock envelope is constant,
+\eqref{eq:departure} in parallel phase is $h^2$ times the mean
+squared conditional residual of $C$. A varying real envelope
+adds its own derivative cost and weights the field term by its
+squared amplitude. We work with normalized conditional states on
+the interval. We do not differentiate a discontinuous envelope
+or impose a periodic boundary condition. The choice of coordinate
+in $C$ matters.
+
+\subsection{When the marks are announced}
+
+Take $m\to\infty$, $T=m-1$, and the same equally likely marks
+$x=j$ as in Section~\ref{sec:long}. Keep $mh$ and $h\sqrt w$
+bounded. Use the price $e_w$ \emph{at the marks} in \eqref{eq:lags}.
+
+\begin{theorem}[Departure between ticks]\label{th:departure}
+Under $\limsup B_w\le B$, the minimum leading mean price of
+vanishing worst-gain mean error is
+\begin{equation}\label{eq:depprice}
+                \mathcal P\big(\cos(\min\{B,\pi/2\})\big).
+\end{equation}
+It can be attained with vanishing maximum error and the same
+upper bound on scaled price at \emph{every point of the path},
+up to $o(1)$. The speed bound can also be imposed pointwise
+almost everywhere up to $o(1)$.
+\end{theorem}
+\begin{proof}
+Let $t_j=\arccos|\langle v(j),v(j+1)\rangle|$. In parallel
+phase the real unit-sphere length bound gives
+$t_j\le\int_j^{j+1}\|v'\|\,dx$. One can see this by differentiating
+the real angle from the initial vector and projecting that vector
+onto the tangent plane. Equivalently, use sphere distances on
+fine partitions and the equivalence to chord lengths at small
+distances. The squared angles average at most $B_w^2$. Since
+$\cos\sqrt y$ is decreasing and convex for $0\le y\le\pi^2/4$
+(the second derivative has the sign of
+$\sin\sqrt y-\sqrt y\cos\sqrt y$), Jensen and
+Corollary~\ref{cor:half} give \eqref{eq:depprice}.
+
+For attainment take the minimizing coupling in
+Corollary~\ref{cor:half} with $r=\cos(\min\{B,\pi/2\})$.
+Use the preparation of Section~\ref{sec:longattain}, taking the
+smooth approximations odd by reflection for this coupling.
+The common neighbor overlap is real and tends to $r$. Adjust
+successive phases if necessary to make it nonnegative.
+Connect the consecutive unit vectors by the shorter great-circle
+arcs in their real spans. With $t=t_j$ the interpolant at
+fraction $y$ through the step is
+\[
+ v(j+y)=c\,v(j)+d\,v(j+1),\qquad
+ c=\frac{\sin((1-y)t)}{\sin t},\quad
+ d=\frac{\sin(yt)}{\sin t},
+\]
+with the continuous convention at zero. This is a parallel path
+of speed $t$. The endpoint cases $r=1,0$ allow the constant path
+or the zero-displacement construction with $A$ tending to zero.
+
+To verify the price even inside a step, the endpoint costs are
+equal and $c^2+d^2+2cd\cos t=1$. For $0<r<1$ the difference
+between interpolated and endpoint costs in scaled units tends,
+uniformly up to a vanishing error, to
+\[
+                 2cd\,\operatorname{Cov}
+                    (A+4\theta^2/A,\cos\alpha)
+\]
+with $A=2\sqrt{V(r)}$. This follows from the diagonal angular
+energies and \eqref{eq:longinput}, since the approximations
+preserve the required mixed moment. The covariance is nonpositive.
+Indeed $\theta=K\sin\alpha$. Given $z=|\cos\alpha|$, the mean of
+$\cos\alpha$ is $Kz^2$ where both signs are in the support
+of the optimizing law, and $z$ where only the positive sign
+remains. This function is nondecreasing, since at the switch
+$Kz\le1$. Hence its covariance with $z^2$ is nonnegative by
+averaging the product of differences of independent copies.
+This gives the asserted sign and proves the result.
+\end{proof}
+
+In particular a bounded physical speed per unit log area gives
+$B_w=O(h)$ and leaves the one-history threshold unchanged. A
+finite reduction in that price requires a departure of order
+$1/h$ per unit log area. Supplying a record while changing no
+occupations can still require this speed in the phases.

@@ -1,0 +1,410 @@
+\section{A continuous reading with no announced marks}\label{sec:continuous}
+
+Let $T=m\to\infty$ be integer. Take $x$ uniform on $[0,m)$,
+$u=a_w+hx$, $mh$ and $h\sqrt w$ bounded. Keep the raw field,
+the gain uncertainty and the single measurement of Section~1.
+Use the \emph{integrated} price \eqref{eq:intcost} and require
+\begin{equation}\label{eq:both}
+       \limsup e^{\rm int}_w\le e,\qquad \limsup B_w\le B,
+       \qquad s=e/4+B .
+\end{equation}
+The main task is to return a real number $\widehat x$ within
+$\tau>0$ of $x$. This is tolerance $\tau h$ in log area.
+For comparison, consider a reader given $x\bmod 1$ who must
+identify the integer part exactly. This supplementary datum tells
+the reader the offset of a grid containing the true reading.
+It can be used in choosing the measurement.
+
+\begin{theorem}[Continuous resolution]\label{th:continuous}
+Vanishing mean error at the worst gains is possible precisely
+under the respective conditions
+\begin{align}
+  s&\ge\pi/(2\tau) &&\text{for }|\widehat x-x|\le\tau
+                      \text{ with no side information},\label{eq:tolerance}\\
+  s&\ge\pi/\sqrt3  &&\text{for the integer part given }x\bmod1 .
+                       \label{eq:offset}
+\end{align}
+The prices and speeds can be met uniformly up to $o(1)$, with
+error vanishing uniformly in the true reading. At $B=0$ the
+constructions may use a single exact history at each $w$.
+\end{theorem}
+
+Thus at half-step tolerance a single history costs $4\pi$ in the
+continuous problem and $4\pi/\sqrt3$ with the offset supplied.
+Even a tiny fixed positive success deficit changes the optimization.
+Below the vacuum resolution we can give the full answer.
+Write $G(0)=0$, $G(z)=1$ for $z\ge\pi/2$, and use the parametrization
+\begin{equation}\label{eq:concentration}
+   H_b=1+\frac{\cot b}b,\qquad
+   z=\frac{b}{\sqrt{H_b}},\qquad
+   G(z)=\frac{1+\sin b\cos b/b}{H_b},\qquad 0<b<\pi/2 .
+\end{equation}
+
+\begin{theorem}[Continuous success]\label{th:concentration}
+If $h\sqrt w\to0$, the optimal limiting mean success within
+$\tau$ at the worst gains is $G(\tau s)$. It is also attainable
+as a lower bound uniformly in $x$ and gains.
+\end{theorem}
+
+Success at a prescribed tolerance is a standard metrological
+criterion \cite{Meyer}. Fourier optimization of a confidence window
+under a hard bandwidth limit leads to a different spectral problem
+\cite{Imai}. The scalar optimizer below is known in robust location
+estimation as a least informative density of prescribed central
+mass \cite[Sec.~2.3]{Shev}. In this field problem the relevant
+derivative budget has to be derived, including how it combines
+across gain outcomes.
+
+\subsection{A concentration bound with a first power of the speed}
+
+Let $f$ be a unit vector in $H^1(\mathbb R)$, possibly with
+Hilbert-space values. For any center $y$,
+\begin{equation}\label{eq:concentrate}
+       \int_{|x-y|\le\tau}\|f(x)\|^2\,dx
+                    \le G(\tau\|f'\|_2).
+\end{equation}
+To verify this, translate and rescale to $y=0,\tau=1$.
+For $0<b<\pi/2$ put $a=b\tan b$ and
+\begin{equation}\label{eq:well}
+ f_b(x)=H_b^{-1/2}
+     \begin{cases}
+         \cos(bx),& |x|\le1,\\
+         \cos b\,e^{-a(|x|-1)},& |x|>1 .
+     \end{cases}
+\end{equation}
+This positive, continuously differentiable function solves
+$f_b''/f_b=a^2-(a^2+b^2)\mathbf1_{[-1,1]}$ off the two joins.
+Expanding $\int\|f'-(f_b'/f_b)f\|^2$ and integrating the cross
+term by parts gives
+\begin{equation}\label{eq:supportwell}
+      (a^2+b^2)\int_{-1}^1\|f\|^2
+                       \le a^2+\|f'\|_2^2 .
+\end{equation}
+One can first use smooth compactly supported $f$ and then pass
+in $H^1$ since the logarithmic derivative is bounded.
+Direct integration gives unit norm for $f_b$,
+$\|f_b'\|_2^2=b^2/H_b$ and the central mass in
+\eqref{eq:concentration}. Equality holds in \eqref{eq:supportwell}.
+As $b$ rises from zero to $\pi/2$, $H_b$ decreases to one,
+so $z$ covers the required interval strictly increasingly.
+The endpoint $\pi/2$ is attained by the cosine on $[-1,1]$
+extended by zero.
+
+Crucially $G$ is concave in $z$, the norm of the derivative.
+At interior contact the derivative is
+\[
+     G'(z)=\frac{2z}{a^2+b^2}=
+                    \frac{2\cos^2 b}{\sqrt{b^2+b\cot b}} .
+\]
+Indeed the smooth upper bound in \eqref{eq:supportwell} touches
+$G$ there. The denominator increases, since the derivative
+of its square times $\sin^2 b$ is
+$\frac12\sin(2b)-b\cos(2b)>0$ by differentiation. Thus the
+slope decreases from two to zero. For a family of outputs with
+different centers and total squared norm one, the same bound
+holds with the total derivative norm. Translate each component
+to center zero and take the direct sum.
+
+\subsection{Sampling a bounded block}
+
+Here is a common converse for both the continuous tasks.
+It also clarifies why a large variance on rare high-energy
+branches cannot be counted as a speed available at every reading.
+
+Fix positive integers $n,p$. Choose a full block of length $n$,
+beginning at a multiple of $n$, and take a uniform initial
+offset $y$ in $[0,1/p)$. The $l=np$ sampled points in that
+block are $x_i=x_0+i/p$, $0\le i<l$, with $x_0$ equal to the
+block start plus $y$. Averaging uniform samples over offsets
+and blocks recovers the original law on the full blocks.
+Write $v_i=v(x_i)$ in parallel phase and define
+\begin{equation}\label{eq:samplecharges}
+   c=\frac1{l\Lambda}\sum_i E_H(v_i),\qquad
+   b^2=\frac{p^2}{l}\sum_{i=0}^{l-2}\|v_{i+1}-v_i\|^2 .
+\end{equation}
+Over the full blocks and offsets, the mean of $c$ is at most
+$e^{\rm int}_w(1+o(1))$ and that of $b^2$ at most
+$B_w^2(1+o(1))$. The latter follows by Cauchy--Schwarz on each
+subinterval. The missing terminal part has probability $O(n/m)$.
+
+We can average over gains before sampling. For the continuous
+estimate first clip to $[0,m]$ and round on a mesh tending to zero,
+enlarging the tolerated error by the mesh. With the offset supplied,
+the reader may be a measurable family indexed by $x\bmod1$.
+Average this family as in Section~\ref{sec:ref}, taking a weak-star
+limit against integrable trace-class functions of the offset.
+The field is separable, so matrix elements in a countable basis
+give a measurable family of effects in the limit. Invariance
+holds almost everywhere, first on a countable dense group of
+gains, then on the entire group by strong continuity. The uniform
+reading risk at fixed gains pairs with such integrable functions.
+We have therefore preserved the bound on mean error, and null
+offset sets do not affect the sampling.
+
+On any sequence of sampled blocks of bounded $c$, take subsequences
+so that $c,b$, the sampled Gram matrix and the local spacings
+of the vacuum observation converge. Use the finite-list argument
+of Sections~\ref{sec:motion}--\ref{sec:fibers}, now with step
+$h/p$ and scale $p\Lambda$. In the continuous task collect all
+answers by the set of sampled indices on which they count as a
+success. There are only finitely many such sets for fixed $p,n$.
+They are intervals of indices, of length at most
+$\lfloor 2\tau p\rfloor+1$ eventually. In the offset task there
+are $p$ distinct tests, one on each residue class modulo $p$,
+with distinct correct guesses for all indices within that class.
+They use the same limiting states. We may always retain these
+finite sets of answers along a subsequence.
+
+There are two uses of the vacuum observation. If $h\sqrt w\to0$
+it can be replaced by the same distribution for all indices at a
+cost $o(1)$ in success. If instead the sampled mean error tends to
+zero, it can still be replaced by the law at the first index
+with error tending to zero. Indeed the vacuum likelihood ratios
+in both directions for fixed offsets are tight under the respective
+numerator laws, by Lemma~\ref{lem:band}. In particular if
+$0\le g\le1$, then $\int g\,dP\le K\int g\,dQ+P(dP/dQ>K)$,
+which proves the assertion. The projection and middle-band
+estimates apply to this fixed list, since each cost is bounded by
+$l c$. Consequently for either use we may retain a test on the
+limiting low modes with the other modes as spectators.
+
+Condition on $X$ as in Section~\ref{sec:fibers}. Let $v_i^X$
+denote the input vectors in the conditional Hilbert space and
+$u_j^X=\exp(-\mathrm i j\vartheta)v_j^X$ the output vectors.
+The angle $\vartheta=Z/2$ uses the fine scale $p\Lambda$.
+Let $d\lambda$ be the law of $X$, and use conditional measure
+given $X$ for the vector norms. Then
+\[
+ \frac1l\sum_i\|v_i^X\|^2=1,\quad
+ \int\langle v_i^X,v_j^X\rangle\,d\lambda
+       =\lim\langle v_i,v_j\rangle,\quad
+ \int p\big(X+\mathbb E(Y\mid X)\big)\,d\lambda\le\lim c .
+\]
+Here the first identity holds even pointwise in the remaining
+variables before integrating the norms, by normalization of the
+Gram density. All tests can be taken conditionally on $X$.
+To justify the last step using only finite matrices, take the
+matrix measures of each effect between the output vectors on
+spectral sets of $X$. Commutation with spectral projections makes
+these measures positive. Their densities sum to the conditional
+output Gram matrix. The direct sum realization following
+\eqref{eq:optmatrix} gives the required conditional tests.
+
+Extend the output sequence by zero on the two sides and set
+\[
+        D_X^2=\frac{p^2}l\sum_{i\in\mathbb Z}
+                              \|u_{i+1}^X-u_i^X\|^2 .
+\]
+The key bound is
+\begin{equation}\label{eq:derivbudget}
+           \int D_X\,d\lambda
+                   \le\lim(b+c/4)+\sqrt{2p/n}.
+\end{equation}
+For interior differences apply the triangle inequality in the
+sum of the conditional Hilbert spaces over indices. The input
+differences cost at most $\lim b$ after averaging by Cauchy--Schwarz.
+The change of multiplier costs at most
+\[
+       p\sqrt{\mathbb E(|1-e^{-\mathrm i\vartheta}|^2\mid X)}
+           \le p\sqrt{\mathbb E(\vartheta^2\mid X)}
+           \le p\big(X+\mathbb E(Y\mid X)\big)/4
+\]
+by the pointwise normalization and \eqref{eq:variables}.
+The two end terms cost at most $p\sqrt{2/l}$ after averaging.
+This proves \eqref{eq:derivbudget} without bounding the square
+of the conditional price by the square of its mean.
+
+\subsection{The two lower bounds}
+
+For the tolerance problem realize the conditional test by an
+isometry with coordinates indexed by answers. Write its output
+vectors as $w_i$ at the sampled indices, still at fixed $X$.
+Use the step function equal to $w_i/\sqrt n$ on
+$[i/p,(i+1)/p)$, zero outside these cells. Its norm in $L^2$
+is one. Join the values at left endpoints linearly, using zero
+for the two outside indices. The interpolant has norm at most
+one by convexity, derivative norm $D_X$ by isometry, and
+distance $D_X/(\sqrt3 p)$ from the step function by integration
+on each cell.
+
+For each answer the correct cells are contained in an interval
+of radius $\tau+1/p$ about a suitable center. Apply
+\eqref{eq:concentrate} to the interpolant, with separate centers
+for the answer coordinates. An interpolant of norm $a\le1$ gives
+$a^2G((\tau+1/p)D_X/a)\le G((\tau+1/p)D_X)$ by concavity,
+including the zero case by continuity. Passing back to the step
+function costs at most twice their distance. Average over $X$
+and apply Jensen and \eqref{eq:derivbudget}. We obtain the bound
+\begin{equation}\label{eq:interp}
+    G((\tau+1/p)d_*)+\frac{2d_*}{\sqrt3 p},
+     \qquad d_*=\lim(b+c/4)+\sqrt{2p/n}
+\end{equation}
+on the limiting block success. This applies to arbitrary success
+when $h\sqrt w\to0$, and to sequences with success tending to
+one throughout the bounded $h\sqrt w$ regime.
+
+For the supplied offset, suppose block success tends to one.
+Within each residue class the output vectors are then pairwise
+orthogonal almost surely given $X$. Conditional on $X$, give
+$\phi$ the probability density relative to $H$
+\[
+     \frac1l\left\|\sum_{j=0}^{l-1}e^{\mathrm i j\phi}u_j^X\right\|^2 .
+\]
+All its positive Fourier coefficients at multiples of $p$ vanish.
+Thus $p\phi$ modulo $2\pi$ is uniform. Parseval with both endpoint
+differences gives
+\begin{equation}\label{eq:samplealias}
+    D_X^2=p^2\mathbb E(2-2\cos\phi\mid X)
+         \ge p^2\left(2-2\frac{\sin(\pi/p)}{\pi/p}\right).
+\end{equation}
+Indeed among the $p$ roots of an angle the one nearest zero
+minimizes $2-2\cos\phi$. Its principal value is uniform on
+$[-\pi/p,\pi/p]$ up to a null boundary choice.
+
+To remove the subsequences, at fixed $n,p$ restrict first to
+blocks with $c\le C$. On them $b\le2p$. All bounds have a uniform
+$o(1)$ slack with current $b,c$ substituted, by extracting a
+subsequence of any violators. When using vanishing error also
+restrict to blocks with error at most a threshold tending slowly
+to zero. The discarded fraction is at most
+$(e+o(1))/C+o(1)$ by Markov's inequality. For \eqref{eq:interp}
+use the trivial bound one on that fraction and the nonnegativity of
+the formula to include all $b,c$ in the average on the right.
+Concavity and \eqref{eq:samplecharges} replace $d_*$ by
+$s+\sqrt{2p/n}$ in the limit. For \eqref{eq:samplealias} use
+\eqref{eq:derivbudget} and the same fraction bound on the left.
+Let $C$, then $n$, then $p$ go to infinity. The resulting
+tolerance bound is $G(\tau s)$ and the offset problem requires
+$s\ge\pi/\sqrt3$. Since $G(z)<1$ for $z<\pi/2$, this proves all
+claimed necessities.
+
+\subsection{A continuous family of field states and a single reader}
+
+We first give a useful realization. Let $f\in H^1(\mathbb R)$ be
+a scalar unit vector with $\|f'\|_2=\sigma$ and write $b$ for
+its unitary Fourier transform, with negative sign in the exponent.
+For $0\le\lambda\le1$ we can realize the following performance:
+\begin{align}
+    \sup_x E_H(v(x))/\Lambda &\le4(1-\lambda)\sigma+o(1),
+       &\operatorname*{ess\,sup}_x \|v'(x)\|&\le\lambda\sigma+o(1),
+                                                        \nonumber\\
+    \mathcal L(\widehat x-x\mid x)&\ \longrightarrow\
+                         |f(t)|^2\,dt .\label{eq:realwave}
+\end{align}
+Here convergence is in total variation uniformly over $x$ and
+gains, for a real output without clipping. In particular this
+assertion by itself does not control unbounded moments of the
+error. The path can have a constant representative if $\lambda=0$.
+
+To see the resource split, the desired local state at frequency
+$\phi$ has amplitude $b(\phi)e^{-\mathrm i x\phi}$. Use the
+transported input for fraction $\lambda$ of its phase and the
+field motion for the rest. By Plancherel
+$\int\phi^2|b(\phi)|^2d\phi=\sigma^2$. The input derivative
+therefore costs $\lambda\sigma$ in norm and the optimal price
+\eqref{eq:packetprice} is $4(1-\lambda)\sigma$. The following
+steps make this construction uniform over a growing time range.
+
+Use first the rough estimate from Lemma~\ref{lem:rough} on
+doublets three and four. It works also at $x=j+y$ with
+$0\le y<1$. In the proof the flat column $j+k$ has limiting
+overlap modulus
+$\left|\int B_0(\phi)e^{\mathrm i(k-y)\phi}\,dH(\phi)\right|$,
+where $B_0$ is the smooth locating amplitude denoted by $B$
+in that lemma. The phase estimate \eqref{eq:wkbphase} applies
+to real times, uniformly for bounded $k-y$. The Fourier tails
+tend to zero uniformly in $y$ by compactness of
+$\{B_0(\phi)e^{-\mathrm i y\phi}:0\le y\le1\}$ in $L^2(H)$.
+Thus with probability at least $1-\epsilon-o(1)$ the estimate
+is within some fixed $r$ of $x$, uniformly. Clip this estimate,
+called $x_*$, to $[0,m]$. Its transported input is constant and
+its additional scaled price is at most $12\epsilon+o(1)$.
+
+Truncate the frequency line to a bounded interval and partition
+it into cells of mesh $\eta$. For a cell $I_l$ use probability
+$p_l$ proportional to $\int_{I_l}|b|^2$ and representative
+$\phi_l\in I_l$. Ignore null cells. Use the angular sectors of
+doublets one and two with packets \eqref{eq:longpacket} and
+\[
+   v(x)_{\rm first\ two}=
+        \sum_l\sqrt{p_l}\, e^{-\mathrm i\lambda x\phi_l}P_l,
+   \qquad \theta_l=(1-\lambda)\phi_l,\qquad A=2(1-\lambda)\sigma .
+\]
+For $\lambda=1$ take arbitrarily small positive $A$ instead.
+In this construction $\theta_l$ need not be wrapped, because
+the index $x$ is real. Only a fixed finite range is used in
+each approximation. Orthogonality of sectors gives the asserted
+price and derivative bounds in the limit of fine approximation
+and large truncation. Use the vacuum on all higher modes.
+All angular components are invariant under the residual constraint.
+
+Measure the two dilations. At their observed values undo the unit
+phases from \eqref{eq:wkbread} computed for $x_*$, including
+the input phases there. On $|x-x_*|\le r$, the argument of
+Section~\ref{sec:matrix} leaves angular coefficients
+$\sqrt{p_l}\exp(-\mathrm i(x-x_*)\phi_l)$, with vanishing error
+in the joint norm after including the common envelopes.
+Map the angular basis isometrically to the normalized restrictions
+$b\mathbf1_{I_l}/\|b\mathbf1_{I_l}\|_2$. This gives the truncated
+and normalized amplitude $b(\phi)e^{-\mathrm i(x-x_*)\phi}$
+up to norm error at most $r\eta$. Inverse Fourier transformation,
+measurement of the resulting real coordinate and addition of $x_*$
+give \eqref{eq:realwave} by unitarity and the norm bound on changes
+of probabilities. Isometries followed by projections just define
+a measurement on the finite angular space. First fix the locating
+accuracy, then the truncation and mesh, then take $w$ large.
+A diagonal choice gives the uniform limit.
+
+For tolerance $\tau$, choose
+$\sigma=\min(s,\pi/(2\tau))$, splitting it so that
+$\lambda\sigma\le B$ and $4(1-\lambda)\sigma\le e$.
+Use $f(t)=\tau^{-1/2} f_b(t/\tau)$ with $b$ from
+\eqref{eq:concentration}, $z=\tau\sigma$, or the compact cosine
+at the endpoint. At $s=0$ the zero lower bound on success is
+automatic. This proves the tolerance attainments.
+
+For the supplied offset use instead the flat finite construction
+\eqref{eq:longinput} with phases
+$\alpha_l=\lambda\phi_l$, $\theta_l=(1-\lambda)\phi_l$,
+replacing $j$ by $x$ in the input. Use $\sigma=\pi/\sqrt3$ in
+the same split. For each supplied $y$ compute the polar test of
+Section~\ref{sec:longattain} for the list $x=j+y$.
+Time differences remain integers. The estimates in
+\eqref{eq:angsum} and the summation bound are uniform in $y$.
+The price and derivative follow by the Riemann sum for $\phi^2$.
+This completes the proofs of Theorems~\ref{th:continuous}
+and \ref{th:concentration}.
+
+\subsection{Why a tolerance is different from a bin}
+
+If the offset is withheld and the reader is required to return
+$\lfloor x\rfloor$ exactly, no finite pair $(e,B)$ permits
+vanishing mean error. This remains so with any deterministic
+choice at the bin boundaries, which have measure zero.
+
+Indeed suppose the mean error tends to zero. Use the gain average
+on the entire problem. Pair the two points $j-y,j+y$ about every
+interior integer $j$, for $0<y<1/2$. After taking a subsequence
+their mean pair error over $j$ tends to zero for almost every $y$,
+by integration. Let $r_j(y)$ be the modulus of their transported
+overlap and $c_j(y)$ their average cost in units of $\Lambda$.
+The parallel representative gives
+\[
+     1-r_j(y)\le y\int_{j-y}^{j+y}\|v'(t)\|^2\,dt .
+\]
+The intervals are disjoint, so the limiting lower bound on
+the mean overlap is $1-yB^2$. At fixed $y$ the binary problem
+has spacing $2yh$. Theorem~\ref{th:binary} therefore requires
+\[
+        \liminf\frac1{m-1}\sum_{j=1}^{m-1} c_j(y)
+                   \ \ge\ \frac2y[1-yB^2]_+ .
+\]
+To see uniformity, ignore a vanishing fraction of pairs whose
+errors exceed a slowly decreasing threshold. On the others
+$2y c_j(y)\ge4r_j(y)-o(1)$ uniformly by extracting a subsequence
+of bounded costs, positions and overlaps from any violation.
+The binary decision can merge other guesses arbitrarily.
+Integrating in $y$ and using Fatou gives an infinite lower bound
+on \eqref{eq:intcost}, a contradiction. A continuous error
+within one half step can cross a bin boundary. Exact bin labels
+forbid even these small slips.

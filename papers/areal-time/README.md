@@ -12,6 +12,8 @@ When $h\sqrt w\to0$, Theorem 11 gives the optimum probability of identifying the
 
 When the matrix depends only on delay, Corollary 16 gives the leading threshold using the actual finite diagonals, with no regularity condition on the sequence of matrices. [Numerical comparisons](checks/prescribed_clock.py) exercise subnormalized square-root measurements, nonuniform normal spacings, the equivalence of Fourier smoothing and random windows, isolated bad pairs, repeated records and the finite shift construction.
 
+**Continuous time.** Sections 13–14 put a bound $B$ on the root mean square speed of the conditional ray, in steps, after undoing the field evolution. With integrated scaled price $e$, the exact requirement for vanishing error within $\tau$ steps of an unknown continuous reading is $e/4+B\ge\pi/(2\tau)$. If the observer is given the fractional part of a step and must identify the integer part, it becomes $e/4+B\ge\pi/\sqrt3$. For a common history at price $2\pi$ with $h\sqrt w\to0$, continuous half-step success tends to $88.81\%$ at the optimum. A known grid gives $97.84\%$ and the binary case $100\%$. The [continuous check](checks/continuous_clock.py) compares a finite eigenproblem, a Fourier simulation, nearest roots for shifted grids and the prices of parallel interpolations. The new continuous arguments in the text require review.
+
 The long draft studies what remains possible for **unknown** preparations and for different physical restrictions. A mean cost ceiling allows the vacuum, so it cannot by itself guarantee the accuracy of a deliberately engineered record. Both manuscripts are local working drafts for human review.
 
 ## Technical companion
@@ -148,7 +150,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response vacuum_readout known_history long_grid clock_curves history_success prescribed_clock
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response vacuum_readout known_history long_grid clock_curves history_success prescribed_clock continuous_clock
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done
