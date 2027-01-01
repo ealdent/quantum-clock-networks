@@ -9305,6 +9305,18 @@ EXPECTED = {
     "gravity/GowdyVolumeRotor.lean": 5,
     "gravity/GowdyVolumePhysicalEmbed.lean": 8,
     "gravity/GowdyVolumePhysical.lean": 4,
+    "gravity/GowdyVolumeEscapeRectangle.lean": 1,
+    "gravity/GowdyVolumeEscapeBand.lean": 10,
+    "gravity/GowdyVolumeEscapeTail.lean": 6,
+    "gravity/GowdyVolumeEscapeScale.lean": 4,
+    "gravity/GowdyVolumeEscapeFamily.lean": 9,
+    "gravity/GowdyVolumeEscapeLimit.lean": 4,
+    "gravity/GowdyVolumeEscapeCrossing.lean": 7,
+    "gravity/GowdyVolumeEscapeWindow.lean": 3,
+    "gravity/GowdyVolumeEscapeConcentration.lean": 2,
+    "gravity/GowdyVolumeEscapeCollapse.lean": 3,
+    "gravity/GowdyVolumeEscapeMoment.lean": 5,
+    "gravity/GowdyVolumeEscape.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -18475,6 +18487,18 @@ IMPORTS = {
     "gravity/GowdyVolumeRotor.lean": ("gravity/GowdyVolumeRotorClassification.lean", "gravity/GowdyVolumeRotorTransition.lean", "gravity/GowdyVolumeRotorUpper.lean"),
     "gravity/GowdyVolumePhysicalEmbed.lean": ("gravity/GowdyVolumeGraph.lean", "gravity/GowdyVolumeRotor.lean", "gravity/GowdyVolumeCrossing.lean"),
     "gravity/GowdyVolumePhysical.lean": ("gravity/GowdyVolumePhysicalEmbed.lean",),
+    "gravity/GowdyVolumeEscapeRectangle.lean": ("gravity/GowdyVolumeCurrent.lean",),
+    "gravity/GowdyVolumeEscapeBand.lean": ("gravity/GowdyVolumeEscapeRectangle.lean",),
+    "gravity/GowdyVolumeEscapeTail.lean": ("gravity/GowdyVolumeEscapeBand.lean",),
+    "gravity/GowdyVolumeEscapeScale.lean": ("gravity/GowdyVolumeEscapeTail.lean",),
+    "gravity/GowdyVolumeEscapeFamily.lean": ("gravity/GowdyVolumeEscapeScale.lean",),
+    "gravity/GowdyVolumeEscapeLimit.lean": ("gravity/GowdyVolumeEscapeFamily.lean",),
+    "gravity/GowdyVolumeEscapeCrossing.lean": ("gravity/GowdyVolumeEscapeLimit.lean",),
+    "gravity/GowdyVolumeEscapeWindow.lean": ("gravity/GowdyVolumeEscapeCrossing.lean",),
+    "gravity/GowdyVolumeEscapeConcentration.lean": ("gravity/GowdyVolumeEscapeWindow.lean",),
+    "gravity/GowdyVolumeEscapeCollapse.lean": ("gravity/GowdyVolumeEscapeConcentration.lean",),
+    "gravity/GowdyVolumeEscapeMoment.lean": ("gravity/GowdyVolumeEscapeCollapse.lean", "gravity/GowdyVolumeGraphBand.lean"),
+    "gravity/GowdyVolumeEscape.lean": ("gravity/GowdyVolumeEscapeMoment.lean", "gravity/GowdyVolumeGraphRefine.lean", "gravity/GowdyVolumePhysical.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
