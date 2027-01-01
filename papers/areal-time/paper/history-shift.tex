@@ -1,0 +1,186 @@
+\section{The first correction for many accepted ticks}\label{sec:shiftproof}
+
+\subsection{The symbols}
+
+We first check regularity in the parameter that divides the two
+resources. The minimum in \eqref{eq:shift} is continuous including
+the endpoint conventions. At $y=0$ a minimizing $\alpha$ must
+converge to zero and at $y=1$ it must converge to $\phi$.
+These lower limits match the trials $\alpha=0$ and
+$\alpha=\phi$, respectively.
+
+In fact $h_y(\phi)$ decreases strictly in $y$ for $\phi\ne0$.
+For $0\le y<z\le1$, split the squared distance at an intermediate
+angle $\beta$ by minimizing
+\[
+        \frac{l(\alpha)}y+
+        \frac{\operatorname{dist}(\alpha,\beta)^2}{z-y}
+        +\frac{\operatorname{dist}(\beta,\phi)^2}{1-z}
+\]
+over both angles. A zero denominator requires zero numerator and
+contributes zero. Minimizing first over $\beta$ recovers $h_y$ by
+constant speed along a shortest arc. The first two terms are at
+least $l(\beta)/z$ by the triangle inequality for chord lengths
+and Cauchy--Schwarz. Equality requires $\alpha=\beta$ since a
+nonzero arc is longer than its chord, and then $\beta=0$.
+But $\beta=0$ does not minimize the $h_z$ problem at $\phi\ne0$.
+A small movement toward $\phi$ decreases the displacement cost
+linearly and costs only quadratically in $l$. At $z=1$ the
+constraint itself excludes zero. This proves strictness.
+
+Uniformly in $y$ at small angles,
+\begin{equation}\label{eq:shiftsmooth}
+ h_y(\phi)=\phi^2-y^3\phi^4/12+O(\phi^6)
+           =l(\phi)+l(\phi)^2 H_y(l(\phi)),\qquad
+                         H_y(0)=(1-y^3)/12 .
+\end{equation}
+Indeed by symmetry take $0\le\alpha\le\phi$ for $\phi\in[0,\pi]$.
+At an interior $y$ the minimizing equation is
+$\alpha=y\phi+(1-y)(\alpha-\sin\alpha)$. For small $\phi$ this
+gives $\alpha\le2y\phi$ and
+$\alpha-y\phi=O((1-y)y^3\phi^3)$. In the sum of the two quadratic
+terms the excess over $\phi^2$ is
+$(\alpha-y\phi)^2/[y(1-y)]$. Taylor expansion of $l(\alpha)$
+gives \eqref{eq:shiftsmooth}. Thus $y\mapsto H_y$ is continuous
+into $C[0,4]$ with nonnegative values, and \eqref{eq:shift}
+defines a continuous strictly increasing function with $\ell(1)=1$.
+
+\subsection{The edge of the finite spectrum}
+
+We claim that
+\begin{equation}\label{eq:shiftmatrix}
+       D_q(y):=q\sqrt{\lambda_{\min}T_q(h_y)}
+              =\pi-\frac{\pi\ell(y)}q+o(q^{-1})
+                    \quad\text{uniformly in }0\le y\le1 .
+\end{equation}
+Here is a proof adapted to a quadratic minimum. We include the
+details since the endpoint $\phi^2$ has a derivative jump at
+the cut and a bound for a fixed smooth symbol would not by
+itself justify the optimization.
+
+First take $a=l+l^2 P(l)$ for a fixed real polynomial $P$
+with $a\ge c l$, $c>1/2$. For small positive $s$ define
+\[
+          b_s(t)=\frac{a(t)-a(s)}{l(t)-l(s)}
+\]
+by polynomial division. This even trigonometric polynomial is
+uniformly positive for small $s$, since $b_0=a/l\ge c$.
+Write $b_s(t)=B_s(e^{it})B_s(e^{-it})$, with $B_s$ real on
+the real axis and positive at one. To construct the factor,
+take the Fourier coefficients $c_j(s)$ of $\log b_s$ and set
+\[
+          B_s(z)=\exp\left(c_0(s)/2+
+                                  \sum_{j\ge1} c_j(s) z^j\right).
+\]
+On a fixed thin strip about the real line the real part of
+$b_s$ stays positive. Contour shifting gives uniform exponential
+decay for these coefficients and their first two $s$ derivatives.
+Thus $B_s$ and its reciprocal are analytic and bounded on a
+common disk of radius larger than one, with smooth dependence
+on $s$.
+
+Set $\omega(s)=\arg B_s(e^{is})$ using this logarithm, and take
+the small positive solution of
+\begin{equation}\label{eq:edgephase}
+                  (q+1)s+2\omega(s)=\pi .
+\end{equation}
+For large $q$ the left side is strictly increasing near zero.
+Since $\omega(0)=0$ and $\omega'(0)=\sum_{j\ge1}j c_j(0)$,
+\[
+  s=\frac{\pi}{q+\ell_a}+O(q^{-3}),\qquad
+  \ell_a=1+2\sum_{j\ge1} j c_j(0)
+           =1-2\int\frac{\log(a/l)}l\,dH .
+\]
+The last equality follows from $b_0(0)=1$ and
+$\int(1-\cos(jt))/l(t)\,dH=j/2$ by a finite geometric sum.
+
+We verify that the small root gives the bottom eigenvalue.
+Let $u_j$, $j\ge0$, be the Taylor coefficients of
+\[
+          \frac1{(1-2z\cos s+z^2)\,B_s(z)} .
+\]
+They solve the half-line Toeplitz equations with eigenvalue
+$a(s)$, in the sense of a finite recurrence at every row.
+Indeed multiplying the generating function by the Laurent
+polynomial $a-a(s)$ leaves $-z^{-1}B_s(z^{-1})$ with only
+negative powers. This identity holds on an annulus just inside
+the unit circle. It makes no square summability assertion about
+the infinite sequence.
+
+Expanding the rational factor first, and using the exponentially
+small tail of $1/B_s$ for some $R>1$, gives
+\[
+ u_j=\frac{\sin((j+1)s+\omega(s))}
+             {\sin s\,|B_s(e^{is})|}+O(R^{-j}/\sin s).
+\]
+On $0\le j<q$ use $u_j$ from the left and $u_{q-1-j}$ from
+the right, switching halfway. Their sine terms agree by
+\eqref{eq:edgephase}. As the matrix has fixed bandwidth, the
+residual is zero except in a bounded number of rows at the
+join, where it is exponentially small. The norm is bounded
+below by $|u_0|$. By the spectral theorem some eigenvalue is
+within an exponentially small distance of $a(s)$. The second
+eigenvalue is at least $4c\sin^2(\pi/(q+1))$ by comparison
+with $cT_q(l)$, whose sine eigenvectors are explicit. Since
+$a(s)\sim\pi^2/q^2$, the eigenvalue just found is the first.
+Using $a(s)=s^2+O(s^4)$ proves the analogue of
+\eqref{eq:shiftmatrix} for $a$.
+
+To pass to all $h_y$, approximate the compact family $H_y$
+in \eqref{eq:shiftsmooth} by a finite set of polynomials within
+$\epsilon$ in uniform norm. Adding and subtracting $\epsilon$
+gives upper and lower polynomial comparisons for each $H_y$.
+For small $\epsilon$ all the resulting symbols dominate $c l$
+for a common $c>1/2$. Their shifts differ from $\ell(y)$ by
+$O(\epsilon)$, since the symbol errors are at most
+$2\epsilon l^2$ and the logarithm is applied after dividing
+by $l$. Order of symbols implies order of least eigenvalues.
+Taking $q$ large for this finite set, then sending $\epsilon$
+to zero proves the uniform assertion.
+
+\subsection{Passing the shift through both optimizations}
+
+Write $\beta=q\sqrt{2(1-r)}$. Substitute $a=q/u$ and
+$s=(t-u)/q$ into \eqref{eq:ticke}. The infimum may use all
+$s>0$ since every root mean squared displacement is at most
+$\pi$, and $s=0$ is included by continuity. The multiplier
+$a=0$ gives zero and is approached as $u\to\infty$. We obtain
+the exact expression
+\begin{equation}\label{eq:twoshifts}
+  \frac{q E_q^*(r)}4 =
+     \sup_{u>0}\left\{\inf_{t\ge u}
+         \frac12\left(t+\frac{D_q(u/t)^2}t\right)
+                -\frac12\left(u+\frac{\beta^2}u\right)\right\}.
+\end{equation}
+
+Put $d_q=D_q(1)=2q\sin(\pi/(2(q+1)))$. At $\beta\ge d_q$
+the price is zero by Theorem~\ref{th:tickspeed}. Otherwise
+restrict to $u\le d_q$. Indeed at $u\ge d_q$ the inner infimum
+is attained at $t=u$, by $D_q(u/t)\ge d_q$ and monotonicity of
+$t+d_q^2/t$ there. The remaining $(d_q^2-\beta^2)/(2u)$ cannot
+increase with $u$.
+
+For $0<u\le d_q<\pi$ we claim that the inner infimum equals
+\[
+                 \pi-\frac\pi q\ell(u/\pi)+o(q^{-1})
+\]
+uniformly. Taking $t=\pi$ proves the upper bound. At a minimizing
+$t$ the identity $(t+D^2/t)/2=D+(t-D)^2/(2t)$, together with
+\eqref{eq:shiftmatrix}, forces $t$ to stay bounded and
+$t=\pi+O(q^{-1/2})$. Thus $\ell(u/t)=\ell(u/\pi)+o(1)$
+uniformly and the same identity gives the lower bound.
+
+Finally $(u+\beta^2/u)/2=\beta+(u-\beta)^2/(2u)$.
+Taking $u=\beta$ gives a lower bound, using $u\downarrow0$
+when $\beta=0$. A maximizing sequence to within $o(q^{-1})$
+must have $|u-\beta|=O(q^{-1/2})$, uniformly even at zero,
+since $u$ is bounded above. Uniform continuity of $\ell$
+therefore gives
+\[
+        q E_q^*(r)/4=\pi-\beta-\pi\ell(\beta/\pi)/q+o(q^{-1})
+                       \qquad(0\le\beta\le d_q).
+\]
+Here $\beta=qB+O(q^{-2})$. In the remaining regime the positive
+part in \eqref{eq:tshift} is zero for $B\ge\pi/q$. Between
+$\pi/(q+1)$ and $\pi/q$ it is $o(q^{-2})$ by continuity at
+$\ell(1)=1$. This proves Theorem~\ref{th:shift}.

@@ -348,3 +348,54 @@ field limit taken first. The thresholds satisfy
 Use Theorem~\ref{th:tickspeed} and its proof for necessity
 and the compact cosine in Section~\ref{sec:continuous} for
 sufficiency. Thus $qE_q\to4\pi$ for one exact history.
+
+\subsection{When the two resources stop being interchangeable}
+
+The leading continuous formula sees only $e/4+B$. On a grid
+with many ticks per accepted interval the next term distinguishes
+the two resources. Let $l(\phi)=2-2\cos\phi$ and define
+\begin{align}
+ h_y(\phi)&=\min_\alpha
+      \left\{\frac{l(\alpha)}{y}+
+             \frac{\operatorname{dist}(\phi,\alpha)^2}{1-y}\right\},
+                   \qquad 0<y<1,\nonumber\\
+ h_0(\phi)&=\phi^2,\qquad h_1(\phi)=l(\phi),\qquad
+ \ell(y)=1-2\int\frac{\log(h_y/l)}{l}\,dH .
+                    \label{eq:shift}
+\end{align}
+Use the continuous extension at zero angle in the integral.
+
+\begin{theorem}[First correction from discrete marks]\label{th:shift}
+Take the field limit defining $E_q^*$ first. Uniformly for
+$B\ge0$, with $r=\cos(\min(B,\pi/2))$ and $y_q=\min(qB/\pi,1)$,
+\begin{equation}\label{eq:tshift}
+      \frac{E_q^*(r)}4 =
+           \left[\frac{\pi}{q+\ell(y_q)}-B\right]_+ +o(q^{-2})
+                    \qquad(q\to\infty).
+\end{equation}
+The function $\ell$ is continuous and strictly increasing. Some
+values by quadrature are
+\[
+\begin{array}{c|ccccc}
+  y&0&1/4&1/2&3/4&1\\ \hline
+  \ell(y)&0.760037&0.763894&0.796794&0.884104&1
+\end{array}
+\]
+\end{theorem}
+
+For a concrete distinction choose a combined budget
+$e/4+B=\pi/(q+c)$, where $c=(\ell(0)+\ell(1/2))/2$.
+At all sufficiently large fixed $q$, an
+exact history cannot achieve vanishing error at that budget,
+whereas the split $B=\pi/(2q)$ with the balance in excitation
+can. This example uses the mark price and a bound on speed along
+the path. It tests two restrictions on preparation in the same
+field experiment. The continuous limit loses this distinction.
+
+Appendix~\ref{sec:shiftproof} gives the proof. The correction
+uses an eigenvalue expansion for Toeplitz matrices. Phase
+quantization and higher eigenvalue asymptotics are well developed
+for band matrices and smooth symbols \cite{BGM,Bat}. We give
+an argument that handles the family in \eqref{eq:shift}
+uniformly, including the nonsmooth periodic extension at $y=0$,
+and then pass the correction through both resource optimizations.
