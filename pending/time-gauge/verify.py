@@ -970,6 +970,20 @@ EXPECTED = {
     "cosmos/Truehistory.lean": 12,
     "cosmos/Fieldtime.lean": 8,
     "cosmos/Somestates.lean": 5,
+    "cosmos/Anywidths.lean": 8,
+    "cosmos/Anylaw.lean": 0,
+    "cosmos/Strongweak.lean": 29,
+    "cosmos/Anywave.lean": 3,
+    "cosmos/Anypart.lean": 17,
+    "cosmos/Anyhistory.lean": 6,
+    "cosmos/Anyorders.lean": 9,
+    "cosmos/Anyevolution.lean": 17,
+    "cosmos/Anytime.lean": 17,
+    "cosmos/Anyfront.lean": 10,
+    "cosmos/Anytrue.lean": 26,
+    "cosmos/Anygoes.lean": 24,
+    "cosmos/Anylapse.lean": 28,
+    "cosmos/Wholestory.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1830,6 +1844,20 @@ IMPORTS = {
     "cosmos/Truehistory.lean": ("cosmos/Everyhistory.lean",),
     "cosmos/Fieldtime.lean": ("cosmos/Truehistory.lean", "questions/Solve.lean"),
     "cosmos/Somestates.lean": ("cosmos/Fieldtime.lean",),
+    "cosmos/Anywidths.lean": ("cosmos/Widths.lean",),
+    "cosmos/Anylaw.lean": ("cosmos/Everyhistory.lean",),
+    "cosmos/Strongweak.lean": ("cosmos/Anylaw.lean",),
+    "cosmos/Anywave.lean": ("cosmos/Anylaw.lean",),
+    "cosmos/Anypart.lean": ("cosmos/Anywave.lean",),
+    "cosmos/Anyhistory.lean": ("cosmos/Anypart.lean", "cosmos/Anywidths.lean"),
+    "cosmos/Anyorders.lean": ("cosmos/Anyhistory.lean",),
+    "cosmos/Anyevolution.lean": ("cosmos/Anyorders.lean",),
+    "cosmos/Anytime.lean": ("cosmos/Anyevolution.lean",),
+    "cosmos/Anyfront.lean": ("cosmos/Anytime.lean",),
+    "cosmos/Anytrue.lean": ("cosmos/Anyfront.lean",),
+    "cosmos/Anygoes.lean": ("cosmos/Anytime.lean", "cosmos/Strongweak.lean"),
+    "cosmos/Anylapse.lean": ("cosmos/Anytime.lean", "cosmos/Strongweak.lean"),
+    "cosmos/Wholestory.lean": ("cosmos/Anytrue.lean", "cosmos/Anygoes.lean", "cosmos/Anylapse.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1845,7 +1873,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
           "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py", "light/marks.py", "light/body.py", "light/universe.py", "light/rounds.py", "light/anyrest.py", "light/manylevels.py", "light/twohands.py",
-          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py", "cosmos/everysize.py", "cosmos/onestory.py", "cosmos/gravity.py")
+          "holes/lifetimes.py", "holes/inside.py", "holes/body.py", "holes/heavy.py", "holes/mixed.py", "holes/asked.py", "holes/record.py", "cosmos/everysize.py", "cosmos/onestory.py", "cosmos/gravity.py", "cosmos/packets.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

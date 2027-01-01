@@ -8,7 +8,7 @@
 - **With one condition at the size zero there is only one history.** If the state is zero where space has the size zero, the contents of both parts are one solution of Schrödinger's equation on the whole line of time, the expanding part at the time $\tau$ and the contracting part at $-\tau$. Whether this is one universe that passes through the size zero, or two that leave it in opposite directions of time, the theorem does not say.
 - **More of gravity than the size.** The same is proved with weak waves of gravity, and for a space that is stretched differently in its three directions.
 - **One equation for each place.** Relativity has an equation without time for each place. With finitely many places that do not act on each other, every state contains one time for each place, and no time that is common to all.
-- **Any number of heavy things.** If other heavy things change beside the size, such as heavy fields, a state is no longer a sum of two quick waves. Then the statement is this: along *every* history that relativity allows, every state contains a content that changes by Schrödinger's equation in the time of this history. And it contains almost nothing of histories that relativity forbids.
+- **Any number of heavy things.** If other heavy things change beside the size, such as heavy fields, a state is no longer a sum of two quick waves. Then the statement is this: along *every* history that relativity allows, every state contains a content that changes by Schrödinger's equation in the time of this history. This holds for any metric on the space of the heavy variables, any shift and any order of the factors, as in the equations of relativity for finitely many places. And the answer to a question about a motion that relativity forbids falls faster than any power of $1/K$.
 - **The amount of matter need not be known.** A state can be spread over universes with very different amounts of matter. Then each amount has a universe of its own and a time of its own, and questions that do not ask for the amount find a mixture of these.
 - **What is put in.** That a body at rest has the energy that relativity says. So how fast each clock runs is not derived. What comes out is that a state without time contains the clock at all its ages, one for each size, in the right order and with the right distances.
 
@@ -64,17 +64,43 @@ $$\frac1{K^2}\sum_i\eta_i\,\partial_i^2\Psi=V(q)\,\Psi+\frac2K\,h(q)\,\Psi ,$$
 
 where $\eta$ has the signs that relativity gives: the size counts with the other sign. A solution can now be a sum of very many quick waves. So the question is put differently. Take a history $q(s)$ of the heavy variables, and ask the state what the content is while the heavy variables go along this history. The question is put with a narrow wave packet that goes along the history. This is the method of Page and Wootters, with gravity itself as the clock.
 
-> **Every state, every history.** For every solution $\Psi$ and every history that obeys Einstein's equations, the answer follows Schrödinger's equation with the energy that the content has on this history ([Everyhistory](Everyhistory.lean) `every_history`). The error is at most $C/\sqrt K$ times the neighbours of the answer, and a part that falls with any power of $1/\sqrt K$. The neighbours are the answers for packets displaced by about their own width of $1/\sqrt K$, in place or in motion. $C$ depends on the history and not on the state.
+> **Every state, every history.** For every solution $\Psi$ and every history that obeys Einstein's equations, the answer follows Schrödinger's equation with the energy that the content has on this history ([Everyhistory](Everyhistory.lean) `every_history`). The error is at most $C/\sqrt K$ times the neighbours of the answer, and a part that falls with any power of $1/\sqrt K$. The neighbours are the answers for packets displaced by about their own width of $1/\sqrt K$, in place or in motion. $C$ depends on the history and not on the state. For $N$ heavy variables the power has to be chosen large enough: for typical states it must be more than about $N/2$.
 
-> **Only true histories.** Einstein's equations also say which expansion rate goes with which density. Ask a state about a history that breaks this rule. How much it breaks the rule, times the answer, is at most of the same small size ([Truehistory](Truehistory.lean) `only_true`, [Fieldtime](Fieldtime.lean) `only_friedmann`).
+> **Only true histories.** Einstein's equations also say which expansion rate goes with which density. Ask a state about a history that breaks this rule. How much it breaks the rule, times the answer, is at most of the same small size ([Truehistory](Truehistory.lean) `only_true`, [Fieldtime](Fieldtime.lean) `only_friedmann`). This alone is weak: it only says that the answer is smaller than its neighbours. The next section has the strong form.
 
 > **The time is the one of relativity.** For a universe with a size and any number of heavy fields, Friedmann's equation and the equation of Klein and Gordon hold along each such history, in the time of relativity, and a body at rest ages by this time ([Fieldtime](Fieldtime.lean) `friedmann`, `field`, `ages`).
 
 > **There are such states.** If the potential and the energy of the content depend on the size alone, there is a state for every finite sum of waves in the fields as a start ([Somestates](Somestates.lean) `many_states`). In general this is a known theorem about wave equations and is not proved here.
 
-Two things must be said with this. A state has one answer for each history, each with its own content, and the theorem does not say how likely a history is. And the error is no longer about $(E/E_P)^2$ but about $E/E_P$ while the universe grows by a factor of about three, where $E$ is how far apart the energies of the body are. For a hydrogen atom this is about $10^{-27}$. The first power cannot be avoided for a state that lies a little beside the history.
+## Any metric, any lapse, one equation for each place
 
-Two things that could have mattered do not. The size and its momentum do not commute, so the equation can be written in several orders. Other orders change the energy of the content only by a number that is the same for all its states and is of the order $1/K$ ([Everyuniverse](Everyuniverse.lean) `any_order`). And an energy that is the same for all states of the content can be counted in $p^2$ or in $h$ (`regroup`).
+In the last section the numbers $\eta$ are fixed. In relativity they are not. The metric on the space of the heavy variables depends on these variables, there is a shift, and the order of the factors is open. There is one such equation for each place. And nobody has to say how fast one goes ahead at each place: this is the lapse $N_x$, a free function of the heavy variables. Now all this is allowed. For each place $x$ let the equation be
+
+$$\frac1{K^2}\sum_{ij}G_x^{ij}(q)\,\partial_i\partial_j\Psi+\frac{2i}K\sum_i b_x^i(q)\,\partial_i\Psi+\dots=V_x(q)\,\Psi+\frac2K\,h_x(q)\,\Psi .$$
+
+The dots are the terms that depend on the order of the factors. All coefficients are smooth on some open set of the heavy variables, for example where space has a positive size. Nothing is assumed outside. The state only has to be continuous and to obey the equations near the history.
+
+> **Every state, every history, every lapse.** Choose any lapses, as functions of the heavy variables, and any history that Hamilton's equations give for them. There is a packet along it, for every width at the start. What the state says about the content along this history follows Schrödinger's equation, in which the energy of each place counts with the lapse there, $\sum_x N_x h_x$. The error is as before ([Wholestory](Wholestory.lean) `places_time`, [Anytime](Anytime.lean) `any_time`, [Anygoes](Anygoes.lean) `goes_exist`, `usual_time`).
+
+> **Each place has its own age.** If the energies of the places are fixed and do not disturb each other, the content at the place $x$ gets older by $\int N_x\,ds$. This is the time that relativity gives to a body at rest there ([Anylapse](Anylapse.lean) `ages`).
+
+> **The choice of the lapse does not matter.** If the rule of the next point holds, another lapse gives the same history at another pace, and the state says the same about the content after the same piece of the history ([Anylapse](Anylapse.lean) `other_lapse`, `same_age`). This is proved for one equation. For many places it is only proved that the theorem holds for every choice.
+
+> **Only true histories, at every order.** Hamilton's function $\mathcal H_x$ has to be zero at each place. Ask a state about a place and a motion for which it has another value $E$. Then the answer is at most $\bigl(C/(|E|\sqrt K)\bigr)^n$ times the weight of the state near this place, for every $n$ that the smoothness allows ([Anytrue](Anytrue.lean) `any_true`).
+
+> **Only whole histories.** Suppose $\mathcal H_x$ is not zero at one place and at one moment of a history. Then the answer is small at *all* moments of this history ([Wholestory](Wholestory.lean) `whole_story`). This matters because space is cut into finitely many places here. Then Hamilton's equations do not always keep all the rules true. The state leaves out the histories for which they do not.
+
+The last point can also be read as a warning. If only few histories keep all the rules true, a state that obeys all the equations has little to say. That there are such states is not shown, except where the places do not act on each other.
+
+**What the error is compared with.** The bound contains the neighbours of the answer and the weight of the state near the history. If the state contains the history, they are about as large as the answer, and the relative error is of the order $1/\sqrt K$ (`usual_time_part`). If it does not, the answer is almost zero, and the theorem is true and says nothing. The square of the answer is not a probability. It can only be compared with other answers of the same state.
+
+**What is put in by hand.** The packet turns with the classical action of gravity. So the parameter $s$ of the history is put in with the packet, as the marks of the clock are in the method of Page and Wootters. What is derived is that the content changes with it by Schrödinger's equation. That a body at rest has the energy $N_x$ times its own energy comes from relativity. And the content does not act back on the history in this order of $1/K$.
+
+## Three remarks
+
+A state has one answer for each history, each with its own content, and the theorem does not say how likely a history is. And the error is no longer about $(E/E_P)^2$ but about $E/E_P$ while the universe grows by a factor of about three, where $E$ is how far apart the energies of the body are. For a hydrogen atom this is about $10^{-27}$. The first power cannot be avoided for a state that lies a little beside the history.
+
+Other things that could have mattered do not. The size and its momentum do not commute, so the equation can be written in several orders. Other orders change the energy of the content only by a number that is the same for all its states and is of the order $1/K$ ([Everyuniverse](Everyuniverse.lean) `any_order`). And an energy that is the same for all states of the content can be counted in $p^2$ or in $h$ (`regroup`).
 
 ## In numbers
 
@@ -111,6 +137,20 @@ The numbers are the chance of one answer of the body. The third and the fourth c
 
 [gravity.py](gravity.py) tests the waves of gravity and the uneven space. For a wave with the wave number 2 and twelve levels beside a body with two levels, the error times $K$ goes to a limit, 58 in the expanding and 47 in the contracting part. If the energy of the wave is kept as it was at the start, the error does not get smaller. The classical wave says that the expansion makes 0.2952 quanta out of none, and Schrödinger's equation gives 0.2954. For the uneven space the error times $K$ stays between 1.1 and 1.4. With the age of an even space the error stays at 0.2. Einstein's equations, solved without the formulas of the theorem, give the same size and the same stretching to all digits.
 
+[packets.py](packets.py) solves the equation for two, three and four heavy variables with random states, and asks along many histories.
+
+| Heavy variables | $K$ | Error, in parts of the answer |
+|---|---|---|
+| 2 | 50 | 0.19 |
+| 2 | 400 | 0.04 |
+| 3 | 50 | 0.21 |
+| 3 | 400 | 0.022 |
+| 3 | 1600 | 0.019 |
+| 4 | 50 | 0.31 |
+| 4 | 400 | 0.028 |
+
+Other rules for the content do not fit. With three heavy variables and $K=1600$ the error is 0.86 if the content does not change, 0.23 if it changes by conformal time, and 0.73 if the energy has the wrong sign. If the question is asked with a momentum that is wrong by 0.1, 0.2 or 0.3 ($K=400$), the answer shrinks to 0.26, 0.005 and 0.000004 of its size. A narrow beam that does not contain the history gives no useful bound, as it must be.
+
 One wave of 100 hertz with about one quantum is far inside the bound: its energy is spread over $10^{-41}$ Planck energies. All waves of gravity of our universe together are not. If they are random, their energy is spread over far more than one Planck energy.
 
 The square of the energy is a real effect. More energy makes the universe expand faster, so it has another age at the same size. This is why the amount of matter has to be treated by itself. For everything whose amount never changes this is done, and then the spread of the amount has no limit.
@@ -124,8 +164,8 @@ The square of the energy is a real effect. More energy makes the universe expand
 ## What this does not show
 
 - **Gravity is cut down.** In the main theorems it is only the size of space. Waves of gravity are weak and do not act on each other, and there are finitely many of them with finitely many quanta each. What is left out by this is larger than the error of the theorem, about $1/\sqrt K$ by counting powers. There are no clumps.
-- **The places do not act on each other.** The theorem describes places so large that no signal passes between them, larger than the part of space that can be seen from one point. Five of the six numbers that say how space is stretched at each place are left out, and so are the equations for the momentum at each place. If a fixed volume is cut into $N$ places, the bound grows like $N^2/K$, so nothing follows for infinitely many places. The energies at different places must not disturb each other.
-- **With one heavy variable the result is no surprise.** Each state is a sum of two quick waves there, and what had to be proved is the bound. With more heavy variables the answer along a history is asked for, and the theorem does not choose the history.
+- **The places do not act on each other in `every_place`.** That theorem describes places so large that no signal passes between them, larger than the part of space that can be seen from one point. Five of the six numbers that say how space is stretched at each place are left out, and so are the equations for the momentum at each place. If a fixed volume is cut into $N$ places, the bound grows like $N^2/K$, so nothing follows for infinitely many places. The energies at different places must not disturb each other. In `places_time` the places can act on each other in any way, but it is not shown that there are states that obey all equations, and nothing is said about more and more places.
+- **With one heavy variable the result is no surprise.** Each state is a sum of two quick waves there, and what had to be proved is the bound. With more heavy variables the answer along a history is asked for, and the theorem does not choose the history. That waves go along classical paths and have no weight where Hamilton's function is not zero is well known in the theory of wave equations. New is at most the form with a content, with any state and with all numbers bounded.
 - **Long histories in a chaotic universe.** The packet spreads, and the number $C$ then grows quickly with the length of the history.
 - **The condition at the size zero is put in.** The equation does not ask for it. A condition that acts on the content would change the content there. And all this holds for the order of the factors in which the equation has no term with $\Psi'$. Most other orders have such a term, and it is singular at the size zero. Whether general relativity can be used at all at such small sizes is not known.
 - **A universe that stops and turns around is left out at the turn.**
@@ -162,6 +202,11 @@ That time comes out of this equation in some limit is old. What was not found in
 | Gielen and Turok 2016, [arXiv:1510.00699](https://arxiv.org/abs/1510.00699) | A universe with light passes through the size zero. The equation is solved exactly and goes on around zero through complex sizes. They reject the condition that the state is zero. Small waves on top are treated step by step. | Another way through the size zero. There is no content with a clock whose history is followed. |
 | Piazza and Vareilles 2025, [arXiv:2505.08703](https://arxiv.org/abs/2505.08703) | A universe with light turns around near the size zero, in the time of a test clock. The later sections were read in a summary. | The same physical picture. It is computed for wave packets, without a bound. |
 | [arXiv:1504.08156](https://arxiv.org/abs/1504.08156) | Bounds for the error of approximate solutions for a universe with one size. | The same kind of bound, without a content that changes. |
+| Hagedorn and Joye, [arXiv:math-ph/0005006](https://arxiv.org/abs/math-ph/0005006), and Hagedorn 1980 to 1985 | Packets along classical paths, with bounds, for Schrödinger's equation. Known from abstracts and from memory. | The packets of `goes_exist`. |
+| Gérard, Markowich, Mauser and Poupaud 1997; Dencker 1982 | Quick waves with an inner content: where they can be, and how the content changes along the paths. Cited from memory. | The nearest mathematics to `any_time` and `any_true`, in the limit and without a content energy of this kind. |
+| Kiefer and Singh 1991, *Phys. Rev. D* 44, 1067; Halliwell 1987, *Phys. Rev. D* 36, 3626 | Schrödinger's equation with $\sum_xN_xh_x$ for one chosen quick wave; packets and Wigner functions in quantum cosmology. Cited from memory. | The equation of `places_time`. Here the state is any solution. |
+| Bahr and Dittrich 2009, [arXiv:0905.1670](https://arxiv.org/abs/0905.1670); Gambini and Pullin 2002, [arXiv:gr-qc/0108062](https://arxiv.org/abs/gr-qc/0108062) | On a lattice the equations of the places are in general not kept true in time; one way out fixes the lapse. Abstracts. | The reason for `whole_story`. |
+| Chua and Callender 2021, [arXiv:2303.14854](https://arxiv.org/abs/2303.14854) | The charge that such derivations put time in with the quick wave. Abstract. | See "What is put in by hand". |
 | Olver 1974, *Asymptotics and Special Functions* | Bounds for the error of quick waves, for single equations. Cited from memory. | The mathematics of `near`. |
 
 ## Files
@@ -194,6 +239,21 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Truehistory.lean](Truehistory.lean) | A state contains almost nothing of histories that relativity forbids. Twelve reports |
 | [Fieldtime.lean](Fieldtime.lean) | The time of relativity, Friedmann's equation and heavy fields along every history. Eight reports |
 | [Somestates.lean](Somestates.lean) | There are many such states. Five reports |
+| [Anywidths.lean](Anywidths.lean) | The width of a packet under any Hamilton function exists for all times. Eight reports |
+| [Anylaw.lean](Anylaw.lean) | The equation without time with any metric, shift and order of the factors. Definitions only, zero reports |
+| [Strongweak.lean](Strongweak.lean) | The usual equation gives the weak one, and coefficients on an open set are enough. Twenty-nine reports |
+| [Anywave.lean](Anywave.lean) | The packet in this equation. Three reports |
+| [Anypart.lean](Anypart.lean) | What a quantity that changes along the history adds near it. Seventeen reports |
+| [Anyhistory.lean](Anyhistory.lean) | Hamilton's function, histories, and the equations of a packet. Six reports |
+| [Anyorders.lean](Anyorders.lean) | The first three orders of Hamilton's function near a history. Nine reports |
+| [Anyevolution.lean](Anyevolution.lean) | The packet as a wave one looks with. Seventeen reports |
+| [Anytime.lean](Anytime.lean) | Every state follows Schrödinger's equation along every history, for any metric. Seventeen reports |
+| [Anyfront.lean](Anyfront.lean) | The packet times distances, put into the equation. Ten reports |
+| [Anytrue.lean](Anytrue.lean) | The answer about a forbidden motion falls faster than any power. Twenty-six reports |
+| [Anygoes.lean](Anygoes.lean) | There is a packet along every history, and the theorem for the usual equation. Twenty-four reports |
+| [Anylapse.lean](Anylapse.lean) | Any lapse, one equation for each place, and the age at each place. Twenty-eight reports |
+| [Wholestory.lean](Wholestory.lean) | A state that obeys all equations contains only whole histories. Four reports |
+| [packets.py](packets.py) | The answers along many histories, computed for random states with two to four heavy variables. Floating point |
 | [gravity.py](gravity.py) | The waves of gravity and the uneven space, computed and compared with Einstein's equations. Floating point |
 | [onestory.py](onestory.py) | A clock and a body in such a state, computed and compared with one history. Floating point |
 | [everysize.py](everysize.py) | The equation solved on a computer, and the numbers for our universe. Floating point |

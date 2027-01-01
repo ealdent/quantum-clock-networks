@@ -7,11 +7,11 @@ Take any solution `Ψ` of the equation without time, with any number of heavy va
 **What is proved** (`every_history`). The answer of the state along this history (`told`) follows Schrödinger's equation with the energy that the content has on this history. The error has two parts.
 
 - `C / √K` times the neighbours of the answer (`near`). These are the answers of the state for packets that are displaced by about their own width, in place or in motion.
-- `C / √K ^ (n + 1)` times the weight of the whole state near the place. The number `n` can be as large as one wants.
+- `C / √K ^ (n + 1)` times the weight of the whole state near the place. The number `n` can be as large as one wants. For typical states with `N` heavy variables it has to be at least `(N - 1) / 2`, or this part is larger than the answer.
 
 `C` depends on the history and not on the state or on `K`. So the state does not have to be chosen, and it does not have to be a quick wave. One state contains many histories, and each has a content of its own.
 
-`every_history_short` is the form with the weight alone. It asks less of the potential. But with three or more heavy variables most of the weight can belong to waves that are at the right place and move in another way, and then the short form says nothing. The long form does not have this fault.
+`every_history_short` is the form with the weight alone. It asks less of the potential. But with three or more heavy variables most of the weight can belong to waves that are at the right place and move in another way, and then the short form says nothing. The long form does not have this fault if `n` is large enough.
 
 What this does not show. The theorem does not choose a history and does not say how likely one is. If the answer is zero at one moment it stays about zero. The number `C` contains the energies of the content, so the energies that are watched have to lie far below the Planck energy, and an energy that is common to all states of the content has to be counted in `V`. If the universe is chaotic, `C` grows quickly with the length of the history. That the parameter `s` is the time of relativity is shown in `Fieldtime`. -/
 namespace Everyhistory

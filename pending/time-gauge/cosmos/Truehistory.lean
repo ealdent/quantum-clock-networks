@@ -4,7 +4,7 @@ import Everyhistory
 
 Hamilton's equations alone also allow motions for which `∑ η p² + V` is not zero. Relativity forbids them: this sum is zero in every universe (for the size of space this is Friedmann's equation).
 
-**What is proved** (`only_true`). Ask a state without time about such a forbidden motion. How much it breaks the rule, times the size of the answer, is at most `C / √K` times the neighbours of the answer, and a part that falls with any power of `1 / √K`. So for large `K` the answer is almost zero compared with its neighbours. With `Everyhistory` this says: what a state without time contains are the histories of relativity, and along each the content changes in time.
+**What is proved** (`only_true`). Ask a state without time about such a forbidden motion. How much it breaks the rule, times the size of the answer, is at most `C / √K` times the neighbours of the answer, and a part that falls with any power of `1 / √K`. This is a weak statement: it only says that the answer is smaller than its neighbours. That the answer itself falls faster than any power of `1 / K` is proved in `Anytrue` (`any_true`), for any metric.
 
 `balance` is the exact identity behind it.
 
