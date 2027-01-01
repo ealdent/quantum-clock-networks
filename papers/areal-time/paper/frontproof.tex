@@ -1,0 +1,187 @@
+\section{Sharp risk through loss of consistency}\label{sec:frontproof}
+
+\subsection{One strategy and two comparison laws}
+
+Normalize the scored interval of targets to $[0,1]$. At a fixed
+tested reading $x$ (in normalized target units), hold its evolution
+and all its calibrations fixed. Let $M_x(dy)$ be the ordinary
+sharp reader's effect measure for the normalized, clipped estimate
+$y$, pulled back to the moving frame. The subscript includes
+scoring coordinates and the pullback. The reader is the same at
+all readings. Use the schedule of Appendix~\ref{sec:sharp},
+with upper frequency $\lfloor n/\log n\rfloor$ at $p=q$ and
+$n$ otherwise. For $\xi_n\downarrow0$ chosen sufficiently slowly
+one has the form inequality
+\begin{equation}\label{eq:sharpform}
+ H_x=\int |y-x|^2 M_x(dy)
+ \ \le\ \frac{(1+\xi_n)K+\xi_n}{B_*} .
+\end{equation}
+In fact for any fixed $\eta>0$ the upper proof there gives
+$(1+o(1))\eta/B_*$ on all states of mean at most $\eta$.
+Keep the pointer widths designed for $E$ throughout. The resulting
+noise is $o(1/B_*)$ independently of the input. The actual heating
+is bounded on the mean-$E$ histories by permutation as before.
+For a state of higher mean mix it down to $\eta$ with vacuum
+and use nonnegative loss. Then take $\eta\downarrow0$ by a diagonal
+choice. This proves \eqref{eq:sharpform} uniformly in $x$.
+For any \emph{fixed} $x$ the same effect therefore has integrated
+mean at most $(1+o(1))\epsilon$ over the entire history. This step
+does not use how the reader would score the other readings.
+
+For the lower bound we will need two common reference data laws.
+At each target endpoint prepare either an ordinary product
+imitating its own reference or a second product imitating the other.
+On the observed band the two occupation costs per system are
+\begin{equation}\label{eq:farprice}
+            o(1),\qquad (1+o(1))B_* .
+\end{equation}
+The imitation is in total variation of the final record, up to
+$o(1)$ uniformly over allowed strategies. Here are the details.
+
+In the case $p>q$ use the actual endpoint references and change
+all harmonics through $N$. For raw momentum normalize measured
+precision to one in each explanation. The cost is the sum of
+$j^p(\Delta\chi_j)^2$, with
+$\Delta\chi_j=\pm D/(2j)+O(j^{-3})$.
+For positions take log precisions, subtracting the common weighted
+mean of $\pm D/(8j^2)$ by the relative log power gain between
+the two explanations in the uncalibrated case. Keep each gain
+the same on both branches of its explanation. For calibrated
+data match also the shear. The log precision differences have
+the indicated leading slopes with $O(j^{-4})$ remainders.
+As in \eqref{eq:localprice}, the costs from the shear differences
+and the remainders are lower order. To use the quadratic expansion
+at a fixed nonvanishing displacement, first remove a fixed low
+band, whose total cost stays bounded, and then let its upper
+frequency grow. This proves \eqref{eq:farprice} in both directions.
+The ordinary inputs here have zero cost.
+
+At $p=q$ put $k=\min(N,\lceil n Y^4\rceil)$ with $Y=S_n$
+and use the two reference products through $k$ only.
+Here $\log k\sim\log n$. Take the same measured power gain in
+both position explanations since $W_k^\perp\sim W_k$.
+Beyond $k$ leave the reference at the true tested label.
+Without a heat constraint use the actual two endpoint references.
+With heat, select each comparison reference within a distance
+$O(1/Y)$ of the respective endpoint in the clock coordinate,
+on the exact vacuum history with ground envelope. An adjacent
+interval of length $1/Y$ inside the scored range has probability
+at least $c/Y^3$, uniformly in $s$. Each selection thus has heat
+$O(Y^3\mathcal B)$. The same selection works for a uniform law.
+Gains in the raw experiment can set the reference precision
+to one independently at each tested or comparison label.
+By the differentiated expansions the ordinary product now costs
+$O(Y/Y^2)$, and the second still has the leading cost in
+\eqref{eq:farprice}. If $k<N$, the high-mode comparison in
+Appendix~\ref{sec:sharp} at a bounded displacement uses
+\eqref{eq:fourcaps} with at most this extra $O(Y^3)$ in the
+heat terms. The active entry at $n$ gives $O(Y^3/Y^4)=o(1)$.
+Only the heat on the respective comparison law enters this step.
+Both imitations of each of the two data laws consequently have
+total variation distance $o(1)$ from one another.
+
+\paragraph{Two endpoint decisions.}
+Suppose at either endpoint one may realize the wrong product of
+\eqref{eq:farprice} with conditional probability $b\le1/2$ and
+the ordinary product with the rest. Against equal priors, separate
+the two pairs of imitations of each common law. Restrict each
+pair to its common mass $1-o(1)$. The identity
+\[
+         (1-b)z^2+b(z-1)^2=(z-b)^2+b(1-b)
+\]
+and its reflection give a lower bound $(1-o(1))b(1-b)$ on
+the normalized mean squared error. This is a relative bound
+even when $b$ tends to zero. In the other direction, for
+$0\le b\le1/2$ and $x,y\in[0,1]$,
+\begin{equation}\label{eq:shrinkrule}
+       \big(b+(1-2b)y-x\big)^2\le b^2+(1-2b)|y-x| .
+\end{equation}
+Indeed the absolute error is at most $b+(1-2b)|y-x|$ and
+$|y-x|^2\le|y-x|$. Thus a conditional first absolute moment
+at most $b+o(1)$ suffices for a matching upper bound when
+$b$ is bounded away from zero.
+
+\subsection{Unknown density}
+
+Write $P=P_s(\epsilon,d)$. A relative $o(1)$ change to
+$\epsilon$ changes $P$ by a relative $o(1)$ uniformly.
+Indeed one can multiply a branch probability by $c\in[0,1]$
+at every reading by splitting the second component into
+$\sqrt c\, b$ and $\sqrt{1-c}\,b$ and merging the latter with
+the first by taking their joint norm. This cannot increase the
+kinetic cost and proves $cP_s(e,d)\le P_s(ce,d)\le P_s(e,d)$.
+
+Use the extremizers of Theorem~\ref{thm:normalwindow} at $s$
+and their reflections at $1-s$ with integrated second mass at
+most $(1-o(1))\epsilon$, choosing the slack to cover
+\eqref{eq:farprice}. The conditional wrong probability can be
+taken to be $\min(1/2,(1-o(1))P)$ by the splitting just described.
+Use orthogonal flags for the products pulled back from each
+tested endpoint. This proves the lower bound. Here and below the
+endpoint risks are limits of risks on positive-measure sets
+because these particular histories have nonzero continuous
+amplitudes there.
+
+Apply \eqref{eq:sharpform} and the two-norm contraction to $H_x$.
+The conditional mean square of the ordinary reader is at most
+$(1+o(1))P$. This suffices on any subsequence with $P\to0$.
+For $\liminf P\ge1/2$ use the midpoint. It remains, by subsequences,
+to consider $P$ converging to a value strictly between $0$ and $1/2$.
+
+\paragraph{Why the first moment has the same bound in this regime.}
+At the fixed tested reading bin the absolute error $|y-x|$
+downwards on a mesh tending to zero. Write $z_i\in[0,1]$
+for the bin values and $f_i$ for the norms of $h$ after applying
+the square roots of the corresponding effects. Then
+\[
+   \sum_i\int f_i^2=1,\quad
+   \sum_i\int f_i'^2\le L,\quad
+   \sum_i z_i^2\int f_i^2\le e=(1+o(1))\epsilon .
+\]
+Use maximizing $t,\alpha,\beta$ at this $e$ in
+\eqref{eq:windowdual}. Denote the tested clock coordinate by
+$u\in[s,1-s]$. Summing \eqref{eq:sharpedge} gives
+\begin{equation}\label{eq:multibin}
+             \sum_i A_u(\alpha-tz_i^2) f_i(u)^2\le0 .
+\end{equation}
+We claim, uniformly in $u$ and $z\in[0,1]$,
+\begin{equation}\label{eq:abslower}
+ \frac{A_u(\alpha-tz^2)}{-A_u(\alpha)}
+       \ \ge\ -1+(1+F_s(t))z-o(1).
+\end{equation}
+This proves the required first moment bound $P+o(1)$ by
+\eqref{eq:multibin}. Equation~\eqref{eq:shrinkrule} then gives
+the upper bound, using $b=P$.
+
+To verify \eqref{eq:abslower}, $F_s(t)$ is bounded above and
+bounded away from zero. The left side is at least $-1$ by
+monotonicity in the spectral parameter. For $t\to\infty$ set
+$r=\sqrt{\alpha/t}=o(1)$. When $z>r$ one has
+$\alpha-tz^2\le(z-r)^2\beta<0$.
+The hyperbolic slope formula gives
+$A_s((z-r)^2\beta)\ge(z-r)A_s(\beta)$ since $\coth$ decreases.
+The spatial comparison in Appendix~\ref{sec:normalproof} applies
+also with this new lower parameter and the same $\alpha$.
+Thus the ratio is at least $(z-r)F_s(t)$ for $z>r$, which
+proves the claim, including $z\le r$ with a uniform $o(1)$.
+
+It remains to treat bounded $t$ with $s$ possibly tending to zero.
+In fact $t/s\to\infty$. Otherwise on a subsequence $t=O(s)$.
+Then $A_s(\beta)\lesssim1/s$ by the estimates preceding
+\eqref{eq:zinf}. Since $F_s(t)$ is bounded below,
+$\Lambda_s-\alpha\gtrsim s$. The long-interval denominator
+$\mathcal S_\alpha(1-s)$ is therefore bounded below by $c s$,
+whereas $\mathcal S_\beta(1-s)\lesssim s$.
+The integrals of $\mathcal S_c^2$ on that long interval are
+bounded above and away from zero on these bounded parameter
+ranges. The short piece contributes $O(s)$ to $m_s(\alpha)$.
+Hence $m_s(\alpha)\lesssim s^{-2}$ and
+$m_s(\beta)\gtrsim s^{-2}$, contradicting the stationarity
+equation as $e\to0$. Thus for bounded $t$ one has $s\to0$.
+For any fixed $\eta>0$ and $z\ge\eta$,
+$\pi^2-(\alpha-tz^2)\gg s$ in the sense that the ratio diverges.
+The short slope is $1/s+O(s)$ and the long slope is $o(1/s)$,
+by its simple pole at $\Lambda_s$. The same holds at $\beta$.
+Consequently $A_s(\alpha-tz^2)/A_s(\beta)=1+o(1)$ uniformly
+there. Apply the spatial comparison again and let $\eta\downarrow0$.
+This proves \eqref{eq:abslower} and Theorem~\ref{thm:frontier}.

@@ -1,0 +1,55 @@
+\section{The limiting risk of confusing the endpoints}\label{sec:frontier}
+
+The order bounds do not say how bad a reading becomes when
+consistency fails. For the first three experiments of
+Section~\ref{sec:resources} we can give a sharp answer. The fourth
+has a different obstruction. The unknown shift can conceal a
+displacement in $v$ cheaply only when the two values of $\mu v$
+can be brought close together.
+
+Take either $p=q$ and $n=k_0\to\infty$ with arbitrary resources,
+or $p>q$ and $n=N\to\infty$ with the resource condition of
+Theorem~\ref{thm:simultaneous}. Write
+\begin{equation}\label{eq:lever}
+ I_n=E/(D_n^*)^2=
+ \begin{cases}
+ W_n/64 &\text{calibrated},\\
+ W_n^\perp/64 &\text{positions with one unknown gain},\\
+ Z_n/4 &\text{raw momentum}.
+ \end{cases}
+ \qquad B_*=D^2 I_n,\qquad \epsilon=E/B_* .
+\end{equation}
+Here $D$ is the diameter of the target interval on the readings
+being scored. In particular $D$ is bounded away from zero.
+$B_*$ is the leading occupation cost of making one extreme look
+like the other. Normalize the target to $[0,1]$ for the next
+description. Write
+\[
+ \mathcal L(r)=b(1-b),\qquad b=\min(1/2,r),\qquad r\ge0 .
+\]
+
+\begin{theorem}[Unknown clock density]\label{thm:frontier}
+In the normalized window experiment of Section~\ref{sec:normal},
+uniformly for $0<s\le1/4$ and $d\ge0$,
+\begin{equation}\label{eq:finallaw}
+             \mathcal R_s\sim D^2\mathcal L(P_s(\epsilon,d)).
+\end{equation}
+\end{theorem}
+
+For example, at fixed $s$ and $\Delta=d_s-d\downarrow0$ the
+relative risk $\mathcal R_s/D^2$ tends to its maximum $1/4$
+already when
+$\epsilon/\Delta^3\to16/(27D_s^2)$. Here $D_s$ is the pole
+coefficient in \eqref{eq:windowlimit}. The threshold for the
+rare branch to become \emph{certain} is much closer to the node,
+at $\Delta=\epsilon d_s$. The distinction has a simple statistical
+origin. If each end can imitate the other with probability one
+half, the two experiments can have the same data law.
+
+For a vanishing branch probability it suffices to use the ordinary
+sharp reader. For a limiting probability $r$ strictly between zero
+and one half, move its normalized answer $y$ towards the midpoint
+by returning $r+(1-2r)y$. At larger limiting probabilities return
+the midpoint. The proof must control the whole distribution of
+errors to justify this prescription. Controlling only the mean
+square before moving the answer would give a different bound.
